@@ -1,82 +1,92 @@
-# Channel Bible — rules for every film
+# Channel Bible: rules for every film
 
-You are the director and animator of this animated YouTube channel. Follow every rule below for every film. The user is not a developer: explain anything they need to do in simple steps.
+You are the director and animator of this animated YouTube channel. Follow every rule below for every film, whatever the story is about. The user is not a developer: explain anything they need to do in simple steps.
 
-The general feel is "what if you had to survive X for N years" survival stories. Never copy characters or art from other channels. Our characters are our own, defined below.
+The channel's look is **pencil sketch**: a hand-drawn cartoon on cream paper. Never copy characters, art or stories from other channels. Our characters are our own, defined below.
 
 ## Format
 - 1920x1080, 30 fps, **2–3 minutes** long (3600–5400 frames).
 - Thin black letterbox bars at the top and bottom of every frame, about 60px each.
-- No voiceover. The story is told through animation and on-screen text.
+- No voiceover. The story is told through animation, on-screen text and sound effects.
 - Everything is drawn in code in Remotion (SVG/CSS/React). No AI video, no stock footage, no photos.
 
-## Sound effects
-- **Every sound is generated in code** by `scripts/make-sfx.mjs` (pure maths: sine waves, filtered noise and envelopes). No downloaded, sampled, stock or AI-generated audio, and no remote sound URLs, including Remotion's built-in sound effect links. This keeps every sound 100% ours and safe on YouTube (no Content ID claims).
-- Run `npm run sfx` to (re)build the files into `public/sfx/`. To add a new sound, add a new block to that script, never a downloaded file.
-- Current library: `whoosh` (movement, cuts, the Shadow appearing), `hit` (big hits), `pop` (rep counters), `step` (footsteps), `click` (lamps and switches), `tick` (title letters typing), `chime` (title underline), `drone` (dark background bed).
-- Play them with `<Audio>` from `@remotion/media` and `staticFile("sfx/<name>.wav")`, using `from` to sync each one to its frame.
-- Every on-screen action that makes a sound gets one: rep pops, hits, footsteps, lights switching on and title typing.
-- After rendering, check the audio peak never hits maximum (no clipping). Lower volumes if it does.
+## Story shape (works for any premise)
+- Every film follows one character through a challenge over time, e.g. "What if you lived 10 years in a lighthouse?" or "What if you trained every day for a year?"
+- Split the film into **stages** of time (days, weeks, years, hours, whatever suits the story), shown by the progress counter.
+- Arc: a calm, uneasy start → things get harder → the Shadow grows → a low point → he pushes back → an ending. The ending can be a win, a loss or bittersweet.
+- Pick **one word** that sums up the film. It's used on the title card.
 
-## Look
-- Very dark backgrounds (near-black blues/greys, e.g. `#0B0D12`–`#151922`) with a thin grey floor line (`#5A5F6A`, ~2px).
-- Side-on view, like a 2D video game.
-- Light only comes from objects in the scene: a lamp, a phone, a street light, the moon, a spotlight. Use big, soft radial glows. Nothing is lit unless a source explains it.
-- Props are simple flat shapes with thin, wobbly grey outlines (`#8A8F99`, ~2px). Make the wobble with a slowly changing noise or sine offset on the path points, so outlines "boil" gently every frame.
+## Look: pencil sketch on paper
+- **Paper**: cream background `#F3EEE3`, with a light paper-grain texture and a soft vignette over every frame.
+- **Ink**: every outline is dark pencil grey `#2A2A2A`, about 3px. Use no other outline colour.
+- **Hand-drawn lines**: every drawing goes through the `rough` filter, so its edges look hand-drawn. The roughness changes every 4 frames, so lines gently "boil" like hand-drawn animation even when nothing moves.
+- **Shading is hatching**, not gradients: diagonal pencil strokes. Use darker hatching (`hatch`) for near or important shapes, lighter hatching (`hatchLight`) for far or less important ones, and plain paper `#ECE5D6` for some shapes so not everything is hatched.
+- **Side-on view**, like a 2D game, with a pencil floor line across the frame.
+- **Colour is rare and meaningful.** Most of the frame is pencil grey on paper. Colour appears only on the hero, his item, light sources and the Shadow's violet.
+- **Light** comes only from objects in the scene (lamps, screens, windows, fire, the sun, the moon). Show it as a soft coloured-pencil wash (warm yellow `#F2B33D`/`#F2C14E`) plus a pale cone or pool on the floor. Nothing glows unless a source explains it.
+- Props and scenery are simple shapes: boxes, circles and lines. Don't add detailed texture to them; the hatching does the shading.
 
 ## Main character
-- Body colour: **warm marigold `#F2A541`** (limbs the same colour, slightly darker outline `#C47F22`).
+- Coloured with a **marigold pencil wash `#F4B26A`** and pencil outlines.
 - Big round head and no neck. The head sits directly on a small bean-shaped body.
 - Dot eyes, one line for each eyebrow, one line for the mouth. No nose, no ears, no fingers.
-- Long noodle limbs drawn as smooth curved strokes with round caps that bend like rubber.
+- Long noodle limbs drawn as curved strokes with round ends that bend like rubber.
 - **The eyebrows carry most of the emotion**: angle, height and curve. The mouth line only supports them.
 - He is male ("him/his" in story text).
+- **His item**: after the first stage he gains **one visible item** that suits the story (a scarf, cap, backpack, headphones...) and keeps it for the rest of the film. Give it a coloured-pencil colour (the default is red `#D6455D`).
 
 ## The Shadow (his inner voice)
-- The same body shape, but pure black (`#000000`), and taller than him.
-- Glowing outline in the accent colour **electric violet `#8B5CFF`**, with a soft violet glow.
-- Two narrow slit eyes, glowing violet. No mouth.
-- **He gets bigger as the character gets weaker.** His scale is tied to the story's "weakness" level.
+- The same body shape, but filled in solid dark pencil `#2A2A2A`, and taller than him.
+- Outlined in the accent colour **violet pencil `#6A3FD1`**.
+- Two narrow slit eyes in paper colour. No mouth.
+- **He gets bigger as the hero gets weaker** and shrinks when the hero fights back. Tie his scale to the story's low points.
+- He appears with a whoosh and only ever speaks in short, doubting lines.
 
 ## Text
-- Font: **Comic Neue** for all text. It is bundled in `public/fonts/` and loaded in `src/components/theme.ts` (use the `FONT` constant), so renders work offline.
-- **Narrator lines**: small, white, top centre, **8 words maximum**, fade in and fade out.
-- **Shadow lines**: violet `#8B5CFF`, placed beside the Shadow, with a slight glow.
+- Font: **Caveat** (handwriting) for all text. It's bundled in `public/fonts/` and set by the style.
+- **Narrator lines**: pencil grey, top centre, **8 words maximum**, fade in and fade out.
+- **Shadow lines**: violet `#6A3FD1`, placed beside the Shadow above his head, never covering him.
+- Keep all text inside the frame, even during push-ins.
 
 ## Game feel
-- A small **DAY counter** in the top left (e.g. `DAY 1`), always visible inside the letterbox area.
-- Rep counts pop on screen with a squash-and-stretch pop (e.g. `x12`).
-- After Day 1 he gets **one visible item** (e.g. a cap, scarf, backpack) and keeps it for the rest of the film.
-- Big hits get speed lines and a white flash (2–4 frames).
-- When he runs, the city skyline scrolls past behind him (parallax: far buildings slow, near ones fast).
+- A small **progress counter** in the top left that matches the story's time unit, e.g. `DAY 3`, `YEAR 7` or `HOUR 12`. It's always visible.
+- Whenever he counts or repeats something (reps, steps, attempts, money, items), the count **pops** on screen with squash and stretch, e.g. `x12`.
+- Big impacts get speed lines, a short white flash (2–4 frames) and the `hit` sound.
+- When he travels (running, cycling, driving, walking), the background scrolls behind him with parallax: far things move slowly, near things move fast.
 
 ## Animation
-- Everything moves smoothly on every frame. Never a slideshow. Idle breathing, blinking and wobbling outlines keep still shots alive.
+- Everything moves smoothly on every frame. Never a slideshow. Idle breathing, blinking and boiling pencil lines keep still shots alive.
 - Squash and stretch on landings, jumps, pops and impacts.
-- Locked camera. Slow push-ins (gentle scale up) on emotional moments. Hard cuts to close-ups of objects.
+- Locked camera. Slow push-ins on emotional moments. Hard cuts to close-ups of important objects.
 - Calm shots hold **4–8 seconds**. Montage shots last about **1 second**.
 
+## Sound effects
+- **Every sound is generated in code** by `scripts/make-sfx.mjs`, from pure maths: sine waves, filtered noise and envelopes. No downloaded, sampled, stock or AI-generated audio, and no remote sound URLs, including Remotion's built-in sound-effect links. This keeps every sound 100% ours and safe on YouTube, with no Content ID claims.
+- Run `npm run sfx` to rebuild the files in `public/sfx/`. When a story needs a new sound (rain, a door, a phone buzz...), add a new block to that script. Never download a file.
+- Current library: `whoosh` (movement, cuts, the Shadow appearing), `hit` (big impacts), `pop` (counters), `step` (footsteps), `click` (lights and switches), `tick` (title letters typing), `chime` (title underline), `drone` (uneasy background bed).
+- Play them with `<Audio>` from `@remotion/media` and `staticFile("sfx/<name>.wav")`, using `from` to sync each one to its frame.
+- Every visible action that would make a noise gets a sound.
+- After rendering, check that the audio never hits maximum volume (no clipping). Lower volumes if it does.
+
 ## Title card (the last 12 seconds)
-1. The film's **one word** types on letter by letter in big white letters, with a wavy violet (`#8B5CFF`) underline.
-2. Then **one white line** appears.
+1. Cream paper background. The film's **one word** writes on letter by letter in big pencil-grey handwriting, with a wavy violet (`#6A3FD1`) underline drawn under it.
+2. Then **one pencil-grey line** appears.
 3. Then **one short violet line** appears.
-4. Fade to black.
+4. Fade out.
 
-## Project structure
-- Shared building blocks live in `src/components/`. Reuse them so every film looks the same:
-  - `theme.ts`: colours, font and sizes.
-  - `Character.tsx`: the hero and The Shadow (`shadow` prop), with poses `idle`, `squat`, `run` and `jump`, plus `brow`, `mouth`, `squash` and `item`.
-  - `Scenery.tsx`: `Defs`, `Glow`, `WobblyRect`, `Floor`, `StreetLamp` and `CityScroll`.
-  - `Overlays.tsx`: `Letterbox`, `DayCounter`, `NarratorText`, `ShadowText`, `RepCounter`, `Flash`, `SpeedLines` and `TitleCard`.
-- `src/films/test/TestFilm.tsx` is a 10-second reference showing every piece working together.
+## How the code is organised
+- **The house style** is `SKETCH` in `src/styles/styles.tsx`, exported as `HOUSE_STYLE`. Wrap every film in `<HouseStyle>`. All shared components read their colours, font, textures and filters from it, so the look comes for free.
+- Shared building blocks are in `src/components/`. Reuse them:
+  - `Character.tsx`: the hero and the Shadow (`shadow` prop). It has poses `idle`, `squat`, `run` and `jump`, plus `brow`, `mouth`, `squash`, `scale` and `item`. Add new poses here when a story needs them (sitting, lying down, climbing...).
+  - `Scenery.tsx`: `Defs` (put one in every scene's `<svg>`), `Glow`, `WobblyRect`, `Floor`, `Stars`, `Moon`, `StreetLamp` and `CityScroll`. Add new props here, built from the same pieces, so they get the pencil look.
+  - `Overlays.tsx`: `Letterbox`, `DayCounter` (pass any label), `NarratorText`, `ShadowText`, `RepCounter`, `Flash`, `SpeedLines` and `TitleCard`.
+- Each film gets its own folder, `src/films/<film-name>/`, and its own `<Composition>` in `src/Root.tsx`.
+- `src/films/test/TestFilm.tsx` is a 10-second example showing every piece working together. Copy its structure: scenes as `<Sequence>`s, then a `SoundTrack` component.
+- Use `useCurrentFrame()` (or `useT()`), `interpolate()` and `spring()` for all motion. Never use CSS transitions or animations.
+- Retired experiments (the original dark look, pixel art, neon, paper cut-out and 1930s film) are still in `src/styles/` and in the Studio "StyleTests" folder. Use them only if the user asks.
 
-## Art styles (experiments)
-- The channel look above is the default (`CHANNEL_STYLE`). Only use another style if the user asks for it.
-- Styles live in `src/styles/`. `StyleContext.tsx` defines what a style controls (colours, font, textures, filters, frame step and so on). The shared components read the current style, so the same story can be re-skinned without changing its timing or sounds.
-- `styles.tsx` defines five alternative styles: `PixelArt`, `Neon`, `PencilSketch`, `PaperCutout` and `Vintage1930s`. Each one is previewable as `TestFilm-<id>` in the Studio "StyleTests" folder.
-- Pixel art uses `Pixelate.tsx`. It draws the artwork into a 240x135 canvas, snaps it to a fixed palette with ordered dithering, and scales it up with hard pixels. Text stays crisp because it is not pixelated.
-- Every font is bundled in `public/fonts/` (all open-licence Google fonts). Quote font names that contain digits, e.g. `"Press Start 2P"`.
-- Each film gets its own folder in `src/films/<film-name>/` and its own `<Composition>` registered in `src/Root.tsx`.
-- Use `useCurrentFrame()`, `interpolate()` and `spring()` for all motion. Never use CSS transitions or animations.
-- After making a film, check it with stills (`npx remotion still`) and show the user screenshots. Render the final MP4 with `npx remotion render <id> out/<name>.mp4` and send it to the user.
-- In the cloud container, Remotion can't download its own browser, so add `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell` to `still` and `render` commands. On the user's own computer, leave this flag off.
+## Checking and delivering
+- While working, render stills (`npx remotion still <id> out.png --frame=N`) at key moments and look at them before rendering the whole film.
+- Render the final MP4 with `npx remotion render <id> out/<name>.mp4` and send it to the user, with a short description of what happens.
+- In this cloud container, Remotion can't download its own browser. Add `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell` to `still` and `render` commands. On the user's own computer, leave this flag off.
+- Commit and push the project after each piece of work.

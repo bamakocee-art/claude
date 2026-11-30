@@ -49,8 +49,8 @@ export type ArtStyle = {
 };
 
 export const CHANNEL_STYLE: ArtStyle = {
-  id: "Channel",
-  label: "Channel default",
+  id: "OriginalDark",
+  label: "Original dark look (retired; base values other styles build on)",
   font: FONT,
   fontWeight: 700,
   textScale: 1,

@@ -8,8 +8,8 @@ import {
   staticFile,
   useVideoConfig,
 } from "remotion";
-import { ARTSTYLES } from "../../styles/styles";
-import { ArtStyle, CHANNEL_STYLE, StyleProvider, useArtStyle, useT } from "../../styles/StyleContext";
+import { ARTSTYLES, HOUSE_STYLE } from "../../styles/styles";
+import { ArtStyle, StyleProvider, useArtStyle, useT } from "../../styles/StyleContext";
 import { Character } from "../../components/Character";
 import {
   DayCounter,
@@ -247,7 +247,7 @@ const FilmBody: React.FC = () => {
 export type TestFilmProps = { styleId?: string };
 
 export const TestFilm: React.FC<TestFilmProps> = ({ styleId }) => {
-  const style: ArtStyle = ARTSTYLES.find((a) => a.id === styleId) ?? CHANNEL_STYLE;
+  const style: ArtStyle = ARTSTYLES.find((a) => a.id === styleId) ?? HOUSE_STYLE;
   return (
     <StyleProvider value={style}>
       <FilmBody />

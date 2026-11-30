@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, staticFile } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { H, W } from "../components/theme";
-import { ArtStyle, CHANNEL_STYLE, hash } from "./StyleContext";
+import { ArtStyle, CHANNEL_STYLE, hash, StyleProvider } from "./StyleContext";
 import { Pixelate } from "./Pixelate";
 
 // Bundled open-licence fonts (public/fonts).
@@ -298,4 +298,11 @@ export const VINTAGE: ArtStyle = {
   ),
 };
 
-export const ARTSTYLES: ArtStyle[] = [CHANNEL_STYLE, PIXEL, NEON, SKETCH, PAPER, VINTAGE];
+// THE CHANNEL STYLE: pencil sketch. Every film is wrapped in <HouseStyle>.
+export const HOUSE_STYLE = SKETCH;
+export const HouseStyle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <StyleProvider value={HOUSE_STYLE}>{children}</StyleProvider>
+);
+
+// All styles, including retired experiments (only used if the user asks).
+export const ARTSTYLES: ArtStyle[] = [SKETCH, CHANNEL_STYLE, PIXEL, NEON, PAPER, VINTAGE];

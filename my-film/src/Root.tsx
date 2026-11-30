@@ -1,6 +1,6 @@
 import { Composition, Folder } from "remotion";
 import { TestFilm } from "./films/test/TestFilm";
-import { ARTSTYLES } from "./styles/styles";
+import { ARTSTYLES, HOUSE_STYLE } from "./styles/styles";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -14,7 +14,7 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
       <Folder name="StyleTests">
-        {ARTSTYLES.filter((s) => s.id !== "Channel").map((s) => (
+        {ARTSTYLES.filter((s) => s.id !== HOUSE_STYLE.id).map((s) => (
           <Composition
             key={s.id}
             id={`TestFilm-${s.id}`}

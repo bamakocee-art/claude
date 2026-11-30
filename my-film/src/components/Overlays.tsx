@@ -12,7 +12,8 @@ export const Letterbox: React.FC = () => (
   </AbsoluteFill>
 );
 
-export const DayCounter: React.FC<{ day: number }> = ({ day }) => {
+// Progress counter, e.g. DAY 3, YEAR 7, HOUR 12.
+export const DayCounter: React.FC<{ day: number; label?: string }> = ({ day, label = "DAY" }) => {
   const st = useArtStyle();
   return (
     <div
@@ -28,7 +29,7 @@ export const DayCounter: React.FC<{ day: number }> = ({ day }) => {
         opacity: 0.85,
       }}
     >
-      DAY {day}
+      {label} {day}
     </div>
   );
 };
