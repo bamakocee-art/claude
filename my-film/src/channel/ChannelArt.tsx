@@ -61,7 +61,7 @@ const BannerBody: React.FC = () => {
   const st = useArtStyle();
   const lift = 70; // scene drawn on the film's floor (y 840), moved down to y 910
   const wave = Array.from({ length: 61 }, (_, i) => {
-    const x = (i / 60) * 860;
+    const x = (i / 60) * 620;
     const y = Math.sin(i * 0.5) * 9;
     return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
   }).join(" ");
@@ -82,24 +82,25 @@ const BannerBody: React.FC = () => {
           <Character shadow x={1950} y={840} t={0} scale={1.15} facing={-1} />
         </g>
         {/* title underline */}
-        <path d={wave} transform="translate(850 815)" stroke={VIOLET} strokeWidth={10} fill="none" strokeLinecap="round" />
+        <path d={wave} transform="translate(1010 825)" stroke={VIOLET} strokeWidth={10} fill="none" strokeLinecap="round" />
       </svg>
       <div
         style={{
           position: "absolute",
           left: 0,
           width: 2560,
-          top: 575,
+          top: 520,
           textAlign: "center",
           fontFamily: st.font,
           fontWeight: 600,
-          fontSize: 240,
+          fontSize: 320,
           lineHeight: 1,
           color: INK,
-          letterSpacing: 6,
+          letterSpacing: 40,
+          paddingLeft: 40,
         }}
       >
-        What if...?
+        PLEX
       </div>
       <Paper w={2560} h={1440} id="banner-grain" />
     </AbsoluteFill>
