@@ -91,9 +91,9 @@ const MONTHS: [number, number][] = [
 ];
 
 // ---------------- the hero in bed ----------------
-const S = 1.15; // hero scale
-const HIP_X = 800;
-const HIP_LIE = BED.top - 93; // hip height while lying on the pillow
+export const S = 1.15; // hero scale
+export const HIP_X = 800;
+export const HIP_LIE = BED.top - 93; // hip height while lying on the pillow
 const heroY = (hipY: number, sc = S) => hipY + 78 * sc;
 // where his face is while lying (for phones, snacks, light)
 const FACE: Pt = [680, 625];
@@ -125,7 +125,7 @@ type HeroBedProps = {
   squash?: number;
 };
 
-const HeroInBed: React.FC<HeroBedProps> = (p) => {
+export const HeroInBed: React.FC<HeroBedProps> = (p) => {
   const hipX = p.hipX ?? HIP_X;
   const hipY = p.hipY ?? HIP_LIE;
   const rot = p.rot ?? -90;
@@ -175,10 +175,10 @@ const HeroInBed: React.FC<HeroBedProps> = (p) => {
 };
 
 // top of the blanket bump over his chest, for resting hands/bowls on it
-const blanketTop = (m: number) => HIP_LIE - (40 * (0.82 + 0.18 * m) + 8) * S;
+export const blanketTop = (m: number) => HIP_LIE - (40 * (0.82 + 0.18 * m) + 8) * S;
 
 // The Shadow sitting on the bed, facing the hero by default.
-const ShadowOnBed: React.FC<{
+export const ShadowOnBed: React.FC<{
   t: number;
   s: number;
   hipX: number;
@@ -257,7 +257,7 @@ const WallPicture: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-const Room: React.FC<RoomProps> = ({
+export const Room: React.FC<RoomProps> = ({
   t,
   seasonT,
   night = 0,
@@ -302,7 +302,7 @@ const Room: React.FC<RoomProps> = ({
   );
 };
 
-const PushIn: React.FC<{ k: number; ox: number; oy: number; children: React.ReactNode }> = ({ k, ox, oy, children }) => (
+export const PushIn: React.FC<{ k: number; ox: number; oy: number; children: React.ReactNode }> = ({ k, ox, oy, children }) => (
   <AbsoluteFill style={{ scale: k, transformOrigin: `${ox}px ${oy}px` }}>{children}</AbsoluteFill>
 );
 
