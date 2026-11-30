@@ -2,6 +2,7 @@ import { Composition, Folder } from "remotion";
 import { TestFilm } from "./films/test/TestFilm";
 import { YEAR_IN_BED_FRAMES, YearInBed } from "./films/year-in-bed/YearInBed";
 import { ELEVATOR_FRAMES, Elevator } from "./films/elevator/Elevator";
+import { ThumbDay1Day22, ThumbTenThousand, ThumbTrapped } from "./films/elevator/Thumbnails";
 import { ChannelAvatar, ChannelBanner, ChannelBannerGuides } from "./channel/ChannelArt";
 import { ThumbBeforeAfter, ThumbWhyGetUp, ThumbYearLater } from "./films/year-in-bed/Thumbnails";
 import { ARTSTYLES, HOUSE_STYLE } from "./styles/styles";
@@ -18,6 +19,11 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
       <Composition id="Elevator" component={Elevator} durationInFrames={ELEVATOR_FRAMES} fps={30} width={1920} height={1080} />
+      <Folder name="Elevator-Thumbnails">
+        <Composition id="Thumb-TenThousand" component={ThumbTenThousand} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-Trapped" component={ThumbTrapped} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-Day1Day22" component={ThumbDay1Day22} durationInFrames={1} fps={30} width={1280} height={720} />
+      </Folder>
       <Folder name="Channel-Art">
         <Composition id="Channel-Avatar" component={ChannelAvatar} durationInFrames={1} fps={30} width={800} height={800} />
         <Composition id="Channel-Banner" component={ChannelBanner} durationInFrames={1} fps={30} width={2560} height={1440} />

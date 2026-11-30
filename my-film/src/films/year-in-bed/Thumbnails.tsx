@@ -1,98 +1,12 @@
 // YouTube thumbnails for "What If You Stayed in Bed for a Year?" (1280x720 stills).
 // Each one is drawn in the film's 1920x1080 space and scaled down to 1280x720.
 import React from "react";
-import { AbsoluteFill } from "remotion";
-import { HouseStyle } from "../../styles/styles";
-import { useArtStyle, useT } from "../../styles/StyleContext";
+import { useT } from "../../styles/StyleContext";
 import { Character } from "../../components/Character";
 import { GROUND } from "../../components/theme";
 import { Sweat } from "../../components/Scenery";
+import { BigText, INK, PAPER, Panel, RED, Thumb, VIOLET } from "../../components/Thumb";
 import { HeroInBed, Room, S, ShadowOnBed } from "./YearInBed";
-
-const PAPER = "#F3EEE3";
-const INK = "#2A2A2A";
-const RED = "#D6455D";
-const VIOLET = "#6A3FD1";
-
-// 1920x1080 artboard scaled to fill the 1280x720 frame.
-const Thumb: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <HouseStyle>
-    <AbsoluteFill style={{ background: PAPER, overflow: "hidden" }}>
-      <div style={{ position: "absolute", width: 1920, height: 1080, scale: 2 / 3, transformOrigin: "0 0" }}>
-        {children}
-        <Grain />
-      </div>
-    </AbsoluteFill>
-  </HouseStyle>
-);
-
-const Grain: React.FC = () => {
-  const st = useArtStyle();
-  const Overlay = st.Overlay;
-  return Overlay ? <Overlay t={0} /> : null;
-};
-
-// A window onto the scene: `w` wide, zoomed in on (ox, oy).
-const Panel: React.FC<{ x: number; w: number; zoom: number; ox: number; oy: number; children: React.ReactNode }> = ({
-  x,
-  w,
-  zoom,
-  ox,
-  oy,
-  children,
-}) => (
-  <div style={{ position: "absolute", left: x, top: 0, width: w, height: 1080, overflow: "hidden" }}>
-    <div
-      style={{
-        position: "absolute",
-        left: 0,
-        top: 0,
-        width: 1920,
-        height: 1080,
-        transformOrigin: "0 0",
-        transform: `translate(${w / 2 - ox * zoom}px, ${540 - oy * zoom}px) scale(${zoom})`,
-      }}
-    >
-      {children}
-    </div>
-  </div>
-);
-
-// Big hand-lettered thumbnail text with a paper outline and an ink drop shadow.
-const BigText: React.FC<{
-  text: string;
-  x: number;
-  y: number;
-  size: number;
-  color?: string;
-  rotate?: number;
-  align?: "left" | "right";
-}> = ({ text, x, y, size, color = INK, rotate = -3, align = "left" }) => {
-  const st = useArtStyle();
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top: y,
-        ...(align === "left" ? { left: x } : { right: x }),
-        fontFamily: st.font,
-        fontWeight: 600,
-        fontSize: size,
-        lineHeight: 1,
-        color,
-        whiteSpace: "nowrap",
-        rotate: `${rotate}deg`,
-        WebkitTextStroke: `${size * 0.09}px ${PAPER}`,
-        paintOrder: "stroke fill",
-        textShadow: `${size * 0.04}px ${size * 0.05}px 0 ${INK}`,
-        letterSpacing: size * 0.02,
-      }}
-    >
-      {text}
-    </div>
-  );
-};
-
 // ---------- 1. BEFORE / AFTER ----------
 export const ThumbBeforeAfter: React.FC = () => {
   const t = useT();

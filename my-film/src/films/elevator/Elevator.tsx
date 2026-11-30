@@ -61,9 +61,9 @@ const S5 = { from: 1320, dur: 420 }; // the Shadow arrives
 const S6 = { from: 1740, dur: 240 }; // close-up: the button
 const S7 = { from: 1980, dur: 480 }; // closing in
 const S8 = { from: 2460, dur: 360 }; // silence
-const S9 = { from: 2820, dur: 300 }; // low point
+export const S9 = { from: 2820, dur: 300 }; // low point
 const S10 = { from: 3120, dur: 420 }; // one more
-const S11 = { from: 3540, dur: 540 }; // PRESS
+export const S11 = { from: 3540, dur: 540 }; // PRESS
 const TITLE = { from: 4080, dur: 360 };
 export const ELEVATOR_FRAMES = TITLE.from + TITLE.dur;
 
@@ -127,11 +127,11 @@ const dayAt = (abs: number) => {
 const talliesAt = (abs: number) => (abs < S3.from + 245 ? 0 : dayAt(abs) - 1);
 
 // ---------------- the hero ----------------
-const HS = 1.35;
+export const HS = 1.35;
 const ZOOM = 1.45; // camera: the car fills the frame
-const HOME = 700; // standing spot, near the panel
-const restFront = (x: number): Pt => [x - 51, 754];
-const btnPt = (b: string): Pt => [BUTTONS[b][0] + 8, BUTTONS[b][1] + 2];
+export const HOME = 700; // standing spot, near the panel
+export const restFront = (x: number): Pt => [x - 51, 754];
+export const btnPt = (b: string): Pt => [BUTTONS[b][0] + 8, BUTTONS[b][1] + 2];
 // How far the hand is reaching for a press at local frame t (0..1), and which button.
 const pressReach = (scene: { from: number }, t: number) => {
   let k = 0;
@@ -155,7 +155,7 @@ const litButton = (scene: { from: number }, t: number) => {
 };
 
 const sitY = (sc = HS) => GROUND - 16 * sc + 78 * sc;
-const SitHero: React.FC<{ t: number; x: number; facing?: 1 | -1; brow: number; mouth: number; eyesClosed?: boolean; headRot?: number }> = ({
+export const SitHero: React.FC<{ t: number; x: number; facing?: 1 | -1; brow: number; mouth: number; eyesClosed?: boolean; headRot?: number }> = ({
   t,
   x,
   facing = 1,
@@ -185,7 +185,7 @@ const SitHero: React.FC<{ t: number; x: number; facing?: 1 | -1; brow: number; m
 );
 
 // ---------------- the Shadow in the corner ----------------
-const ShadowCorner: React.FC<{ t: number; s: number; rot?: number; opacity?: number; jitter?: number }> = ({ t, s, rot = 0, opacity = 1, jitter = 0 }) => (
+export const ShadowCorner: React.FC<{ t: number; s: number; rot?: number; opacity?: number; jitter?: number }> = ({ t, s, rot = 0, opacity = 1, jitter = 0 }) => (
   <g clipPath="url(#car-inside)">
     <Character shadow x={1345 + jitter} y={GROUND} t={t} scale={s} facing={-1} rot={rot} opacity={opacity} />
   </g>
@@ -237,8 +237,9 @@ type SetProps = {
   shadow?: React.ReactNode;
   children?: React.ReactNode;
   front?: React.ReactNode;
+  uid?: string; // unique id when two sets share one picture
 };
-const ElevatorSet: React.FC<SetProps> = ({
+export const ElevatorSet: React.FC<SetProps> = ({
   t,
   abs,
   shakeY = 0,
@@ -255,6 +256,7 @@ const ElevatorSet: React.FC<SetProps> = ({
   shadow,
   children,
   front,
+  uid = "a",
 }) => {
   const st = useArtStyle();
   // dim even with the bulb on; very dark when it is off
@@ -285,9 +287,9 @@ const ElevatorSet: React.FC<SetProps> = ({
             beyond={beyond}
           />
           {children}
-          <ElevatorDark amount={darkness} bulb={bulb} panel={panelGlow * 0.6} doors={doorsOpen} />
+          <ElevatorDark amount={darkness} bulb={bulb} panel={panelGlow * 0.6} doors={doorsOpen} uid={uid} />
           {shadow}
-          <BulbLight on={bulb} />
+          <BulbLight on={bulb} uid={uid} />
           {doorsOpen > 0 ? <Glow id="door-glow" cx={1150} cy={650} r={520} color={st.windowColor} intensity={doorsOpen} /> : null}
           {front}
         </g>

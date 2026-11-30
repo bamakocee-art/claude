@@ -892,45 +892,45 @@ export const ElevatorCar: React.FC<{
 };
 
 // The bulb's light, drawn above the darkness layer.
-export const BulbLight: React.FC<{ on: number }> = ({ on }) => {
+export const BulbLight: React.FC<{ on: number; uid?: string }> = ({ on, uid = "a" }) => {
   const st = useArtStyle();
   if (on <= 0) return null;
   const { x, y } = CAR.bulb;
   return (
     <g>
       <defs>
-        <linearGradient id="bulb-cone" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`bulb-cone-${uid}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={st.lampLight} stopOpacity={0.26 * on} />
           <stop offset="100%" stopColor={st.lampLight} stopOpacity={0.05 * on} />
         </linearGradient>
       </defs>
-      <path d={`M ${x - 14} ${y + 10} L ${x + 14} ${y + 10} L ${x + 330} ${CAR.floor} L ${x - 330} ${CAR.floor} Z`} fill="url(#bulb-cone)" />
+      <path d={`M ${x - 14} ${y + 10} L ${x + 14} ${y + 10} L ${x + 330} ${CAR.floor} L ${x - 330} ${CAR.floor} Z`} fill={`url(#bulb-cone-${uid})`} />
       <ellipse cx={x} cy={CAR.floor} rx={340} ry={20} fill={st.lampLight} opacity={0.14 * on} />
-      <Glow id="bulb-glow" cx={x} cy={y} r={480} color={st.lampLight} intensity={on} />
+      <Glow id={`bulb-glow-${uid}`} cx={x} cy={y} r={480} color={st.lampLight} intensity={on} />
     </g>
   );
 };
 
 // Darkness inside the car, with holes where light comes from.
-export const ElevatorDark: React.FC<{ amount: number; bulb: number; panel?: number; doors?: number }> = ({ amount, bulb, panel = 0, doors = 0 }) => {
+export const ElevatorDark: React.FC<{ amount: number; bulb: number; panel?: number; doors?: number; uid?: string }> = ({ amount, bulb, panel = 0, doors = 0, uid = "a" }) => {
   if (amount <= 0) return null;
   const { x, y } = CAR.bulb;
   return (
     <g>
       <defs>
-        <radialGradient id="elev-hole">
+        <radialGradient id={`elev-hole-${uid}`}>
           <stop offset="0%" stopColor="#000" stopOpacity={1} />
           <stop offset="55%" stopColor="#000" stopOpacity={0.6} />
           <stop offset="100%" stopColor="#000" stopOpacity={0} />
         </radialGradient>
-        <mask id="elev-mask">
+        <mask id={`elev-mask-${uid}`}>
           <rect width={W} height={H} fill="#fff" />
-          {bulb > 0 ? <ellipse cx={x} cy={y + 180} rx={560} ry={480} fill="url(#elev-hole)" opacity={bulb} /> : null}
-          {panel > 0 ? <circle cx={596} cy={680} r={110} fill="url(#elev-hole)" opacity={panel} /> : null}
-          {doors > 0 ? <ellipse cx={1150} cy={660} rx={420} ry={360} fill="url(#elev-hole)" opacity={doors} /> : null}
+          {bulb > 0 ? <ellipse cx={x} cy={y + 180} rx={560} ry={480} fill={`url(#elev-hole-${uid})`} opacity={bulb} /> : null}
+          {panel > 0 ? <circle cx={596} cy={680} r={110} fill={`url(#elev-hole-${uid})`} opacity={panel} /> : null}
+          {doors > 0 ? <ellipse cx={1150} cy={660} rx={420} ry={360} fill={`url(#elev-hole-${uid})`} opacity={doors} /> : null}
         </mask>
       </defs>
-      <g mask="url(#elev-mask)">
+      <g mask={`url(#elev-mask-${uid})`}>
         <rect width={W} height={H} fill="url(#hatch)" opacity={amount * 0.6} />
         <rect width={W} height={H} fill="#2A2A2A" opacity={amount * 0.55} />
       </g>
