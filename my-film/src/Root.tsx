@@ -1,5 +1,6 @@
-import { Composition } from "remotion";
+import { Composition, Folder } from "remotion";
 import { TestFilm } from "./films/test/TestFilm";
+import { ARTSTYLES } from "./styles/styles";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -12,6 +13,20 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Folder name="StyleTests">
+        {ARTSTYLES.filter((s) => s.id !== "Channel").map((s) => (
+          <Composition
+            key={s.id}
+            id={`TestFilm-${s.id}`}
+            component={TestFilm}
+            durationInFrames={300}
+            fps={30}
+            width={1920}
+            height={1080}
+            defaultProps={{ styleId: s.id }}
+          />
+        ))}
+      </Folder>
     </>
   );
 };

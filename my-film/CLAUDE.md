@@ -69,6 +69,13 @@ The general feel is "what if you had to survive X for N years" survival stories.
   - `Scenery.tsx`: `Defs`, `Glow`, `WobblyRect`, `Floor`, `StreetLamp` and `CityScroll`.
   - `Overlays.tsx`: `Letterbox`, `DayCounter`, `NarratorText`, `ShadowText`, `RepCounter`, `Flash`, `SpeedLines` and `TitleCard`.
 - `src/films/test/TestFilm.tsx` is a 10-second reference showing every piece working together.
+
+## Art styles (experiments)
+- The channel look above is the default (`CHANNEL_STYLE`). Only use another style if the user asks for it.
+- Styles live in `src/styles/`. `StyleContext.tsx` defines what a style controls (colours, font, textures, filters, frame step and so on). The shared components read the current style, so the same story can be re-skinned without changing its timing or sounds.
+- `styles.tsx` defines five alternative styles: `PixelArt`, `Neon`, `PencilSketch`, `PaperCutout` and `Vintage1930s`. Each one is previewable as `TestFilm-<id>` in the Studio "StyleTests" folder.
+- Pixel art uses `Pixelate.tsx`. It draws the artwork into a 240x135 canvas, snaps it to a fixed palette with ordered dithering, and scales it up with hard pixels. Text stays crisp because it is not pixelated.
+- Every font is bundled in `public/fonts/` (all open-licence Google fonts). Quote font names that contain digits, e.g. `"Press Start 2P"`.
 - Each film gets its own folder in `src/films/<film-name>/` and its own `<Composition>` registered in `src/Root.tsx`.
 - Use `useCurrentFrame()`, `interpolate()` and `spring()` for all motion. Never use CSS transitions or animations.
 - After making a film, check it with stills (`npx remotion still`) and show the user screenshots. Render the final MP4 with `npx remotion render <id> out/<name>.mp4` and send it to the user.

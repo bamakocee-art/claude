@@ -1,5 +1,5 @@
 import React from "react";
-import { C } from "./theme";
+import { hash, useArtStyle } from "../styles/StyleContext";
 
 export type Pose = "idle" | "squat" | "run" | "jump";
 
@@ -41,6 +41,7 @@ export const Character: React.FC<Props> = ({
   shadow = false,
   opacity = 1,
 }) => {
+  const st = useArtStyle();
   const breath = Math.sin(t * 0.08) * 2.5;
   const drop = pose === "squat" ? squat * 48 : 0;
 
@@ -106,46 +107,49 @@ export const Character: React.FC<Props> = ({
   const eyesX = [8, 40];
   const innerX = 24;
 
-  const fill = shadow ? "#000" : C.hero;
-  const line = shadow ? C.accent : C.heroLine;
-  const limbW = 15;
+  const fill = shadow ? st.shadow.fill : st.hero.fill;
+  const line = shadow ? st.shadow.line : st.hero.line;
+  const limbW = st.hero.limbWidth;
+  const lineW = st.hero.lineWidth;
+  const ink = st.hero.ink;
+  const tilt = st.tiltJitter ? (hash(Math.floor(t / st.frameStep) + (shadow ? 99 : 0)) - 0.5) * 2 * st.tiltJitter : 0;
 
   const sx = facing * scale * (1 / Math.sqrt(squash));
   const sy = scale * squash * (shadow ? 1.2 : 1);
 
   return (
     <g
-      transform={`translate(${x} ${y}) scale(${sx} ${sy})`}
+      transform={`translate(${x} ${y}) rotate(${tilt}) scale(${sx} ${sy})`}
       opacity={opacity}
-      filter={shadow ? "url(#shadowGlow)" : undefined}
+      filter={shadow && st.shadow.glow ? "url(#shadowGlow)" : st.charFilter}
     >
       {/* legs (behind body) */}
       {legs.map(([a, c, b], i) => (
         <g key={`l${i}`}>
-          <path d={limbPath(a, c, b)} stroke={line} strokeWidth={limbW + 6} fill="none" strokeLinecap="round" />
+          <path d={limbPath(a, c, b)} stroke={line} strokeWidth={limbW + lineW * 2} fill="none" strokeLinecap="round" />
           <path d={limbPath(a, c, b)} stroke={fill} strokeWidth={limbW} fill="none" strokeLinecap="round" />
         </g>
       ))}
 
       {/* body */}
-      <ellipse cx={0} cy={bodyY} rx={40} ry={50} fill={fill} stroke={line} strokeWidth={3} />
+      <ellipse cx={0} cy={bodyY} rx={40} ry={50} fill={fill} stroke={line} strokeWidth={lineW} />
 
       {/* scarf (the Day 2+ item) */}
       {item === "scarf" && !shadow ? (
         <g>
           <path
             d={`M -14 ${headY + 62} Q ${-60 - (pose === "run" ? 30 : 0)} ${headY + 70 + Math.sin(t * 0.4) * 10} ${-92 - (pose === "run" ? 40 : 0)} ${headY + 86 + Math.sin(t * 0.4 + 1) * 14}`}
-            stroke={C.scarf}
+            stroke={st.scarf}
             strokeWidth={16}
             fill="none"
             strokeLinecap="round"
           />
-          <rect x={-44} y={headY + 54} width={88} height={22} rx={11} fill={C.scarf} />
+          <rect x={-44} y={headY + 54} width={88} height={22} rx={11} fill={st.scarf} />
         </g>
       ) : null}
 
       {/* head */}
-      <circle cx={0} cy={headY} r={74} fill={fill} stroke={line} strokeWidth={3} />
+      <circle cx={0} cy={headY} r={74} fill={fill} stroke={line} strokeWidth={lineW} />
 
       {shadow ? (
         // two glowing slit eyes
@@ -156,14 +160,14 @@ export const Character: React.FC<Props> = ({
             cy={headY - 4}
             rx={13}
             ry={blinking ? 0.6 : 2.6}
-            fill={C.accent}
+            fill={st.shadow.eye}
             transform={`rotate(${i === 0 ? 12 : -12} ${ex + 4} ${headY - 4})`}
           />
         ))
       ) : (
         <g>
           {eyesX.map((ex, i) => (
-            <ellipse key={i} cx={ex} cy={headY - 4} rx={7} ry={eyeRy} fill="#1A1A1A" />
+            <ellipse key={i} cx={ex} cy={headY - 4} rx={7} ry={eyeRy} fill={ink} />
           ))}
           {eyesX.map((ex, i) => {
             const isLeft = i === 0;
@@ -178,7 +182,7 @@ export const Character: React.FC<Props> = ({
                 y1={innerY}
                 x2={outer}
                 y2={outerY}
-                stroke="#1A1A1A"
+                stroke={ink}
                 strokeWidth={5}
                 strokeLinecap="round"
               />
@@ -186,7 +190,7 @@ export const Character: React.FC<Props> = ({
           })}
           <path
             d={`M 10 ${headY + 30} Q 25 ${headY + 30 + mouth * 14} 40 ${headY + 30}`}
-            stroke="#1A1A1A"
+            stroke={ink}
             strokeWidth={4.5}
             fill="none"
             strokeLinecap="round"
@@ -197,7 +201,7 @@ export const Character: React.FC<Props> = ({
       {/* arms (in front of body) */}
       {arms.map(([a, c, b], i) => (
         <g key={`a${i}`}>
-          <path d={limbPath(a, c, b)} stroke={line} strokeWidth={limbW + 6} fill="none" strokeLinecap="round" />
+          <path d={limbPath(a, c, b)} stroke={line} strokeWidth={limbW + lineW * 2} fill="none" strokeLinecap="round" />
           <path d={limbPath(a, c, b)} stroke={fill} strokeWidth={limbW} fill="none" strokeLinecap="round" />
         </g>
       ))}
