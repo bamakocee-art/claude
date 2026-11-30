@@ -10,6 +10,14 @@ The general feel is "what if you had to survive X for N years" survival stories.
 - No voiceover. The story is told through animation and on-screen text.
 - Everything is drawn in code in Remotion (SVG/CSS/React). No AI video, no stock footage, no photos.
 
+## Sound effects
+- **Every sound is generated in code** by `scripts/make-sfx.mjs` (pure maths: sine waves, filtered noise and envelopes). No downloaded, sampled, stock or AI-generated audio, and no remote sound URLs, including Remotion's built-in sound effect links. This keeps every sound 100% ours and safe on YouTube (no Content ID claims).
+- Run `npm run sfx` to (re)build the files into `public/sfx/`. To add a new sound, add a new block to that script, never a downloaded file.
+- Current library: `whoosh` (movement, cuts, the Shadow appearing), `hit` (big hits), `pop` (rep counters), `step` (footsteps), `click` (lamps and switches), `tick` (title letters typing), `chime` (title underline), `drone` (dark background bed).
+- Play them with `<Audio>` from `@remotion/media` and `staticFile("sfx/<name>.wav")`, using `from` to sync each one to its frame.
+- Every on-screen action that makes a sound gets one: rep pops, hits, footsteps, lights switching on and title typing.
+- After rendering, check the audio peak never hits maximum (no clipping). Lower volumes if it does.
+
 ## Look
 - Very dark backgrounds (near-black blues/greys, e.g. `#0B0D12`–`#151922`) with a thin grey floor line (`#5A5F6A`, ~2px).
 - Side-on view, like a 2D video game.
@@ -31,7 +39,7 @@ The general feel is "what if you had to survive X for N years" survival stories.
 - **He gets bigger as the character gets weaker.** His scale is tied to the story's "weakness" level.
 
 ## Text
-- Font: **Comic Neue** for all text. Load it with `@remotion/google-fonts/ComicNeue`, which is already installed.
+- Font: **Comic Neue** for all text. It is bundled in `public/fonts/` and loaded in `src/components/theme.ts` (use the `FONT` constant), so renders work offline.
 - **Narrator lines**: small, white, top centre, **8 words maximum**, fade in and fade out.
 - **Shadow lines**: violet `#8B5CFF`, placed beside the Shadow, with a slight glow.
 
@@ -55,7 +63,13 @@ The general feel is "what if you had to survive X for N years" survival stories.
 4. Fade to black.
 
 ## Project structure
-- Shared building blocks go in `src/components/`: `Character`, `Shadow`, `Letterbox`, `DayCounter`, `NarratorText`, `ShadowText`, `RepCounter`, `SpeedLines`, `Flash`, `Glow`, `WobblyShape`, `CityScroll` and `TitleCard`. Reuse them so every film looks the same.
+- Shared building blocks live in `src/components/`. Reuse them so every film looks the same:
+  - `theme.ts`: colours, font and sizes.
+  - `Character.tsx`: the hero and The Shadow (`shadow` prop), with poses `idle`, `squat`, `run` and `jump`, plus `brow`, `mouth`, `squash` and `item`.
+  - `Scenery.tsx`: `Defs`, `Glow`, `WobblyRect`, `Floor`, `StreetLamp` and `CityScroll`.
+  - `Overlays.tsx`: `Letterbox`, `DayCounter`, `NarratorText`, `ShadowText`, `RepCounter`, `Flash`, `SpeedLines` and `TitleCard`.
+- `src/films/test/TestFilm.tsx` is a 10-second reference showing every piece working together.
 - Each film gets its own folder in `src/films/<film-name>/` and its own `<Composition>` registered in `src/Root.tsx`.
 - Use `useCurrentFrame()`, `interpolate()` and `spring()` for all motion. Never use CSS transitions or animations.
-- After making a film, check it with stills (`npx remotion still`) and show the user screenshots. Render the final MP4 with `npx remotion render <id>` and send it to the user.
+- After making a film, check it with stills (`npx remotion still`) and show the user screenshots. Render the final MP4 with `npx remotion render <id> out/<name>.mp4` and send it to the user.
+- In the cloud container, Remotion can't download its own browser, so add `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell` to `still` and `render` commands. On the user's own computer, leave this flag off.

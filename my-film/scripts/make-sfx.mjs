@@ -1,0 +1,200 @@
+// Generates every sound effect for the channel from pure maths.
+// No samples, no downloads: everything is synthesized here, so the
+// sounds are 100% ours and safe to use on YouTube.
+//
+// Run with:  npm run sfx
+// Output:    public/sfx/*.wav  (44.1 kHz, 16-bit, mono)
+
+import fs from "node:fs";
+import path from "node:path";
+
+const SR = 44100;
+const OUT = path.join(process.cwd(), "public", "sfx");
+fs.mkdirSync(OUT, { recursive: true });
+
+// Deterministic random numbers, so the sounds are identical every run.
+let seed = 12345;
+const rand = () => {
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  return seed / 4294967296;
+};
+const noise = () => rand() * 2 - 1;
+
+// State-variable filter (gives low-pass / band-pass / high-pass).
+const svf = () => {
+  let low = 0;
+  let band = 0;
+  return (input, cutoff, q = 0.7) => {
+    const f = 2 * Math.sin((Math.PI * Math.min(cutoff, SR / 6)) / SR);
+    const high = input - low - q * band;
+    band += f * high;
+    low += f * band;
+    return { low, band, high };
+  };
+};
+
+const make = (seconds, fn) => {
+  const n = Math.floor(seconds * SR);
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) out[i] = fn(i / SR, i, n);
+  return out;
+};
+
+const writeWav = (name, samples, peak = 0.8) => {
+  let max = 0;
+  for (const s of samples) max = Math.max(max, Math.abs(s));
+  const gain = max > 0 ? peak / max : 1;
+  const buf = Buffer.alloc(44 + samples.length * 2);
+  buf.write("RIFF", 0);
+  buf.writeUInt32LE(36 + samples.length * 2, 4);
+  buf.write("WAVE", 8);
+  buf.write("fmt ", 12);
+  buf.writeUInt32LE(16, 16);
+  buf.writeUInt16LE(1, 20);
+  buf.writeUInt16LE(1, 22);
+  buf.writeUInt32LE(SR, 24);
+  buf.writeUInt32LE(SR * 2, 28);
+  buf.writeUInt16LE(2, 32);
+  buf.writeUInt16LE(16, 34);
+  buf.write("data", 36);
+  buf.writeUInt32LE(samples.length * 2, 40);
+  samples.forEach((s, i) => {
+    const v = Math.max(-1, Math.min(1, s * gain));
+    buf.writeInt16LE(Math.round(v * 32767), 44 + i * 2);
+  });
+  fs.writeFileSync(path.join(OUT, `${name}.wav`), buf);
+  console.log(`  ✓ ${name}.wav (${(samples.length / SR).toFixed(2)}s)`);
+};
+
+const sine = (phase) => Math.sin(2 * Math.PI * phase);
+
+// ---------- WHOOSH: swept, filtered air ----------
+{
+  const f = svf();
+  writeWav(
+    "whoosh",
+    make(0.7, (t, i, n) => {
+      const p = i / n;
+      const env = Math.sin(Math.PI * p) ** 2;
+      const cutoff = 300 + 2400 * Math.sin(Math.PI * p);
+      return f(noise(), cutoff, 0.4).band * env;
+    }),
+  );
+}
+
+// ---------- HIT: heavy low thump + crunch ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "hit",
+    make(0.6, (t) => {
+      const freq = 40 + 110 * Math.exp(-t * 14);
+      ph += freq / SR;
+      const body = sine(ph) * Math.exp(-t * 7);
+      const crunch = f(noise(), 1800, 0.8).low * Math.exp(-t * 35) * 1.2;
+      return Math.tanh((body + crunch) * 2.2);
+    }),
+    0.9,
+  );
+}
+
+// ---------- POP: bubbly blip for rep counters ----------
+{
+  let ph = 0;
+  writeWav(
+    "pop",
+    make(0.14, (t) => {
+      const freq = 380 + 700 * (1 - Math.exp(-t * 40));
+      ph += freq / SR;
+      const env = Math.min(1, t * 400) * Math.exp(-t * 32);
+      return sine(ph) * env;
+    }),
+    0.6,
+  );
+}
+
+// ---------- STEP: soft footstep ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "step",
+    make(0.1, (t) => {
+      ph += (95 - t * 300) / SR;
+      const thump = sine(ph) * Math.exp(-t * 45);
+      const scuff = f(noise(), 900, 0.9).low * Math.exp(-t * 60);
+      return thump * 0.8 + scuff;
+    }),
+    0.45,
+  );
+}
+
+// ---------- CLICK: lamp / switch ----------
+{
+  const f = svf();
+  writeWav(
+    "click",
+    make(0.08, (t) => {
+      const snap = f(noise(), 4000, 0.5).high * Math.exp(-t * 180);
+      const tone = sine(t * 2200) * Math.exp(-t * 90) * 0.4;
+      return snap + tone;
+    }),
+    0.55,
+  );
+}
+
+// ---------- TICK: typewriter letter ----------
+{
+  const f = svf();
+  writeWav(
+    "tick",
+    make(0.05, (t) => {
+      const snap = f(noise(), 3000, 0.6).band * Math.exp(-t * 220);
+      const tone = sine(t * 1500) * Math.exp(-t * 140) * 0.5;
+      return snap + tone;
+    }),
+    0.4,
+  );
+}
+
+// ---------- CHIME: soft glassy bell for the title ----------
+writeWav(
+  "chime",
+  make(2.2, (t) => {
+    const partials = [
+      [659.25, 1.0, 2.2],
+      [987.77, 0.6, 3.0],
+      [1318.5, 0.35, 4.0],
+      [1975.5, 0.15, 6.0],
+    ];
+    const attack = Math.min(1, t * 200);
+    return (
+      attack *
+      partials.reduce((s, [fr, a, d]) => s + sine(t * fr) * a * Math.exp(-t * d), 0)
+    );
+  }),
+  0.5,
+);
+
+// ---------- DRONE: dark, uneasy background bed (12s) ----------
+{
+  const f = svf();
+  writeWav(
+    "drone",
+    make(12, (t, i, n) => {
+      const fade = Math.min(1, t / 1.5, (n - i) / SR / 1.5);
+      const lfo = 0.6 + 0.4 * sine(t * 0.15);
+      const tones =
+        sine(t * 55) * 0.5 +
+        sine(t * 55.4) * 0.4 +
+        sine(t * 82.4) * 0.25 * lfo +
+        sine(t * 110.3) * 0.1;
+      const wind = f(noise(), 300 + 150 * sine(t * 0.2), 0.5).band * 0.6;
+      return (tones + wind) * fade;
+    }),
+    0.5,
+  );
+}
+
+console.log("All sound effects generated in public/sfx/");
