@@ -710,3 +710,255 @@ export const Sweat: React.FC<{ x: number; y: number; t: number; amount: number }
     </g>
   );
 };
+
+// =====================================================================
+// Elevator props (first used in "What If You Were Trapped in an Elevator?")
+// Cutaway view into a tiny car: back wall facing us, doors in the back wall.
+// =====================================================================
+
+export const CAR = {
+  x0: 500,
+  x1: 1420,
+  top: 380, // ceiling
+  floor: GROUND,
+  doors: { x0: 1020, x1: 1280, top: 470 },
+  bulb: { x: 900, y: 446 }, // centre of the bulb glass
+  hatch: { x0: 1000, x1: 1090 },
+  tally: { x: 660, y: 662 },
+  indicator: { x: 1150, y: 422 },
+};
+
+// Panel buttons, two columns: 1..8 then the alarm bell.
+export const BUTTONS: Record<string, P2> = {
+  "1": [580, 600],
+  "2": [612, 600],
+  "3": [580, 636],
+  "4": [612, 636],
+  "5": [580, 672],
+  "6": [612, 672],
+  "7": [580, 708],
+  "8": [612, 708],
+  bell: [596, 750],
+};
+
+// The dark shaft around the car.
+export const ElevatorShaft: React.FC<{ t: number }> = ({ t }) => {
+  const st = useArtStyle();
+  return (
+    <g>
+      <rect width={W} height={H} fill="url(#hatch)" />
+      <rect width={W} height={H} fill={st.outline} opacity={0.18} />
+      <g filter={st.propFilter} opacity={0.8}>
+        {/* cables and rails */}
+        <line x1={930} y1={0} x2={930} y2={CAR.top - 30} stroke={st.outline} strokeWidth={6} />
+        <line x1={990} y1={0} x2={990} y2={CAR.top - 30} stroke={st.outline} strokeWidth={6} />
+        <WobblyRect x={300} y={0} w={40} h={H} t={t} seed={301} fill="url(#hatch)" />
+        <WobblyRect x={1580} y={0} w={40} h={H} t={t} seed={302} fill="url(#hatch)" />
+      </g>
+    </g>
+  );
+};
+
+// Red tally marks in groups of five.
+const Tallies: React.FC<{ count: number; t: number }> = ({ count, t }) => {
+  const st = useArtStyle();
+  const { x, y } = CAR.tally;
+  const marks: React.ReactNode[] = [];
+  for (let i = 0; i < count; i++) {
+    const g = Math.floor(i / 5);
+    const k = i % 5;
+    const gx = x + (g % 3) * 80;
+    const gy = y + Math.floor(g / 3) * 78;
+    const wob = Math.sin(i * 2.7 + Math.floor(t / 4)) * 1.5;
+    if (k < 4) {
+      marks.push(<line key={i} x1={gx + k * 14 + wob} y1={gy} x2={gx + k * 14 - wob} y2={gy + 56} stroke={st.scarf} strokeWidth={5} strokeLinecap="round" />);
+    } else {
+      marks.push(<line key={i} x1={gx - 8} y1={gy + 46} x2={gx + 54} y2={gy + 10} stroke={st.scarf} strokeWidth={5} strokeLinecap="round" />);
+    }
+  }
+  return <g>{marks}</g>;
+};
+
+export const ElevatorCar: React.FC<{
+  t: number;
+  doorsOpen?: number; // 0 closed .. 1 open
+  floorNum?: number;
+  arrow?: boolean;
+  hatchOpen?: number;
+  tallies?: number;
+  bulbOn?: number;
+  pressed?: string | null; // button lit up right now
+  worn?: number; // 0..1 how worn and shiny the 7 is
+  panelGlow?: number;
+  beyond?: React.ReactNode; // drawn in the doorway, behind the doors
+}> = ({ t, doorsOpen = 0, floorNum = 1, arrow = false, hatchOpen = 0, tallies = 0, bulbOn = 1, pressed = null, worn = 0, panelGlow = 1, beyond = null }) => {
+  const st = useArtStyle();
+  const { x0, x1, top, floor, doors } = CAR;
+  const dw = (doors.x1 - doors.x0) / 2;
+  const slide = doorsOpen * dw;
+  return (
+    <g>
+      {/* back wall */}
+      <rect x={x0} y={top} width={x1 - x0} height={floor - top} fill="#EFE9DC" />
+      <g filter={st.propFilter}>
+        {[640, 760, 1340].map((px) => (
+          <line key={px} x1={px} y1={top + 10} x2={px} y2={floor - 10} stroke={st.outline} strokeWidth={1.5} opacity={0.25} />
+        ))}
+        {/* handrail */}
+        <line x1={x0 + 20} y1={floor - 230} x2={doors.x0 - 30} y2={floor - 230} stroke={st.outline} strokeWidth={5} opacity={0.6} />
+      </g>
+
+      {/* beyond the doors: the lit landing */}
+      <defs>
+        <clipPath id="door-gap">
+          <rect x={doors.x0} y={doors.top} width={doors.x1 - doors.x0} height={floor - doors.top} />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#door-gap)">
+        <rect x={doors.x0} y={doors.top} width={doors.x1 - doors.x0} height={floor - doors.top} fill="#FFF6DC" />
+        <rect x={doors.x0} y={doors.top} width={doors.x1 - doors.x0} height={floor - doors.top} fill={st.windowColor} opacity={0.35} />
+        <line x1={doors.x0} y1={floor - 60} x2={doors.x1} y2={floor - 60} stroke={st.outline} strokeWidth={2} opacity={0.4} />
+        {beyond}
+        {/* doors slide apart into the walls */}
+        <g filter={st.propFilter}>
+          <WobblyRect x={doors.x0 - slide} y={doors.top} w={dw} h={floor - doors.top} t={t} seed={311} fill="url(#hatchLight)" />
+          <WobblyRect x={doors.x0 + dw + slide} y={doors.top} w={dw} h={floor - doors.top} t={t} seed={312} fill="url(#hatchLight)" />
+        </g>
+      </g>
+      <g filter={st.propFilter}>
+        <path d={wobblyRectPath(doors.x0 - 10, doors.top - 10, doors.x1 - doors.x0 + 20, floor - doors.top + 10, t, 313, st.wobble)} fill="none" stroke={st.outline} strokeWidth={6} />
+      </g>
+
+      {/* floor indicator */}
+      <g filter={st.propFilter}>
+        <WobblyRect x={CAR.indicator.x - 60} y={CAR.indicator.y - 30} w={120} h={52} t={t} seed={314} fill={st.outline} />
+      </g>
+      <text x={CAR.indicator.x + 8} y={CAR.indicator.y + 14} textAnchor="middle" fontFamily={st.font} fontSize={46} fill={st.windowColor} opacity={0.3 + 0.7 * panelGlow}>
+        {floorNum}
+      </text>
+      {arrow ? <path d={`M ${CAR.indicator.x - 42} ${CAR.indicator.y + 8} l 12 -20 l 12 20 Z`} fill={st.windowColor} /> : null}
+
+      {/* button panel */}
+      <g filter={st.propFilter}>
+        <WobblyRect x={556} y={570} w={82} h={210} t={t} seed={315} fill="#E4DCCB" />
+      </g>
+      {Object.entries(BUTTONS).map(([id, [bx, by]]) => {
+        const lit = pressed === id;
+        const isBell = id === "bell";
+        return (
+          <g key={id}>
+            <circle cx={bx} cy={by} r={isBell ? 13 : 12} fill={lit ? st.windowColor : id === "7" && worn > 0 ? "#FFF8E8" : "#F3EEE3"} stroke={st.outline} strokeWidth={2.5} />
+            {lit ? <circle cx={bx} cy={by} r={20} fill={st.windowColor} opacity={0.35} /> : null}
+            {isBell ? (
+              <path d={`M ${bx - 6} ${by + 4} Q ${bx - 6} ${by - 8} ${bx} ${by - 8} Q ${bx + 6} ${by - 8} ${bx + 6} ${by + 4} Z`} fill={st.outline} />
+            ) : (
+              <text x={bx} y={by + 6} textAnchor="middle" fontFamily={st.font} fontSize={18} fill={st.outline}>
+                {id}
+              </text>
+            )}
+            {id === "7" && worn > 0 ? (
+              <path d={`M ${bx - 7} ${by - 5} Q ${bx - 2} ${by - 10} ${bx + 4} ${by - 8}`} stroke="#fff" strokeWidth={3} fill="none" opacity={worn} strokeLinecap="round" />
+            ) : null}
+            {id === "7" ? <circle cx={bx} cy={by} r={15} fill="none" stroke={st.windowColor} strokeWidth={3} opacity={0.6 * panelGlow} /> : null}
+          </g>
+        );
+      })}
+
+      <Tallies count={tallies} t={t} />
+
+      {/* ceiling with hatch, floor slab */}
+      <g filter={st.propFilter}>
+        <WobblyRect x={x0} y={top - 26} w={x1 - x0} h={26} t={t} seed={316} fill="url(#hatch)" />
+        <rect x={CAR.hatch.x0} y={top - 24} width={CAR.hatch.x1 - CAR.hatch.x0} height={22} fill={st.outline} opacity={0.15 + 0.85 * hatchOpen} />
+        <line
+          x1={CAR.hatch.x0}
+          y1={top}
+          x2={CAR.hatch.x0 + (CAR.hatch.x1 - CAR.hatch.x0) * (1 - hatchOpen * 0.85)}
+          y2={top + hatchOpen * 60}
+          stroke={st.outline}
+          strokeWidth={6}
+          strokeLinecap="round"
+        />
+        <WobblyRect x={x0} y={floor} w={x1 - x0} h={30} t={t} seed={317} fill="url(#hatch)" />
+        <path d={wobblyRectPath(x0, top, x1 - x0, floor - top, t, 318, st.wobble)} fill="none" stroke={st.outline} strokeWidth={7} />
+        {/* bulb fixture */}
+        <line x1={CAR.bulb.x} y1={top} x2={CAR.bulb.x} y2={CAR.bulb.y - 18} stroke={st.outline} strokeWidth={3} />
+        <rect x={CAR.bulb.x - 9} y={CAR.bulb.y - 24} width={18} height={10} fill={st.outline} />
+        <circle cx={CAR.bulb.x} cy={CAR.bulb.y} r={16} fill={bulbOn > 0.5 ? "#FFF3C4" : "#E4DCCB"} stroke={st.outline} strokeWidth={2.5} />
+        <circle cx={CAR.bulb.x} cy={CAR.bulb.y} r={10} fill={st.lampLight} opacity={bulbOn} />
+      </g>
+    </g>
+  );
+};
+
+// The bulb's light, drawn above the darkness layer.
+export const BulbLight: React.FC<{ on: number }> = ({ on }) => {
+  const st = useArtStyle();
+  if (on <= 0) return null;
+  const { x, y } = CAR.bulb;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="bulb-cone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={st.lampLight} stopOpacity={0.26 * on} />
+          <stop offset="100%" stopColor={st.lampLight} stopOpacity={0.05 * on} />
+        </linearGradient>
+      </defs>
+      <path d={`M ${x - 14} ${y + 10} L ${x + 14} ${y + 10} L ${x + 330} ${CAR.floor} L ${x - 330} ${CAR.floor} Z`} fill="url(#bulb-cone)" />
+      <ellipse cx={x} cy={CAR.floor} rx={340} ry={20} fill={st.lampLight} opacity={0.14 * on} />
+      <Glow id="bulb-glow" cx={x} cy={y} r={480} color={st.lampLight} intensity={on} />
+    </g>
+  );
+};
+
+// Darkness inside the car, with holes where light comes from.
+export const ElevatorDark: React.FC<{ amount: number; bulb: number; panel?: number; doors?: number }> = ({ amount, bulb, panel = 0, doors = 0 }) => {
+  if (amount <= 0) return null;
+  const { x, y } = CAR.bulb;
+  return (
+    <g>
+      <defs>
+        <radialGradient id="elev-hole">
+          <stop offset="0%" stopColor="#000" stopOpacity={1} />
+          <stop offset="55%" stopColor="#000" stopOpacity={0.6} />
+          <stop offset="100%" stopColor="#000" stopOpacity={0} />
+        </radialGradient>
+        <mask id="elev-mask">
+          <rect width={W} height={H} fill="#fff" />
+          {bulb > 0 ? <ellipse cx={x} cy={y + 180} rx={560} ry={480} fill="url(#elev-hole)" opacity={bulb} /> : null}
+          {panel > 0 ? <circle cx={596} cy={680} r={110} fill="url(#elev-hole)" opacity={panel} /> : null}
+          {doors > 0 ? <ellipse cx={1150} cy={660} rx={420} ry={360} fill="url(#elev-hole)" opacity={doors} /> : null}
+        </mask>
+      </defs>
+      <g mask="url(#elev-mask)">
+        <rect width={W} height={H} fill="url(#hatch)" opacity={amount * 0.6} />
+        <rect width={W} height={H} fill="#2A2A2A" opacity={amount * 0.55} />
+      </g>
+    </g>
+  );
+};
+
+// Basket lowered on a rope from the ceiling hatch.
+export const Basket: React.FC<{ t: number; y: number; marker?: boolean; food?: boolean }> = ({ t, y, marker = false, food = true }) => {
+  const st = useArtStyle();
+  const x = (CAR.hatch.x0 + CAR.hatch.x1) / 2 + Math.sin(t * 0.08) * 4;
+  return (
+    <g filter={st.propFilter}>
+      <line x1={x} y1={CAR.top - 20} x2={x} y2={y - 44} stroke={st.outline} strokeWidth={3} />
+      <path d={`M ${x - 40} ${y - 10} Q ${x} ${y - 80} ${x + 40} ${y - 10}`} stroke={st.outline} strokeWidth={4} fill="none" />
+      {food ? (
+        <>
+          <path d={`M ${x - 30} ${y - 6} L ${x - 4} ${y - 38} L ${x + 4} ${y - 6} Z`} fill="#F3EEE3" stroke={st.outline} strokeWidth={2.5} />
+          <rect x={x + 8} y={y - 44} width={16} height={40} rx={5} fill="url(#hatchLight)" stroke={st.outline} strokeWidth={2.5} />
+        </>
+      ) : null}
+      {marker ? (
+        <g transform={`translate(${x - 20} ${y - 14}) rotate(-25)`}>
+          <rect x={0} y={-7} width={40} height={14} rx={6} fill={st.scarf} stroke={st.outline} strokeWidth={2.5} />
+          <rect x={34} y={-4} width={10} height={8} rx={3} fill={st.outline} />
+        </g>
+      ) : null}
+      <WobblyRect x={x - 44} y={y - 10} w={88} h={44} t={t} seed={321} fill="url(#hatch)" />
+    </g>
+  );
+};

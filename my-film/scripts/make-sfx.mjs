@@ -282,4 +282,91 @@ writeWav(
   0.4,
 );
 
+// ---------- HUM: elevator motor (6s, loopable feel) ----------
+{
+  const f = svf();
+  writeWav(
+    "hum",
+    make(6, (t, i, n) => {
+      const fade = Math.min(1, t / 0.4, (n - i) / SR / 0.6);
+      const motor = sine(t * 60) * 0.5 + sine(t * 120.5) * 0.3 + sine(t * 181) * 0.12;
+      const whir = f(noise(), 220 + 40 * sine(t * 0.7), 0.4).band * 0.5;
+      return (motor * (0.8 + 0.2 * sine(t * 3.1)) + whir) * fade;
+    }),
+    0.45,
+  );
+}
+
+// ---------- DING: elevator arrival chime ----------
+writeWav(
+  "ding",
+  make(1.8, (t) => {
+    const a = Math.min(1, t * 300);
+    const first = (sine(t * 880) + 0.4 * sine(t * 1760.5)) * Math.exp(-t * 3);
+    const t2 = t - 0.28;
+    const second = t2 > 0 ? (sine(t2 * 698.5) + 0.4 * sine(t2 * 1397)) * Math.exp(-t2 * 2.5) : 0;
+    return a * (first * 0.6 + second * 0.7);
+  }),
+  0.5,
+);
+
+// ---------- BELL: emergency alarm bell ----------
+writeWav(
+  "bell",
+  make(1.3, (t, i, n) => {
+    const env = Math.min(1, t * 80) * Math.min(1, (n - i) / SR / 0.15);
+    const clapper = 0.55 + 0.45 * Math.sign(sine(t * 22));
+    return (sine(t * 1250) + 0.6 * sine(t * 2710) + 0.3 * sine(t * 3900)) * clapper * env * 0.5;
+  }),
+  0.45,
+);
+
+// ---------- CLUNK: elevator jams ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "clunk",
+    make(1.1, (t) => {
+      const freq = 55 + 60 * Math.exp(-t * 20);
+      ph += freq / SR;
+      const body = sine(ph) * Math.exp(-t * 5);
+      const clang = (sine(t * 311) + sine(t * 467) * 0.7 + sine(t * 733) * 0.4) * Math.exp(-t * 6) * 0.35;
+      const crunch = f(noise(), 1200, 0.7).low * Math.exp(-t * 25);
+      return Math.tanh((body + clang + crunch) * 1.8);
+    }),
+    0.85,
+  );
+}
+
+// ---------- SQUEAK: marker on the wall ----------
+{
+  let ph = 0;
+  writeWav(
+    "squeak",
+    make(0.32, (t, i, n) => {
+      const p = i / n;
+      const freq = 1900 + 500 * Math.sin(p * Math.PI) + 120 * sine(t * 70);
+      ph += freq / SR;
+      const env = Math.sin(Math.PI * p) ** 0.7;
+      return (sine(ph) * 0.6 + noise() * 0.25) * env;
+    }),
+    0.3,
+  );
+}
+
+// ---------- BULBPOP: a light bulb dies ----------
+{
+  const f = svf();
+  writeWav(
+    "bulbpop",
+    make(0.5, (t) => {
+      const burst = f(noise(), 2500, 0.5).band * Math.exp(-t * 40);
+      const tink = (sine(t * 3200) + sine(t * 4700) * 0.5) * Math.exp(-t * 18) * 0.4;
+      return burst + tink;
+    }),
+    0.55,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

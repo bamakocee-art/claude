@@ -20,7 +20,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | null;
+  item?: "scarf" | "nightcap" | "marker" | null;
   capDrop?: number; // nightcap lifted this far above the head (for putting it on)
   shadow?: boolean; // draw as The Shadow
   opacity?: number;
@@ -369,6 +369,19 @@ export const Character: React.FC<Props> = ({
       {showFront ? (
         <>
           {arms.map((a, i) => limb(a, `a${i}`))}
+          {item === "marker" && !shadow
+            ? (() => {
+                // red marker held in the back hand, pointing along the forearm
+                const [, c, h] = arms[0];
+                const ang = (Math.atan2(h[1] - c[1], h[0] - c[0]) * 180) / Math.PI;
+                return (
+                  <g transform={`translate(${h[0]} ${h[1]}) rotate(${ang})`}>
+                    <rect x={-6} y={-7} width={40} height={14} rx={6} fill={st.scarf} stroke={ink} strokeWidth={2.5} />
+                    <rect x={30} y={-4} width={10} height={8} rx={3} fill={ink} />
+                  </g>
+                );
+              })()
+            : null}
           {flex > 0 ? (
             <ellipse
               cx={bulgeC[0]}
