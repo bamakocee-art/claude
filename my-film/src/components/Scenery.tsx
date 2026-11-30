@@ -123,6 +123,8 @@ export const Floor: React.FC<{ scroll?: number }> = ({ scroll = 0 }) => {
   }
   return (
     <g filter={st.propFilter}>
+      {/* invisible box: a perfectly flat line has zero height, and the rough filter would erase it */}
+      <rect x={0} y={GROUND - 12} width={W} height={24} fill="none" />
       <line x1={0} y1={GROUND} x2={W} y2={GROUND} stroke={st.floor} strokeWidth={Math.max(2, st.outlineWidth)} />
     </g>
   );

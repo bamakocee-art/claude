@@ -1,6 +1,7 @@
 import { Composition, Folder } from "remotion";
 import { TestFilm } from "./films/test/TestFilm";
 import { YEAR_IN_BED_FRAMES, YearInBed } from "./films/year-in-bed/YearInBed";
+import { ChannelAvatar, ChannelBanner, ChannelBannerGuides } from "./channel/ChannelArt";
 import { ThumbBeforeAfter, ThumbWhyGetUp, ThumbYearLater } from "./films/year-in-bed/Thumbnails";
 import { ARTSTYLES, HOUSE_STYLE } from "./styles/styles";
 
@@ -15,6 +16,11 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Folder name="Channel-Art">
+        <Composition id="Channel-Avatar" component={ChannelAvatar} durationInFrames={1} fps={30} width={800} height={800} />
+        <Composition id="Channel-Banner" component={ChannelBanner} durationInFrames={1} fps={30} width={2560} height={1440} />
+        <Composition id="Channel-Banner-Guides" component={ChannelBannerGuides} durationInFrames={1} fps={30} width={2560} height={1440} />
+      </Folder>
       <Folder name="YearInBed-Thumbnails">
         <Composition id="Thumb-BeforeAfter" component={ThumbBeforeAfter} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Thumb-WhyGetUp" component={ThumbWhyGetUp} durationInFrames={1} fps={30} width={1280} height={720} />
