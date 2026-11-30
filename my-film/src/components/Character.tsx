@@ -1,13 +1,17 @@
 import React from "react";
 import { hash, useArtStyle } from "../styles/StyleContext";
 
-export type Pose = "idle" | "squat" | "run" | "jump";
+// idle/squat/run/jump: standing poses.
+// lie: lying on his back (use with rot={-90}: head to the left, face up).
+// sit: sitting; pass `feet` (screen points) to dangle legs to the floor.
+// wobble: standing on shaky legs. walk: slow steps, driven by `walkPhase`.
+export type Pose = "idle" | "squat" | "run" | "jump" | "lie" | "sit" | "wobble" | "walk";
 
-type Pt = [number, number];
+export type Pt = [number, number];
 
 type Props = {
   x: number;
-  y: number; // ground position (feet)
+  y: number; // ground position (feet, before rotation)
   t: number; // frame number, drives cycles (breathing, blinking, running)
   pose?: Pose;
   squat?: number; // 0..1 how deep the squat is
@@ -16,15 +20,30 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | null;
+  item?: "scarf" | "nightcap" | null;
+  capDrop?: number; // nightcap lifted this far above the head (for putting it on)
   shadow?: boolean; // draw as The Shadow
   opacity?: number;
+  rot?: number; // degrees, rotates the whole body around the hip
+  headRot?: number; // degrees, turns the head (positive = face tips forward/down)
+  muscle?: number; // 1 = strong .. 0 = wasted away (limb and body thickness)
+  hands?: [Pt | null, Pt | null]; // screen-space targets for [back, front] hand
+  feet?: [Pt | null, Pt | null]; // screen-space targets for [back, front] foot
+  elbows?: [{ p: Pt; w: number } | null, { p: Pt; w: number } | null]; // pull an elbow toward a screen point (w 0..1)
+  flex?: number; // 0..1 front arm curls into a flex
+  ghostBulge?: number; // 0..1 opacity of a dashed outline of his old, full-size bicep
+  walkPhase?: number; // radians, for the walk pose
+  wobble?: number; // 0..1 knee shake for the wobble pose
+  eyesClosed?: boolean;
+  parts?: "all" | "back" | "front"; // back = legs/body/head, front = arms (lets a blanket go between)
 };
 
 const limbPath = (a: Pt, c: Pt, b: Pt) =>
   `M ${a[0]} ${a[1]} Q ${c[0]} ${c[1]} ${b[0]} ${b[1]}`;
 
 const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+
+const HIP_Y = -78;
 
 export const Character: React.FC<Props> = ({
   x,
@@ -38,173 +57,344 @@ export const Character: React.FC<Props> = ({
   scale = 1,
   facing = 1,
   item = null,
+  capDrop = 0,
   shadow = false,
   opacity = 1,
+  rot = 0,
+  headRot = 0,
+  muscle = 1,
+  hands,
+  feet,
+  elbows,
+  flex = 0,
+  ghostBulge = 0,
+  walkPhase = 0,
+  wobble = 0,
+  eyesClosed = false,
+  parts = "all",
 }) => {
   const st = useArtStyle();
+  const m = shadow ? 1 : Math.max(0, Math.min(1, muscle));
   const breath = Math.sin(t * 0.08) * 2.5;
   const drop = pose === "squat" ? squat * 48 : 0;
 
+  const tilt = st.tiltJitter ? (hash(Math.floor(t / st.frameStep) + (shadow ? 99 : 0)) - 0.5) * 2 * st.tiltJitter : 0;
+  const sx = facing * scale * (1 / Math.sqrt(squash));
+  const sy = scale * squash * (shadow ? 1.2 : 1);
+  const totalRot = rot + tilt;
+
+  // Screen point -> this character's local drawing space.
+  const toLocal = (p: Pt): Pt => {
+    const px = p[0] - x;
+    const py = p[1] - (y + HIP_Y * sy);
+    const r = (-totalRot * Math.PI) / 180;
+    const rx = px * Math.cos(r) - py * Math.sin(r);
+    const ry = px * Math.sin(r) + py * Math.cos(r);
+    return [rx / sx, (ry + HIP_Y * sy) / sy];
+  };
+
+  const droop = (1 - m) * 8;
   const hip: Pt[] = [
-    [-14, -78 + drop],
-    [12, -78 + drop],
+    [-14, HIP_Y + drop],
+    [12, HIP_Y + drop],
   ];
   const sh: Pt[] = [
-    [-26, -132 + drop + breath * 0.4],
-    [26, -132 + drop + breath * 0.4],
+    [-26, -132 + drop + breath * 0.4 + droop],
+    [26, -132 + drop + breath * 0.4 + droop],
   ];
 
   // ---- legs ----
   const legs: [Pt, Pt, Pt][] = hip.map((h, i) => {
+    const target = feet?.[i];
+    if (pose === "sit") {
+      const foot: Pt = target ? toLocal(target) : [h[0] + 100, HIP_Y + 8];
+      const c: Pt =
+        foot[1] - h[1] > 40
+          ? [foot[0] + Math.sign(foot[0] - h[0] || 1) * 10, h[1] - 4] // dangling: knee forward, shin down
+          : [(h[0] + foot[0]) / 2, Math.min(h[1], foot[1]) - 10]; // straight out
+      return [h, c, foot];
+    }
+    if (target) {
+      const foot = toLocal(target);
+      const mm = mid(h, foot);
+      return [h, [mm[0] + 8, mm[1]], foot];
+    }
     if (pose === "run") {
       const p = t * 0.5 + i * Math.PI;
       const foot: Pt = [Math.sin(p) * 46, -Math.max(0, -Math.cos(p)) * 32];
-      const m = mid(h, foot);
-      return [h, [m[0] + 20, m[1]], foot];
+      const mm = mid(h, foot);
+      return [h, [mm[0] + 20, mm[1]], foot];
+    }
+    if (pose === "walk") {
+      const p = walkPhase + i * Math.PI;
+      const foot: Pt = [Math.sin(p) * 26, -Math.max(0, -Math.cos(p)) * 14];
+      const mm = mid(h, foot);
+      return [h, [mm[0] + 12, mm[1]], foot];
     }
     if (pose === "jump") {
       const foot: Pt = [h[0] + 14, -34];
-      const m = mid(h, foot);
-      return [h, [m[0] + 34, m[1] + 6], foot];
+      const mm = mid(h, foot);
+      return [h, [mm[0] + 34, mm[1] + 6], foot];
+    }
+    if (pose === "wobble") {
+      const foot: Pt = [h[0] * 1.8, 0];
+      const mm = mid(h, foot);
+      const shake = Math.sin(t * 1.3 + i * 2.1) * 12 * wobble;
+      // knees knock inward and shake
+      return [h, [mm[0] - (i === 0 ? -10 : 10) * wobble + shake, mm[1] + Math.cos(t * 1.1 + i) * 4 * wobble], foot];
     }
     const foot: Pt = [h[0] * 1.6 + (pose === "squat" ? 6 : 0), 0];
-    const m = mid(h, foot);
-    return [h, [m[0] + 6 + squat * 62, m[1]], foot];
+    const mm = mid(h, foot);
+    return [h, [mm[0] + 6 + squat * 62, mm[1]], foot];
   });
 
   // ---- arms ----
+  const elbowFor = (s: Pt, hand: Pt): Pt => {
+    // bend the elbow sideways, always sagging downward
+    const v: Pt = [hand[0] - s[0], hand[1] - s[1]];
+    const len = Math.hypot(v[0], v[1]) || 1;
+    let perp: Pt = [-v[1] / len, v[0] / len];
+    if (perp[1] < 0) perp = [-perp[0], -perp[1]];
+    const bend = Math.min(26, 10 + len * 0.12);
+    const mm = mid(s, hand);
+    return [mm[0] + perp[0] * bend, mm[1] + perp[1] * bend];
+  };
+
   const arms: [Pt, Pt, Pt][] = sh.map((s, i) => {
     const dir = i === 0 ? -1 : 1;
-    if (pose === "run") {
+    const target = hands?.[i];
+    let arm: [Pt, Pt, Pt];
+    if (target) {
+      const hand = toLocal(target);
+      let e = elbowFor(s, hand);
+      const ov = elbows?.[i];
+      if (ov && ov.w > 0) {
+        const lp = toLocal(ov.p);
+        e = [e[0] + (lp[0] - e[0]) * ov.w, e[1] + (lp[1] - e[1]) * ov.w];
+      }
+      arm = [s, e, hand];
+    } else if (pose === "run") {
       const p = t * 0.5 + i * Math.PI;
       const hand: Pt = [-Math.sin(p) * 44, -88 + Math.abs(Math.cos(p)) * -10];
-      const m = mid(s, hand);
-      return [s, [m[0] - 14, m[1] + 10], hand];
-    }
-    if (pose === "jump") {
+      const mm = mid(s, hand);
+      arm = [s, [mm[0] - 14, mm[1] + 10], hand];
+    } else if (pose === "walk") {
+      const p = walkPhase + i * Math.PI;
+      const hand: Pt = [dir * 30 - Math.sin(p) * 18, -70];
+      arm = [s, [dir * 46, -104], hand];
+    } else if (pose === "jump") {
       const hand: Pt = [dir * 54, -232];
-      return [s, [dir * 62, -178], hand];
-    }
-    if (pose === "squat") {
+      arm = [s, [dir * 62, -178], hand];
+    } else if (pose === "squat") {
       const reach = squat;
       const hand: Pt = [70 + reach * 30 - i * 8, -118 + drop - reach * 14];
-      return [s, [44, -136 + drop], hand];
+      arm = [s, [44, -136 + drop], hand];
+    } else if (pose === "sit") {
+      const hand: Pt = [dir * 22 + 34, -76 + breath * 0.5];
+      arm = [s, [dir * 40 + 10, -100], hand];
+    } else if (pose === "wobble") {
+      // arms out for balance
+      const hand: Pt = [dir * 70 + Math.sin(t * 0.3 + i) * 8, -120 + Math.cos(t * 0.27 + i) * 10];
+      arm = [s, [dir * 52, -116], hand];
+    } else {
+      const sway = Math.sin(t * 0.08 + i) * 3;
+      const hand: Pt = [dir * 38 + sway, -64 + breath + droop];
+      arm = [s, [dir * 50, -100], hand];
     }
-    const sway = Math.sin(t * 0.08 + i) * 3;
-    const hand: Pt = [dir * 38 + sway, -64 + breath];
-    return [s, [dir * 50, -100], hand];
+    if (i === 1 && flex > 0) {
+      // classic flex: upper arm out, forearm up
+      const elbow: Pt = [s[0] + 82, s[1] + 4];
+      const fist: Pt = [s[0] + 84, s[1] - 62];
+      const fc: Pt = [2 * elbow[0] - (s[0] + fist[0]) / 2, 2 * elbow[1] - (s[1] + fist[1]) / 2];
+      const k = flex;
+      arm = [
+        s,
+        [arm[1][0] + (fc[0] - arm[1][0]) * k, arm[1][1] + (fc[1] - arm[1][1]) * k],
+        [arm[2][0] + (fist[0] - arm[2][0]) * k, arm[2][1] + (fist[1] - arm[2][1]) * k],
+      ];
+    }
+    return arm;
   });
 
-  const headY = -212 + drop + breath * 0.6;
+  const headY = -212 + drop + breath * 0.6 + droop * 0.5;
   const bodyY = -112 + drop + breath * 0.3;
+  const bodyRx = 40 * (0.82 + 0.18 * m);
+  const bodyRy = 50 * (0.92 + 0.08 * m);
 
   // Blink every ~3 seconds for 4 frames.
-  const blinking = t % 95 > 90;
+  const blinking = eyesClosed || t % 95 > 90;
   const eyeRy = blinking ? 1.2 : 7.5;
 
-  // Eyebrows: positive brow = worried (inner ends up).
   const browBase = headY - 30;
   const eyesX = [8, 40];
   const innerX = 24;
 
   const fill = shadow ? st.shadow.fill : st.hero.fill;
   const line = shadow ? st.shadow.line : st.hero.line;
-  const limbW = st.hero.limbWidth;
+  const limbW = shadow ? st.hero.limbWidth * 1.1 : st.hero.limbWidth * (0.4 + 0.85 * m);
   const lineW = st.hero.lineWidth;
   const ink = st.hero.ink;
-  const tilt = st.tiltJitter ? (hash(Math.floor(t / st.frameStep) + (shadow ? 99 : 0)) - 0.5) * 2 * st.tiltJitter : 0;
 
-  const sx = facing * scale * (1 / Math.sqrt(squash));
-  const sy = scale * squash * (shadow ? 1.2 : 1);
+  const capSway = Math.sin(t * 0.05) * 6;
+  const showBack = parts !== "front";
+  const showFront = parts !== "back";
+
+  const limb = ([a, c, b]: [Pt, Pt, Pt], key: string, w = limbW) => (
+    <g key={key}>
+      <path d={limbPath(a, c, b)} stroke={line} strokeWidth={w + lineW * 2} fill="none" strokeLinecap="round" />
+      <path d={limbPath(a, c, b)} stroke={fill} strokeWidth={w} fill="none" strokeLinecap="round" />
+    </g>
+  );
+
+  // bicep bump on the flexing arm
+  const s1 = arms[1][0];
+  const bulgeC: Pt = [s1[0] + 42, s1[1] - 2];
+  const bulgeRy = (3 + 19 * m) * flex;
 
   return (
     <g
-      transform={`translate(${x} ${y}) rotate(${tilt}) scale(${sx} ${sy})`}
+      transform={`translate(${x} ${y}) rotate(${totalRot} 0 ${HIP_Y * sy}) scale(${sx} ${sy})`}
       opacity={opacity}
       filter={shadow && st.shadow.glow ? "url(#shadowGlow)" : st.charFilter}
     >
-      {/* legs (behind body) */}
-      {legs.map(([a, c, b], i) => (
-        <g key={`l${i}`}>
-          <path d={limbPath(a, c, b)} stroke={line} strokeWidth={limbW + lineW * 2} fill="none" strokeLinecap="round" />
-          <path d={limbPath(a, c, b)} stroke={fill} strokeWidth={limbW} fill="none" strokeLinecap="round" />
-        </g>
-      ))}
+      {showBack ? (
+        <>
+          {legs.map((l, i) => limb(l, `l${i}`))}
 
-      {/* body */}
-      <ellipse cx={0} cy={bodyY} rx={40} ry={50} fill={fill} stroke={line} strokeWidth={lineW} />
+          <ellipse cx={0} cy={bodyY} rx={bodyRx} ry={bodyRy} fill={fill} stroke={line} strokeWidth={lineW} />
 
-      {/* scarf (the Day 2+ item) */}
-      {item === "scarf" && !shadow ? (
-        <g>
-          <path
-            d={`M -14 ${headY + 62} Q ${-60 - (pose === "run" ? 30 : 0)} ${headY + 70 + Math.sin(t * 0.4) * 10} ${-92 - (pose === "run" ? 40 : 0)} ${headY + 86 + Math.sin(t * 0.4 + 1) * 14}`}
-            stroke={st.scarf}
-            strokeWidth={16}
-            fill="none"
-            strokeLinecap="round"
-          />
-          <rect x={-44} y={headY + 54} width={88} height={22} rx={11} fill={st.scarf} />
-        </g>
-      ) : null}
-
-      {/* head */}
-      <circle cx={0} cy={headY} r={74} fill={fill} stroke={line} strokeWidth={lineW} />
-
-      {shadow ? (
-        // two glowing slit eyes
-        eyesX.map((ex, i) => (
-          <ellipse
-            key={i}
-            cx={ex + 4}
-            cy={headY - 4}
-            rx={13}
-            ry={blinking ? 0.6 : 2.6}
-            fill={st.shadow.eye}
-            transform={`rotate(${i === 0 ? 12 : -12} ${ex + 4} ${headY - 4})`}
-          />
-        ))
-      ) : (
-        <g>
-          {eyesX.map((ex, i) => (
-            <ellipse key={i} cx={ex} cy={headY - 4} rx={7} ry={eyeRy} fill={ink} />
-          ))}
-          {eyesX.map((ex, i) => {
-            const isLeft = i === 0;
-            const inner = isLeft ? ex + 12 : ex - 12;
-            const outer = isLeft ? ex - 12 : ex + 12;
-            const innerY = browBase - brow * 9;
-            const outerY = browBase + brow * 6;
-            return (
-              <line
-                key={`b${i}`}
-                x1={Math.min(inner, innerX + (isLeft ? -2 : 2))}
-                y1={innerY}
-                x2={outer}
-                y2={outerY}
-                stroke={ink}
-                strokeWidth={5}
+          {item === "scarf" && !shadow ? (
+            <g>
+              <path
+                d={`M -14 ${headY + 62} Q ${-60 - (pose === "run" ? 30 : 0)} ${headY + 70 + Math.sin(t * 0.4) * 10} ${-92 - (pose === "run" ? 40 : 0)} ${headY + 86 + Math.sin(t * 0.4 + 1) * 14}`}
+                stroke={st.scarf}
+                strokeWidth={16}
+                fill="none"
                 strokeLinecap="round"
               />
-            );
-          })}
-          <path
-            d={`M 10 ${headY + 30} Q 25 ${headY + 30 + mouth * 14} 40 ${headY + 30}`}
-            stroke={ink}
-            strokeWidth={4.5}
-            fill="none"
-            strokeLinecap="round"
-          />
-        </g>
-      )}
+              <rect x={-44} y={headY + 54} width={88} height={22} rx={11} fill={st.scarf} />
+            </g>
+          ) : null}
 
-      {/* arms (in front of body) */}
-      {arms.map(([a, c, b], i) => (
-        <g key={`a${i}`}>
-          <path d={limbPath(a, c, b)} stroke={line} strokeWidth={limbW + lineW * 2} fill="none" strokeLinecap="round" />
-          <path d={limbPath(a, c, b)} stroke={fill} strokeWidth={limbW} fill="none" strokeLinecap="round" />
-        </g>
-      ))}
+          <g transform={`rotate(${headRot} 0 ${headY + 64})`}>
+            <circle cx={0} cy={headY} r={74} fill={fill} stroke={line} strokeWidth={lineW} />
+
+            {shadow ? (
+              eyesX.map((ex, i) => (
+                <ellipse
+                  key={i}
+                  cx={ex + 4}
+                  cy={headY - 4}
+                  rx={13}
+                  ry={blinking ? 0.6 : 2.6}
+                  fill={st.shadow.eye}
+                  transform={`rotate(${i === 0 ? 12 : -12} ${ex + 4} ${headY - 4})`}
+                />
+              ))
+            ) : (
+              <g>
+                {eyesX.map((ex, i) =>
+                  eyesClosed ? (
+                    <path
+                      key={i}
+                      d={`M ${ex - 8} ${headY - 4} Q ${ex} ${headY + 3} ${ex + 8} ${headY - 4}`}
+                      stroke={ink}
+                      strokeWidth={4}
+                      fill="none"
+                      strokeLinecap="round"
+                    />
+                  ) : (
+                    <ellipse key={i} cx={ex} cy={headY - 4} rx={7} ry={eyeRy} fill={ink} />
+                  ),
+                )}
+                {eyesX.map((ex, i) => {
+                  const isLeft = i === 0;
+                  const inner = isLeft ? ex + 12 : ex - 12;
+                  const outer = isLeft ? ex - 12 : ex + 12;
+                  const innerY = browBase - brow * 9;
+                  const outerY = browBase + brow * 6;
+                  return (
+                    <line
+                      key={`b${i}`}
+                      x1={Math.min(inner, innerX + (isLeft ? -2 : 2))}
+                      y1={innerY}
+                      x2={outer}
+                      y2={outerY}
+                      stroke={ink}
+                      strokeWidth={5}
+                      strokeLinecap="round"
+                    />
+                  );
+                })}
+                <path
+                  d={`M 10 ${headY + 30} Q 25 ${headY + 30 + mouth * 14} 40 ${headY + 30}`}
+                  stroke={ink}
+                  strokeWidth={4.5}
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              </g>
+            )}
+
+            {item === "nightcap" && !shadow ? (
+              <g transform={`translate(0 ${-capDrop})`}>
+                <path
+                  d={`M -72 ${headY - 22} Q -6 ${headY - 112} 68 ${headY - 30} Q 34 ${headY - 150} ${-128 + capSway} ${headY - 96} Q -84 ${headY - 116} -72 ${headY - 22} Z`}
+                  fill={st.scarf}
+                  stroke={ink}
+                  strokeWidth={lineW}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d={`M -72 ${headY - 22} Q -6 ${headY - 112} 68 ${headY - 30}`}
+                  stroke="#F3EEE3"
+                  strokeWidth={16}
+                  fill="none"
+                  strokeLinecap="round"
+                />
+                <path
+                  d={`M -72 ${headY - 22} Q -6 ${headY - 112} 68 ${headY - 30}`}
+                  stroke={ink}
+                  strokeWidth={2}
+                  fill="none"
+                  opacity={0.6}
+                />
+                <circle cx={-128 + capSway} cy={headY - 96} r={14} fill="#F3EEE3" stroke={ink} strokeWidth={lineW} />
+              </g>
+            ) : null}
+          </g>
+        </>
+      ) : null}
+
+      {showFront ? (
+        <>
+          {arms.map((a, i) => limb(a, `a${i}`))}
+          {flex > 0 ? (
+            <ellipse
+              cx={bulgeC[0]}
+              cy={bulgeC[1] - bulgeRy * 0.5}
+              rx={16 + 12 * m}
+              ry={Math.max(0.1, bulgeRy)}
+              fill={fill}
+              stroke={line}
+              strokeWidth={lineW}
+            />
+          ) : null}
+          {ghostBulge > 0 ? (
+            <ellipse
+              cx={bulgeC[0]}
+              cy={bulgeC[1] - 14}
+              rx={28}
+              ry={22}
+              fill="none"
+              stroke={ink}
+              strokeWidth={2.5}
+              strokeDasharray="6 6"
+              opacity={ghostBulge}
+            />
+          ) : null}
+        </>
+      ) : null}
     </g>
   );
 };

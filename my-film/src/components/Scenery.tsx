@@ -241,3 +241,470 @@ export const CityScroll: React.FC<{ offset: number; t: number }> = ({ offset, t 
     </g>
   );
 };
+
+// =====================================================================
+// Bedroom props (first used in "What If You Stayed in Bed for a Year?")
+// =====================================================================
+
+const PAPER = "#ECE5D6";
+const PAPER_LIGHT = "#F3EEE3";
+type P2 = [number, number];
+
+// Side-on bed: headboard on the left, low foot end on the right (so he can
+// sit on the end with his feet on the floor). `sink` dents the mattress at `sinkX`.
+export const BED = { x0: 470, x1: 1205, top: 750 };
+export const Bed: React.FC<{ t: number; sink?: number; sinkX?: number; sink2?: number; sink2X?: number }> = ({
+  t,
+  sink = 0,
+  sinkX = 1000,
+  sink2 = 0,
+  sink2X = 700,
+}) => {
+  const st = useArtStyle();
+  const { x0, x1, top } = BED;
+  const pts: string[] = [];
+  for (let x = x0 + 30; x <= x1; x += 15) {
+    const d =
+      sink * Math.exp(-(((x - sinkX) / 95) ** 2)) + sink2 * Math.exp(-(((x - sink2X) / 110) ** 2));
+    pts.push(`${x} ${(top + d).toFixed(1)}`);
+  }
+  const mattress = `M ${x0 + 30} ${top + 50} L ${pts.join(" L ")} L ${x1} ${top + 50} Z`;
+  return (
+    <g filter={st.propFilter}>
+      {/* legs */}
+      <WobblyRect x={x0 + 40} y={top + 70} w={18} h={GROUND - top - 70} t={t} seed={41} fill="url(#hatch)" />
+      <WobblyRect x={x1 - 50} y={top + 70} w={18} h={GROUND - top - 70} t={t} seed={42} fill="url(#hatch)" />
+      {/* frame */}
+      <WobblyRect x={x0 + 20} y={top + 48} w={x1 - x0 - 10} h={26} t={t} seed={43} fill="url(#hatch)" />
+      {/* headboard */}
+      <WobblyRect x={x0} y={top - 230} w={40} h={GROUND - top + 230} t={t} seed={44} fill="url(#hatch)" />
+      <circle cx={x0 + 20} cy={top - 236} r={16} fill={PAPER} stroke={st.outline} strokeWidth={st.outlineWidth} />
+      {/* foot post */}
+      <WobblyRect x={x1 - 6} y={top - 8} w={22} h={GROUND - top + 8} t={t} seed={45} fill="url(#hatch)" />
+      {/* mattress */}
+      <path d={mattress} fill={PAPER} stroke={st.outline} strokeWidth={st.outlineWidth} strokeLinejoin="round" />
+      {/* pillow */}
+      <path
+        d={wobblyRectPath(x0 + 50, top - 46, 190, 50, t, 46, st.wobble)}
+        fill={PAPER_LIGHT}
+        stroke={st.outline}
+        strokeWidth={st.outlineWidth}
+      />
+    </g>
+  );
+};
+
+// Bedside table with a lamp. `on` 0..1. Light comes from under the shade.
+export const LAMP = { x: 385, lightY: 640, switch: [410, 712] as P2 };
+export const BedsideLamp: React.FC<{ t: number; on: number }> = ({ t, on }) => {
+  const st = useArtStyle();
+  const { x } = LAMP;
+  return (
+    <g>
+      <g filter={st.propFilter}>
+        <WobblyRect x={300} y={725} w={150} h={GROUND - 725} t={t} seed={51} fill="url(#hatchLight)" />
+        <line x1={310} y1={775} x2={440} y2={775} stroke={st.outline} strokeWidth={2.5} />
+        <circle cx={375} cy={800} r={6} fill={st.outline} />
+        {/* lamp */}
+        <ellipse cx={x} cy={721} rx={34} ry={8} fill={PAPER} stroke={st.outline} strokeWidth={st.outlineWidth} />
+        <rect x={x - 5} y={640} width={10} height={80} fill={PAPER} stroke={st.outline} strokeWidth={2.5} />
+        <rect x={LAMP.switch[0] - 8} y={LAMP.switch[1] - 6} width={16} height={10} rx={3} fill={st.outline} />
+        <path
+          d={`M ${x - 38} 575 L ${x + 38} 575 L ${x + 66} 642 L ${x - 66} 642 Z`}
+          fill={PAPER}
+          stroke={st.outline}
+          strokeWidth={st.outlineWidth}
+          strokeLinejoin="round"
+        />
+        <path d={`M ${x - 38} 575 L ${x + 38} 575 L ${x + 66} 642 L ${x - 66} 642 Z`} fill={st.lampLight} opacity={0.55 * on} />
+        <ellipse cx={x} cy={644} rx={22} ry={7} fill={st.lampLight} opacity={0.3 + 0.7 * on} />
+      </g>
+    </g>
+  );
+};
+
+// The lamp's light, drawn above the darkness layer so it really lights the room.
+export const LampLight: React.FC<{ on: number }> = ({ on }) => {
+  const st = useArtStyle();
+  if (on <= 0) return null;
+  const { x, lightY } = LAMP;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="bedlamp-cone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={st.lampLight} stopOpacity={0.3 * on} />
+          <stop offset="100%" stopColor={st.lampLight} stopOpacity={0.05 * on} />
+        </linearGradient>
+      </defs>
+      <path d={`M ${x - 66} ${lightY} L ${x + 66} ${lightY} L ${x + 360} ${GROUND} L ${x - 260} ${GROUND} Z`} fill="url(#bedlamp-cone)" />
+      <ellipse cx={x + 40} cy={GROUND} rx={330} ry={24} fill={st.lampLight} opacity={0.14 * on} />
+      <Glow id="bedlamp-glow" cx={x} cy={lightY - 20} r={520} color={st.lampLight} intensity={on} />
+    </g>
+  );
+};
+
+// Window with a branch outside. seasonT: 0 spring, 1 summer, 2 autumn, 3 winter, 4 spring again.
+// night 0..1 darkens the sky, sunUp 0..1 raises the sun.
+export const WIN = { x: 1330, y: 220, w: 280, h: 280 };
+export const SeasonWindow: React.FC<{
+  t: number;
+  seasonT: number;
+  night?: number;
+  sunUp?: number;
+  bird?: number; // 0..1 progress of a bird flying past, or <0 for none
+}> = ({ t, seasonT, night = 0, sunUp = 1, bird = -1 }) => {
+  const st = useArtStyle();
+  const { x, y, w, h } = WIN;
+  const wt = (k: number) => {
+    const s = ((seasonT % 4) + 4) % 4;
+    const d = Math.min(Math.abs(s - k), 4 - Math.abs(s - k));
+    return Math.max(0, 1 - d);
+  };
+  const spring = wt(0);
+  const summer = wt(1);
+  const autumn = wt(2);
+  const winter = wt(3);
+  const leafy = summer + spring * 0.5 + autumn * 0.6;
+
+  const twigs: [P2, P2][] = [
+    [[x + w + 10, y + 120], [x + 150, y + 150]],
+    [[x + 200, y + 140], [x + 170, y + 90]],
+    [[x + 150, y + 150], [x + 80, y + 130]],
+    [[x + 120, y + 145], [x + 100, y + 190]],
+    [[x + 240, y + 135], [x + 230, y + 200]],
+  ];
+  const tips: P2[] = [
+    [x + 170, y + 90],
+    [x + 80, y + 130],
+    [x + 100, y + 190],
+    [x + 230, y + 200],
+    [x + 150, y + 150],
+    [x + 200, y + 140],
+  ];
+  const sunY = y + 220 - sunUp * 150;
+
+  return (
+    <g>
+      <defs>
+        <clipPath id="winclip">
+          <rect x={x} y={y} width={w} height={h} />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#winclip)">
+        <rect x={x} y={y} width={w} height={h} fill={PAPER_LIGHT} />
+        {/* sun */}
+        <circle cx={x + 200} cy={sunY} r={34} fill={st.windowColor} opacity={(1 - night) * Math.min(1, sunUp * 2)} />
+        {/* night sky */}
+        <rect x={x} y={y} width={w} height={h} fill="url(#hatch)" opacity={night * 0.9} />
+        <rect x={x} y={y} width={w} height={h} fill="#2A2A2A" opacity={night * 0.35} />
+        <circle cx={x + 70} cy={y + 70} r={22} fill={st.moonFill} stroke={st.outline} strokeWidth={2} opacity={night} />
+        <g filter={st.propFilter}>
+          {/* branch */}
+          {twigs.map(([a, b], i) => (
+            <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={st.outline} strokeWidth={i === 0 ? 9 : 4} strokeLinecap="round" />
+          ))}
+          {/* leaves */}
+          {tips.map((p, i) => (
+            <ellipse key={`lf${i}`} cx={p[0]} cy={p[1]} rx={26 * leafy} ry={18 * leafy} fill="url(#hatchLight)" stroke={st.outline} strokeWidth={2} opacity={Math.min(1, leafy)} />
+          ))}
+          {/* blossoms */}
+          {tips.map((p, i) => (
+            <g key={`bl${i}`} opacity={spring}>
+              {[0, 1, 2, 3, 4].map((k) => (
+                <circle
+                  key={k}
+                  cx={p[0] + 10 + Math.cos((k / 5) * Math.PI * 2) * 7}
+                  cy={p[1] - 8 + Math.sin((k / 5) * Math.PI * 2) * 7}
+                  r={5}
+                  fill={PAPER_LIGHT}
+                  stroke={st.outline}
+                  strokeWidth={1.5}
+                />
+              ))}
+            </g>
+          ))}
+          {/* falling leaves */}
+          {Array.from({ length: 6 }, (_, i) => {
+            const p = ((t * 0.6 + i * 47) % 300) / 300;
+            const lx = x + 40 + hash(i + 3) * 200 + Math.sin(t * 0.05 + i) * 30 - p * 60;
+            const ly = y + 120 + p * 200;
+            return (
+              <ellipse
+                key={`fl${i}`}
+                cx={lx}
+                cy={ly}
+                rx={9}
+                ry={5}
+                transform={`rotate(${t * 3 + i * 40} ${lx} ${ly})`}
+                fill="url(#hatch)"
+                stroke={st.outline}
+                strokeWidth={1.5}
+                opacity={autumn}
+              />
+            );
+          })}
+          {/* snow */}
+          {Array.from({ length: 22 }, (_, i) => {
+            const p = ((t * 0.9 + hash(i) * 280) % 280) / 280;
+            const sx = x + hash(i + 9) * w + Math.sin(t * 0.04 + i) * 10;
+            const sy = y + p * h;
+            return <circle key={`sn${i}`} cx={sx} cy={sy} r={3 + (i % 3)} fill={PAPER_LIGHT} stroke={st.outline} strokeWidth={1.2} opacity={winter} />;
+          })}
+          {/* bird */}
+          {bird >= 0 && bird <= 1 ? (
+            (() => {
+              const bx = x + w + 30 - bird * (w + 80);
+              const by = y + 80 + Math.sin(bird * 9) * 14;
+              const flap = Math.sin(t * 1.2) * 10;
+              return (
+                <path
+                  d={`M ${bx - 18} ${by - flap} Q ${bx - 8} ${by - 6} ${bx} ${by + 2} Q ${bx + 8} ${by - 6} ${bx + 18} ${by - flap}`}
+                  stroke={st.outline}
+                  strokeWidth={3.5}
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              );
+            })()
+          ) : null}
+        </g>
+      </g>
+      {/* frame */}
+      <g filter={st.propFilter}>
+        <path d={wobblyRectPath(x, y, w, h, t, 61, st.wobble)} fill="none" stroke={st.outline} strokeWidth={6} />
+        <line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke={st.outline} strokeWidth={5} />
+        <line x1={x} y1={y + h / 2} x2={x + w} y2={y + h / 2} stroke={st.outline} strokeWidth={5} />
+        <WobblyRect x={x - 20} y={y + h} w={w + 40} h={18} t={t} seed={62} fill="url(#hatch)" />
+        {/* snow on the sill */}
+        <path d={`M ${x - 14} ${y + h} Q ${x + w / 2} ${y + h - 16} ${x + w + 14} ${y + h}`} fill={PAPER_LIGHT} stroke={st.outline} strokeWidth={2} opacity={winter} />
+      </g>
+    </g>
+  );
+};
+
+export const Door: React.FC<{ t: number }> = ({ t }) => {
+  const st = useArtStyle();
+  return (
+    <g filter={st.propFilter}>
+      <WobblyRect x={1700} y={430} w={160} h={GROUND - 430} t={t} seed={71} fill="url(#hatchLight)" />
+      <WobblyRect x={1722} y={455} w={116} h={150} t={t} seed={72} fill={PAPER} />
+      <WobblyRect x={1722} y={630} w={116} h={180} t={t} seed={73} fill={PAPER} />
+      <circle cx={1840} cy={640} r={9} fill={st.outline} />
+    </g>
+  );
+};
+
+// Shaft of sunlight from the window toward `target`. Drawn above the darkness layer.
+export const sunBeamPoints = (target: P2): P2[] => {
+  const { x, y, w, h } = WIN;
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+  const d: P2 = [target[0] - cx, target[1] - cy];
+  return [
+    [x, y],
+    [x + w, y],
+    [x + w, y + h],
+    [x + w + d[0], y + h + d[1]],
+    [x + d[0], y + h + d[1]],
+    [x + d[0], y + d[1]],
+  ];
+};
+export const SunBeam: React.FC<{ target: P2; intensity: number }> = ({ target, intensity }) => {
+  const st = useArtStyle();
+  if (intensity <= 0) return null;
+  const pts = sunBeamPoints(target);
+  return (
+    <g>
+      <defs>
+        <linearGradient id="sunbeam-g" gradientUnits="userSpaceOnUse" x1={WIN.x + WIN.w / 2} y1={WIN.y + WIN.h / 2} x2={target[0]} y2={target[1]}>
+          <stop offset="0%" stopColor={st.windowColor} stopOpacity={0.4 * intensity} />
+          <stop offset="100%" stopColor={st.windowColor} stopOpacity={0.22 * intensity} />
+        </linearGradient>
+      </defs>
+      <polygon points={pts.map((p) => p.join(",")).join(" ")} fill="url(#sunbeam-g)" />
+      <Glow id="sunbeam-spot" cx={target[0]} cy={target[1]} r={260} color={st.windowColor} intensity={intensity * 0.8} />
+    </g>
+  );
+};
+
+// Darkens the room, except where light sources cut holes in it.
+export const DarkRoom: React.FC<{
+  amount: number;
+  lamp?: number;
+  beam?: { target: P2; intensity: number } | null;
+  phone?: { x: number; y: number; on: number } | null;
+}> = ({ amount, lamp = 0, beam = null, phone = null }) => {
+  if (amount <= 0) return null;
+  return (
+    <g>
+      <defs>
+        <radialGradient id="dark-hole">
+          <stop offset="0%" stopColor="#000" stopOpacity={1} />
+          <stop offset="55%" stopColor="#000" stopOpacity={0.6} />
+          <stop offset="100%" stopColor="#000" stopOpacity={0} />
+        </radialGradient>
+        <mask id="dark-mask">
+          <rect width={W} height={H} fill="#fff" />
+          {lamp > 0 ? (
+            <g opacity={lamp}>
+              <ellipse cx={LAMP.x + 60} cy={LAMP.lightY + 40} rx={560} ry={420} fill="url(#dark-hole)" />
+            </g>
+          ) : null}
+          {phone && phone.on > 0 ? (
+            <circle cx={phone.x} cy={phone.y} r={260} fill="url(#dark-hole)" opacity={phone.on * 0.8} />
+          ) : null}
+          {beam && beam.intensity > 0 ? (
+            <g opacity={beam.intensity}>
+              <polygon points={sunBeamPoints(beam.target).map((p) => p.join(",")).join(" ")} fill="#000" opacity={0.7} />
+              <circle cx={beam.target[0]} cy={beam.target[1]} r={320} fill="url(#dark-hole)" />
+            </g>
+          ) : null}
+        </mask>
+      </defs>
+      <g mask="url(#dark-mask)">
+        <rect width={W} height={H} fill="url(#hatch)" opacity={amount * 0.55} />
+        <rect width={W} height={H} fill="#2A2A2A" opacity={amount * 0.4} />
+      </g>
+    </g>
+  );
+};
+
+// Blanket over a lying figure. Covers from `fromX` to the foot end of the bed.
+// `top` is the height of the bump over his chest (smaller = flatter, thinner him).
+export const Blanket: React.FC<{ t: number; fromX: number; chestX: number; topY: number; feetX: number; feetTop: number; off?: number }> = ({
+  t,
+  fromX,
+  chestX,
+  topY,
+  feetX,
+  feetTop,
+  off = 0,
+}) => {
+  const st = useArtStyle();
+  const { x1, top } = BED;
+  const wob = (i: number) => Math.sin(t * 0.12 + i * 1.7) * 1.5;
+  // `off` slides the blanket off the end of the bed (0 = on, 1 = gone off the end)
+  const shift = off * 260;
+  const d = `M ${fromX + shift} ${top + 40}
+    L ${fromX + shift + wob(1)} ${topY + 18 + off * 40}
+    Q ${chestX + shift} ${topY - 6 + off * 40} ${(chestX + feetX) / 2 + shift} ${Math.max(topY, feetTop) + 8 + off * 30}
+    Q ${feetX + shift} ${feetTop - 10 + off * 20} ${Math.min(x1 + 10, feetX + 70) + shift} ${top - 4 + off * 10}
+    L ${x1 + 18 + shift * 0.5} ${top + 4}
+    L ${x1 + 22 + shift * 0.3 + wob(2)} ${top + 70 + off * 60}
+    Q ${(fromX + x1) / 2 + shift} ${top + 82 + wob(3)} ${fromX + shift} ${top + 62} Z`;
+  return (
+    <g filter={st.propFilter}>
+      <path d={d} fill="url(#hatchLight)" stroke={st.outline} strokeWidth={st.outlineWidth} strokeLinejoin="round" />
+      <path
+        d={`M ${fromX + shift + 6} ${topY + 34 + off * 40} Q ${chestX + shift} ${topY + 18 + off * 40} ${(chestX + feetX) / 2 + shift} ${Math.max(topY, feetTop) + 26 + off * 30}`}
+        stroke={st.outline}
+        strokeWidth={2}
+        fill="none"
+        opacity={0.5}
+      />
+    </g>
+  );
+};
+
+export const Glass: React.FC<{ x: number; y: number; tilt?: number; slosh?: number; t: number }> = ({ x, y, tilt = 0, slosh = 0, t }) => {
+  const st = useArtStyle();
+  const wave = Math.sin(t * 0.9) * 6 * slosh;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${tilt}) scale(1.5)`} filter={st.propFilter}>
+      <path d={`M -16 -46 L 16 -46 L 12 0 L -12 0 Z`} fill={PAPER_LIGHT} stroke={st.outline} strokeWidth={2.5} strokeLinejoin="round" />
+      <path d={`M -14.5 ${-30 - wave} Q 0 ${-30 + wave} 14.5 ${-30 + wave} L 12 0 L -12 0 Z`} fill="url(#hatchLight)" stroke={st.outline} strokeWidth={1.5} />
+    </g>
+  );
+};
+
+// A pile of dirty plates on the floor. `count` = plates shown.
+export const PlateStack: React.FC<{ x: number; count: number; t: number }> = ({ x, count, t }) => {
+  const st = useArtStyle();
+  return (
+    <g filter={st.propFilter}>
+      {Array.from({ length: count }, (_, i) => {
+        const px = x + Math.sin(i * 2.3) * 8;
+        const py = GROUND - 6 - i * 9;
+        return (
+          <g key={i}>
+            <ellipse cx={px} cy={py} rx={42} ry={7} fill={i % 2 ? PAPER : PAPER_LIGHT} stroke={st.outline} strokeWidth={2} />
+            {i === count - 1 ? <circle cx={px + 10} cy={py - 5} r={4} fill={st.outline} opacity={0.7 + Math.sin(t * 0.1) * 0.05} /> : null}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+export const Phone: React.FC<{ x: number; y: number; on: number; rot?: number }> = ({ x, y, on, rot = 0 }) => {
+  const st = useArtStyle();
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <Glow id="phone-glow" cx={0} cy={30} r={200} color="#BFD4FF" intensity={on * 0.9} />
+      <g filter={st.propFilter}>
+        <rect x={-34} y={-10} width={68} height={16} rx={5} fill={st.outline} />
+        <rect x={-28} y={4} width={56} height={4} fill="#BFD4FF" opacity={on} />
+      </g>
+    </g>
+  );
+};
+
+export const Remote: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => {
+  const st = useArtStyle();
+  return (
+    <g filter={st.propFilter}>
+      <WobblyRect x={x - 30} y={y - 12} w={60} h={12} t={t} seed={81} fill="url(#hatch)" />
+      <circle cx={x + 18} cy={y - 14} r={3} fill={st.outline} />
+    </g>
+  );
+};
+
+// Small floating "z" letters for sleeping.
+export const Zzz: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => {
+  const st = useArtStyle();
+  return (
+    <g>
+      {[0, 1, 2].map((i) => {
+        const p = ((t + i * 20) % 60) / 60;
+        return (
+          <text
+            key={i}
+            x={x + p * 50 + i * 6}
+            y={y - p * 90}
+            fontFamily={st.font}
+            fontSize={30 + i * 8}
+            fill={st.outline}
+            opacity={Math.sin(p * Math.PI)}
+          >
+            z
+          </text>
+        );
+      })}
+    </g>
+  );
+};
+
+// Sweat drops flying off a straining character.
+export const Sweat: React.FC<{ x: number; y: number; t: number; amount: number }> = ({ x, y, t, amount }) => {
+  const st = useArtStyle();
+  if (amount <= 0) return null;
+  return (
+    <g opacity={amount}>
+      {[0, 1].map((i) => {
+        const p = ((t + i * 13) % 26) / 26;
+        const dx = x + (i ? 30 : -30) * (0.5 + p);
+        const dy = y - 20 + p * 40;
+        return (
+          <path
+            key={i}
+            d={`M ${dx} ${dy - 12} Q ${dx + 8} ${dy} ${dx} ${dy + 4} Q ${dx - 8} ${dy} ${dx} ${dy - 12} Z`}
+            fill={PAPER_LIGHT}
+            stroke={st.outline}
+            strokeWidth={2}
+            opacity={1 - p}
+          />
+        );
+      })}
+    </g>
+  );
+};

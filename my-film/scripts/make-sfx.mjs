@@ -197,4 +197,89 @@ writeWav(
   );
 }
 
+// ---------- CREAK: bed springs / wooden frame ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "creak",
+    make(0.55, (t, i, n) => {
+      const p = i / n;
+      const env = Math.sin(Math.PI * p) ** 1.5;
+      const freq = 210 + 90 * Math.sin(p * Math.PI * 1.3) + 12 * sine(t * 23);
+      ph += freq / SR;
+      // a rough, buzzy saw-ish tone run through a resonant band-pass
+      const saw = (ph % 1) * 2 - 1;
+      const rasp = f(saw + noise() * 0.3, 900 + 500 * p, 0.25).band;
+      return rasp * env;
+    }),
+    0.5,
+  );
+}
+
+// ---------- CHIRP: a small bird ----------
+{
+  let ph = 0;
+  writeWav(
+    "chirp",
+    make(0.42, (t) => {
+      // two quick upward whistles
+      const local = t < 0.16 ? t : t - 0.22;
+      if (local < 0 || local > 0.16) return 0;
+      const q = local / 0.16;
+      const freq = 2600 + 1600 * q + 300 * sine(local * 60);
+      ph += freq / SR;
+      const env = Math.sin(Math.PI * q) ** 2;
+      return sine(ph) * env;
+    }),
+    0.4,
+  );
+}
+
+// ---------- FLICKER: buzzing, sputtering bulb ----------
+{
+  const f = svf();
+  writeWav(
+    "flicker",
+    make(0.6, (t) => {
+      const gate = Math.sin(t * 90) > 0.2 || Math.sin(t * 37) > 0.7 ? 1 : 0.15;
+      const hum = sine(t * 100) * 0.5 + sine(t * 200) * 0.3;
+      const crackle = f(noise(), 3500, 0.5).high * (rand() > 0.97 ? 3 : 0.4);
+      const env = Math.min(1, t * 40) * Math.exp(-t * 2.5);
+      return (hum * gate + crackle) * env;
+    }),
+    0.4,
+  );
+}
+
+// ---------- SLOSH: water moving in a glass ----------
+{
+  const f = svf();
+  writeWav(
+    "slosh",
+    make(0.5, (t, i, n) => {
+      const p = i / n;
+      const env = Math.sin(Math.PI * p);
+      const cutoff = 500 + 400 * sine(t * 9);
+      return f(noise(), cutoff, 0.15).band * env;
+    }),
+    0.45,
+  );
+}
+
+// ---------- WARM: hopeful major chord that swells in (8s) ----------
+writeWav(
+  "warm",
+  make(8, (t) => {
+    const env = Math.min(1, t / 3) * Math.min(1, (8 - t) / 2);
+    const notes = [220, 277.18, 329.63, 440, 554.37];
+    const shimmer = 0.85 + 0.15 * sine(t * 0.5);
+    return (
+      env *
+      notes.reduce((s, fr, k) => s + (sine(t * fr) + 0.3 * sine(t * fr * 2.001)) * (k === 0 ? 0.6 : 0.35) * shimmer, 0)
+    );
+  }),
+  0.4,
+);
+
 console.log("All sound effects generated in public/sfx/");
