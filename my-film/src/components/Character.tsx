@@ -20,7 +20,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | null;
   capDrop?: number; // nightcap lifted this far above the head (for putting it on)
   shadow?: boolean; // draw as The Shadow
   opacity?: number;
@@ -44,6 +44,21 @@ const limbPath = (a: Pt, c: Pt, b: Pt) =>
 const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
 const HIP_Y = -78;
+const HEADLAMP_LENS = "#FFF1B8";
+
+// Where the headlamp lens sits on screen, for drawing its beam.
+// (Ignores breathing; good to a few pixels.)
+export const headlampPoint = (x: number, y: number, scale: number, facing: 1 | -1 = 1, headRot = 0): [number, number] => {
+  const headY = -212;
+  const pivotY = headY + 64;
+  const r = (headRot * Math.PI) / 180;
+  const lx = 84;
+  const ly = headY - 39;
+  // rotate the lens around the neck pivot
+  const rx = lx * Math.cos(r) - (ly - pivotY) * Math.sin(r);
+  const ry = lx * Math.sin(r) + (ly - pivotY) * Math.cos(r) + pivotY;
+  return [x + rx * scale * facing, y + ry * scale];
+};
 
 export const Character: React.FC<Props> = ({
   x,
@@ -336,6 +351,15 @@ export const Character: React.FC<Props> = ({
               </g>
             )}
 
+            {item === "headlamp" && !shadow ? (
+              <g>
+                {/* red strap around the head, lamp on the forehead */}
+                <path d={`M -70 ${headY - 20} Q 0 ${headY - 66} 70 ${headY - 34}`} stroke={st.scarf} strokeWidth={14} fill="none" strokeLinecap="round" />
+                <path d={`M -70 ${headY - 20} Q 0 ${headY - 66} 70 ${headY - 34}`} stroke={ink} strokeWidth={2} fill="none" opacity={0.5} />
+                <rect x={52} y={headY - 52} width={30} height={26} rx={6} fill={st.scarf} stroke={ink} strokeWidth={lineW} />
+                <rect x={76} y={headY - 47} width={9} height={16} rx={3} fill={HEADLAMP_LENS} stroke={ink} strokeWidth={2} />
+              </g>
+            ) : null}
             {item === "nightcap" && !shadow ? (
               <g transform={`translate(0 ${-capDrop})`}>
                 <path

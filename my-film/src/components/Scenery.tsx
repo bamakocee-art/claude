@@ -1,4 +1,5 @@
 import React from "react";
+import { interpolate } from "remotion";
 import { hash, useArtStyle } from "../styles/StyleContext";
 import { GROUND, H, W } from "./theme";
 
@@ -959,6 +960,515 @@ export const Basket: React.FC<{ t: number; y: number; marker?: boolean; food?: b
         </g>
       ) : null}
       <WobblyRect x={x - 44} y={y - 10} w={88} h={44} t={t} seed={321} fill="url(#hatch)" />
+    </g>
+  );
+};
+
+// =====================================================================
+// Deep-sea props (first used in "What If You Fell Into the Mariana Trench?")
+// =====================================================================
+
+// The pod is drawn around its own centre; R is the hull radius.
+export const POD = {
+  R: 300,
+  inner: 262,
+  porthole: { x: 281, y: -40, r: 58 },
+  gauge: { x: -190, y: -95, r: 40 },
+  lever: { x: -140, y: 200, len: 72 },
+  seatTop: 190,
+};
+
+const hullRing = (R: number, r: number) =>
+  `M ${-R} 0 A ${R} ${R} 0 1 0 ${R} 0 A ${R} ${R} 0 1 0 ${-R} 0 Z M ${-r} 0 A ${r} ${r} 0 1 1 ${r} 0 A ${r} ${r} 0 1 1 ${-r} 0 Z`;
+
+// Cutaway deep-sea pod (or `closed` to see it from outside).
+export const Pod: React.FC<{
+  t: number;
+  cx: number;
+  cy: number;
+  scale?: number;
+  closed?: boolean;
+  hatchOpen?: number;
+  crack?: number; // 0 none .. 1 hairline .. 2 longer
+  drip?: number; // 0..1 a drop swelling then falling (loops via caller)
+  frost?: number;
+  gauge?: number; // 0..1 needle
+  lever?: number; // 0 rest .. 1 pulled
+  capOpen?: number;
+  labelLit?: number;
+  dome?: number; // dome light 0..1
+  weights?: number[]; // per weight: 0 hanging .. 1 fallen to the floor
+  floorDrop?: number; // how far below the pod the weights fall
+  thumb?: boolean;
+  children?: React.ReactNode; // hero etc, in screen coordinates
+}> = ({
+  t,
+  cx,
+  cy,
+  scale = 1,
+  closed = false,
+  hatchOpen = 0,
+  crack = 0,
+  drip = 0,
+  frost = 0,
+  gauge = 0,
+  lever = 0,
+  capOpen = 0,
+  labelLit = 0,
+  dome = 1,
+  weights = [0, 0, 0],
+  floorDrop = 45,
+  children,
+}) => {
+  const st = useArtStyle();
+  const { R, inner, porthole: ph, gauge: g, lever: lv } = POD;
+  const ink = st.outline;
+  const leverAng = ((-125 + 85 * lever) * Math.PI) / 180;
+  const tip: P2 = [lv.x + Math.cos(leverAng) * lv.len, lv.y + Math.sin(leverAng) * lv.len];
+  const needle = ((-210 + 240 * gauge) * Math.PI) / 180;
+  const crackLen = Math.min(2, crack);
+  return (
+    <g>
+      <g transform={`translate(${cx} ${cy}) scale(${scale})`}>
+        {/* ballast weights under the pod */}
+        {[-70, 0, 70].map((wx, i) => {
+          const k = weights[i] ?? 0;
+          const fy = 300 + k * floorDrop;
+          return (
+            <g key={i} filter={st.propFilter}>
+              {k < 0.05 ? <line x1={wx} y1={286} x2={wx} y2={fy + 4} stroke={ink} strokeWidth={3} /> : null}
+              <WobblyRect x={wx - 26} y={fy} w={52} h={40} t={t} seed={400 + i} fill="url(#hatch)" />
+            </g>
+          );
+        })}
+        {/* hatch on top */}
+        <g filter={st.propFilter}>
+          <WobblyRect x={-62} y={-322} w={124} h={30} t={t} seed={410} fill="url(#hatch)" />
+          <g transform={`rotate(${-hatchOpen * 110} -62 -322)`}>
+            <WobblyRect x={-70} y={-334} w={140} h={14} t={t} seed={411} fill="#ECE5D6" />
+          </g>
+        </g>
+        {closed ? (
+          <g filter={st.propFilter}>
+            <circle r={R} fill="url(#hatchLight)" stroke={ink} strokeWidth={5} />
+          </g>
+        ) : (
+          <>
+            {/* interior */}
+            <circle r={inner} fill="#EDE6D8" />
+            <g filter={st.propFilter}>
+              {/* gauge */}
+              <circle cx={g.x} cy={g.y} r={g.r} fill="#F3EEE3" stroke={ink} strokeWidth={3} />
+              {[0, 1, 2, 3, 4].map((k) => {
+                const a = ((-210 + 60 * k) * Math.PI) / 180;
+                return <line key={k} x1={g.x + Math.cos(a) * 30} y1={g.y + Math.sin(a) * 30} x2={g.x + Math.cos(a) * 36} y2={g.y + Math.sin(a) * 36} stroke={ink} strokeWidth={2} />;
+              })}
+              <line x1={g.x} y1={g.y} x2={g.x + Math.cos(needle) * 30} y2={g.y + Math.sin(needle) * 30} stroke={ink} strokeWidth={4} strokeLinecap="round" />
+              {/* seat */}
+              <WobblyRect x={-70} y={POD.seatTop} w={140} h={28} t={t} seed={412} fill="url(#hatchLight)" />
+              <line x1={-50} y1={POD.seatTop + 28} x2={-50} y2={252} stroke={ink} strokeWidth={4} />
+              <line x1={50} y1={POD.seatTop + 28} x2={50} y2={252} stroke={ink} strokeWidth={4} />
+              {/* ballast lever */}
+              <rect x={lv.x - 22} y={lv.y - 8} width={44} height={24} rx={4} fill="url(#hatch)" stroke={ink} strokeWidth={2.5} />
+              <line x1={lv.x} y1={lv.y} x2={tip[0]} y2={tip[1]} stroke={ink} strokeWidth={8} strokeLinecap="round" />
+              <circle cx={tip[0]} cy={tip[1]} r={10} fill="#F3EEE3" stroke={ink} strokeWidth={3} />
+              {/* safety cap */}
+              <g transform={`rotate(${capOpen * -120} ${lv.x + 26} ${lv.y - 60})`} opacity={1}>
+                <path d={`M ${lv.x - 30} ${lv.y - 92} L ${lv.x + 26} ${lv.y - 92} L ${lv.x + 26} ${lv.y - 60} L ${lv.x - 30} ${lv.y - 60} Z`} fill="url(#hatch)" stroke={ink} strokeWidth={2.5} opacity={0.85} />
+              </g>
+              {/* label */}
+              <text x={-232} y={88} fontFamily={st.font} fontSize={24} fill={ink} opacity={0.35 + 0.65 * labelLit}>
+                BALLAST: PULL TO RISE
+              </text>
+              <path d={`M -150 98 L -150 120 M -158 112 L -150 122 L -142 112`} stroke={ink} strokeWidth={2.5} fill="none" opacity={0.35 + 0.65 * labelLit} />
+              {/* dome light */}
+              <path d={`M -22 ${-inner + 2} A 22 22 0 0 0 22 ${-inner + 2} Z`} fill={dome > 0.5 ? "#FFF3C4" : "#E4DCCB"} stroke={ink} strokeWidth={2.5} />
+            </g>
+          </>
+        )}
+        {/* hull ring with rivets */}
+        <g filter={st.propFilter}>
+          {closed ? null : <path d={hullRing(R, inner)} fill="url(#hatch)" fillRule="evenodd" stroke={ink} strokeWidth={5} />}
+          {Array.from({ length: 28 }, (_, k) => {
+            const a = (k / 28) * Math.PI * 2;
+            return <circle key={k} cx={Math.cos(a) * (closed ? R - 14 : 281)} cy={Math.sin(a) * (closed ? R - 14 : 281)} r={4} fill={ink} opacity={0.7} />;
+          })}
+          {/* porthole */}
+          <circle cx={ph.x} cy={ph.y} r={ph.r + 12} fill="#E4DCCB" stroke={ink} strokeWidth={4} />
+          <circle cx={ph.x} cy={ph.y} r={ph.r} fill="#F7F3EA" fillOpacity={0.25} stroke={ink} strokeWidth={3} />
+          <path d={`M ${ph.x - 30} ${ph.y - 32} Q ${ph.x - 10} ${ph.y - 44} ${ph.x + 12} ${ph.y - 40}`} stroke="#fff" strokeWidth={4} fill="none" opacity={0.6} strokeLinecap="round" />
+          {/* frost */}
+          {frost > 0
+            ? [0, 1, 2, 3, 4, 5].map((k) => {
+                const a = (k / 6) * Math.PI * 2 + 0.3;
+                return (
+                  <path
+                    key={k}
+                    d={`M ${ph.x + Math.cos(a) * ph.r} ${ph.y + Math.sin(a) * ph.r} l ${-Math.cos(a) * 18} ${-Math.sin(a) * 18} m 0 0 l ${-Math.sin(a) * 7} ${Math.cos(a) * 7}`}
+                    stroke="#fff"
+                    strokeWidth={2.5}
+                    fill="none"
+                    opacity={frost}
+                  />
+                );
+              })
+            : null}
+          {/* crack */}
+          {crack > 0 ? (
+            <path
+              d={`M ${ph.x - 52} ${ph.y + 22} L ${ph.x - 34} ${ph.y + 10} L ${ph.x - 26} ${ph.y + 18} L ${ph.x - 8} ${ph.y + 2} L ${ph.x + 4} ${ph.y + 8} L ${ph.x + 22} ${ph.y - 12} L ${ph.x + 30} ${ph.y - 6} L ${ph.x + 46} ${ph.y - 26}`}
+              stroke={ink}
+              strokeWidth={2.5}
+              fill="none"
+              pathLength={1}
+              strokeDasharray={1}
+              strokeDashoffset={1 - Math.min(1, crackLen / 2)}
+            />
+          ) : null}
+          {/* drop of water running down inside, under the porthole */}
+          {drip > 0 && !closed ? (
+            (() => {
+              const swell = Math.min(1, drip * 2.5);
+              const fall = Math.max(0, (drip - 0.4) / 0.6);
+              const dx = ph.x - 70;
+              const dy = ph.y + 30 + fall * 170;
+              const r = 4 + swell * 5;
+              return (
+                <path d={`M ${dx} ${dy - r * 2} Q ${dx + r} ${dy} ${dx} ${dy + r * 0.6} Q ${dx - r} ${dy} ${dx} ${dy - r * 2} Z`} fill="#F7F3EA" stroke={ink} strokeWidth={2} opacity={fall >= 1 ? 0 : 1} />
+              );
+            })()
+          ) : null}
+        </g>
+      </g>
+      {children}
+    </g>
+  );
+};
+
+// Pod-relative point → screen.
+export const podPt = (cx: number, cy: number, p: P2, scale = 1): P2 => [cx + p[0] * scale, cy + p[1] * scale];
+
+// Light from the pod's dome light, a soft wash inside the hull.
+export const DomeGlow: React.FC<{ cx: number; cy: number; on: number }> = ({ cx, cy, on }) => {
+  const st = useArtStyle();
+  return <Glow id="dome-glow" cx={cx} cy={cy - 230} r={420} color={st.lampLight} intensity={on * 0.8} />;
+};
+
+// Headlamp beam: a cone from `from` in direction `angle` (degrees, 0 = right).
+export const beamPoints = (from: P2, angle: number, len = 1100, spread = 17): P2[] => {
+  const a = (angle * Math.PI) / 180;
+  const s = (spread * Math.PI) / 180;
+  return [from, [from[0] + Math.cos(a - s) * len, from[1] + Math.sin(a - s) * len], [from[0] + Math.cos(a + s) * len, from[1] + Math.sin(a + s) * len]];
+};
+export const HeadlampBeam: React.FC<{ from: P2; angle: number; on: number; len?: number }> = ({ from, angle, on, len = 1100 }) => {
+  const st = useArtStyle();
+  if (on <= 0) return null;
+  const pts = beamPoints(from, angle, len);
+  const a = (angle * Math.PI) / 180;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="beam-g" gradientUnits="userSpaceOnUse" x1={from[0]} y1={from[1]} x2={from[0] + Math.cos(a) * len} y2={from[1] + Math.sin(a) * len}>
+          <stop offset="0%" stopColor={st.lampLight} stopOpacity={0.5 * on} />
+          <stop offset="100%" stopColor={st.lampLight} stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      <polygon points={pts.map((p) => p.join(",")).join(" ")} fill="url(#beam-g)" />
+      <circle cx={from[0]} cy={from[1]} r={10} fill="#FFF1B8" opacity={on} />
+    </g>
+  );
+};
+
+// Water colour by depth, with sunbeams near the surface.
+export const darkAtDepth = (d: number) => interpolate(d, [0, 200, 1000, 4000], [0.05, 0.35, 0.9, 0.97], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+export const OceanWater: React.FC<{ t: number; depth: number; scroll: number }> = ({ t, depth, scroll }) => {
+  const st = useArtStyle();
+  const sun = interpolate(depth, [0, 260], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <g>
+      <rect width={W} height={H} fill="#EAE4D6" />
+      <rect width={W} height={H} fill="url(#hatchLight)" opacity={0.8} />
+      {sun > 0
+        ? [0, 1, 2, 3, 4].map((k) => {
+            const x0 = 200 + k * 380 + Math.sin(t * 0.02 + k) * 40;
+            return <polygon key={k} points={`${x0},0 ${x0 + 90},0 ${x0 - 160},${H} ${x0 - 330},${H}`} fill={st.windowColor} opacity={0.18 * sun} />;
+          })
+        : null}
+      {/* far drifting silhouettes for depth */}
+      {Array.from({ length: 4 }, (_, k) => {
+        const y = ((((k * 290 - scroll * 0.25) % 1300) + 1300) % 1300) - 110;
+        const x = 120 + hash(k + 40) * 1680 + Math.sin(t * 0.01 + k) * 60;
+        return <ellipse key={k} cx={x} cy={y} rx={60} ry={14} fill={st.outline} opacity={0.08} />;
+      })}
+    </g>
+  );
+};
+
+// Marine snow: specks drifting past (they move up as we sink, down as we rise).
+export const MarineSnow: React.FC<{ t: number; scroll: number; visible: number }> = ({ t, scroll, visible }) => {
+  if (visible <= 0) return null;
+  return (
+    <g opacity={visible}>
+      {Array.from({ length: 70 }, (_, k) => {
+        const layer = k % 3; // 0 far .. 2 near
+        const speed = 0.4 + layer * 0.45;
+        const span = H + 80;
+        const y = ((((hash(k) * span - scroll * speed - t * 0.6) % span) + span) % span) - 40;
+        const x = hash(k + 7) * W + Math.sin(t * 0.03 + k) * 12;
+        return <circle key={k} cx={x} cy={y} r={1.6 + layer * 1.3} fill="#F3EEE3" opacity={0.35 + layer * 0.25} />;
+      })}
+    </g>
+  );
+};
+
+// Darkness over the water, with holes where light falls.
+export const OceanDark: React.FC<{ amount: number; holes?: { beam?: P2[] | null; spots?: { x: number; y: number; r: number; k: number }[] } }> = ({ amount, holes = {} }) => {
+  if (amount <= 0) return null;
+  return (
+    <g>
+      <defs>
+        <radialGradient id="ocean-hole">
+          <stop offset="0%" stopColor="#000" stopOpacity={1} />
+          <stop offset="60%" stopColor="#000" stopOpacity={0.6} />
+          <stop offset="100%" stopColor="#000" stopOpacity={0} />
+        </radialGradient>
+        <linearGradient id="ocean-beam-hole" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#000" stopOpacity={0.85} />
+          <stop offset="100%" stopColor="#000" stopOpacity={0.1} />
+        </linearGradient>
+        <mask id="ocean-mask">
+          <rect width={W} height={H} fill="#fff" />
+          {holes.beam ? <polygon points={holes.beam.map((p) => p.join(",")).join(" ")} fill="#000" opacity={0.75} /> : null}
+          {(holes.spots ?? []).map((s, i) => (
+            <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="url(#ocean-hole)" opacity={s.k} />
+          ))}
+        </mask>
+      </defs>
+      <g mask="url(#ocean-mask)">
+        <rect width={W} height={H} fill="#1C1C1C" opacity={Math.min(1, amount * 1.05)} />
+      </g>
+    </g>
+  );
+};
+
+// ---------------- sea creatures (simple pencil shapes) ----------------
+export const Fish: React.FC<{ x: number; y: number; s?: number; facing?: 1 | -1; t: number; fill?: string }> = ({ x, y, s = 1, facing = -1, t, fill }) => {
+  const st = useArtStyle();
+  const wag = Math.sin(t * 0.6 + x * 0.01) * 6;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      <path d={`M -26 0 L -48 ${-14 + wag} L -48 ${14 + wag} Z`} fill={fill ?? "url(#hatchLight)"} stroke={st.outline} strokeWidth={2.5} strokeLinejoin="round" />
+      <ellipse cx={0} cy={0} rx={30} ry={15} fill={fill ?? "#F3EEE3"} stroke={st.outline} strokeWidth={2.5} />
+      <circle cx={16} cy={-3} r={3} fill={st.outline} />
+    </g>
+  );
+};
+
+export const Jellyfish: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => {
+  const st = useArtStyle();
+  const pulse = 1 + Math.sin(t * 0.15) * 0.08;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * pulse} ${s / pulse})`} filter={st.propFilter}>
+      {[-22, -8, 8, 22].map((tx, i) => (
+        <path key={i} d={`M ${tx} 0 q ${8 * Math.sin(t * 0.2 + i)} 30 0 60 q ${-8 * Math.sin(t * 0.2 + i)} 30 0 60`} stroke={st.outline} strokeWidth={2.5} fill="none" />
+      ))}
+      <path d="M -40 0 Q -40 -48 0 -48 Q 40 -48 40 0 Q 20 8 0 0 Q -20 8 -40 0 Z" fill="#F3EEE3" fillOpacity={0.85} stroke={st.outline} strokeWidth={3} />
+    </g>
+  );
+};
+
+// Anglerfish with a glowing lure. Returns the lure's screen position via `lure`.
+export const anglerLure = (x: number, y: number, s: number, facing: 1 | -1, t: number): P2 => [x + facing * 70 * s + Math.sin(t * 0.2) * 4, y - 78 * s];
+export const Anglerfish: React.FC<{ x: number; y: number; s?: number; facing?: 1 | -1; t: number; jaw?: number }> = ({ x, y, s = 1, facing = -1, t, jaw = 0.5 }) => {
+  const st = useArtStyle();
+  const lure = anglerLure(0, 0, 1, 1, t);
+  const open = 10 + jaw * 22;
+  return (
+    <g>
+      <g transform={`translate(${x} ${y}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+        <path d={`M -60 0 L -100 -30 L -96 30 Z`} fill="url(#hatch)" stroke={st.outline} strokeWidth={3} />
+        <path d={`M -64 0 Q -64 -62 0 -62 Q 52 -62 60 ${-open} L 10 0 L 60 ${open} Q 52 56 0 56 Q -64 56 -64 0 Z`} fill="url(#hatch)" stroke={st.outline} strokeWidth={3.5} />
+        {/* teeth */}
+        <path d={`M 22 ${-open * 0.7} l 8 10 l 6 -12 l 8 12 l 6 -13`} stroke="#F3EEE3" strokeWidth={3} fill="none" />
+        <path d={`M 22 ${open * 0.7} l 8 -10 l 6 12 l 8 -12 l 6 13`} stroke="#F3EEE3" strokeWidth={3} fill="none" />
+        <circle cx={14} cy={-30} r={9} fill="#F3EEE3" stroke={st.outline} strokeWidth={2} />
+        <circle cx={16} cy={-29} r={4} fill={st.outline} />
+        {/* lure stalk */}
+        <path d={`M 0 -60 Q 30 -110 ${lure[0]} ${lure[1]}`} stroke={st.outline} strokeWidth={3} fill="none" />
+        <circle cx={lure[0]} cy={lure[1]} r={9} fill={st.windowColor} stroke={st.outline} strokeWidth={2} />
+      </g>
+    </g>
+  );
+};
+export const LureGlow: React.FC<{ p: P2; k: number }> = ({ p, k }) => {
+  const st = useArtStyle();
+  return <Glow id={`lure-${Math.round(p[0])}`} cx={p[0]} cy={p[1]} r={130} color={st.windowColor} intensity={k} />;
+};
+
+export const SquidArm: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y, t, s = 1 }) => {
+  const st = useArtStyle();
+  const w = Math.sin(t * 0.08) * 40;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} filter={st.propFilter}>
+      <path d={`M 0 0 C 120 ${-80 + w} 220 ${120 - w} 420 40`} stroke={st.outline} strokeWidth={38} fill="none" strokeLinecap="round" />
+      <path d={`M 0 0 C 120 ${-80 + w} 220 ${120 - w} 420 40`} stroke="#E9E2D3" strokeWidth={32} fill="none" strokeLinecap="round" />
+      {[0.25, 0.4, 0.55, 0.7, 0.85].map((q, i) => (
+        <circle key={i} cx={q * 420} cy={Math.sin(q * Math.PI) * (20 - w * 0.2) + q * 40 - 20} r={5} fill="none" stroke={st.outline} strokeWidth={2} />
+      ))}
+    </g>
+  );
+};
+
+export const SeaCucumber: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y, t, s = 1 }) => {
+  const st = useArtStyle();
+  const sq = 1 + Math.sin(t * 0.1) * 0.06;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * sq} ${s / sq})`} filter={st.propFilter}>
+      <path d="M -70 0 Q -60 -40 0 -36 Q 60 -40 72 -4 Q 60 26 0 22 Q -60 26 -70 0 Z" fill="#F3EEE3" fillOpacity={0.7} stroke={st.outline} strokeWidth={3} />
+      {[-40, -15, 10, 35].map((fx) => (
+        <line key={fx} x1={fx} y1={20} x2={fx - 4} y2={34} stroke={st.outline} strokeWidth={2.5} strokeLinecap="round" />
+      ))}
+      <path d="M -40 -20 Q 0 -30 40 -18" stroke={st.outline} strokeWidth={1.5} fill="none" opacity={0.5} />
+    </g>
+  );
+};
+
+export const Snailfish: React.FC<{ x: number; y: number; t: number; s?: number; facing?: 1 | -1 }> = ({ x, y, t, s = 1, facing = -1 }) => {
+  const st = useArtStyle();
+  const wave = Math.sin(t * 0.25) * 10;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      <path d={`M 40 0 Q 40 -34 0 -30 Q -60 -22 -110 ${wave} Q -60 24 0 28 Q 40 32 40 0 Z`} fill="#F7F1E4" fillOpacity={0.9} stroke={st.outline} strokeWidth={3} />
+      <circle cx={20} cy={-8} r={5} fill={st.outline} />
+      <path d={`M 26 10 Q 32 14 38 10`} stroke={st.outline} strokeWidth={2} fill="none" />
+    </g>
+  );
+};
+
+export const Amphipod: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y, t, s = 1 }) => {
+  const st = useArtStyle();
+  const leg = Math.sin(t * 0.9 + x) * 3;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} filter={st.propFilter}>
+      {[-10, -2, 6].map((lx) => (
+        <line key={lx} x1={lx} y1={2} x2={lx + leg} y2={10} stroke={st.outline} strokeWidth={2} />
+      ))}
+      <path d="M -16 2 Q -14 -10 0 -10 Q 14 -10 16 0 Q 4 6 -16 2 Z" fill="#F3EEE3" stroke={st.outline} strokeWidth={2} />
+      <line x1={14} y1={-4} x2={24} y2={-14} stroke={st.outline} strokeWidth={1.5} />
+    </g>
+  );
+};
+
+// The sea floor: soft silt with a few lumps. `y` is its top.
+export const Seabed: React.FC<{ t: number; y: number }> = ({ t, y }) => {
+  const st = useArtStyle();
+  const pts = Array.from({ length: 25 }, (_, k) => `${k * 80} ${y + Math.sin(k * 1.3) * 8 + (k % 4 === 0 ? -10 : 0)}`);
+  return (
+    <g filter={st.propFilter}>
+      <path d={`M 0 ${H} L ${pts.join(" L ")} L ${W} ${H} Z`} fill="url(#hatch)" stroke={st.outline} strokeWidth={4} />
+      {[220, 640, 1500, 1760].map((x, i) => (
+        <ellipse key={i} cx={x} cy={y + 6} rx={50 + i * 8} ry={12 + Math.sin(t * 0.04 + i) * 1.5} fill="url(#hatchLight)" stroke={st.outline} strokeWidth={2} />
+      ))}
+    </g>
+  );
+};
+
+// A puff of silt that billows out and settles.
+export const SiltCloud: React.FC<{ x: number; y: number; k: number; spread?: number }> = ({ x, y, k, spread = 1 }) => {
+  if (k <= 0 || k >= 1) return null;
+  return (
+    <g opacity={Math.sin(k * Math.PI) * 0.85}>
+      {Array.from({ length: 9 }, (_, i) => {
+        const dir = (i / 8 - 0.5) * 2;
+        return <circle key={i} cx={x + dir * 260 * k * spread} cy={y - 40 * k - Math.abs(dir) * -10} r={(40 + i * 6) * (0.5 + k)} fill="#D8D0BF" opacity={0.6} />;
+      })}
+    </g>
+  );
+};
+
+// Rising bubbles.
+export const Bubbles: React.FC<{ x: number; y: number; t: number; n?: number; dir?: 1 | -1 }> = ({ x, y, t, n = 6, dir = -1 }) => {
+  const st = useArtStyle();
+  return (
+    <g>
+      {Array.from({ length: n }, (_, k) => {
+        const p = ((t * 2.2 + k * 37) % 160) / 160;
+        return <circle key={k} cx={x + Math.sin(t * 0.1 + k) * 14 + (k % 3) * 10} cy={y + dir * p * 260} r={3 + (k % 3) * 2} fill="none" stroke={st.outline} strokeWidth={1.5} opacity={1 - p} />;
+      })}
+    </g>
+  );
+};
+
+// ---------------- the surface ----------------
+export const SeaSurface: React.FC<{ t: number; y: number; sunX?: number; sunY?: number; sunGlow?: number }> = ({ t, y, sunX = 1520, sunY, sunGlow = 1 }) => {
+  const st = useArtStyle();
+  const sy = sunY ?? y - 40;
+  return (
+    <g>
+      <rect width={W} height={H} fill={st.bg} />
+      <Glow id="sea-sun" cx={sunX} cy={sy} r={700} color={st.lampLight} intensity={sunGlow} />
+      <circle cx={sunX} cy={sy} r={70} fill={st.windowColor} opacity={0.9} />
+      <rect x={0} y={y} width={W} height={H - y} fill="#EAE4D6" />
+      <rect x={0} y={y} width={W} height={H - y} fill="url(#hatchLight)" />
+      <path d={`M ${sunX - 120} ${y + 20} L ${sunX + 120} ${y + 20} M ${sunX - 80} ${y + 50} L ${sunX + 80} ${y + 50} M ${sunX - 40} ${y + 80} L ${sunX + 40} ${y + 80}`} stroke={st.windowColor} strokeWidth={6} opacity={(0.5 + 0.1 * Math.sin(t * 0.1)) * sunGlow} />
+    </g>
+  );
+};
+export const Waves: React.FC<{ t: number; y: number }> = ({ t, y }) => {
+  const st = useArtStyle();
+  return (
+    <g filter={st.propFilter}>
+      {[0, 1, 2].map((k) => {
+        const pts = Array.from({ length: 41 }, (_, i) => {
+          const x = i * 50;
+          return `${i === 0 ? "M" : "L"} ${x} ${y + k * 26 + Math.sin(i * 0.7 + t * (0.08 + k * 0.03) + k) * (6 - k)}`;
+        }).join(" ");
+        return <path key={k} d={pts} stroke={st.outline} strokeWidth={k === 0 ? 4 : 2} fill="none" opacity={1 - k * 0.3} />;
+      })}
+    </g>
+  );
+};
+export const Gull: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y, t, s = 1 }) => {
+  const st = useArtStyle();
+  const f = Math.sin(t * 0.5) * 10;
+  return <path d={`M ${x - 24 * s} ${y - f * s} Q ${x - 10 * s} ${y - 10 * s} ${x} ${y} Q ${x + 10 * s} ${y - 10 * s} ${x + 24 * s} ${y - f * s}`} stroke={st.outline} strokeWidth={3.5} fill="none" strokeLinecap="round" />;
+};
+// Research ship. `deckY` = deck height; the crane tip is returned by `CRANE_TIP`.
+export const CRANE_TIP: P2 = [1350, 300];
+export const Ship: React.FC<{ t: number; deckY?: number; x0?: number; x1?: number }> = ({ t, deckY = 620, x0 = 180, x1 = 1110 }) => {
+  const st = useArtStyle();
+  return (
+    <g filter={st.propFilter}>
+      <path d={`M ${x0} ${deckY} L ${x1} ${deckY} L ${x1 - 60} ${deckY + 160} L ${x0 + 60} ${deckY + 160} Z`} fill="url(#hatch)" stroke={st.outline} strokeWidth={4} />
+      <WobblyRect x={x0 + 90} y={deckY - 150} w={260} h={150} t={t} seed={430} fill="url(#hatchLight)" />
+      {[0, 1, 2].map((k) => (
+        <rect key={k} x={x0 + 115 + k * 75} y={deckY - 120} width={45} height={40} fill={st.windowColor} opacity={0.6} stroke={st.outline} strokeWidth={2.5} />
+      ))}
+      <WobblyRect x={x0 + 150} y={deckY - 220} w={40} h={70} t={t} seed={431} fill="url(#hatch)" />
+      {/* rail */}
+      <line x1={x1 - 200} y1={deckY - 48} x2={x1} y2={deckY - 48} stroke={st.outline} strokeWidth={4} />
+      {[0, 1, 2, 3, 4].map((k) => (
+        <line key={k} x1={x1 - 200 + k * 50} y1={deckY - 48} x2={x1 - 200 + k * 50} y2={deckY} stroke={st.outline} strokeWidth={3} />
+      ))}
+      {/* crane */}
+      <WobblyRect x={x1 - 120} y={250} w={26} h={deckY - 250} t={t} seed={432} fill="url(#hatch)" />
+      <line x1={x1 - 107} y1={262} x2={CRANE_TIP[0]} y2={CRANE_TIP[1]} stroke={st.outline} strokeWidth={14} strokeLinecap="round" />
+      <line x1={x1 - 107} y1={262} x2={CRANE_TIP[0]} y2={CRANE_TIP[1]} stroke="#ECE5D6" strokeWidth={8} strokeLinecap="round" />
+    </g>
+  );
+};
+export const Splash: React.FC<{ x: number; y: number; k: number; s?: number }> = ({ x, y, k, s = 1 }) => {
+  const st = useArtStyle();
+  if (k <= 0 || k >= 1) return null;
+  return (
+    <g opacity={1 - k}>
+      {Array.from({ length: 10 }, (_, i) => {
+        const dir = (i / 9 - 0.5) * 2;
+        const px = x + dir * 220 * k * s;
+        const py = y - (Math.sin(k * Math.PI) * 220 * (1 - Math.abs(dir) * 0.5)) * s;
+        return <circle key={i} cx={px} cy={py} r={(10 - Math.abs(dir) * 4) * s} fill="#F3EEE3" stroke={st.outline} strokeWidth={2} />;
+      })}
+      <ellipse cx={x} cy={y} rx={(80 + 260 * k) * s} ry={(14 + 30 * k) * s} fill="none" stroke={st.outline} strokeWidth={3} />
     </g>
   );
 };

@@ -369,4 +369,150 @@ writeWav(
   );
 }
 
+// ---------- WAVES: sea surface wash (6s) ----------
+{
+  const f = svf();
+  writeWav(
+    "waves",
+    make(6, (t, i, n) => {
+      const fade = Math.min(1, t / 0.8, (n - i) / SR / 0.8);
+      const swell = 0.35 + 0.65 * Math.max(0, sine(t * 0.33)) ** 2;
+      return f(noise(), 500 + 900 * swell, 0.6).low * swell * fade;
+    }),
+    0.4,
+  );
+}
+
+// ---------- GULL: a seagull cry ----------
+{
+  let ph = 0;
+  writeWav(
+    "gull",
+    make(0.9, (t) => {
+      const call = (local) => {
+        if (local < 0 || local > 0.32) return 0;
+        const q = local / 0.32;
+        const freq = 1500 + 700 * Math.sin(q * Math.PI) - 500 * q;
+        ph += freq / SR;
+        return (sine(ph) + 0.4 * sine(ph * 2.01) + 0.2 * noise()) * Math.sin(q * Math.PI) ** 0.6;
+      };
+      return call(t) + call(t - 0.45) * 0.8;
+    }),
+    0.3,
+  );
+}
+
+// ---------- TWANG: steel cable snapping ----------
+{
+  const f = svf();
+  writeWav(
+    "twang",
+    make(1.2, (t) => {
+      const snap = f(noise(), 3000, 0.4).high * Math.exp(-t * 60);
+      const ring = (sine(t * (180 - 60 * t)) + 0.6 * sine(t * (365 - 100 * t)) + 0.3 * sine(t * 720)) * Math.exp(-t * 3.5);
+      return Math.tanh((snap * 2 + ring) * 1.5);
+    }),
+    0.7,
+  );
+}
+
+// ---------- SPLASH: something heavy hits the water ----------
+{
+  const f = svf();
+  const g = svf();
+  writeWav(
+    "splash",
+    make(1.4, (t) => {
+      const hitEnv = Math.min(1, t * 200) * Math.exp(-t * 4);
+      const body = f(noise(), 900, 0.5).low * hitEnv;
+      const spray = g(noise(), 4000, 0.6).band * Math.exp(-t * 2.5) * 0.6;
+      const plop = sine(t * (90 - 40 * t)) * Math.exp(-t * 12) * 0.8;
+      return body + spray + plop;
+    }),
+    0.75,
+  );
+}
+
+// ---------- BUBBLES: deep-water ambience with bubble pops (6s) ----------
+{
+  const f = svf();
+  let bubbleT = -1;
+  let bubbleF = 0;
+  writeWav(
+    "bubbles",
+    make(6, (t, i, n) => {
+      const fade = Math.min(1, t / 0.8, (n - i) / SR / 0.8);
+      const rumble = f(noise(), 160, 0.5).low * 1.2;
+      if (rand() < 6 / SR) {
+        bubbleT = t;
+        bubbleF = 400 + rand() * 900;
+      }
+      const bt = t - bubbleT;
+      const bubble = bubbleT >= 0 && bt < 0.06 ? sine(bt * (bubbleF + bt * 9000)) * Math.exp(-bt * 60) * 0.4 : 0;
+      return (rumble + bubble) * fade;
+    }),
+    0.4,
+  );
+}
+
+// ---------- GROAN: metal hull under pressure ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "groan",
+    make(1.6, (t, i, n) => {
+      const p = i / n;
+      const env = Math.sin(Math.PI * p) ** 1.2;
+      const freq = 70 + 25 * Math.sin(p * 5) + 8 * sine(t * 13);
+      ph += freq / SR;
+      const saw = (ph % 1) * 2 - 1;
+      return f(saw + noise() * 0.2, 400 + 200 * p, 0.3).band * env;
+    }),
+    0.55,
+  );
+}
+
+// ---------- DRIP: a single drop of water ----------
+writeWav(
+  "drip",
+  make(0.35, (t) => {
+    const freq = 900 + 1400 * Math.exp(-t * 30);
+    return sine(t * freq) * Math.min(1, t * 400) * Math.exp(-t * 18);
+  }),
+  0.35,
+);
+
+// ---------- THUD: muffled landing on the sea floor ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "thud",
+    make(1.3, (t) => {
+      const freq = 38 + 50 * Math.exp(-t * 10);
+      ph += freq / SR;
+      const body = sine(ph) * Math.exp(-t * 3.5);
+      const mud = f(noise(), 220, 0.5).low * Math.exp(-t * 5) * 1.5;
+      return Math.tanh((body + mud) * 1.6);
+    }),
+    0.8,
+  );
+}
+
+// ---------- HORN: a ship's horn far away ----------
+{
+  const f = svf();
+  writeWav(
+    "horn",
+    make(2.4, (t, i, n) => {
+      const env = Math.min(1, t / 0.15) * Math.min(1, (n - i) / SR / 0.5);
+      const saw = (fr) => ((t * fr) % 1) * 2 - 1;
+      const tone = saw(110) + saw(138.6) * 0.8 + saw(165) * 0.5;
+      return f(tone, 700, 0.6).low * env;
+    }),
+    0.45,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");
