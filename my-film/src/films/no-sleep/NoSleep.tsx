@@ -46,9 +46,9 @@ const S3 = { from: 720, dur: 360 }; // day two: the fog
 const S4 = { from: 1080, dur: 360 }; // days 3–4 montage
 const S5 = { from: 1440, dur: 360 }; // the Shadow arrives
 const S6 = { from: 1800, dur: 240 }; // close-up: the eyes
-const S7 = { from: 2040, dur: 480 }; // things get weird
+export const S7 = { from: 2040, dur: 480 }; // things get weird
 const S8 = { from: 2520, dur: 360 }; // falling apart
-const S9 = { from: 2880, dur: 300 }; // the low point
+export const S9 = { from: 2880, dur: 300 }; // the low point
 const S10 = { from: 3180, dur: 360 }; // the choice
 const S11 = { from: 3540, dur: 540 }; // REST
 const TITLE = { from: 4080, dur: 360 };
@@ -58,8 +58,8 @@ const FACEPLANT = S10.from + 346;
 const ZOOM = 1.22;
 const CAM_X = 1130;
 const CAM_Y = 560;
-const sx = (x: number) => 960 + (x - CAM_X) * ZOOM;
-const sy = (y: number) => 560 + (y - CAM_Y) * ZOOM;
+export const sx = (x: number) => 960 + (x - CAM_X) * ZOOM;
+export const sy = (y: number) => 560 + (y - CAM_Y) * ZOOM;
 
 // ---------------- hours awake / asleep ----------------
 const HOUR_KEYS: [number, number][] = [
@@ -106,8 +106,8 @@ const sipK = (scene: { from: number }, t: number) =>
   Math.max(0, ...REFILLS.map(([f]) => f - scene.from).map((l) => ip(t, [l - 22, l - 8, l + 6, l + 18], [0, 1, 1, 0], ease)));
 
 // ---------------- the hero ----------------
-const S = 1.2;
-const SIT_X = APT.chair.x;
+export const S = 1.2;
+export const SIT_X = APT.chair.x;
 const SIT_HIP = APT.chair.seat - 4;
 const SIT_Y = SIT_HIP + 78 * S;
 const SIT_FEET: [Pt, Pt] = [
@@ -115,7 +115,7 @@ const SIT_FEET: [Pt, Pt] = [
   [805, GROUND],
 ];
 const MUG_REST: Pt = [800, 628];
-const MUG_SIP: Pt = [835, 600];
+export const MUG_SIP: Pt = [835, 600];
 const standMouth = (x: number, facing: 1 | -1): Pt => [x + facing * 26, 650];
 
 type HeroProps = {
@@ -139,7 +139,7 @@ type HeroProps = {
   twitch?: number;
   tired?: number;
 };
-const Hero: React.FC<HeroProps> = (p) => {
+export const Hero: React.FC<HeroProps> = (p) => {
   const tired = p.tired ?? tiredAt(p.abs);
   const sit = p.sit ?? false;
   return (
@@ -188,7 +188,7 @@ type AptProps = {
   shadow?: React.ReactNode;
   front?: React.ReactNode;
 };
-const Apartment: React.FC<AptProps> = ({
+export const Apartment: React.FC<AptProps> = ({
   t,
   abs,
   lampOn = 1,
@@ -250,7 +250,7 @@ const Apartment: React.FC<AptProps> = ({
   );
 };
 
-const Shadow: React.FC<{ t: number; x: number; s: number; rot?: number; opacity?: number; sitOnBed?: boolean; sitOnFloor?: boolean; arms?: boolean; eyesClosed?: boolean; jitter?: number }> = ({
+export const Shadow: React.FC<{ t: number; x: number; s: number; rot?: number; opacity?: number; sitOnBed?: boolean; sitOnFloor?: boolean; arms?: boolean; eyesClosed?: boolean; jitter?: number }> = ({
   t,
   x,
   s,
@@ -683,9 +683,9 @@ const FallingApart: React.FC = () => {
 };
 
 // ============ Scene 9: the low point (HOURS 256–262) ============
-const FLOOR_X = 860;
-const FLOOR_Y = GROUND - 16 * S + 78 * S;
-const FLOOR_FEET: [Pt, Pt] = [
+export const FLOOR_X = 860;
+export const FLOOR_Y = GROUND - 16 * S + 78 * S;
+export const FLOOR_FEET: [Pt, Pt] = [
   [970, GROUND],
   [995, GROUND],
 ];
