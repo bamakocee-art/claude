@@ -53,11 +53,11 @@ const S1 = { from: 0, dur: 360 }; // the ship
 const S2 = { from: 360, dur: 300 }; // the snap
 const S3 = { from: 660, dur: 360 }; // sunlight zone
 const S4 = { from: 1020, dur: 360 }; // twilight zone
-const S5 = { from: 1380, dur: 360 }; // midnight zone
+export const S5 = { from: 1380, dur: 360 }; // midnight zone
 const S6 = { from: 1740, dur: 240 }; // close-up: the glass
 const S7 = { from: 1980, dur: 480 }; // abyss montage
 const S8 = { from: 2460, dur: 360 }; // hadal zone
-const S9 = { from: 2820, dur: 300 }; // the bottom
+export const S9 = { from: 2820, dur: 300 }; // the bottom
 const S10 = { from: 3120, dur: 420 }; // let it go
 const S11 = { from: 3540, dur: 540 }; // LIGHTER
 const TITLE = { from: 4080, dur: 360 };
@@ -102,9 +102,9 @@ const pressureOf = (d: number) => 1 + d / 10;
 const MILESTONES = [200, 1000, 4000, 6000, BOTTOM];
 
 // ---------------- the hero in the pod ----------------
-const S = 1.1;
-const PC: Pt = [960, 560]; // pod centre
-const SIT_X = 960;
+export const S = 1.1;
+export const PC: Pt = [960, 560]; // pod centre
+export const SIT_X = 960;
 const SIT_HIP = PC[1] + POD.seatTop - 6;
 const sitY = SIT_HIP + 78 * S;
 const SIT_FEET: [Pt, Pt] = [
@@ -113,8 +113,8 @@ const SIT_FEET: [Pt, Pt] = [
 ];
 const STAND_X = 1110;
 const STAND_Y = 775; // pod floor under the porthole
-const PORT: Pt = [PC[0] + POD.porthole.x, PC[1] + POD.porthole.y];
-const CRACK_PT: Pt = [PORT[0] - 18, PORT[1] + 6];
+export const PORT: Pt = [PC[0] + POD.porthole.x, PC[1] + POD.porthole.y];
+export const CRACK_PT: Pt = [PORT[0] - 18, PORT[1] + 6];
 const LEVER_BASE: Pt = [PC[0] + POD.lever.x, PC[1] + POD.lever.y];
 const leverTip = (k: number): Pt => {
   const a = ((-125 + 85 * k) * Math.PI) / 180;
@@ -123,7 +123,7 @@ const leverTip = (k: number): Pt => {
 const SEABED = 905;
 const PILE_X = PC[0] + 360; // where the Shadow sits once he lets go
 
-type HeroState = {
+export type HeroState = {
   mode: "sit" | "stand";
   x?: number;
   y?: number;
@@ -247,7 +247,7 @@ type DeepProps = {
   silt?: number;
   front?: React.ReactNode;
 };
-const Deep: React.FC<DeepProps> = ({
+export const Deep: React.FC<DeepProps> = ({
   t,
   abs,
   hero,
