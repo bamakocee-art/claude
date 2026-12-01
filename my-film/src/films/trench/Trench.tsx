@@ -1038,8 +1038,8 @@ const SoundTrack: React.FC = () => {
       {a(S2.from + 22, "step", 0.6, "Pops up")}
       {a(S2.from + 110 + 15, "tick", 0.9, "Strand ping")}
       {a(S2.from + 110 + 35, "tick", 0.9, "Strand ping")}
-      {a(S2.from + 110 + 60, "twang", 0.75, "Cable snaps")}
-      {a(S2.from + 110 + 60, "hit", 0.4, "Snap hit")}
+      {a(S2.from + 110 + 60, "twang", 0.45, "Cable snaps")}
+      {a(S2.from + 110 + 60, "hit", 0.22, "Snap hit")}
       {a(S2.from + 190, "whoosh", 0.5, "Drop")}
       {a(S2.from + 222, "splash", 0.85, "Splash")}
 
@@ -1077,7 +1077,7 @@ const SoundTrack: React.FC = () => {
       {a(S8.from + 235, "whoosh", 0.6, "Shadow wraps")}
 
       {/* Scene 9 */}
-      {a(S9.from + 29, "thud", 0.9, "Sea floor")}
+      {a(S9.from + 29, "thud", 0.55, "Sea floor")}
       {a(S9.from + 60, "flicker", 0.5, "Lamp flicker")}
       {a(S9.from + 150, "flicker", 0.4, "Lamp flicker")}
       {[100, 190, 280].map((f) => a(S9.from + f, "drip", 0.45, "Drip"))}
