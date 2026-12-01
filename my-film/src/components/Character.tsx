@@ -20,7 +20,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | null;
   capDrop?: number; // nightcap lifted this far above the head (for putting it on)
   shadow?: boolean; // draw as The Shadow
   opacity?: number;
@@ -35,6 +35,8 @@ type Props = {
   walkPhase?: number; // radians, for the walk pose
   wobble?: number; // 0..1 knee shake for the wobble pose
   eyesClosed?: boolean;
+  tired?: number; // 0..1 droopy lids and dark rings under the eyes
+  twitch?: number; // 0..1 one eyelid flickers
   parts?: "all" | "back" | "front"; // back = legs/body/head, front = arms (lets a blanket go between)
 };
 
@@ -86,6 +88,8 @@ export const Character: React.FC<Props> = ({
   walkPhase = 0,
   wobble = 0,
   eyesClosed = false,
+  tired = 0,
+  twitch = 0,
   parts = "all",
 }) => {
   const st = useArtStyle();
@@ -238,7 +242,8 @@ export const Character: React.FC<Props> = ({
 
   // Blink every ~3 seconds for 4 frames.
   const blinking = eyesClosed || t % 95 > 90;
-  const eyeRy = blinking ? 1.2 : 7.5;
+  const eyeRy = blinking ? 1.2 : 7.5 * (1 - 0.55 * tired);
+  const twitchClosed = twitch > 0 && Math.sin(t * 2.3) > 1 - twitch * 0.9;
 
   const browBase = headY - 30;
   const eyesX = [8, 40];
@@ -319,9 +324,19 @@ export const Character: React.FC<Props> = ({
                       strokeLinecap="round"
                     />
                   ) : (
-                    <ellipse key={i} cx={ex} cy={headY - 4} rx={7} ry={eyeRy} fill={ink} />
+                    <ellipse key={i} cx={ex} cy={headY - 4 + (7.5 - eyeRy) * 0.6} rx={7} ry={i === 1 && twitchClosed ? 1.2 : eyeRy} fill={ink} />
                   ),
                 )}
+                {tired > 0
+                  ? eyesX.map((ex, i) => (
+                      <g key={`ring${i}`} opacity={Math.min(1, tired * 1.4)}>
+                        <path d={`M ${ex - 10} ${headY + 7} Q ${ex} ${headY + 14 + tired * 5} ${ex + 10} ${headY + 7}`} stroke={ink} strokeWidth={2.5} fill="none" strokeLinecap="round" />
+                        {tired > 0.55 ? (
+                          <path d={`M ${ex - 9} ${headY + 12} Q ${ex} ${headY + 21 + tired * 5} ${ex + 9} ${headY + 12}`} stroke={ink} strokeWidth={2} fill="none" strokeLinecap="round" opacity={(tired - 0.55) * 2.2} />
+                        ) : null}
+                      </g>
+                    ))
+                  : null}
                 {eyesX.map((ex, i) => {
                   const isLeft = i === 0;
                   const inner = isLeft ? ex + 12 : ex - 12;
@@ -393,6 +408,20 @@ export const Character: React.FC<Props> = ({
       {showFront ? (
         <>
           {arms.map((a, i) => limb(a, `a${i}`))}
+          {item === "mug" && !shadow
+            ? (() => {
+                // red coffee mug held upright in the front hand
+                const [, , h] = arms[1];
+                return (
+                  <g transform={`translate(${h[0]} ${h[1]})`}>
+                    <path d="M -2 -22 Q -16 -22 -16 -10 Q -16 2 -2 2" stroke={ink} strokeWidth={9} fill="none" />
+                    <path d="M -2 -22 Q -16 -22 -16 -10 Q -16 2 -2 2" stroke={st.scarf} strokeWidth={4.5} fill="none" />
+                    <rect x={-4} y={-34} width={40} height={46} rx={6} fill={st.scarf} stroke={ink} strokeWidth={3} />
+                    <ellipse cx={16} cy={-33} rx={17} ry={4} fill="#5A3E2B" stroke={ink} strokeWidth={2} />
+                  </g>
+                );
+              })()
+            : null}
           {item === "marker" && !shadow
             ? (() => {
                 // red marker held in the back hand, pointing along the forearm

@@ -515,4 +515,105 @@ writeWav(
   );
 }
 
+// ---------- CLOCKTICK: a quiet wall clock ----------
+{
+  const f = svf();
+  writeWav(
+    "clocktick",
+    make(0.06, (t) => f(noise(), 2500, 0.4).band * Math.exp(-t * 160) + sine(t * 3200) * Math.exp(-t * 200) * 0.3),
+    0.3,
+  );
+}
+
+// ---------- SLURP: a sip of coffee ----------
+{
+  const f = svf();
+  writeWav(
+    "slurp",
+    make(0.55, (t, i, n) => {
+      const p = i / n;
+      const env = Math.sin(Math.PI * p) ** 0.8;
+      const gurgle = 0.6 + 0.4 * sine(t * 28);
+      return f(noise(), 700 + 900 * p, 0.2).band * env * gurgle;
+    }),
+    0.4,
+  );
+}
+
+// ---------- YAWN: a long, wide yawn (breath + low hum) ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "yawn",
+    make(1.6, (t, i, n) => {
+      const p = i / n;
+      const env = Math.sin(Math.PI * p) ** 1.2;
+      const pitch = 210 + 90 * Math.sin(p * Math.PI) - 80 * p;
+      ph += pitch / SR;
+      const voice = (sine(ph) + 0.4 * sine(ph * 2) + 0.2 * sine(ph * 3)) * 0.35;
+      const breath = f(noise(), 900, 0.6).band * 0.8;
+      return (voice + breath) * env;
+    }),
+    0.4,
+  );
+}
+
+// ---------- BOING: cartoon bonk into something ----------
+{
+  let ph = 0;
+  writeWav(
+    "boing",
+    make(0.7, (t) => {
+      const freq = 160 + 120 * Math.exp(-t * 4) * (1 + 0.4 * sine(t * 14));
+      ph += freq / SR;
+      return sine(ph) * Math.min(1, t * 300) * Math.exp(-t * 4.5);
+    }),
+    0.5,
+  );
+}
+
+// ---------- BLEEP: a little video-game sound ----------
+{
+  let ph = 0;
+  writeWav(
+    "bleep",
+    make(0.18, (t) => {
+      const freq = t < 0.07 ? 660 : 990;
+      ph += freq / SR;
+      return Math.sign(sine(ph)) * 0.5 * Math.exp(-t * 10);
+    }),
+    0.25,
+  );
+}
+
+// ---------- SNORE: one soft snore (in + out) ----------
+{
+  const f = svf();
+  writeWav(
+    "snore",
+    make(2.2, (t) => {
+      const inhale = t < 1.1 ? Math.sin((t / 1.1) * Math.PI) : 0;
+      const exhale = t >= 1.1 ? Math.sin(((t - 1.1) / 1.1) * Math.PI) * 0.6 : 0;
+      const rattle = 0.5 + 0.5 * Math.max(0, sine(t * 32));
+      return f(noise(), 300 + 200 * inhale, 0.4).band * (inhale * rattle + exhale);
+    }),
+    0.4,
+  );
+}
+
+// ---------- GASP: a sharp breath in (waking from a micro-sleep) ----------
+{
+  const f = svf();
+  writeWav(
+    "gasp",
+    make(0.4, (t, i, n) => {
+      const p = i / n;
+      const env = Math.min(1, t * 60) * Math.exp(-t * 7);
+      return f(noise(), 1200 + 2400 * p, 0.5).band * env;
+    }),
+    0.45,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

@@ -5,6 +5,7 @@ import { ELEVATOR_FRAMES, Elevator } from "./films/elevator/Elevator";
 import { ThumbDay1Day22, ThumbTenThousand, ThumbTrapped } from "./films/elevator/Thumbnails";
 import { TRENCH_FRAMES, Trench } from "./films/trench/Trench";
 import { ThumbCracking, ThumbDepth, ThumbNotAlone } from "./films/trench/Thumbnails";
+import { NOSLEEP_FRAMES, NoSleep } from "./films/no-sleep/NoSleep";
 import { ChannelAvatar, ChannelBanner, ChannelBannerGuides } from "./channel/ChannelArt";
 import { ThumbBeforeAfter, ThumbWhyGetUp, ThumbYearLater } from "./films/year-in-bed/Thumbnails";
 import { ARTSTYLES, HOUSE_STYLE } from "./styles/styles";
@@ -20,6 +21,7 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Composition id="NoSleep" component={NoSleep} durationInFrames={NOSLEEP_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Trench" component={Trench} durationInFrames={TRENCH_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Elevator" component={Elevator} durationInFrames={ELEVATOR_FRAMES} fps={30} width={1920} height={1080} />
       <Folder name="Elevator-Thumbnails">
