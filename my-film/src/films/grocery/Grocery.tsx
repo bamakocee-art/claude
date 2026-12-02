@@ -34,17 +34,17 @@ const sfx = (name: string) => staticFile(`sfx/${name}.wav`);
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
 // ---------------- timeline ----------------
-const S1 = { from: 0, dur: 360 }; // closing time
-const S2 = { from: 360, dur: 360 }; // all you can eat
+export const S1 = { from: 0, dur: 360 }; // closing time
+export const S2 = { from: 360, dur: 360 }; // all you can eat
 const S3 = { from: 720, dur: 300 }; // lights out
 const S4 = { from: 1020, dur: 420 }; // things go bad
 const S5 = { from: 1440, dur: 360 }; // the Shadow arrives
 const S6 = { from: 1800, dur: 240 }; // close-up: the can wall
 const S7 = { from: 2040, dur: 480 }; // the long months
 const S8 = { from: 2520, dur: 360 }; // running low
-const S9 = { from: 2880, dur: 240 }; // low point
+export const S9 = { from: 2880, dur: 240 }; // low point
 const S10 = { from: 3120, dur: 420 }; // something sprouts
-const S11 = { from: 3540, dur: 540 }; // GROW
+export const S11 = { from: 3540, dur: 540 }; // GROW
 const TITLE = { from: 4080, dur: 360 };
 export const GROCERY_FRAMES = TITLE.from + TITLE.dur;
 
@@ -139,7 +139,7 @@ type HeroProps = {
   feet?: [Pt | null, Pt | null];
   apron?: boolean;
 };
-const Hero: React.FC<HeroProps> = (p) => (
+export const Hero: React.FC<HeroProps> = (p) => (
   <Character
     x={p.x}
     y={p.y ?? GROUND}
@@ -161,8 +161,8 @@ const Hero: React.FC<HeroProps> = (p) => (
 );
 // sitting on a crate or on the floor
 const CRATE_Y = GROUND - 74 + 78 * S;
-const floorY = GROUND - 16 * S + 78 * S;
-const sitFeet = (x: number, facing: 1 | -1, onCrate: boolean): [Pt, Pt] => [
+export const floorY = GROUND - 16 * S + 78 * S;
+export const sitFeet = (x: number, facing: 1 | -1, onCrate: boolean): [Pt, Pt] => [
   [x + facing * (onCrate ? 70 : 100), GROUND],
   [x + facing * (onCrate ? 95 : 125), GROUND],
 ];
@@ -171,7 +171,7 @@ const Crate: React.FC<{ x: number; t: number }> = ({ x, t }) => (
     <WobblyRect x={x - 45} y={GROUND - 70} w={90} h={70} t={t} seed={701} fill="url(#hatchLight)" />
   </g>
 );
-const ChipBag: React.FC<{ p: Pt; tilt?: number }> = ({ p, tilt = 0 }) => {
+export const ChipBag: React.FC<{ p: Pt; tilt?: number }> = ({ p, tilt = 0 }) => {
   const st = useArtStyle();
   return (
     <g transform={`translate(${p[0]} ${p[1]}) rotate(${tilt})`} filter={st.propFilter}>
@@ -180,7 +180,7 @@ const ChipBag: React.FC<{ p: Pt; tilt?: number }> = ({ p, tilt = 0 }) => {
     </g>
   );
 };
-const Basket: React.FC<{ p: Pt; full?: number }> = ({ p, full = 1 }) => {
+export const Basket: React.FC<{ p: Pt; full?: number }> = ({ p, full = 1 }) => {
   const st = useArtStyle();
   return (
     <g transform={`translate(${p[0]} ${p[1]})`} filter={st.propFilter}>
@@ -213,7 +213,7 @@ type FrameProps = {
   front?: React.ReactNode;
   doorLight?: number;
 };
-const Frame: React.FC<FrameProps> = ({
+export const Frame: React.FC<FrameProps> = ({
   t,
   abs,
   shutter = 1,
@@ -263,7 +263,7 @@ const PushIn: React.FC<{ k: number; ox: number; oy: number; children: React.Reac
   <AbsoluteFill style={{ scale: k, transformOrigin: `${ox}px ${oy}px` }}>{children}</AbsoluteFill>
 );
 
-const Shadow: React.FC<{ t: number; x: number; s: number; rot?: number; opacity?: number; hands?: [Pt | null, Pt | null]; sit?: boolean; jitter?: number }> = ({ t, x, s, rot = 0, opacity = 1, hands, sit, jitter = 0 }) => {
+export const Shadow: React.FC<{ t: number; x: number; s: number; rot?: number; opacity?: number; hands?: [Pt | null, Pt | null]; sit?: boolean; jitter?: number }> = ({ t, x, s, rot = 0, opacity = 1, hands, sit, jitter = 0 }) => {
   if (sit) {
     const sy = s * 1.2;
     return <Character shadow x={x + jitter} y={GROUND - 16 * sy + 78 * sy} t={t} pose="sit" scale={s} facing={-1} opacity={opacity} feet={[[x - 100 * s, GROUND], [x - 125 * s, GROUND]]} />;

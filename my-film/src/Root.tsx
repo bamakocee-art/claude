@@ -8,6 +8,7 @@ import { ThumbCracking, ThumbDepth, ThumbNotAlone } from "./films/trench/Thumbna
 import { NOSLEEP_FRAMES, NoSleep } from "./films/no-sleep/NoSleep";
 import { ThumbDay1Day11, ThumbHours, ThumbWhoIsThat } from "./films/no-sleep/Thumbnails";
 import { GROCERY_FRAMES, Grocery } from "./films/grocery/Grocery";
+import { ThumbCansLeft, ThumbDay1000, ThumbLockedIn } from "./films/grocery/Thumbnails";
 import { ChannelAvatar, ChannelBanner, ChannelBannerGuides } from "./channel/ChannelArt";
 import { ThumbBeforeAfter, ThumbWhyGetUp, ThumbYearLater } from "./films/year-in-bed/Thumbnails";
 import { ARTSTYLES, HOUSE_STYLE } from "./styles/styles";
@@ -41,6 +42,11 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Thumb-Hours" component={ThumbHours} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Thumb-Day1Day11" component={ThumbDay1Day11} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Thumb-WhoIsThat" component={ThumbWhoIsThat} durationInFrames={1} fps={30} width={1280} height={720} />
+      </Folder>
+      <Folder name="Grocery-Thumbnails">
+        <Composition id="Thumb-LockedIn" component={ThumbLockedIn} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-CansLeft" component={ThumbCansLeft} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-Day1000" component={ThumbDay1000} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
       <Folder name="Channel-Art">
         <Composition id="Channel-Avatar" component={ChannelAvatar} durationInFrames={1} fps={30} width={800} height={800} />
