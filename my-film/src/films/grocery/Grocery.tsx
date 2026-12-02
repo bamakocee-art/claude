@@ -279,7 +279,7 @@ const Narr: React.FC<{ text: string; duration: number }> = ({ text, duration }) 
     <div
       style={{
         position: "absolute",
-        top: BAR + 24,
+        top: GROUND + 45, // on the light floor, below the floor line
         width: W,
         textAlign: "center",
         fontFamily: st.font,
@@ -549,7 +549,7 @@ const CanCloseUp: React.FC = () => {
   const hand: Pt = rest > 0 ? lerpPt([1080, 740], [1390, 790], rest) : lerpPt([1080, 740], [1210, 640], mark);
   return (
     <>
-      <PushIn k={2.2} ox={1270} oy={720}>
+      <PushIn k={2.2} ox={1270} oy={GROUND}>
         <Frame t={t} abs={abs} stock={0.75} rot={1} mold={1} bulge={1} canWall={{ x: 1060 }}>
           <Hero t={t} abs={abs} x={1000} facing={1} brow={0.4} mouth={-0.1} hands={[null, hand]} />
         </Frame>
