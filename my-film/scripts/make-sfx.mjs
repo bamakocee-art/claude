@@ -616,4 +616,90 @@ writeWav(
   );
 }
 
+// ---------- SHUTTER: metal roll-down shutter (rattle, then clang) ----------
+{
+  const f = svf();
+  writeWav(
+    "shutter",
+    make(2.2, (t) => {
+      const rolling = t < 1.7 ? 1 : 0;
+      const clatter = f(noise(), 1800, 0.4).band * (0.6 + 0.4 * Math.max(0, sine(t * 38))) * rolling;
+      const tc = t - 1.7;
+      const clang = tc > 0 ? (sine(tc * 180) + sine(tc * 397) * 0.6 + sine(tc * 611) * 0.4) * Math.exp(-tc * 6) : 0;
+      return clatter * 0.6 + clang;
+    }),
+    0.6,
+  );
+}
+
+// ---------- CART: shopping-cart wheels rattling (2s) ----------
+{
+  const f = svf();
+  writeWav(
+    "cart",
+    make(2, (t, i, n) => {
+      const fade = Math.min(1, t / 0.1, (n - i) / SR / 0.2);
+      const rattle = f(noise(), 2400, 0.5).band * (0.5 + 0.5 * Math.max(0, sine(t * 26)));
+      const rumble = sine(t * 70) * 0.2;
+      return (rattle + rumble) * fade;
+    }),
+    0.4,
+  );
+}
+
+// ---------- POWERDOWN: lights buzzing off, motors winding down ----------
+{
+  let ph = 0;
+  writeWav(
+    "powerdown",
+    make(2.4, (t) => {
+      const freq = 120 * Math.exp(-t * 1.2) + 20;
+      ph += freq / SR;
+      const hum = (sine(ph) + 0.5 * sine(ph * 2)) * Math.exp(-t * 0.9);
+      const buzz = Math.sign(sine(t * 120)) * 0.15 * Math.exp(-t * 3) * (Math.sin(t * 40) > 0 ? 1 : 0.2);
+      return hum * 0.6 + buzz;
+    }),
+    0.5,
+  );
+}
+
+// ---------- FLIES: a buzzing cloud of fruit flies (2s) ----------
+writeWav(
+  "flies",
+  make(2, (t, i, n) => {
+    const fade = Math.min(1, t / 0.3, (n - i) / SR / 0.3);
+    return [220, 233, 247, 262].reduce((s, fr, k) => s + Math.sign(sine(t * fr + k * 0.3 + 0.2 * sine(t * (3 + k)))) * 0.25, 0) * fade * 0.5;
+  }),
+  0.25,
+);
+
+// ---------- RIP: tearing open a bag ----------
+{
+  const f = svf();
+  writeWav(
+    "rip",
+    make(0.45, (t, i, n) => {
+      const p = i / n;
+      const env = Math.min(1, t * 80) * (1 - p);
+      const tear = f(noise(), 2500 + 2500 * p, 0.3).band * (rand() > 0.3 ? 1 : 0.2);
+      return tear * env;
+    }),
+    0.45,
+  );
+}
+
+// ---------- POUR: water pouring onto soil ----------
+{
+  const f = svf();
+  writeWav(
+    "pour",
+    make(1.4, (t, i, n) => {
+      const p = i / n;
+      const env = Math.sin(Math.PI * p) ** 0.6;
+      return f(noise(), 900 + 300 * sine(t * 7), 0.25).band * env;
+    }),
+    0.35,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

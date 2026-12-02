@@ -1863,3 +1863,477 @@ export const AptDark: React.FC<{ amount: number; lamp: number; screen: number; m
     </g>
   );
 };
+
+// =====================================================================
+// Grocery store props (first used in "What If You Were Trapped in a Grocery Store Forever?")
+// =====================================================================
+
+export const STORE = {
+  ceilY: 185,
+  skylights: [
+    { x0: 560, x1: 760 },
+    { x0: 1140, x1: 1340 },
+  ],
+  lights: [200, 450, 700, 950, 1200, 1450, 1700],
+  door: { x0: 60, x1: 300, top: 300 },
+  checkout: { x0: 330, x1: 480 },
+  produce: { x0: 500, x1: 780, top: 700 },
+  shelves: { x0: 800, x1: 1360, rows: [380, 500, 620, 740] },
+  freezer: { x0: 1390, x1: 1650, top: 360 },
+  garden: { x0: 1675, x1: 1900 },
+  potato: [640, 690] as P2,
+};
+
+export type SkyState = { night?: number; snow?: number; leaves?: number; dusk?: number };
+
+const Skylight: React.FC<{ x0: number; x1: number; t: number; sky: SkyState; id: string }> = ({ x0, x1, t, sky, id }) => {
+  const st = useArtStyle();
+  const y0 = 85;
+  const y1 = 160;
+  const night = sky.night ?? 0;
+  const snow = sky.snow ?? 0;
+  return (
+    <g>
+      <defs>
+        <clipPath id={`sky-${id}`}>
+          <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#sky-${id})`}>
+        <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill="#F7F1E2" />
+        <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill={st.windowColor} opacity={(sky.dusk ?? 0) * 0.5} />
+        <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill="url(#hatch)" opacity={night * 0.85} />
+        <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill="#2A2A2A" opacity={night * 0.4} />
+        <circle cx={x0 + 150} cy={y0 + 34} r={16} fill={st.moonFill} stroke={st.outline} strokeWidth={2} opacity={night} />
+        {(sky.leaves ?? 0) > 0
+          ? Array.from({ length: 5 }, (_, k) => {
+              const lx = x0 + ((k * 47 + t * 2) % (x1 - x0));
+              const ly = y0 + 20 + ((k * 23 + t) % 50);
+              return <ellipse key={k} cx={lx} cy={ly} rx={10} ry={5} transform={`rotate(${t * 4 + k * 50} ${lx} ${ly})`} fill="url(#hatch)" stroke={st.outline} strokeWidth={1.5} opacity={sky.leaves} />;
+            })
+          : null}
+        {snow > 0 ? <path d={`M ${x0} ${y1} L ${x0} ${y1 - 30 * snow} Q ${(x0 + x1) / 2} ${y1 - 55 * snow} ${x1} ${y1 - 30 * snow} L ${x1} ${y1} Z`} fill="#F3EEE3" stroke={st.outline} strokeWidth={2} /> : null}
+      </g>
+      <g filter={st.propFilter}>
+        <path d={wobblyRectPath(x0, y0, x1 - x0, y1 - y0, t, 600 + x0, st.wobble)} fill="none" stroke={st.outline} strokeWidth={5} />
+        <line x1={(x0 + x1) / 2} y1={y0} x2={(x0 + x1) / 2} y2={y1} stroke={st.outline} strokeWidth={3} />
+      </g>
+    </g>
+  );
+};
+
+// Light falling from the skylights (warm by day, pale by night). Draw above the darkness.
+export const SkyBeams: React.FC<{ sky: SkyState; k?: number }> = ({ sky, k = 1 }) => {
+  const st = useArtStyle();
+  const night = sky.night ?? 0;
+  const col = night > 0.5 ? st.moonLight : st.windowColor;
+  const strength = (night > 0.5 ? 0.12 : 0.2) * (1 - (sky.snow ?? 0) * 0.5) * k;
+  return (
+    <g>
+      {STORE.skylights.map((s, i) => (
+        <polygon key={i} points={`${s.x0},${STORE.ceilY} ${s.x1},${STORE.ceilY} ${s.x1 + 40},${GROUND} ${s.x0 - 130},${GROUND}`} fill={col} opacity={strength} />
+      ))}
+    </g>
+  );
+};
+
+export const StoreDark: React.FC<{ amount: number; sky: SkyState }> = ({ amount, sky }) => {
+  if (amount <= 0) return null;
+  const k = 1 - (sky.night ?? 0) * 0.5;
+  return (
+    <g>
+      <defs>
+        <mask id="store-mask">
+          <rect width={W} height={H} fill="#fff" />
+          {STORE.skylights.map((s, i) => (
+            <polygon key={i} points={`${s.x0},${STORE.ceilY} ${s.x1},${STORE.ceilY} ${s.x1 + 40},${GROUND + 40} ${s.x0 - 130},${GROUND + 40}`} fill="#000" opacity={0.6 * k} />
+          ))}
+          {STORE.skylights.map((s, i) => (
+            <rect key={`r${i}`} x={s.x0} y={85} width={s.x1 - s.x0} height={75} fill="#000" />
+          ))}
+        </mask>
+      </defs>
+      <g mask="url(#store-mask)">
+        <rect width={W} height={H} fill="#1F1F1F" opacity={amount} />
+      </g>
+    </g>
+  );
+};
+
+type StoreProps = {
+  t: number;
+  sky: SkyState;
+  shutter?: number; // 0 open .. 1 down
+  lightsOn?: number;
+  stock?: number; // 1 full shelves .. 0 empty
+  rot?: number; // produce going bad 0..1
+  mold?: number; // bread mold 0..1
+  bulge?: number; // milk cartons 0..1
+  frostDrip?: number;
+  dust?: number;
+  seedsLeft?: number; // seed packets still on the rack (0..12)
+  soilBags?: number; // bags still stacked (0..4)
+};
+export const Store: React.FC<StoreProps> = ({
+  t,
+  sky,
+  shutter = 1,
+  lightsOn = 1,
+  stock = 1,
+  rot = 0,
+  mold = 0,
+  bulge = 0,
+  frostDrip = 0,
+  dust = 0,
+  seedsLeft = 12,
+  soilBags = 4,
+}) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const { door, checkout, produce, shelves, freezer, garden } = STORE;
+  const shutterBottom = door.top + (GROUND - door.top) * shutter;
+  return (
+    <g>
+      <rect width={W} height={H} fill={st.bg} />
+      {/* ceiling and skylights */}
+      <g filter={st.propFilter}>
+        <rect x={0} y={60} width={W} height={STORE.ceilY - 60} fill="url(#hatchLight)" />
+        <line x1={0} y1={STORE.ceilY} x2={W} y2={STORE.ceilY} stroke={ink} strokeWidth={4} />
+      </g>
+      {STORE.skylights.map((s, i) => (
+        <Skylight key={i} x0={s.x0} x1={s.x1} t={t} sky={sky} id={`${i}`} />
+      ))}
+      {/* hanging tube lights */}
+      {STORE.lights.map((lx) => (
+        <g key={lx} filter={st.propFilter}>
+          <line x1={lx - 50} y1={STORE.ceilY} x2={lx - 50} y2={210} stroke={ink} strokeWidth={2} />
+          <line x1={lx + 50} y1={STORE.ceilY} x2={lx + 50} y2={210} stroke={ink} strokeWidth={2} />
+          <rect x={lx - 70} y={208} width={140} height={14} rx={6} fill={lightsOn > 0.5 ? "#FFF6D6" : "#E4DCCB"} stroke={ink} strokeWidth={2.5} />
+        </g>
+      ))}
+      {/* entrance: outside view + roll-down shutter */}
+      <rect x={door.x0} y={door.top} width={door.x1 - door.x0} height={GROUND - door.top} fill="#F7F1E2" />
+      <rect x={door.x0} y={door.top} width={door.x1 - door.x0} height={GROUND - door.top} fill={st.windowColor} opacity={0.35 * (sky.night ? 1 - sky.night : 1)} />
+      <rect x={door.x0} y={door.top} width={door.x1 - door.x0} height={GROUND - door.top} fill="url(#hatch)" opacity={(sky.night ?? 0) * 0.8} />
+      <g filter={st.propFilter}>
+        <rect x={door.x0} y={door.top} width={door.x1 - door.x0} height={shutterBottom - door.top} fill="url(#hatchLight)" stroke={ink} strokeWidth={3} />
+        {Array.from({ length: Math.floor((shutterBottom - door.top) / 26) }, (_, k) => (
+          <line key={k} x1={door.x0} y1={door.top + 26 * (k + 1)} x2={door.x1} y2={door.top + 26 * (k + 1)} stroke={ink} strokeWidth={2} opacity={0.6} />
+        ))}
+        <path d={wobblyRectPath(door.x0 - 12, door.top - 30, door.x1 - door.x0 + 24, GROUND - door.top + 30, t, 610, st.wobble)} fill="none" stroke={ink} strokeWidth={6} />
+        <WobblyRect x={door.x0 - 12} y={door.top - 40} w={door.x1 - door.x0 + 24} h={30} t={t} seed={611} fill="url(#hatch)" />
+      </g>
+      {/* checkout */}
+      <g filter={st.propFilter}>
+        <WobblyRect x={checkout.x0} y={720} w={checkout.x1 - checkout.x0} h={GROUND - 720} t={t} seed={612} fill="url(#hatch)" />
+        <WobblyRect x={checkout.x0 + 20} y={660} w={70} h={60} t={t} seed={613} fill="#ECE5D6" />
+        <rect x={checkout.x0 + 30} y={672} width={50} height={18} fill={ink} opacity={0.7} />
+      </g>
+      {/* produce bins */}
+      <g filter={st.propFilter}>
+        {[0, 1].map((b) => {
+          const bx = produce.x0 + b * 140;
+          return (
+            <g key={b}>
+              <path d={`M ${bx} ${produce.top} L ${bx + 130} ${produce.top - 40} L ${bx + 130} ${GROUND} L ${bx} ${GROUND} Z`} fill="url(#hatchLight)" stroke={ink} strokeWidth={3} />
+              {Array.from({ length: 9 }, (_, k) => {
+                const fx = bx + 18 + (k % 5) * 24;
+                const fy = produce.top - 8 - (k % 5) * 8 - Math.floor(k / 5) * 18;
+                const bad = rot * (0.5 + hash(k + b * 9) * 0.8);
+                return (
+                  <circle key={k} cx={fx} cy={fy} r={13 * (1 - bad * 0.25)} fill={bad > 0.6 ? "url(#hatch)" : "#F3EEE3"} stroke={ink} strokeWidth={2.5} />
+                );
+              })}
+            </g>
+          );
+        })}
+        {/* bananas on the bin edge: spots grow as they rot */}
+        <path d={`M ${produce.x0 + 150} ${produce.top - 60} q 40 30 90 -10 q -40 14 -90 10 Z`} fill={rot > 0.7 ? "url(#hatch)" : "#F3EEE3"} stroke={ink} strokeWidth={2.5} />
+        {Array.from({ length: Math.floor(rot * 8) }, (_, k) => (
+          <circle key={k} cx={produce.x0 + 165 + k * 9} cy={produce.top - 53 + Math.sin(k) * 3} r={2.5} fill={ink} />
+        ))}
+      </g>
+      {/* shelving */}
+      <g filter={st.propFilter}>
+        {[shelves.x0, (shelves.x0 + shelves.x1) / 2, shelves.x1].map((ux) => (
+          <rect key={ux} x={ux - 8} y={300} width={16} height={GROUND - 300} fill="url(#hatch)" stroke={ink} strokeWidth={2} />
+        ))}
+        {shelves.rows.map((ry, r) => (
+          <g key={ry}>
+            <rect x={shelves.x0} y={ry} width={shelves.x1 - shelves.x0} height={10} fill="#ECE5D6" stroke={ink} strokeWidth={2.5} />
+            {Array.from({ length: 14 }, (_, k) => {
+              if (hash(k * 13 + r * 7) > stock) return null;
+              const ix = shelves.x0 + 20 + k * 38;
+              const tall = (k + r) % 3 === 0;
+              const isBread = r === 0 && k < 3;
+              if (isBread) {
+                return (
+                  <g key={k}>
+                    <path d={`M ${ix - 4} ${ry} q 0 -36 20 -36 q 20 0 20 36 Z`} fill="#ECE5D6" stroke={ink} strokeWidth={2} />
+                    {mold > 0 ? <ellipse cx={ix + 16} cy={ry - 20} rx={14 * mold} ry={10 * mold} fill="url(#hatch)" opacity={0.9} /> : null}
+                  </g>
+                );
+              }
+              return tall ? (
+                <rect key={k} x={ix} y={ry - 64} width={30} height={64} fill="url(#hatchLight)" stroke={ink} strokeWidth={2} />
+              ) : (
+                <g key={k}>
+                  <rect x={ix} y={ry - 38} width={28} height={38} rx={4} fill="#F3EEE3" stroke={ink} strokeWidth={2} />
+                  <line x1={ix} y1={ry - 24} x2={ix + 28} y2={ry - 24} stroke={ink} strokeWidth={1.5} />
+                </g>
+              );
+            })}
+          </g>
+        ))}
+        {dust > 0
+          ? [0, 1, 2].map((k) => (
+              <path key={`web${k}`} d={`M ${shelves.x0 + 8 + k * 270} ${300 + k * 120} q 30 10 50 50 M ${shelves.x0 + 8 + k * 270} ${330 + k * 120} q 20 0 40 20`} stroke={ink} strokeWidth={1.2} fill="none" opacity={dust * 0.7} />
+            ))
+          : null}
+      </g>
+      {/* freezer wall */}
+      <g filter={st.propFilter}>
+        <WobblyRect x={freezer.x0} y={freezer.top} w={freezer.x1 - freezer.x0} h={GROUND - freezer.top} t={t} seed={620} fill="#E4DCCB" />
+        {[0, 1, 2].map((d) => {
+          const dx = freezer.x0 + 10 + d * 82;
+          return (
+            <g key={d}>
+              <rect x={dx} y={freezer.top + 14} width={74} height={GROUND - freezer.top - 34} fill="#F7F3EA" fillOpacity={0.6} stroke={ink} strokeWidth={2.5} />
+              {[0, 1, 2].map((sh) => (
+                <g key={sh}>
+                  <line x1={dx} y1={freezer.top + 140 + sh * 110} x2={dx + 74} y2={freezer.top + 140 + sh * 110} stroke={ink} strokeWidth={1.5} />
+                  {d === 0 && hash(sh) < stock + 0.3
+                    ? [0, 1].map((m) => (
+                        <path
+                          key={m}
+                          d={`M ${dx + 10 + m * 32} ${freezer.top + 140 + sh * 110} l 0 -54 l 10 -12 l 10 12 l 0 54 Z`}
+                          transform={`translate(${dx + 20 + m * 32} ${freezer.top + 120 + sh * 110}) scale(${1 + bulge * 0.35} 1) translate(${-(dx + 20 + m * 32)} ${-(freezer.top + 120 + sh * 110)})`}
+                          fill="#F3EEE3"
+                          stroke={ink}
+                          strokeWidth={2}
+                        />
+                      ))
+                    : null}
+                </g>
+              ))}
+              <line x1={dx + 62} y1={freezer.top + 300} x2={dx + 62} y2={freezer.top + 360} stroke={ink} strokeWidth={4} />
+              {frostDrip > 0
+                ? [0, 1].map((k) => (
+                    <path key={k} d={`M ${dx + 18 + k * 30} ${freezer.top + 30} l 0 ${frostDrip * 60}`} stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.8} />
+                  ))
+                : null}
+            </g>
+          );
+        })}
+      </g>
+      {/* garden aisle: seed packets and soil bags */}
+      <g filter={st.propFilter}>
+        <WobblyRect x={garden.x0} y={420} w={garden.x1 - garden.x0 - 20} h={230} t={t} seed={630} fill="url(#hatchLight)" />
+        {Array.from({ length: Math.max(0, Math.round(seedsLeft)) }, (_, k) => (
+          <g key={k}>
+            <rect x={garden.x0 + 14 + (k % 4) * 48} y={440 + Math.floor(k / 4) * 70} width={36} height={50} fill="#F3EEE3" stroke={ink} strokeWidth={2} />
+            <circle cx={garden.x0 + 32 + (k % 4) * 48} cy={460 + Math.floor(k / 4) * 70} r={8} fill="none" stroke={ink} strokeWidth={1.5} />
+            <path d={`M ${garden.x0 + 32 + (k % 4) * 48} ${468 + Math.floor(k / 4) * 70} l 0 12`} stroke={ink} strokeWidth={1.5} />
+          </g>
+        ))}
+        {Array.from({ length: Math.max(0, Math.round(soilBags)) }, (_, k) => (
+          <g key={`s${k}`}>
+            <WobblyRect x={garden.x0 + 6 + (k % 2) * 100} y={GROUND - 56 - Math.floor(k / 2) * 56} w={92} h={56} t={t} seed={640 + k} fill="url(#hatch)" />
+            <text x={garden.x0 + 52 + (k % 2) * 100} y={GROUND - 22 - Math.floor(k / 2) * 56} textAnchor="middle" fontFamily={st.font} fontSize={20} fill="#F3EEE3">
+              SOIL
+            </text>
+          </g>
+        ))}
+      </g>
+      {/* floor */}
+      <g filter={st.propFilter}>
+        <rect x={0} y={GROUND - 12} width={W} height={24} fill="none" />
+        <line x1={0} y1={GROUND} x2={W} y2={GROUND} stroke={ink} strokeWidth={4} />
+        {[60, 140].map((dy) => (
+          <line key={dy} x1={0} y1={GROUND + dy} x2={W} y2={GROUND + dy} stroke={ink} strokeWidth={1.5} opacity={0.35} />
+        ))}
+      </g>
+    </g>
+  );
+};
+
+// Light from the tube lights while the power is on.
+export const StoreLights: React.FC<{ on: number }> = ({ on }) => {
+  const st = useArtStyle();
+  if (on <= 0) return null;
+  return (
+    <g>
+      {STORE.lights.map((lx) => (
+        <Glow key={lx} id={`tube-${lx}`} cx={lx} cy={230} r={260} color={st.lampLight} intensity={on * 0.35} />
+      ))}
+    </g>
+  );
+};
+
+export const Cart: React.FC<{ x: number; t: number; soil?: number; sprouts?: number; tilt?: number }> = ({ x, t, soil = 0, sprouts = 0, tilt = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const spin = (t * 20) % 360;
+  return (
+    <g transform={`rotate(${tilt} ${x} ${GROUND})`} filter={st.propFilter}>
+      <path d={`M ${x - 90} ${GROUND - 150} L ${x + 80} ${GROUND - 150} L ${x + 60} ${GROUND - 60} L ${x - 70} ${GROUND - 60} Z`} fill="none" stroke={ink} strokeWidth={4} strokeLinejoin="round" />
+      {[0, 1, 2, 3, 4, 5].map((k) => (
+        <line key={k} x1={x - 80 + k * 30} y1={GROUND - 150} x2={x - 64 + k * 24} y2={GROUND - 60} stroke={ink} strokeWidth={1.5} opacity={0.6} />
+      ))}
+      <line x1={x - 85} y1={GROUND - 105} x2={x + 70} y2={GROUND - 105} stroke={ink} strokeWidth={1.5} opacity={0.6} />
+      <path d={`M ${x - 90} ${GROUND - 150} L ${x - 118} ${GROUND - 178}`} stroke={ink} strokeWidth={6} strokeLinecap="round" />
+      <line x1={x - 70} y1={GROUND - 60} x2={x - 60} y2={GROUND - 18} stroke={ink} strokeWidth={4} />
+      <line x1={x + 60} y1={GROUND - 60} x2={x + 52} y2={GROUND - 18} stroke={ink} strokeWidth={4} />
+      {[x - 60, x + 52].map((wx) => (
+        <g key={wx} transform={`rotate(${spin} ${wx} ${GROUND - 12})`}>
+          <circle cx={wx} cy={GROUND - 12} r={12} fill="#F3EEE3" stroke={ink} strokeWidth={3} />
+          <line x1={wx - 8} y1={GROUND - 12} x2={wx + 8} y2={GROUND - 12} stroke={ink} strokeWidth={2} />
+        </g>
+      ))}
+      {soil > 0 ? <path d={`M ${x - 86} ${GROUND - 150 + 90 * (1 - soil)} Q ${x} ${GROUND - 165 + 90 * (1 - soil)} ${x + 78} ${GROUND - 150 + 90 * (1 - soil)} L ${x + 60} ${GROUND - 60} L ${x - 70} ${GROUND - 60} Z`} fill="url(#hatch)" opacity={0.9} /> : null}
+      {sprouts > 0
+        ? [-50, -10, 30].map((sx, k) => (
+            <g key={k}>
+              <line x1={x + sx} y1={GROUND - 152} x2={x + sx} y2={GROUND - 152 - 40 * sprouts} stroke={ink} strokeWidth={3} />
+              <ellipse cx={x + sx - 9} cy={GROUND - 152 - 40 * sprouts} rx={10 * sprouts} ry={5 * sprouts} fill="url(#hatchLight)" stroke={ink} strokeWidth={2} />
+              <ellipse cx={x + sx + 9} cy={GROUND - 156 - 40 * sprouts} rx={10 * sprouts} ry={5 * sprouts} fill="url(#hatchLight)" stroke={ink} strokeWidth={2} />
+            </g>
+          ))
+        : null}
+    </g>
+  );
+};
+
+// His wall of cans: `count` total, drawn as up to 48 cans in a stepped stack.
+export const CanWall: React.FC<{ x: number; count: number; honey?: boolean; t: number }> = ({ x, count, honey = true, t }) => {
+  const st = useArtStyle();
+  const n = Math.min(48, Math.ceil(count / 9));
+  const cans: React.ReactNode[] = [];
+  let i = 0;
+  for (let row = 0; row < 6 && i < n; row++) {
+    for (let c = 0; c < 8 - row && i < n; c++, i++) {
+      const cx = x + c * 32 + row * 16;
+      const cy = GROUND - 40 - row * 40;
+      cans.push(
+        <g key={i}>
+          <rect x={cx} y={cy} width={30} height={40} rx={4} fill="#F3EEE3" stroke={st.outline} strokeWidth={2} />
+          <line x1={cx} y1={cy + 14} x2={cx + 30} y2={cy + 14} stroke={st.outline} strokeWidth={1.5} />
+        </g>,
+      );
+    }
+  }
+  return (
+    <g filter={st.propFilter}>
+      {cans}
+      {honey ? (
+        <g transform={`translate(${x + 270} ${GROUND - 60})`}>
+          <rect x={-22} y={0} width={44} height={60} rx={10} fill={st.windowColor} opacity={0.85} stroke={st.outline} strokeWidth={2.5} />
+          <rect x={-24} y={-10} width={48} height={14} rx={3} fill="url(#hatch)" stroke={st.outline} strokeWidth={2} />
+          <text x={0} y={36} textAnchor="middle" fontFamily={st.font} fontSize={16} fill={st.outline}>
+            HONEY
+          </text>
+          <path d="M -14 8 Q -16 26 -12 40" stroke="#fff" strokeWidth={3} fill="none" opacity={0.5 + 0.2 * Math.sin(t * 0.08)} />
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+export const FlourFriend: React.FC<{ x: number; t: number; tipped?: number }> = ({ x, t, tipped = 0 }) => {
+  const st = useArtStyle();
+  return (
+    <g transform={`rotate(${tipped * 80} ${x + 40} ${GROUND})`} filter={st.propFilter}>
+      <path d={`M ${x - 40} ${GROUND} L ${x - 34} ${GROUND - 110} Q ${x} ${GROUND - 126} ${x + 34} ${GROUND - 110} L ${x + 40} ${GROUND} Z`} fill="#F3EEE3" stroke={st.outline} strokeWidth={3} />
+      <path d={`M ${x - 34} ${GROUND - 110} l 12 -14 l 10 10 l 12 -14 l 12 12 l 12 -12 l 10 16`} stroke={st.outline} strokeWidth={2.5} fill="none" />
+      <circle cx={x - 12} cy={GROUND - 72} r={4} fill={st.outline} />
+      <circle cx={x + 12} cy={GROUND - 72} r={4} fill={st.outline} />
+      <path d={`M ${x - 12} ${GROUND - 54} Q ${x} ${GROUND - 44 + Math.sin(t * 0.05) * 2} ${x + 12} ${GROUND - 54}`} stroke={st.outline} strokeWidth={2.5} fill="none" />
+      <text x={x} y={GROUND - 16} textAnchor="middle" fontFamily={st.font} fontSize={18} fill={st.outline}>
+        FLOUR
+      </text>
+    </g>
+  );
+};
+
+export const FruitFlies: React.FC<{ x: number; y: number; t: number; k: number }> = ({ x, y, t, k }) => {
+  const st = useArtStyle();
+  if (k <= 0) return null;
+  return (
+    <g opacity={k}>
+      {Array.from({ length: 14 }, (_, i) => (
+        <circle key={i} cx={x + Math.sin(t * 0.3 + i * 1.9) * 60 + Math.sin(t * 0.7 + i) * 20} cy={y + Math.cos(t * 0.35 + i * 2.3) * 40} r={2.5} fill={st.outline} />
+      ))}
+    </g>
+  );
+};
+
+// The indoor garden. g: 0 bare .. 1 full jungle.
+export const StoreGarden: React.FC<{ t: number; g: number }> = ({ t, g }) => {
+  const st = useArtStyle();
+  if (g <= 0) return null;
+  const ink = st.outline;
+  const sway = (k: number) => Math.sin(t * 0.04 + k) * 4;
+  const vines = [
+    { x: 812, h: 520 },
+    { x: 1078, h: 540 },
+    { x: 1352, h: 520 },
+    { x: 1200, h: 380 },
+    { x: 950, h: 360 },
+  ];
+  const vineK = Math.max(0, (g - 0.15) / 0.6);
+  return (
+    <g filter={st.propFilter}>
+      {/* soil patches under the skylight */}
+      <path d={`M 1080 ${GROUND} q 60 -26 130 -18 q 70 -10 150 18 Z`} fill="url(#hatch)" stroke={ink} strokeWidth={2.5} />
+      {/* sprouts */}
+      {Array.from({ length: 7 }, (_, k) => {
+        const sx = 1100 + k * 38;
+        const h = Math.min(1, g / 0.2) * (30 + (k % 3) * 10) + vineK * 60;
+        return (
+          <g key={k}>
+            <path d={`M ${sx} ${GROUND - 10} q ${sway(k)} ${-h / 2} 0 ${-h}`} stroke={ink} strokeWidth={3} fill="none" />
+            <ellipse cx={sx - 10} cy={GROUND - 10 - h} rx={12} ry={6} transform={`rotate(-25 ${sx - 10} ${GROUND - 10 - h})`} fill="url(#hatchLight)" stroke={ink} strokeWidth={2} />
+            <ellipse cx={sx + 10} cy={GROUND - 14 - h} rx={12} ry={6} transform={`rotate(25 ${sx + 10} ${GROUND - 14 - h})`} fill="url(#hatchLight)" stroke={ink} strokeWidth={2} />
+          </g>
+        );
+      })}
+      {/* climbing vines with leaves and tomatoes */}
+      {vines.map((v, k) => {
+        const len = v.h * Math.min(1, vineK);
+        if (len <= 2) return null;
+        const pts = Array.from({ length: 12 }, (_, i) => {
+          const q = i / 11;
+          return [v.x + Math.sin(q * 9 + k) * 16 + sway(k + i) * 0.5, GROUND - q * len] as P2;
+        });
+        const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+        return (
+          <g key={k}>
+            <path d={d} stroke={ink} strokeWidth={4} fill="none" strokeLinecap="round" />
+            {pts.slice(1).map((p, i) => (
+              <ellipse key={i} cx={p[0] + (i % 2 ? 16 : -16)} cy={p[1]} rx={18} ry={9} transform={`rotate(${i % 2 ? 30 : -30} ${p[0]} ${p[1]})`} fill="url(#hatchLight)" stroke={ink} strokeWidth={2} />
+            ))}
+            {g > 0.6
+              ? pts.filter((_, i) => i % 3 === 2).map((p, i) => (
+                  <circle key={`tm${i}`} cx={p[0] + (i % 2 ? -14 : 14)} cy={p[1] + 16} r={13 * Math.min(1, (g - 0.6) / 0.25)} fill={st.scarf} stroke={ink} strokeWidth={2} />
+                ))
+              : null}
+          </g>
+        );
+      })}
+      {/* bean pods hanging from the shelves */}
+      {g > 0.7
+        ? [880, 1000, 1150, 1280].map((bx, k) =>
+            STORE.shelves.rows.slice(0, 3).map((ry, r) => (
+              <path key={`${k}-${r}`} d={`M ${bx + r * 20} ${ry + 10} q 6 ${30 * Math.min(1, (g - 0.7) / 0.2)} -4 ${50 * Math.min(1, (g - 0.7) / 0.2)}`} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" />
+            )),
+          )
+        : null}
+      {/* potatoes overflowing the produce bins */}
+      {g > 0.8
+        ? Array.from({ length: 10 }, (_, k) => (
+            <ellipse key={`p${k}`} cx={STORE.produce.x0 + 20 + k * 26} cy={STORE.produce.top - 30 - (k % 3) * 12} rx={16} ry={11} fill="#ECE5D6" stroke={ink} strokeWidth={2} opacity={Math.min(1, (g - 0.8) / 0.1)} />
+          ))
+        : null}
+    </g>
+  );
+};

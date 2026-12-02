@@ -20,7 +20,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | null;
   capDrop?: number; // nightcap lifted this far above the head (for putting it on)
   shadow?: boolean; // draw as The Shadow
   opacity?: number;
@@ -282,6 +282,23 @@ export const Character: React.FC<Props> = ({
           {legs.map((l, i) => limb(l, `l${i}`))}
 
           <ellipse cx={0} cy={bodyY} rx={bodyRx} ry={bodyRy} fill={fill} stroke={line} strokeWidth={lineW} />
+
+          {item === "apron" && !shadow ? (
+            <g>
+              {/* red staff apron with a hand-written MANAGER tag */}
+              <path d={`M -18 ${headY + 66} Q -30 ${headY + 40} -8 ${headY + 52} M 18 ${headY + 66} Q 30 ${headY + 40} 8 ${headY + 52}`} stroke={st.scarf} strokeWidth={6} fill="none" />
+              <path
+                d={`M -24 ${bodyY - 34} L 24 ${bodyY - 34} L ${bodyRx - 2} ${bodyY + 30} Q 0 ${bodyY + bodyRy + 6} ${-bodyRx + 2} ${bodyY + 30} Z`}
+                fill={st.scarf}
+                stroke={ink}
+                strokeWidth={lineW}
+                strokeLinejoin="round"
+              />
+              <rect x={2} y={bodyY - 22} width={30} height={14} rx={2} fill="#F3EEE3" stroke={ink} strokeWidth={1.5} />
+              <path d={`M 6 ${bodyY - 15} l 4 -3 l 4 4 l 4 -4 l 4 4 l 4 -3`} stroke={ink} strokeWidth={1.3} fill="none" />
+              <path d={`M -16 ${bodyY + 6} L 16 ${bodyY + 6}`} stroke={ink} strokeWidth={1.5} opacity={0.5} />
+            </g>
+          ) : null}
 
           {item === "scarf" && !shadow ? (
             <g>
