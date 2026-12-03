@@ -15,6 +15,25 @@ export const Thumb: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   <HouseStyle>
     <AbsoluteFill style={{ background: PAPER, overflow: "hidden" }}>
       <div style={{ position: "absolute", width: 1920, height: 1080, scale: 2 / 3, transformOrigin: "0 0" }}>
+        <svg width={0} height={0} style={{ position: "absolute" }}>
+          <defs>
+            {/* white "sticker" outline + soft drop shadow, for making a subject pop */}
+            <filter id="sticker" x="-20%" y="-20%" width="140%" height="140%">
+              <feMorphology in="SourceAlpha" operator="dilate" radius={7} result="fat" />
+              <feFlood floodColor="#FFFFFF" />
+              <feComposite in2="fat" operator="in" result="outline" />
+              <feGaussianBlur in="fat" stdDeviation={8} result="blur" />
+              <feOffset in="blur" dx={6} dy={8} result="shadowOff" />
+              <feFlood floodColor="#000" floodOpacity={0.45} />
+              <feComposite in2="shadowOff" operator="in" result="shadow" />
+              <feMerge>
+                <feMergeNode in="shadow" />
+                <feMergeNode in="outline" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+        </svg>
         {children}
         <Grain />
       </div>
@@ -86,5 +105,46 @@ export const BigText: React.FC<{
     >
       {text}
     </div>
+  );
+};
+
+// Radiating rays behind a subject (comic-book burst).
+export const Burst: React.FC<{ cx: number; cy: number; r?: number; color: string; color2?: string; rays?: number; opacity?: number }> = ({
+  cx,
+  cy,
+  r = 1400,
+  color,
+  color2 = "transparent",
+  rays = 22,
+  opacity = 0.85,
+}) => (
+  <g opacity={opacity}>
+    {Array.from({ length: rays }, (_, i) => {
+      const a0 = (i / rays) * Math.PI * 2;
+      const a1 = ((i + 0.5) / rays) * Math.PI * 2;
+      return <polygon key={i} points={`${cx},${cy} ${cx + Math.cos(a0) * r},${cy + Math.sin(a0) * r} ${cx + Math.cos(a1) * r},${cy + Math.sin(a1) * r}`} fill={i % 2 ? color2 : color} />;
+    })}
+  </g>
+);
+
+// Thick hand-drawn arrow from `from` to `to`.
+export const Arrow: React.FC<{ from: [number, number]; to: [number, number]; color?: string; width?: number }> = ({ from, to, color = RED, width = 26 }) => {
+  const a = Math.atan2(to[1] - from[1], to[0] - from[0]);
+  const head = width * 2.4;
+  const mid: [number, number] = [(from[0] + to[0]) / 2 + Math.sin(a) * 40, (from[1] + to[1]) / 2 - Math.cos(a) * 40];
+  const h1: [number, number] = [to[0] - Math.cos(a - 0.5) * head, to[1] - Math.sin(a - 0.5) * head];
+  const h2: [number, number] = [to[0] - Math.cos(a + 0.5) * head, to[1] - Math.sin(a + 0.5) * head];
+  return (
+    <g>
+      {[
+        [INK, width + 12],
+        [color, width],
+      ].map(([c, w]) => (
+        <g key={String(c)}>
+          <path d={`M ${from[0]} ${from[1]} Q ${mid[0]} ${mid[1]} ${to[0]} ${to[1]}`} stroke={String(c)} strokeWidth={Number(w)} fill="none" strokeLinecap="round" />
+          <path d={`M ${h1[0]} ${h1[1]} L ${to[0]} ${to[1]} L ${h2[0]} ${h2[1]}`} stroke={String(c)} strokeWidth={Number(w)} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      ))}
+    </g>
   );
 };

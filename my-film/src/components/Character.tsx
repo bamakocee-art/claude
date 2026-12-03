@@ -17,6 +17,7 @@ type Props = {
   squat?: number; // 0..1 how deep the squat is
   brow?: number; // -1 angry/determined .. 0 neutral .. 1 worried/sad
   mouth?: number; // -1 frown .. 1 smile
+  mouthOpen?: number; // 0 closed line .. 1 wide-open shocked "O"
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
@@ -70,6 +71,7 @@ export const Character: React.FC<Props> = ({
   squat = 0,
   brow = 0,
   mouth = 0,
+  mouthOpen = 0,
   squash = 1,
   scale = 1,
   facing = 1,
@@ -373,13 +375,17 @@ export const Character: React.FC<Props> = ({
                     />
                   );
                 })}
-                <path
-                  d={`M 10 ${headY + 30} Q 25 ${headY + 30 + mouth * 14} 40 ${headY + 30}`}
-                  stroke={ink}
-                  strokeWidth={4.5}
-                  fill="none"
-                  strokeLinecap="round"
-                />
+                {mouthOpen > 0 ? (
+                  <ellipse cx={25} cy={headY + 34} rx={9 + 5 * mouthOpen} ry={4 + 15 * mouthOpen} fill={ink} />
+                ) : (
+                  <path
+                    d={`M 10 ${headY + 30} Q 25 ${headY + 30 + mouth * 14} 40 ${headY + 30}`}
+                    stroke={ink}
+                    strokeWidth={4.5}
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                )}
               </g>
             )}
 
