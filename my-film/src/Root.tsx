@@ -10,6 +10,7 @@ import { ThumbDay1Day11, ThumbHours, ThumbWhoIsThat } from "./films/no-sleep/Thu
 import { GROCERY_FRAMES, Grocery } from "./films/grocery/Grocery";
 import { ThumbCansLeft, ThumbCansLeftExtreme, ThumbDay1000, ThumbDay1000Extreme, ThumbLockedIn, ThumbLockedInExtreme } from "./films/grocery/Thumbnails";
 import { NeverFeelPain, PAIN_FRAMES } from "./films/never-feel-pain/NeverFeelPain";
+import { ThumbPainSplit } from "./films/never-feel-pain/Thumbnails";
 import { ChannelAvatar, ChannelBanner, ChannelBannerGuides } from "./channel/ChannelArt";
 import { ThumbBeforeAfter, ThumbWhyGetUp, ThumbYearLater } from "./films/year-in-bed/Thumbnails";
 import { ARTSTYLES, HOUSE_STYLE } from "./styles/styles";
@@ -52,6 +53,9 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Thumb-LockedIn-Extreme" component={ThumbLockedInExtreme} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Thumb-CansLeft-Extreme" component={ThumbCansLeftExtreme} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Thumb-Day1000-Extreme" component={ThumbDay1000Extreme} durationInFrames={1} fps={30} width={1280} height={720} />
+      </Folder>
+      <Folder name="NeverFeelPain-Thumbnails">
+        <Composition id="Thumb-PainSplit" component={ThumbPainSplit} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
       <Folder name="Channel-Art">
         <Composition id="Channel-Avatar" component={ChannelAvatar} durationInFrames={1} fps={30} width={800} height={800} />
