@@ -5,9 +5,9 @@ You are the director and animator of this animated YouTube channel. Follow every
 The channel's look is **pencil sketch**: a hand-drawn cartoon on cream paper. Never copy characters, art or stories from other channels. Our characters are our own, defined below.
 
 ## Format
-- 1920x1080, 30 fps, **2–3 minutes** long (3600–5400 frames).
+- 1920x1080, 30 fps. The length comes from the voiceover (see below); aim for whatever the user asks, usually 2–5 minutes.
 - Thin black letterbox bars at the top and bottom of every frame, about 60px each.
-- No voiceover. The story is told through animation, on-screen text and sound effects.
+- **Every film is narrated** by the channel's permanent narrator voice (see "Narrator voice"). The story is told through narration, animation, on-screen text and sound effects.
 - Everything is drawn in code in Remotion (SVG/CSS/React). No AI video, no stock footage, no photos.
 
 ## Story shape (works for any premise)
@@ -15,6 +15,18 @@ The channel's look is **pencil sketch**: a hand-drawn cartoon on cream paper. Ne
 - Split the film into **stages** of time (days, weeks, years, hours, whatever suits the story), shown by the progress counter.
 - Arc: a calm, uneasy start → things get harder → the Shadow grows → a low point → he pushes back → an ending. The ending can be a win, a loss or bittersweet.
 - Pick **one word** that sums up the film. It's used on the title card.
+- **Hook in the first 3 seconds**: frame 1 already has motion and sound, and the narrator's opening line lands straight away. No slow fade-ins.
+
+## Narrator voice (permanent channel default)
+- The narrator is **Kokoro TTS**, voice **`am_michael`**, at **1.05x** speed, American English. Use it for every film unless the user explicitly asks otherwise. Kokoro is an open-source model (Apache-2.0 licence, fine for monetised YouTube) and runs locally in this project: no online voice service, no API key.
+- Workflow, always in this order:
+  1. Write the narration per scene in `src/films/<film>/voiceover.json` (`{"scenes":[{"id":"hook","chunks":["..."]}]}`). Keep each chunk about **100–200 Kokoro tokens** (roughly 25–45 words, one to three sentences) for the best pacing. Very short hook lines are fine.
+  2. Run `npm run voice -- <film>`. It generates one WAV per chunk in `public/voice/<film>/`, trims silence, measures each file's exact length and writes `src/films/<film>/voiceover.generated.json`.
+  3. **Lock every scene's length to its voiceover + a 0.25 s beat** (the script already computes this as `durationInFrames`). Build the film's timeline from that manifest with `voiceScenes()` from `src/components/Voiceover.tsx`, and play the narration with `<VoiceTrack manifest={...} />`. Never hand-type scene lengths in a narrated film: zero dead pauses.
+  4. If the script changes, rerun step 2 and the timeline updates itself.
+- First run only: `pip install -r scripts/requirements-voice.txt`. The script downloads the two model files into `.voice-models/` (git-ignored) and checks their SHA-256 before using them.
+- Mix: the voice plays at full volume; sound effects and the drone sit under it so every word is clear.
+- Pace check: at 1.05x the narrator speaks about 3.3 words per second, so 1 minute of film is about 200 words of narration.
 
 ## Look: pencil sketch on paper
 - **Paper**: cream background `#F3EEE3`, with a light paper-grain texture and a soft vignette over every frame.
@@ -44,7 +56,8 @@ The channel's look is **pencil sketch**: a hand-drawn cartoon on cream paper. Ne
 
 ## Text
 - Font: **Caveat** (handwriting) for all text. It's bundled in `public/fonts/` and set by the style.
-- **Narrator lines**: pencil grey, top centre, **8 words maximum**, fade in and fade out.
+- **Narrator captions** (optional now that the narrator speaks): short key phrases only, pencil grey, **8 words maximum**, fade in and fade out. Put them where the background is light. If the top of the frame is busy or dark, put them at the bottom over a light area (for example the floor), never over dark objects.
+- **Counters** are bold and readable: dark text with a paper-coloured outline, so they work on light and dark backgrounds.
 - **Shadow lines**: violet `#6A3FD1`, placed beside the Shadow above his head, never covering him.
 - Keep all text inside the frame, even during push-ins.
 
@@ -61,14 +74,16 @@ The channel's look is **pencil sketch**: a hand-drawn cartoon on cream paper. Ne
 - Calm shots hold **4–8 seconds**. Montage shots last about **1 second**.
 
 ## Sound effects
-- **Every sound is generated in code** by `scripts/make-sfx.mjs`, from pure maths: sine waves, filtered noise and envelopes. No downloaded, sampled, stock or AI-generated audio, and no remote sound URLs, including Remotion's built-in sound-effect links. This keeps every sound 100% ours and safe on YouTube, with no Content ID claims.
+- **Every sound effect is generated in code** by `scripts/make-sfx.mjs`, from pure maths: sine waves, filtered noise and envelopes. No downloaded, sampled, stock or AI-generated sound effects or music, and no remote sound URLs, including Remotion's built-in sound-effect links. This keeps every sound effect 100% ours and safe on YouTube, with no Content ID claims. The narrator voice (Kokoro, above) is the one exception.
 - Run `npm run sfx` to rebuild the files in `public/sfx/`. When a story needs a new sound (rain, a door, a phone buzz...), add a new block to that script. Never download a file.
-- Current library: `whoosh` (movement, cuts, the Shadow appearing), `hit` (big impacts), `pop` (counters), `step` (footsteps), `click` (lights and switches), `tick` (title letters typing), `chime` (title underline), `drone` (uneasy background bed).
+- Current library (see the script for the full list): `whoosh`, `hit`, `pop`, `step`, `click`, `tick`, `chime`, `drone`, `creak`, `chirp`, `flicker`, `slosh`, `warm` (hopeful chord), `hum`, `ding`, `bell`, `clunk`, `squeak`, `bulbpop`, `waves`, `gull`, `twang`, `splash`, `bubbles`, `groan`, `drip`, `thud`, `horn`, `clocktick`, `slurp`, `yawn`, `boing`, `bleep`, `snore`, `gasp`, `shutter`, `cart`, `powerdown`, `flies`, `rip`, `pour`.
 - Play them with `<Audio>` from `@remotion/media` and `staticFile("sfx/<name>.wav")`, using `from` to sync each one to its frame.
 - Every visible action that would make a noise gets a sound.
 - After rendering, check that the audio never hits maximum volume (no clipping). Lower volumes if it does.
 
 ## Title card (the last 12 seconds)
+The narrator may read the grey line over the title card; otherwise it stays silent apart from the typing ticks and chime.
+
 1. Cream paper background. The film's **one word** writes on letter by letter in big pencil-grey handwriting, with a wavy violet (`#6A3FD1`) underline drawn under it.
 2. Then **one pencil-grey line** appears.
 3. Then **one short violet line** appears.
@@ -80,6 +95,8 @@ The channel's look is **pencil sketch**: a hand-drawn cartoon on cream paper. Ne
   - `Character.tsx`: the hero and the Shadow (`shadow` prop). It has poses `idle`, `squat`, `run` and `jump`, plus `brow`, `mouth`, `squash`, `scale` and `item`. Add new poses here when a story needs them (sitting, lying down, climbing...).
   - `Scenery.tsx`: `Defs` (put one in every scene's `<svg>`), `Glow`, `WobblyRect`, `Floor`, `Stars`, `Moon`, `StreetLamp` and `CityScroll`. Add new props here, built from the same pieces, so they get the pencil look.
   - `Overlays.tsx`: `Letterbox`, `DayCounter` (pass any label), `NarratorText`, `ShadowText`, `RepCounter`, `Flash`, `SpeedLines` and `TitleCard`.
+  - `Voiceover.tsx`: `voiceScenes()` (locked scene timings from the voiceover manifest) and `VoiceTrack` (plays the narration).
+  - `Thumb.tsx`: thumbnail building blocks (`Thumb`, `Panel`, `BigText`, `Burst`, `Arrow`, and the `sticker` outline filter).
 - Each film gets its own folder, `src/films/<film-name>/`, and its own `<Composition>` in `src/Root.tsx`.
 - `src/films/test/TestFilm.tsx` is a 10-second example showing every piece working together. Copy its structure: scenes as `<Sequence>`s, then a `SoundTrack` component.
 - Use `useCurrentFrame()` (or `useT()`), `interpolate()` and `spring()` for all motion. Never use CSS transitions or animations.
@@ -90,3 +107,7 @@ The channel's look is **pencil sketch**: a hand-drawn cartoon on cream paper. Ne
 - Render the final MP4 with `npx remotion render <id> out/<name>.mp4` and send it to the user, with a short description of what happens.
 - In this cloud container, Remotion can't download its own browser. Add `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell` to `still` and `render` commands. On the user's own computer, leave this flag off.
 - Commit and push the project after each piece of work.
+- **Every finished film gets a new entry at the bottom of `VIDEOS.md`** (in the repo root): title, one word, length, composition id, output file, date, voice, and anything notable. Add it in the same commit as the final render.
+
+## Working with the user
+- For a new film, first write the whole story as a list of scenes (with the narration for each scene) and show it to the user. Don't animate anything until they say go.
