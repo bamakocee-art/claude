@@ -89,6 +89,17 @@ The narrator may read the grey line over the title card; otherwise it stays sile
 3. Then **one short violet line** appears.
 4. Fade out.
 
+## Thumbnails (the channel's standard style)
+Every film's thumbnail uses this style unless the user asks for something else. The reference is `Thumb-PainSplit` (`src/films/never-feel-pain/Thumbnails.tsx`).
+- **1280x720 PNG**, made as a one-frame Remotion still inside `<Thumb>` (drawn on a 1920x1080 artboard and scaled down), using the film's own `Character` and scenery code, never redrawn or AI art.
+- **Split screen, "before" vs "after"**: `<SplitBackgrounds />` gives a bright warm yellow/orange left half and a dark purple/black right half, with `<JaggedDivider />` (glowing red/yellow zigzag) down the centre.
+- **Left half, the start**: the orange hero, big, with a sticker outline (`filter="url(#sticker)"`), grinning or confident, doing the film's signature action. A light source in the scene glows.
+- **Right half, the consequence**: the Shadow (or the wrecked hero) on the dark side, made dramatic: glowing white eyes (`glowWhite`), glowing red cracks or damage (`glowRed`), casts, bandages, whatever fits the story. This is the one place where glows don't need a light source.
+- **Text**: `<ThumbTitle>` for the huge time labels at the top of each half (e.g. "DAY 1" in white, "YEAR 1" in red with a white glow), plus one `<ThumbBadge>` under each title (e.g. a green "0% PAIN", a red "⚠ DANGER" with `icon`). **3 words max per side**, all big enough to read on a phone, all in the top third.
+- **Keep the bottom-right corner empty** (YouTube's duration badge sits there).
+- Check the render before sending: no text overlapping text or faces, and the subject's face clearly visible. Fix and re-render if needed.
+- Thumbnails live in `src/films/<film>/Thumbnails.tsx`, are registered in a `<Folder name="<Film>-Thumbnails">` in `src/Root.tsx`, and are exported to `out/<film>-thumbnails/`.
+
 ## How the code is organised
 - **The house style** is `SKETCH` in `src/styles/styles.tsx`, exported as `HOUSE_STYLE`. Wrap every film in `<HouseStyle>`. All shared components read their colours, font, textures and filters from it, so the look comes for free.
 - Shared building blocks are in `src/components/`. Reuse them:
@@ -96,7 +107,7 @@ The narrator may read the grey line over the title card; otherwise it stays sile
   - `Scenery.tsx`: `Defs` (put one in every scene's `<svg>`), `Glow`, `WobblyRect`, `Floor`, `Stars`, `Moon`, `StreetLamp` and `CityScroll`. Add new props here, built from the same pieces, so they get the pencil look.
   - `Overlays.tsx`: `Letterbox`, `DayCounter` (pass any label), `NarratorText`, `ShadowText`, `RepCounter`, `Flash`, `SpeedLines` and `TitleCard`.
   - `Voiceover.tsx`: `voiceScenes()` (locked scene timings from the voiceover manifest) and `VoiceTrack` (plays the narration).
-  - `Thumb.tsx`: thumbnail building blocks (`Thumb`, `Panel`, `BigText`, `Burst`, `Arrow`, and the `sticker` outline filter).
+  - `Thumb.tsx`: thumbnail building blocks. The channel style: `SplitBackgrounds`, `JaggedDivider`, `ThumbTitle`, `ThumbBadge`, the `THUMB_*` colours and the `sticker`, `glowRed` and `glowWhite` filters. Older extras: `Panel`, `BigText`, `Burst`, `Arrow`.
 - Each film gets its own folder, `src/films/<film-name>/`, and its own `<Composition>` in `src/Root.tsx`.
 - `src/films/test/TestFilm.tsx` is a 10-second example showing every piece working together. Copy its structure: scenes as `<Sequence>`s, then a `SoundTrack` component.
 - Use `useCurrentFrame()` (or `useT()`), `interpolate()` and `spring()` for all motion. Never use CSS transitions or animations.

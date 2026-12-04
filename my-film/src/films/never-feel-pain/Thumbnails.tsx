@@ -5,72 +5,9 @@ import React from "react";
 import { useT } from "../../styles/StyleContext";
 import { Character } from "../../components/Character";
 import { Defs, Glow } from "../../components/Scenery";
-import { Thumb } from "../../components/Thumb";
+import { JaggedDivider, SplitBackgrounds, Thumb, THUMB_GREEN, THUMB_INK as INK, THUMB_RED as RED, ThumbBadge as Badge, ThumbTitle as Title } from "../../components/Thumb";
 
-const INK = "#1E1E1E";
-const RED = "#E8283C";
 
-const Title: React.FC<{ text: string; x: number; y: number; size: number; color: string; align?: "left" | "right"; rotate?: number; glow?: string }> = ({ text, x, y, size, color, align = "left", rotate = 0, glow }) => (
-  <div
-    style={{
-      position: "absolute",
-      top: y,
-      ...(align === "left" ? { left: x } : { right: x }),
-      fontFamily: "Caveat",
-      fontWeight: 600,
-      fontSize: size,
-      lineHeight: 1,
-      color,
-      whiteSpace: "nowrap",
-      rotate: `${rotate}deg`,
-      WebkitTextStroke: `${size * 0.11}px ${INK}`,
-      paintOrder: "stroke fill",
-      textShadow: glow ? `0 0 ${size * 0.12}px ${glow}, 0 0 ${size * 0.05}px ${glow}, ${size * 0.035}px ${size * 0.05}px 0 ${INK}` : `${size * 0.035}px ${size * 0.05}px 0 ${INK}`,
-      letterSpacing: size * 0.03,
-    }}
-  >
-    {text}
-  </div>
-);
-
-const Badge: React.FC<{ text: string; x: number; y: number; fill: string; icon?: boolean; rotate?: number }> = ({ text, x, y, fill, icon = false, rotate = 0 }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: x,
-      top: y,
-      rotate: `${rotate}deg`,
-      display: "flex",
-      alignItems: "center",
-      gap: 14,
-      padding: "6px 30px 10px",
-      background: fill,
-      border: `9px solid ${INK}`,
-      borderRadius: 28,
-      boxShadow: `8px 10px 0 ${INK}`,
-      fontFamily: "Caveat",
-      fontWeight: 600,
-      fontSize: 92,
-      lineHeight: 1,
-      color: "#FFFFFF",
-      WebkitTextStroke: `9px ${INK}`,
-      paintOrder: "stroke fill",
-      whiteSpace: "nowrap",
-    }}
-  >
-    {icon ? (
-      <svg width={84} height={76} viewBox="0 0 84 76">
-        <path d="M 42 6 L 80 72 L 4 72 Z" fill="#FFD23F" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-        <path d="M 42 28 L 42 50" stroke={INK} strokeWidth={9} strokeLinecap="round" />
-        <circle cx={42} cy={61} r={5} fill={INK} />
-      </svg>
-    ) : null}
-    {text}
-  </div>
-);
-
-// jagged divider down the middle
-const zig = Array.from({ length: 19 }, (_, k) => `${k === 0 ? "M" : "L"} ${960 + (k % 2 ? 34 : -34)} ${k * 62 - 20}`).join(" ");
 
 export const ThumbPainSplit: React.FC = () => {
   const t = useT();
@@ -96,21 +33,10 @@ export const ThumbPainSplit: React.FC = () => {
   return (
     <Thumb>
       {/* backgrounds */}
-      <div style={{ position: "absolute", left: 0, top: 0, width: 960, height: 1080, background: "radial-gradient(circle at 45% 55%, #FFE36A 0%, #FFC233 45%, #F58A1F 100%)" }} />
-      <div style={{ position: "absolute", left: 960, top: 0, width: 960, height: 1080, background: "radial-gradient(circle at 45% 50%, #3B1D5C 0%, #1D0E30 55%, #07040C 100%)" }} />
+      <SplitBackgrounds />
       <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
         <Defs t={t} />
         <defs>
-          <filter id="glowRed" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation={10} result="b" />
-            <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <filter id="glowWhite" x="-100%" y="-100%" width="300%" height="300%">
-            <feGaussianBlur stdDeviation={14} />
-          </filter>
           <clipPath id="leftHalf">
             <rect x={0} y={0} width={960} height={1080} />
           </clipPath>
@@ -183,14 +109,12 @@ export const ThumbPainSplit: React.FC = () => {
         </g>
 
         {/* ---------- glowing jagged divider ---------- */}
-        <path d={zig} stroke="#FF2A2A" strokeWidth={46} fill="none" strokeLinejoin="miter" filter="url(#glowRed)" opacity={0.9} />
-        <path d={zig} stroke={INK} strokeWidth={30} fill="none" strokeLinejoin="miter" />
-        <path d={zig} stroke="#FFD23F" strokeWidth={16} fill="none" strokeLinejoin="miter" />
+        <JaggedDivider />
       </svg>
 
       {/* ---------- text: 2–3 words per side, all in the top half ---------- */}
       <Title text="DAY 1" x={40} y={16} size={220} color="#FFFFFF" rotate={-4} />
-      <Badge text="0% PAIN" x={70} y={258} fill="#2FBF4A" rotate={-3} />
+      <Badge text="0% PAIN" x={70} y={258} fill={THUMB_GREEN} rotate={-3} />
       <Title text="YEAR 1" x={40} y={16} size={220} color={RED} align="right" rotate={3} glow="rgba(255,255,255,0.85)" />
       <Badge text="DANGER" x={1450} y={258} fill={RED} icon rotate={3} />
     </Thumb>
