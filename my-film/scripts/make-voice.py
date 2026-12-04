@@ -37,6 +37,8 @@ FPS = 30
 BEAT = 0.25  # seconds of breathing room after each scene's voiceover
 CHUNK_GAP = 0.12  # seconds between chunks inside one scene
 TOKENS_MIN, TOKENS_MAX = 100, 200  # best pacing per chunk (short hooks may go under)
+TARGET_RMS = 0.1  # every clip is levelled to the same loudness (about -20 dBFS)...
+PEAK_MAX = 0.7  # ...with peaks kept under -3 dBFS so the mix never clips
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / ".voice-models"  # git-ignored; downloaded on first run
@@ -97,6 +99,9 @@ def main() -> None:
             if not TOKENS_MIN <= tokens <= TOKENS_MAX:
                 print(f"  note: {scene['id']}-{i} has {tokens} tokens (aim for {TOKENS_MIN}-{TOKENS_MAX})")
             audio, sr = kokoro.create(text, voice=voice, speed=speed, lang=lang, trim=True)
+            rms = float((audio**2).mean() ** 0.5) or 1.0
+            gain = min(TARGET_RMS / rms, PEAK_MAX / (float(abs(audio).max()) or 1.0))
+            audio = audio * gain
             name = f"{scene['id']}-{i}.wav"
             sf.write(out_dir / name, audio, sr, subtype="PCM_16")
             seconds = len(audio) / sr

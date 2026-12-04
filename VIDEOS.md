@@ -10,6 +10,7 @@ Render any of them from the `my-film` folder with `npx remotion render <composit
 | 3 | What If You Fell Into the Mariana Trench? | LIGHTER | 2:28 | `Trench` | `out/trench.mp4` | none (text + SFX) | 2026-12-01 |
 | 4 | What If You Didn't Sleep for 11 Days? | REST | 2:28 | `NoSleep` | `out/no-sleep.mp4` | none (text + SFX) | 2026-12-02 |
 | 5 | What If You Were Trapped in a Grocery Store Forever? | GROW | 2:28 | `Grocery` | `out/grocery.mp4` | none (text + SFX) | 2026-12-02 |
+| 6 | What If You Could Never Feel Pain? | ALARM | 4:57 | `NeverFeelPain` | `out/never-feel-pain.mp4` | Kokoro `am_michael` 1.05x | 2026-12-04 |
 
 ## Notes
 
@@ -18,3 +19,4 @@ Render any of them from the `my-film` folder with `npx remotion render <composit
 3. **Trench** — deep-sea pod, depth/pressure counters, ballast ending, red headlamp. Thumbnails: `Trench-Thumbnails`.
 4. **No Sleep** — apartment set, hallucination wobble, hours-awake counter, red mug, on-screen safety note. Thumbnails: `NoSleep-Thumbnails`.
 5. **Grocery** — store set, spoiling food, cans-left counter, growing garden, red apron; narrator captions moved to the bottom of the frame for readability. Thumbnails: `Grocery-Thumbnails` (including "-Extreme" versions).
+6. **Never Feel Pain** — first narrated film (31 voiceover clips, scenes locked to voice + 0.25 s). Hour 1 → Day 3 → Week 2 → Month 3 → Year 1 stages, injury counter to x47, red medical bracelet, nerve/eye/belly diagrams, Shadow reveal in Year 1. Voice clips are levelled automatically by `npm run voice`.

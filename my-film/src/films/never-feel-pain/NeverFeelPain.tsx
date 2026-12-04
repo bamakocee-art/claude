@@ -55,7 +55,7 @@ const RED = "#D6455D";
 type Cue = [number, string, number];
 type Meta = { label: string; injuries?: [number, number][]; sfx?: Cue[] };
 const META: Record<string, Meta> = {
-  "s01-stove": { label: "", injuries: [[6, 1]], sfx: [[0, "whoosh", 0.35], [3, "sizzle", 0.55], [6, "hit", 0.35]] },
+  "s01-stove": { label: "", injuries: [[6, 1]], sfx: [[0, "whoosh", 0.25], [3, "sizzle", 0.42], [6, "hit", 0.22]] },
   "s02-noouch": { label: "", injuries: [[0.2, 2], [0.55, 3], [0.88, 4]], sfx: [[0.2, "boing", 0.45], [0.2, "step", 0.4], [0.4, "drill", 0.3], [0.88, "hit", 0.3], [0.88, "boing", 0.35]] },
   "s03-real": { label: "", sfx: [[0.15, "whoosh", 0.2], [0.45, "bleep", 0.4]] },
   "s04-stunts": { label: "HOUR 1", injuries: [[0.3, 5], [0.56, 6], [0.82, 7]], sfx: [[0, "pop", 0.4], [0.22, "whoosh", 0.35], [0.3, "hit", 0.35], [0.56, "hit", 0.35], [0.56, "clunk", 0.3], [0.8, "whoosh", 0.3], [0.82, "clunk", 0.35]] },
@@ -68,7 +68,7 @@ const META: Record<string, Meta> = {
   "s11-toast": { label: "DAY 3", sfx: [[0.62, "smokealarm", 0.4], [0.67, "smokealarm", 0.4], [0.72, "smokealarm", 0.4], [0.65, "whoosh", 0.3], [0.86, "click", 0.4]] },
   "s12-fever": { label: "DAY 3", injuries: [[0.3, 17]], sfx: [[0.1, "heartbeat", 0.5], [0.2, "heartbeat", 0.5], [0.3, "heartbeat", 0.55], [0.38, "heartbeat", 0.55], [0.46, "heartbeat", 0.6], [0.35, "pop", 0.5], [0.6, "bleep", 0.2], [0.8, "bleep", 0.2]] },
   "s13-bracelet": { label: "DAY 3", sfx: [[0.35, "whoosh", 0.3], [0.6, "pop", 0.55], [0.6, "chime", 0.25]] },
-  "s14-ankle": { label: "WEEK 2", injuries: [[0.25, 18]], sfx: [[0, "pop", 0.4], [0.15, "whoosh", 0.4], [0.25, "bonecrack", 0.75], [0.25, "hit", 0.3], [0.6, "step", 0.3], [0.7, "step", 0.3], [0.8, "step", 0.3], [0.9, "step", 0.3]] },
+  "s14-ankle": { label: "WEEK 2", injuries: [[0.25, 18]], sfx: [[0, "pop", 0.4], [0.15, "whoosh", 0.4], [0.25, "bonecrack", 0.45], [0.25, "hit", 0.16], [0.6, "step", 0.3], [0.7, "step", 0.3], [0.8, "step", 0.3], [0.9, "step", 0.3]] },
   "s15-joints": { label: "WEEK 2", injuries: [[0.12, 19], [0.3, 20], [0.42, 21], [0.55, 22], [0.68, 23], [0.8, 24]], sfx: [[0.12, "bonecrack", 0.35], [0.42, "boing", 0.4], [0.42, "hit", 0.3], [0.68, "thud", 0.35]] },
   "s16-burn": { label: "WEEK 2", injuries: [[0.85, 25]], sfx: [[0.15, "click", 0.35], [0.25, "click", 0.35], [0.35, "click", 0.35], [0.45, "click", 0.35], [0.55, "click", 0.35], [0.65, "click", 0.35], [0.85, "heartbeat", 0.4]] },
   "s17-cuts": { label: "WEEK 2", injuries: [[0.15, 26], [0.3, 27], [0.45, 28], [0.6, 29], [0.75, 30]] },
@@ -1063,7 +1063,7 @@ const SoundTrack: React.FC = () => {
       {cues}
       {injuryPops}
       {titleCardLetterFrames(WORD).map((f) => (
-        <Audio key={`tick-${f}`} name="Type tick" from={TITLE.from + f} src={sfx("tick")} volume={0.8} />
+        <Audio key={`tick-${f}`} name="Type tick" from={TITLE.from + f} src={sfx("tick")} volume={0.55} />
       ))}
       <Audio name="Title chime" from={TITLE.from + titleCardUnderlineFrame(WORD)} src={sfx("chime")} volume={0.5} durationInFrames={2 * fps} />
     </>

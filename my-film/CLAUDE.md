@@ -25,7 +25,7 @@ The channel's look is **pencil sketch**: a hand-drawn cartoon on cream paper. Ne
   3. **Lock every scene's length to its voiceover + a 0.25 s beat** (the script already computes this as `durationInFrames`). Build the film's timeline from that manifest with `voiceScenes()` from `src/components/Voiceover.tsx`, and play the narration with `<VoiceTrack manifest={...} />`. Never hand-type scene lengths in a narrated film: zero dead pauses.
   4. If the script changes, rerun step 2 and the timeline updates itself.
 - First run only: `pip install -r scripts/requirements-voice.txt`. The script downloads the two model files into `.voice-models/` (git-ignored) and checks their SHA-256 before using them.
-- Mix: the voice plays at full volume; sound effects and the drone sit under it so every word is clear.
+- Mix: `npm run voice` levels every clip to the same loudness with peaks under -3 dBFS. Play the voice at full volume; sound effects and the drone sit under it so every word is clear. Stacked impact sounds (crack + hit + sizzle) under a voice line are the usual cause of clipping, so keep those around 0.2–0.45.
 - Pace check: at 1.05x the narrator speaks about 3.3 words per second, so 1 minute of film is about 200 words of narration.
 
 ## Look: pencil sketch on paper
