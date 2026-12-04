@@ -1,0 +1,475 @@
+{
+  "film": "never-feel-pain",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 8626,
+  "scenes": [
+    {
+      "id": "s01-stove",
+      "from": 0,
+      "durationInFrames": 118,
+      "voiceSeconds": 3.6693,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s01-stove-0.wav",
+          "text": "Imagine snapping your own bone... and feeling nothing at all.",
+          "tokens": 62,
+          "seconds": 3.6693,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s02-noouch",
+      "from": 118,
+      "durationInFrames": 288,
+      "voiceSeconds": 9.344,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s02-noouch-0.wav",
+          "text": "No headaches. No stubbed toes. No dentist drill. Sounds like a superpower, right? Here's what would really happen if you could never feel pain.",
+          "tokens": 148,
+          "seconds": 9.344,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s03-real",
+      "from": 406,
+      "durationInFrames": 308,
+      "voiceSeconds": 9.984,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s03-real-0.wav",
+          "text": "And this isn't make-believe. A very small number of people are born unable to feel physical pain. Doctors call it congenital insensitivity to pain.",
+          "tokens": 164,
+          "seconds": 9.984,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s04-stunts",
+      "from": 714,
+      "durationInFrames": 337,
+      "voiceSeconds": 10.9653,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s04-stunts-0.wav",
+          "text": "Hour one. You feel amazing. You jump off a wall, slam into a fence, and bounce right back up laughing. Your nerves still feel the touch. The hurt just never arrives.",
+          "tokens": 174,
+          "seconds": 10.9653,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s05-stairs",
+      "from": 1051,
+      "durationInFrames": 340,
+      "voiceSeconds": 11.0507,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s05-stairs-0.wav",
+          "text": "Without pain, everything looks easy. You leap down a whole flight of stairs. Your knees take the full impact. You grin, dust yourself off, and go looking for something higher.",
+          "tokens": 180,
+          "seconds": 11.0507,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s06-soup",
+      "from": 1391,
+      "durationInFrames": 320,
+      "voiceSeconds": 10.3893,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s06-soup-0.wav",
+          "text": "Lunch is boiling soup, straight from the pot. Your tongue blisters instantly. You don't even notice, because the warning that would make anyone else spit it out never comes.",
+          "tokens": 177,
+          "seconds": 10.3893,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s07-gym",
+      "from": 1711,
+      "durationInFrames": 309,
+      "voiceSeconds": 10.048,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s07-gym-0.wav",
+          "text": "At the gym, you stack plate after plate. There's no burn telling you to stop. Then, deep in your shoulder, something tears. You smile, rack the weight, and keep going.",
+          "tokens": 169,
+          "seconds": 10.048,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s08-warning",
+      "from": 2020,
+      "durationInFrames": 238,
+      "voiceSeconds": 7.68,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s08-warning-0.wav",
+          "text": "By the end of hour one, you've racked up a dozen injuries. And you haven't felt a single one. That should be the first warning sign.",
+          "tokens": 137,
+          "seconds": 7.68,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s09-nail",
+      "from": 2258,
+      "durationInFrames": 319,
+      "voiceSeconds": 10.368,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s09-nail-0.wav",
+          "text": "Day three. You step on a rusty nail. It goes straight through your shoe and into your foot. You keep walking for hours, pressing the dirt deeper into the wound with every step.",
+          "tokens": 179,
+          "seconds": 10.368,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s10-tongue",
+      "from": 2577,
+      "durationInFrames": 349,
+      "voiceSeconds": 11.3707,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s10-tongue-0.wav",
+          "text": "At breakfast, you bite down hard on your own tongue. Without pain, you don't flinch, so you bite it again... and again. Kids born with this condition often injure their mouths this way.",
+          "tokens": 193,
+          "seconds": 11.3707,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s11-toast",
+      "from": 2926,
+      "durationInFrames": 291,
+      "voiceSeconds": 9.4293,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s11-toast-0.wav",
+          "text": "Then your toast catches fire, and you can't smell the smoke. The faulty gene that blocks pain often blocks smell too. The smoke alarm saves you.",
+          "tokens": 152,
+          "seconds": 9.4293,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s12-fever",
+      "from": 3217,
+      "durationInFrames": 357,
+      "voiceSeconds": 11.648,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s12-fever-0.wav",
+          "text": "By night, that nail wound is infected. Your temperature hits a hundred and four degrees. But there's no headache, no aching body telling you to lie down. You feel totally fine.",
+          "tokens": 188,
+          "seconds": 11.648,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s13-bracelet",
+      "from": 3574,
+      "durationInFrames": 341,
+      "voiceSeconds": 11.1147,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s13-bracelet-0.wav",
+          "text": "Doctors find the infection just in time. They give you a red medical bracelet that says it all: cannot feel pain. From now on, you'll have to watch your body like a hawk.",
+          "tokens": 183,
+          "seconds": 11.1147,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s14-ankle",
+      "from": 3915,
+      "durationInFrames": 296,
+      "voiceSeconds": 9.6,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s14-ankle-0.wav",
+          "text": "Week two. You miss a step and land badly. Crack. Your ankle is fractured, but you can't tell, so you keep walking on it, grinding the broken bone.",
+          "tokens": 159,
+          "seconds": 9.6,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s15-joints",
+      "from": 4211,
+      "durationInFrames": 291,
+      "voiceSeconds": 9.4293,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s15-joints-0.wav",
+          "text": "Without pain, joints get damaged too. Every time you twist or slam a knee, there's no limp to protect it, so the damage quietly piles up.",
+          "tokens": 153,
+          "seconds": 9.4293,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s16-burn",
+      "from": 4502,
+      "durationInFrames": 313,
+      "voiceSeconds": 10.176,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s16-burn-0.wav",
+          "text": "Meanwhile, that stove burn is getting worse. Most people protect a burn because it hurts. You keep using it, scraping it, getting it dirty. Now it's infected.",
+          "tokens": 168,
+          "seconds": 10.176,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s17-cuts",
+      "from": 4815,
+      "durationInFrames": 190,
+      "voiceSeconds": 6.0587,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s17-cuts-0.wav",
+          "text": "Your hands are covered in tiny cuts you never noticed. Each one is an open door for germs.",
+          "tokens": 101,
+          "seconds": 6.0587,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s18-smiling",
+      "from": 5005,
+      "durationInFrames": 267,
+      "voiceSeconds": 8.64,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s18-smiling-0.wav",
+          "text": "And through all of it, you keep smiling. Not because you're brave. Because nothing feels wrong. That's what makes this condition so dangerous.",
+          "tokens": 140,
+          "seconds": 8.64,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s19-appendix",
+      "from": 5272,
+      "durationInFrames": 295,
+      "voiceSeconds": 9.5787,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s19-appendix-0.wav",
+          "text": "Month three. Your appendix becomes inflamed. Most people would be doubled over in pain and rush to a hospital. You don't feel a thing, until it bursts.",
+          "tokens": 162,
+          "seconds": 9.5787,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s20-inside",
+      "from": 5567,
+      "durationInFrames": 300,
+      "voiceSeconds": 9.7493,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s20-inside-0.wav",
+          "text": "Doctors operate just in time. Pain isn't only about cuts and burns. It's also how your body warns you that something is wrong on the inside.",
+          "tokens": 155,
+          "seconds": 9.7493,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s21-eyes",
+      "from": 5867,
+      "durationInFrames": 285,
+      "voiceSeconds": 9.2373,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s21-eyes-0.wav",
+          "text": "Your eyes are in trouble too. Dust should sting, make your eye water, and make you blink. Yours doesn't, so tiny scratches build up on its surface.",
+          "tokens": 156,
+          "seconds": 9.2373,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s22-sores",
+      "from": 6152,
+      "durationInFrames": 286,
+      "voiceSeconds": 9.2587,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s22-sores-0.wav",
+          "text": "Even sitting still can hurt you. Most people shift in their chair every few minutes because of tiny aches. You don't, so pressure sores start to form.",
+          "tokens": 162,
+          "seconds": 9.2587,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s23-signs",
+      "from": 6438,
+      "durationInFrames": 331,
+      "voiceSeconds": 10.7733,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s23-signs-0.wav",
+          "text": "By now, you're wearing casts, an eye patch, and covered in bandages. Your home is full of warning signs and alarms, trying to do the job that pain used to do.",
+          "tokens": 171,
+          "seconds": 10.7733,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s24-shadow",
+      "from": 6769,
+      "durationInFrames": 261,
+      "voiceSeconds": 8.448,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s24-shadow-0.wav",
+          "text": "Year one. And here's the dark truth. Pain isn't your enemy. It's your body's alarm system, the only one that's always switched on.",
+          "tokens": 138,
+          "seconds": 8.448,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s25-alarm",
+      "from": 7030,
+      "durationInFrames": 329,
+      "voiceSeconds": 10.7093,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s25-alarm-0.wav",
+          "text": "Touch something hot, and nerve endings fire a signal to your spinal cord. In a fraction of a second, your hand jerks away, often before your brain even notices.",
+          "tokens": 174,
+          "seconds": 10.7093,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s26-silent",
+      "from": 7359,
+      "durationInFrames": 306,
+      "voiceSeconds": 9.92,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s26-silent-0.wav",
+          "text": "Without that alarm, every injury stays silent. Burns, breaks and infections pile up unnoticed, causing damage most of us would never let happen.",
+          "tokens": 158,
+          "seconds": 9.92,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s27-low",
+      "from": 7665,
+      "durationInFrames": 281,
+      "voiceSeconds": 9.1093,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s27-low-0.wav",
+          "text": "Over one year, you've broken bones you never felt, fought infections you never noticed, and nearly lost an organ, all with a smile on your face.",
+          "tokens": 153,
+          "seconds": 9.1093,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s28-build",
+      "from": 7946,
+      "durationInFrames": 314,
+      "voiceSeconds": 10.1973,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s28-build-0.wav",
+          "text": "So you learn to build your own alarm. Every morning, you check your feet, your skin and your eyes. You test your food with a thermometer. You listen to your body in a new way.",
+          "tokens": 182,
+          "seconds": 10.1973,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s29-healing",
+      "from": 8260,
+      "durationInFrames": 183,
+      "voiceSeconds": 5.8453,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s29-healing-0.wav",
+          "text": "Every scrape is noticed. Every burn is treated. And slowly, the damage stops piling up.",
+          "tokens": 96,
+          "seconds": 5.8453,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s30-stove",
+      "from": 8443,
+      "durationInFrames": 107,
+      "voiceSeconds": 3.3067,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/s30-stove-0.wav",
+          "text": "You'll never feel pain. But now you know what it was for.",
+          "tokens": 60,
+          "seconds": 3.3067,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 8550,
+      "durationInFrames": 76,
+      "voiceSeconds": 2.2613,
+      "chunks": [
+        {
+          "file": "voice/never-feel-pain/title-0.wav",
+          "text": "Pain is the alarm that keeps you alive.",
+          "tokens": 42,
+          "seconds": 2.2613,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

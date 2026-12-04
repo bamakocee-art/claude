@@ -9,6 +9,17 @@ export type Pose = "idle" | "squat" | "run" | "jump" | "lie" | "sit" | "wobble" 
 
 export type Pt = [number, number];
 
+export type Injury = {
+  plasters?: number; // 0..6 sticking plasters on head/body
+  legCast?: boolean; // front leg in a cast
+  armCast?: boolean; // front arm in a cast
+  handBandage?: boolean; // front hand wrapped
+  ankleSwell?: number; // 0..1 swollen front ankle
+  eyePatch?: boolean; // front eye covered
+  flush?: number; // 0..1 feverish red cheeks
+  tongue?: number; // 0..1 tongue sticking out (with a blister)
+};
+
 type Props = {
   x: number;
   y: number; // ground position (feet, before rotation)
@@ -21,7 +32,8 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | null;
+  injury?: Injury; // visible injuries (cartoon, no gore)
   capDrop?: number; // nightcap lifted this far above the head (for putting it on)
   shadow?: boolean; // draw as The Shadow
   opacity?: number;
@@ -92,6 +104,7 @@ export const Character: React.FC<Props> = ({
   eyesClosed = false,
   tired = 0,
   twitch = 0,
+  injury = {},
   parts = "all",
 }) => {
   const st = useArtStyle();
@@ -282,8 +295,33 @@ export const Character: React.FC<Props> = ({
       {showBack ? (
         <>
           {legs.map((l, i) => limb(l, `l${i}`))}
+          {!shadow && injury.legCast ? (
+            <g>
+              <path d={limbPath(mid(legs[1][0], legs[1][1]), legs[1][1], legs[1][2])} stroke={ink} strokeWidth={limbW + 22} fill="none" strokeLinecap="round" />
+              <path d={limbPath(mid(legs[1][0], legs[1][1]), legs[1][1], legs[1][2])} stroke="#F7F3EA" strokeWidth={limbW + 16} fill="none" strokeLinecap="round" />
+            </g>
+          ) : null}
+          {!shadow && (injury.ankleSwell ?? 0) > 0 ? (
+            <ellipse cx={legs[1][2][0]} cy={legs[1][2][1] - 6} rx={10 + 12 * (injury.ankleSwell ?? 0)} ry={8 + 9 * (injury.ankleSwell ?? 0)} fill={fill} stroke={ink} strokeWidth={lineW} />
+          ) : null}
+          {!shadow && (injury.ankleSwell ?? 0) > 0 ? (
+            <ellipse cx={legs[1][2][0]} cy={legs[1][2][1] - 6} rx={(10 + 12 * (injury.ankleSwell ?? 0)) * 0.8} ry={(8 + 9 * (injury.ankleSwell ?? 0)) * 0.7} fill={st.scarf} opacity={0.35 * (injury.ankleSwell ?? 0)} />
+          ) : null}
 
           <ellipse cx={0} cy={bodyY} rx={bodyRx} ry={bodyRy} fill={fill} stroke={line} strokeWidth={lineW} />
+          {!shadow
+            ? [
+                [-14, bodyY - 20, 30],
+                [16, bodyY + 18, -20],
+              ]
+                .slice(0, Math.max(0, (injury.plasters ?? 0) - 3))
+                .map(([px, py, rot], k) => (
+                  <g key={`bp${k}`} transform={`rotate(${rot} ${px} ${py})`}>
+                    <rect x={px - 16} y={py - 6} width={32} height={12} rx={4} fill="#F3EEE3" stroke={ink} strokeWidth={1.8} />
+                    <rect x={px - 5} y={py - 4} width={10} height={8} fill="#E4DCCB" />
+                  </g>
+                ))
+            : null}
 
           {item === "apron" && !shadow ? (
             <g>
@@ -389,6 +427,35 @@ export const Character: React.FC<Props> = ({
               </g>
             )}
 
+            {!shadow && (injury.flush ?? 0) > 0
+              ? [-16, 52].map((cx) => <ellipse key={cx} cx={cx} cy={headY + 18} rx={14} ry={8} fill={st.scarf} opacity={0.45 * (injury.flush ?? 0)} />)
+              : null}
+            {!shadow && (injury.tongue ?? 0) > 0 ? (
+              <g>
+                <ellipse cx={30} cy={headY + 36 + 6 * (injury.tongue ?? 0)} rx={8} ry={6 + 6 * (injury.tongue ?? 0)} fill={st.scarf} stroke={ink} strokeWidth={2} />
+                <circle cx={33} cy={headY + 40 + 6 * (injury.tongue ?? 0)} r={3} fill="#F3EEE3" stroke={ink} strokeWidth={1.2} />
+              </g>
+            ) : null}
+            {!shadow && injury.eyePatch ? (
+              <g>
+                <path d={`M -70 ${headY - 40} L 62 ${headY - 2}`} stroke={ink} strokeWidth={3} />
+                <ellipse cx={40} cy={headY - 2} rx={15} ry={12} fill={ink} />
+              </g>
+            ) : null}
+            {!shadow
+              ? [
+                  [-38, headY - 30, -25],
+                  [-22, headY + 30, 20],
+                  [56, headY - 50, 35],
+                ]
+                  .slice(0, Math.min(3, injury.plasters ?? 0))
+                  .map(([px, py, rot], k) => (
+                    <g key={`hp${k}`} transform={`rotate(${rot} ${px} ${py})`}>
+                      <rect x={px - 18} y={py - 7} width={36} height={14} rx={5} fill="#F3EEE3" stroke={ink} strokeWidth={2} />
+                      <rect x={px - 6} y={py - 5} width={12} height={10} fill="#E4DCCB" />
+                    </g>
+                  ))
+              : null}
             {item === "headlamp" && !shadow ? (
               <g>
                 {/* red strap around the head, lamp on the forehead */}
@@ -431,6 +498,26 @@ export const Character: React.FC<Props> = ({
       {showFront ? (
         <>
           {arms.map((a, i) => limb(a, `a${i}`))}
+          {!shadow && injury.armCast ? (
+            <g>
+              <path d={limbPath(mid(arms[1][0], arms[1][1]), arms[1][1], arms[1][2])} stroke={ink} strokeWidth={limbW + 18} fill="none" strokeLinecap="round" />
+              <path d={limbPath(mid(arms[1][0], arms[1][1]), arms[1][1], arms[1][2])} stroke="#F7F3EA" strokeWidth={limbW + 12} fill="none" strokeLinecap="round" />
+            </g>
+          ) : null}
+          {!shadow && injury.handBandage ? (
+            <g>
+              <circle cx={arms[1][2][0]} cy={arms[1][2][1]} r={limbW * 0.9 + 6} fill="#F7F3EA" stroke={ink} strokeWidth={2.5} />
+              <path d={`M ${arms[1][2][0] - 9} ${arms[1][2][1] - 6} l 18 12 M ${arms[1][2][0] - 9} ${arms[1][2][1] + 4} l 18 -10`} stroke={ink} strokeWidth={1.5} opacity={0.6} />
+            </g>
+          ) : null}
+          {item === "bracelet" && !shadow
+            ? (() => {
+                const [, c, h] = arms[0];
+                const wx = h[0] + (c[0] - h[0]) * 0.18;
+                const wy = h[1] + (c[1] - h[1]) * 0.18;
+                return <ellipse cx={wx} cy={wy} rx={limbW * 0.75 + 4} ry={limbW * 0.75 + 4} fill={st.scarf} stroke={ink} strokeWidth={2} />;
+              })()
+            : null}
           {item === "mug" && !shadow
             ? (() => {
                 // red coffee mug held upright in the front hand

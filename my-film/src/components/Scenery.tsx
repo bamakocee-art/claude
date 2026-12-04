@@ -2337,3 +2337,428 @@ export const StoreGarden: React.FC<{ t: number; g: number }> = ({ t, g }) => {
     </g>
   );
 };
+
+// =====================================================================
+// Pain-film sets (first used in "What If You Could Never Feel Pain?")
+// =====================================================================
+
+// Plain room: paper wall, skirting, floor line, optional window.
+export const RoomShell: React.FC<{ t: number; window?: { x: number; night?: number } | null; wall?: string }> = ({ t, window = null, wall }) => {
+  const st = useArtStyle();
+  const night = window?.night ?? 0;
+  return (
+    <g>
+      <rect width={W} height={H} fill={wall ?? st.bg} />
+      {window ? (
+        <g>
+          <rect x={window.x} y={230} width={240} height={240} fill="#F7F1E2" />
+          <circle cx={window.x + 170} cy={300} r={26} fill={night > 0.5 ? st.moonFill : st.windowColor} stroke={night > 0.5 ? st.outline : "none"} strokeWidth={2} />
+          <rect x={window.x} y={230} width={240} height={240} fill="url(#hatch)" opacity={night * 0.85} />
+          <g filter={st.propFilter}>
+            <path d={wobblyRectPath(window.x, 230, 240, 240, t, 701, st.wobble)} fill="none" stroke={st.outline} strokeWidth={6} />
+            <line x1={window.x + 120} y1={230} x2={window.x + 120} y2={470} stroke={st.outline} strokeWidth={4} />
+            <line x1={window.x} y1={350} x2={window.x + 240} y2={350} stroke={st.outline} strokeWidth={4} />
+          </g>
+        </g>
+      ) : null}
+      <g filter={st.propFilter}>
+        <rect x={0} y={GROUND - 12} width={W} height={24} fill="none" />
+        <line x1={0} y1={GROUND} x2={W} y2={GROUND} stroke={st.outline} strokeWidth={4} />
+        <line x1={0} y1={GROUND - 26} x2={W} y2={GROUND - 26} stroke={st.outline} strokeWidth={2} opacity={0.4} />
+      </g>
+    </g>
+  );
+};
+
+// Kitchen: counter with a stove (heat 0..1 glows the burner), pot, toaster, smoke alarm, table.
+export const KITCHEN = { counterTop: 640, burner: [820, 632] as P2, pot: [700, 632] as P2, toaster: [430, 640] as P2, alarm: [960, 110] as P2, table: { x: 1380, top: 700 } };
+export const Kitchen: React.FC<{ t: number; heat?: number; pot?: boolean; boil?: number; smoke?: number; alarm?: number; table?: boolean }> = ({
+  t,
+  heat = 0,
+  pot = false,
+  boil = 0,
+  smoke = 0,
+  alarm = 0,
+  table = true,
+}) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const { counterTop, burner, toaster, table: tb } = KITCHEN;
+  const potP = KITCHEN.pot;
+  return (
+    <g>
+      <RoomShell t={t} window={{ x: 1180 }} />
+      <g filter={st.propFilter}>
+        {/* cabinets */}
+        <WobblyRect x={300} y={250} w={380} h={170} t={t} seed={711} fill="url(#hatchLight)" />
+        <line x1={490} y1={250} x2={490} y2={420} stroke={ink} strokeWidth={3} />
+        {/* counter */}
+        <WobblyRect x={300} y={counterTop} w={800} h={GROUND - counterTop} t={t} seed={712} fill="url(#hatchLight)" />
+        <WobblyRect x={290} y={counterTop - 14} w={820} h={18} t={t} seed={713} fill="#ECE5D6" />
+        {/* stove */}
+        <WobblyRect x={640} y={counterTop + 10} w={260} h={GROUND - counterTop - 10} t={t} seed={714} fill="url(#hatch)" />
+        <rect x={660} y={counterTop + 40} width={220} height={120} rx={6} fill="#ECE5D6" stroke={ink} strokeWidth={3} />
+        {[680, 820].map((bx) => (
+          <ellipse key={bx} cx={bx} cy={counterTop - 8} rx={48} ry={9} fill={bx === burner[0] && heat > 0 ? "#D6455D" : "#ECE5D6"} opacity={bx === burner[0] ? 0.4 + 0.6 * heat : 1} stroke={ink} strokeWidth={3} />
+        ))}
+        {/* smoke alarm */}
+        <circle cx={KITCHEN.alarm[0]} cy={KITCHEN.alarm[1]} r={26} fill="#F3EEE3" stroke={ink} strokeWidth={3} />
+        <circle cx={KITCHEN.alarm[0]} cy={KITCHEN.alarm[1]} r={6} fill={alarm > 0 && Math.floor(t / 5) % 2 === 0 ? "#D6455D" : ink} />
+        {/* toaster */}
+        <WobblyRect x={toaster[0] - 50} y={toaster[1] - 70} w={100} h={70} t={t} seed={715} fill="#ECE5D6" />
+        <rect x={toaster[0] - 30} y={toaster[1] - 84} width={22} height={18} fill={smoke > 0.4 ? ink : "#E4DCCB"} stroke={ink} strokeWidth={2} />
+        <rect x={toaster[0] + 6} y={toaster[1] - 84} width={22} height={18} fill={smoke > 0.4 ? ink : "#E4DCCB"} stroke={ink} strokeWidth={2} />
+        {/* pot */}
+        {pot ? (
+          <g>
+            <path d={`M ${potP[0] - 60} ${potP[1] - 80} L ${potP[0] + 60} ${potP[1] - 80} L ${potP[0] + 54} ${potP[1] - 6} L ${potP[0] - 54} ${potP[1] - 6} Z`} fill="url(#hatch)" stroke={ink} strokeWidth={3} />
+            <line x1={potP[0] - 76} y1={potP[1] - 70} x2={potP[0] - 60} y2={potP[1] - 70} stroke={ink} strokeWidth={6} />
+            <line x1={potP[0] + 60} y1={potP[1] - 70} x2={potP[0] + 76} y2={potP[1] - 70} stroke={ink} strokeWidth={6} />
+            {Array.from({ length: 6 }, (_, k) => (
+              <circle key={k} cx={potP[0] - 45 + k * 18} cy={potP[1] - 82 - Math.abs(Math.sin(t * 0.4 + k)) * 10 * boil} r={6 * boil} fill="#F3EEE3" stroke={ink} strokeWidth={1.5} />
+            ))}
+          </g>
+        ) : null}
+        {/* table */}
+        {table ? (
+          <g>
+            <WobblyRect x={tb.x - 160} y={tb.top} w={320} h={16} t={t} seed={716} fill="url(#hatch)" />
+            <line x1={tb.x - 140} y1={tb.top + 16} x2={tb.x - 140} y2={GROUND} stroke={ink} strokeWidth={6} />
+            <line x1={tb.x + 140} y1={tb.top + 16} x2={tb.x + 140} y2={GROUND} stroke={ink} strokeWidth={6} />
+          </g>
+        ) : null}
+      </g>
+      {/* steam over the hot burner or pot */}
+      {[heat, pot ? boil : 0].map((k, j) =>
+        k > 0
+          ? Array.from({ length: 4 }, (_, i) => {
+              const p = ((t * 1.5 + i * 25) % 100) / 100;
+              const sx = (j === 0 ? burner[0] : potP[0]) + Math.sin(t * 0.1 + i) * 20 - 20 + i * 12;
+              return <circle key={`${j}-${i}`} cx={sx} cy={(j === 0 ? burner[1] : potP[1] - 80) - p * 200} r={14 + p * 26} fill="#F3EEE3" stroke={ink} strokeWidth={2} opacity={k * (1 - p) * 0.8} />;
+            })
+          : null,
+      )}
+      {heat > 0 ? <Glow id="burner-glow" cx={burner[0]} cy={burner[1]} r={240} color={st.lampLight} intensity={heat} /> : null}
+      {/* toaster smoke */}
+      {smoke > 0
+        ? Array.from({ length: 10 }, (_, i) => {
+            const p = ((t * 1.2 + i * 17) % 160) / 160;
+            return <circle key={`s${i}`} cx={toaster[0] + Math.sin(t * 0.05 + i) * 60 + p * 300} cy={toaster[1] - 90 - p * 500} r={20 + p * 60} fill="url(#hatch)" opacity={smoke * (1 - p) * 0.9} />;
+          })
+        : null}
+    </g>
+  );
+};
+
+export const Street: React.FC<{ t: number; offset: number }> = ({ t, offset }) => (
+  <g>
+    <rect width={W} height={H} fill="#F3EEE3" />
+    <CityScroll offset={offset} t={t} />
+    <Floor />
+  </g>
+);
+
+// Things he crashes into on the street (x in screen space).
+export const LowWall: React.FC<{ x: number; t: number }> = ({ x, t }) => (
+  <g>
+    <WobblyRect x={x} y={GROUND - 170} w={160} h={170} t={t} seed={721} fill="url(#hatch)" />
+    {[0, 1, 2, 3].map((r) => (
+      <line key={r} x1={x} y1={GROUND - 42 * (r + 1)} x2={x + 160} y2={GROUND - 42 * (r + 1)} stroke="#2A2A2A" strokeWidth={2} opacity={0.5} />
+    ))}
+  </g>
+);
+export const Fence: React.FC<{ x: number; t: number; shake?: number }> = ({ x, t, shake = 0 }) => {
+  const st = useArtStyle();
+  return (
+    <g filter={st.propFilter}>
+      {Array.from({ length: 6 }, (_, k) => (
+        <path key={k} d={`M ${x + k * 34 + Math.sin(t * 2 + k) * shake * 6} ${GROUND} L ${x + k * 34} ${GROUND - 200} l 14 -18 l 14 18 L ${x + k * 34 + 28} ${GROUND} Z`} fill="#ECE5D6" stroke={st.outline} strokeWidth={3} />
+      ))}
+      <line x1={x - 10} y1={GROUND - 150} x2={x + 210} y2={GROUND - 150} stroke={st.outline} strokeWidth={6} />
+    </g>
+  );
+};
+export const TrashCan: React.FC<{ x: number; y?: number; rot?: number; t: number }> = ({ x, y = GROUND, rot = 0, t }) => {
+  const st = useArtStyle();
+  return (
+    <g transform={`rotate(${rot} ${x} ${y - 60})`} filter={st.propFilter}>
+      <path d={`M ${x - 45} ${y - 120} L ${x + 45} ${y - 120} L ${x + 38} ${y} L ${x - 38} ${y} Z`} fill="url(#hatchLight)" stroke={st.outline} strokeWidth={3} />
+      <WobblyRect x={x - 52} y={y - 134} w={104} h={16} t={t} seed={722} fill="url(#hatch)" />
+    </g>
+  );
+};
+
+// Staircase from an upper landing (left) down to the floor (right).
+export const STAIRS = { topX: 260, topY: 470, bottomX: 1180, steps: 9 };
+export const stairY = (x: number) => {
+  const { topX, topY, bottomX, steps } = STAIRS;
+  if (x <= topX + 160) return topY;
+  if (x >= bottomX) return GROUND;
+  const k = (x - topX - 160) / (bottomX - topX - 160);
+  return topY + Math.floor(k * steps) * ((GROUND - topY) / steps);
+};
+export const Stairs: React.FC<{ t: number }> = ({ t }) => {
+  const st = useArtStyle();
+  const { topX, topY, bottomX, steps } = STAIRS;
+  const sw = (bottomX - topX - 160) / steps;
+  const sh = (GROUND - topY) / steps;
+  let d = `M ${topX - 260} ${topY} L ${topX + 160} ${topY}`;
+  for (let i = 0; i < steps; i++) d += ` L ${topX + 160 + i * sw} ${topY + (i + 1) * sh} L ${topX + 160 + (i + 1) * sw} ${topY + (i + 1) * sh}`;
+  d += ` L ${bottomX} ${GROUND} L ${topX - 260} ${GROUND} Z`;
+  return (
+    <g>
+      <RoomShell t={t} window={{ x: 1450 }} />
+      <g filter={st.propFilter}>
+        <path d={d} fill="url(#hatchLight)" stroke={st.outline} strokeWidth={4} strokeLinejoin="round" />
+        <line x1={topX + 160} y1={topY - 110} x2={bottomX} y2={GROUND - 110} stroke={st.outline} strokeWidth={6} />
+        {Array.from({ length: steps }, (_, i) => (
+          <line key={i} x1={topX + 160 + i * sw + sw / 2} y1={topY + (i + 1) * sh} x2={topX + 160 + i * sw + sw / 2} y2={topY + (i + 1) * sh - 110} stroke={st.outline} strokeWidth={3} />
+        ))}
+      </g>
+    </g>
+  );
+};
+
+export const Gym: React.FC<{ t: number }> = ({ t }) => {
+  const st = useArtStyle();
+  return (
+    <g>
+      <RoomShell t={t} wall="#EFE9DC" />
+      <g filter={st.propFilter}>
+        <WobblyRect x={300} y={240} w={520} h={360} t={t} seed={731} fill="#F7F3EA" />
+        <line x1={330} y1={270} x2={420} y2={360} stroke={st.outline} strokeWidth={3} opacity={0.4} />
+        <WobblyRect x={1320} y={520} w={340} h={30} t={t} seed={732} fill="url(#hatch)" />
+        <line x1={1350} y1={550} x2={1350} y2={GROUND} stroke={st.outline} strokeWidth={8} />
+        <line x1={1630} y1={550} x2={1630} y2={GROUND} stroke={st.outline} strokeWidth={8} />
+        {[0, 1, 2].map((k) => (
+          <circle key={k} cx={1400 + k * 110} cy={500} r={40 - k * 6} fill="url(#hatch)" stroke={st.outline} strokeWidth={3} />
+        ))}
+      </g>
+    </g>
+  );
+};
+// A barbell between two hand points, with `plates` per side; `sag` bends the bar.
+export const Barbell: React.FC<{ a: P2; b: P2; plates: number; sag?: number }> = ({ a, b, plates, sag = 0 }) => {
+  const st = useArtStyle();
+  const midx = (a[0] + b[0]) / 2;
+  const midy = (a[1] + b[1]) / 2;
+  const half = Math.abs(b[0] - a[0]) / 2 + 160;
+  const L: P2 = [midx - half, midy + sag * 40];
+  const R: P2 = [midx + half, midy + sag * 40];
+  return (
+    <g filter={st.propFilter}>
+      <path d={`M ${L[0]} ${L[1]} Q ${midx} ${midy - sag * 30} ${R[0]} ${R[1]}`} stroke={st.outline} strokeWidth={9} fill="none" strokeLinecap="round" />
+      {[L, R].map((p, s) =>
+        Array.from({ length: plates }, (_, k) => {
+          const px = p[0] + (s === 0 ? 20 + k * 16 : -20 - k * 16);
+          return <rect key={`${s}-${k}`} x={px - 7} y={p[1] - 60 + k * 2} width={14} height={120 - k * 4} rx={4} fill="url(#hatch)" stroke={st.outline} strokeWidth={2.5} />;
+        }),
+      )}
+    </g>
+  );
+};
+
+export const Garage: React.FC<{ t: number; nails?: boolean }> = ({ t, nails = true }) => {
+  const st = useArtStyle();
+  return (
+    <g>
+      <RoomShell t={t} wall="#ECE6D8" />
+      <g filter={st.propFilter}>
+        <WobblyRect x={260} y={260} w={420} h={260} t={t} seed={741} fill="url(#hatchLight)" />
+        {[0, 1, 2, 3, 4].map((k) => (
+          <path key={k} d={`M ${300 + k * 75} 300 l 0 ${80 + (k % 2) * 40} l 14 0`} stroke={st.outline} strokeWidth={6} fill="none" />
+        ))}
+        <WobblyRect x={1300} y={470} w={360} h={20} t={t} seed={742} fill="url(#hatch)" />
+        <WobblyRect x={1320} y={400} w={90} h={70} t={t} seed={743} fill="#ECE5D6" />
+        <WobblyRect x={1450} y={420} w={120} h={50} t={t} seed={744} fill="url(#hatch)" />
+        {nails
+          ? [380, 560, 760, 1010, 1240].map((nx) => <path key={nx} d={`M ${nx} ${GROUND} l 4 -16 m -9 0 l 18 0`} stroke={st.outline} strokeWidth={3} />)
+          : null}
+      </g>
+    </g>
+  );
+};
+
+export const LivingRoom: React.FC<{ t: number; night?: number; tv?: number; table?: boolean }> = ({ t, night = 0, tv = 0, table = true }) => {
+  const st = useArtStyle();
+  return (
+    <g>
+      <RoomShell t={t} window={{ x: 1460, night }} />
+      <g filter={st.propFilter}>
+        {/* couch */}
+        <WobblyRect x={300} y={600} w={460} h={170} t={t} seed={751} fill="url(#hatch)" />
+        <WobblyRect x={300} y={520} w={460} h={90} t={t} seed={752} fill="url(#hatchLight)" />
+        <WobblyRect x={270} y={570} w={60} h={200} t={t} seed={753} fill="url(#hatch)" />
+        <WobblyRect x={730} y={570} w={60} h={200} t={t} seed={754} fill="url(#hatch)" />
+        {/* TV */}
+        <WobblyRect x={1040} y={440} w={300} h={190} t={t} seed={755} fill={st.outline} />
+        <rect x={1060} y={460} width={260} height={150} fill={tv > 0 ? "#E8F0FF" : "#3A3A3A"} />
+        <WobblyRect x={1080} y={640} w={220} h={GROUND - 640} t={t} seed={756} fill="url(#hatchLight)" />
+        {table ? <WobblyRect x={850} y={740} w={160} h={GROUND - 740} t={t} seed={757} fill="url(#hatch)" /> : null}
+      </g>
+      {tv > 0 ? <Glow id="tv-glow" cx={1190} cy={540} r={420} color="#BFD4FF" intensity={tv} /> : null}
+    </g>
+  );
+};
+
+export const Hospital: React.FC<{ t: number; xray?: "foot" | "ankle" | null; monitor?: number; beatRate?: number }> = ({ t, xray = null, monitor = 1, beatRate = 1 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const trace = Array.from({ length: 40 }, (_, i) => {
+    const ph = (i * 6 + t * 3 * beatRate) % 60;
+    const y = ph > 20 && ph < 24 ? -30 : ph >= 24 && ph < 27 ? 20 : 0;
+    return `${i === 0 ? "M" : "L"} ${1430 + i * 5} ${330 + y}`;
+  }).join(" ");
+  return (
+    <g>
+      <RoomShell t={t} wall="#EEF0EA" />
+      <g filter={st.propFilter}>
+        {/* bed */}
+        <WobblyRect x={620} y={660} w={600} h={60} t={t} seed={761} fill="#F7F3EA" />
+        <WobblyRect x={600} y={540} w={30} h={GROUND - 540} t={t} seed={762} fill="url(#hatch)" />
+        <line x1={640} y1={720} x2={640} y2={GROUND} stroke={ink} strokeWidth={6} />
+        <line x1={1200} y1={720} x2={1200} y2={GROUND} stroke={ink} strokeWidth={6} />
+        <WobblyRect x={640} y={620} w={150} h={44} t={t} seed={763} fill="#F3EEE3" />
+        {/* monitor */}
+        <WobblyRect x={1410} y={260} w={240} h={150} t={t} seed={764} fill={ink} />
+        <line x1={1530} y1={410} x2={1530} y2={GROUND} stroke={ink} strokeWidth={6} />
+        {/* x-ray lightbox */}
+        <WobblyRect x={180} y={230} w={300} h={260} t={t} seed={765} fill="#F7F7F2" />
+      </g>
+      <path d={trace} stroke="#9FE0A8" strokeWidth={4} fill="none" opacity={monitor} />
+      {xray ? (
+        <g>
+          <rect x={196} y={246} width={268} height={228} fill="#3A3A3A" />
+          <path d="M 300 260 L 300 400 Q 300 440 340 440 L 420 440" stroke="#E8E8E0" strokeWidth={22} fill="none" strokeLinecap="round" />
+          {xray === "foot" ? <circle cx={360} cy={440} r={9} fill="#3A3A3A" stroke="#D6455D" strokeWidth={3} /> : null}
+          {xray === "ankle" ? <path d="M 288 380 l 12 8 l -6 6 l 14 8" stroke="#D6455D" strokeWidth={4} fill="none" /> : null}
+        </g>
+      ) : null}
+      <Glow id="xray-glow" cx={330} cy={360} r={260} color="#E8F0FF" intensity={xray ? 0.6 : 0} />
+    </g>
+  );
+};
+
+export const Bathroom: React.FC<{ t: number }> = ({ t }) => {
+  const st = useArtStyle();
+  return (
+    <g>
+      <RoomShell t={t} wall="#EEF0EA" />
+      <g filter={st.propFilter}>
+        <WobblyRect x={720} y={220} w={420} h={420} t={t} seed={771} fill="#F7F3EA" />
+        <WobblyRect x={760} y={660} w={340} h={50} t={t} seed={772} fill="#ECE5D6" />
+        <line x1={930} y1={710} x2={930} y2={GROUND} stroke={st.outline} strokeWidth={10} />
+      </g>
+    </g>
+  );
+};
+
+// Diagram: a big arm and hand, a nerve up to the spinal cord and brain. `signal` 0..1 runs the dot.
+export const NerveDiagram: React.FC<{ t: number; signal: number; stopAt?: number; reflex?: number; brainK?: number; labels?: boolean }> = ({ t, signal, stopAt = 1, reflex = 0, brainK = 0, labels = true }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const pull = reflex * 80;
+  const path = `M ${420 - pull} 760 Q ${700 - pull * 0.5} 700 960 640 Q 1150 600 1250 560 L 1250 330 Q 1250 250 1330 230`;
+  // a rough point along the nerve path
+  const pts: P2[] = [
+    [420 - pull, 760],
+    [700, 690],
+    [960, 640],
+    [1150, 590],
+    [1250, 540],
+    [1250, 400],
+    [1300, 240],
+  ];
+  const k = Math.min(signal, stopAt) * (pts.length - 1);
+  const i0 = Math.min(pts.length - 2, Math.floor(k));
+  const f = k - i0;
+  const dot: P2 = [pts[i0][0] + (pts[i0 + 1][0] - pts[i0][0]) * f, pts[i0][1] + (pts[i0 + 1][1] - pts[i0][1]) * f];
+  return (
+    <g>
+      <rect width={W} height={H} fill={st.bg} />
+      <g filter={st.propFilter}>
+        {/* arm */}
+        <path d={`M ${1000} 600 Q ${700 - pull * 0.5} 700 ${420 - pull} 760`} stroke={ink} strokeWidth={96} fill="none" strokeLinecap="round" />
+        <path d={`M ${1000} 600 Q ${700 - pull * 0.5} 700 ${420 - pull} 760`} stroke={st.hero.fill} strokeWidth={88} fill="none" strokeLinecap="round" />
+        {/* spinal cord + brain */}
+        <rect x={1220} y={300} width={60} height={520} rx={26} fill="#ECE5D6" stroke={ink} strokeWidth={4} />
+        {Array.from({ length: 8 }, (_, i) => (
+          <line key={i} x1={1220} y1={340 + i * 60} x2={1280} y2={340 + i * 60} stroke={ink} strokeWidth={2} opacity={0.5} />
+        ))}
+        <path d="M 1250 230 C 1180 120 1360 60 1420 150 C 1500 120 1540 240 1450 270 C 1400 300 1290 300 1250 230 Z" fill={brainK > 0 ? "#F7E3A8" : "#F3EEE3"} stroke={ink} strokeWidth={4} />
+        <path d="M 1300 180 q 30 -20 50 10 q 20 -20 40 10" stroke={ink} strokeWidth={2.5} fill="none" />
+      </g>
+      <path d={path} stroke="#D6455D" strokeWidth={5} fill="none" strokeDasharray="14 10" opacity={0.85} />
+      <circle cx={dot[0]} cy={dot[1]} r={16 + Math.sin(t * 0.5) * 2} fill="#F2C14E" stroke={ink} strokeWidth={3} opacity={signal > 0 ? 1 : 0} />
+      <Glow id="signal-glow" cx={dot[0]} cy={dot[1]} r={70} color={st.lampLight} intensity={signal > 0 ? 1 : 0} />
+      {labels ? (
+        <g fontFamily={st.font} fontSize={40} fill={ink}>
+          <text x={300} y={880}>NERVE ENDINGS</text>
+          <text x={1310} y={620}>SPINAL CORD</text>
+          <text x={1480} y={200}>BRAIN</text>
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+// Diagram: a giant eye with dust and scratches. `scratch` 0..1, `lid` 0 open .. 1 closed.
+export const EyeCloseUp: React.FC<{ t: number; dust: P2 | null; scratch: number; lid?: number; cloud?: number }> = ({ t, dust, scratch, lid = 0, cloud = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  return (
+    <g>
+      <rect width={W} height={H} fill={st.hero.fill} />
+      <g filter={st.propFilter}>
+        <ellipse cx={960} cy={560} rx={520} ry={300} fill="#F7F3EA" stroke={ink} strokeWidth={8} />
+        <circle cx={960} cy={560} r={190} fill="url(#hatchLight)" stroke={ink} strokeWidth={6} />
+        <circle cx={960} cy={560} r={95 + Math.sin(t * 0.07) * 4} fill={ink} />
+        <circle cx={1010} cy={510} r={28} fill="#fff" opacity={0.8} />
+        {Array.from({ length: Math.floor(scratch * 14) }, (_, k) => (
+          <path key={k} d={`M ${760 + hash(k) * 380} ${420 + hash(k + 7) * 280} l ${40 + hash(k + 3) * 70} ${-20 + hash(k + 5) * 40}`} stroke="#D6455D" strokeWidth={4} opacity={0.8} />
+        ))}
+        <ellipse cx={960} cy={560} rx={520} ry={300} fill="#FFFFFF" opacity={cloud * 0.45} />
+        {/* eyelid closing from the top */}
+        <path d={`M 420 560 Q 960 ${260 + lid * 300 * 2} 1500 560 L 1500 200 L 420 200 Z`} fill={st.hero.fill} stroke={ink} strokeWidth={8} opacity={lid > 0 ? 1 : 0} />
+      </g>
+      {dust ? <circle cx={dust[0]} cy={dust[1]} r={12} fill={ink} /> : null}
+    </g>
+  );
+};
+
+// Diagram: belly cutaway with intestines and an appendix that swells (0..1) and bursts.
+export const BellyCutaway: React.FC<{ t: number; swell: number; burst?: number }> = ({ t, swell, burst = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const flash = swell > 0.5 && Math.floor(t / 8) % 2 === 0;
+  return (
+    <g>
+      <rect width={W} height={H} fill={st.bg} />
+      <g filter={st.propFilter}>
+        <ellipse cx={960} cy={560} rx={460} ry={400} fill={st.hero.fill} stroke={ink} strokeWidth={8} />
+        <circle cx={960} cy={600} r={300} fill="#F7E8D8" stroke={ink} strokeWidth={5} />
+        <path d="M 760 520 q 60 -60 120 0 t 120 0 t 120 0 M 760 600 q 60 60 120 0 t 120 0 t 120 0 M 780 680 q 60 -60 120 0 t 120 0 t 100 0" stroke={ink} strokeWidth={14} fill="none" strokeLinecap="round" opacity={0.6} />
+        <path d={`M 860 760 q -20 ${30 + swell * 40} ${-10 - swell * 20} ${60 + swell * 50}`} stroke={flash || burst > 0 ? "#D6455D" : ink} strokeWidth={14 + swell * 22} fill="none" strokeLinecap="round" />
+      </g>
+      {burst > 0
+        ? Array.from({ length: 12 }, (_, i) => {
+            const a = (i / 12) * Math.PI * 2;
+            return <line key={i} x1={850 + Math.cos(a) * 40} y1={860 + Math.sin(a) * 40} x2={850 + Math.cos(a) * (40 + burst * 150)} y2={860 + Math.sin(a) * (40 + burst * 150)} stroke="#D6455D" strokeWidth={6} opacity={1 - burst} />;
+          })
+        : null}
+    </g>
+  );
+};
+
+// A hand-written warning sign / sticky note.
+export const WarnSign: React.FC<{ x: number; y: number; text: string; rot?: number; t: number }> = ({ x, y, text, rot = 0, t }) => {
+  const st = useArtStyle();
+  return (
+    <g transform={`rotate(${rot} ${x} ${y})`} filter={st.propFilter}>
+      <WobblyRect x={x - 110} y={y - 50} w={220} h={100} t={t} seed={780 + text.length} fill="#F2C14E" />
+      <text x={x} y={y + 14} textAnchor="middle" fontFamily={st.font} fontSize={40} fill={st.outline}>
+        {text}
+      </text>
+    </g>
+  );
+};

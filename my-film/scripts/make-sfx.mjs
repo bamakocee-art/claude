@@ -702,4 +702,111 @@ writeWav(
   );
 }
 
+// ---------- SIZZLE: hot metal searing (loud, crackling) ----------
+{
+  const f = svf();
+  writeWav(
+    "sizzle",
+    make(1.6, (t, i, n) => {
+      const env = Math.min(1, t * 60) * Math.min(1, (n - i) / SR / 0.6);
+      const hiss = f(noise(), 6000, 0.5).high;
+      const crackle = rand() > 0.985 ? noise() * 3 : 0;
+      return (hiss * (0.7 + 0.3 * sine(t * 9)) + crackle) * env;
+    }),
+    0.7,
+  );
+}
+
+// ---------- BONECRACK: a sharp snap with a dull thud ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "bonecrack",
+    make(0.45, (t) => {
+      const snap = f(noise(), 2800, 0.3).band * Math.exp(-t * 90) * 2;
+      const snap2 = t > 0.03 ? f(noise(), 1500, 0.3).band * Math.exp(-(t - 0.03) * 70) : 0;
+      ph += (110 - t * 120) / SR;
+      const thud = sine(ph) * Math.exp(-t * 18) * 0.7;
+      return Math.tanh((snap + snap2 + thud) * 1.6);
+    }),
+    0.8,
+  );
+}
+
+// ---------- HEARTBEAT: one lub-dub ----------
+{
+  let ph = 0;
+  writeWav(
+    "heartbeat",
+    make(0.7, (t) => {
+      const beat = (t0, amp) => {
+        const lt = t - t0;
+        return lt > 0 ? Math.exp(-lt * 22) * amp : 0;
+      };
+      ph += (55 + 25 * Math.exp(-t * 8)) / SR;
+      return sine(ph) * (beat(0, 1) + beat(0.22, 0.7));
+    }),
+    0.8,
+  );
+}
+
+// ---------- BEEP: hospital monitor / warning beep ----------
+writeWav(
+  "beep",
+  make(0.22, (t) => sine(t * 1046) * Math.min(1, t * 400) * Math.min(1, (0.22 - t) * 60)),
+  0.35,
+);
+
+// ---------- SMOKEALARM: harsh repeating alarm (1.5s) ----------
+writeWav(
+  "smokealarm",
+  make(1.5, (t) => {
+    const on = (t % 0.3) < 0.18 ? 1 : 0;
+    return Math.sign(sine(t * 3150)) * 0.35 * on + sine(t * 3150) * 0.3 * on;
+  }),
+  0.35,
+);
+
+// ---------- DRILL: dentist drill whine ----------
+writeWav(
+  "drill",
+  make(1.2, (t, i, n) => {
+    const env = Math.min(1, t * 20) * Math.min(1, (n - i) / SR / 0.15);
+    const fr = 1800 + 300 * Math.min(1, t * 3) + 40 * sine(t * 23);
+    return (sine(t * fr) * 0.6 + sine(t * fr * 2.01) * 0.25 + noise() * 0.08) * env;
+  }),
+  0.3,
+);
+
+// ---------- BOIL: bubbling pot (2s) ----------
+{
+  let bt = -1;
+  let bf = 0;
+  writeWav(
+    "boil",
+    make(2, (t, i, n) => {
+      const fade = Math.min(1, t / 0.2, (n - i) / SR / 0.2);
+      if (rand() < 25 / SR) {
+        bt = t;
+        bf = 250 + rand() * 500;
+      }
+      const lt = t - bt;
+      const pop = bt >= 0 && lt < 0.05 ? sine(lt * (bf + lt * 6000)) * Math.exp(-lt * 70) : 0;
+      return pop * fade;
+    }),
+    0.4,
+  );
+}
+
+// ---------- CHOMP: a hard bite ----------
+{
+  const f = svf();
+  writeWav(
+    "chomp",
+    make(0.18, (t) => (f(noise(), 1200, 0.4).band * 1.5 + sine(t * 180) * 0.6) * Math.exp(-t * 35)),
+    0.55,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");
