@@ -1,0 +1,447 @@
+{
+  "film": "shrinking",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 8412,
+  "scenes": [
+    {
+      "id": "s01-door",
+      "from": 0,
+      "durationInFrames": 225,
+      "voiceSeconds": 7.232,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s01-door-0.wav",
+          "text": "Every morning, you wake up exactly one inch shorter. Tomorrow, another inch. And nothing in the world can stop it.",
+          "tokens": 123,
+          "seconds": 7.232,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s02-countdown",
+      "from": 225,
+      "durationInFrames": 286,
+      "voiceSeconds": 9.28,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s02-countdown-0.wav",
+          "text": "What if you shrunk one inch every single day? You start at five foot nine. That gives you sixty-nine days before you reach... well, let's find out.",
+          "tokens": 162,
+          "seconds": 9.28,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s03-science",
+      "from": 511,
+      "durationInFrames": 479,
+      "voiceSeconds": 15.7147,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s03-science-0.wav",
+          "text": "Real people can't shrink like this. But the science of being small is very real, and it gets very strange, very fast.",
+          "tokens": 132,
+          "seconds": 7.808,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/shrinking/s03-science-1.wav",
+          "text": "It all comes down to one simple rule: when something shrinks, its length, its surface and its weight don't shrink at the same speed.",
+          "tokens": 135,
+          "seconds": 7.7867,
+          "fromFrame": 237
+        }
+      ]
+    },
+    {
+      "id": "s04-baggy",
+      "from": 990,
+      "durationInFrames": 295,
+      "voiceSeconds": 9.5573,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s04-baggy-0.wav",
+          "text": "Day two. Two inches gone. Your jeans drag on the floor, your sleeves swallow your hands, and every pair of shoes suddenly feels like a pair of boats.",
+          "tokens": 156,
+          "seconds": 9.5573,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s05-tape",
+      "from": 1285,
+      "durationInFrames": 220,
+      "voiceSeconds": 7.0827,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s05-tape-0.wav",
+          "text": "So you start measuring yourself every single morning, just to be sure. And every single morning, the number is smaller.",
+          "tokens": 128,
+          "seconds": 7.0827,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s06-shelf",
+      "from": 1505,
+      "durationInFrames": 238,
+      "voiceSeconds": 7.68,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s06-shelf-0.wav",
+          "text": "By day five, the top shelf is out of reach. Mirrors hang a little too high. The world has started, very slowly, to grow.",
+          "tokens": 130,
+          "seconds": 7.68,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s07-week",
+      "from": 1743,
+      "durationInFrames": 255,
+      "voiceSeconds": 8.2347,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s07-week-0.wav",
+          "text": "After one week, you've lost seven inches. Doctors are baffled. Your friends think you're slouching. And you've got sixty-two days left.",
+          "tokens": 138,
+          "seconds": 8.2347,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s08-kitchen",
+      "from": 1998,
+      "durationInFrames": 554,
+      "voiceSeconds": 18.1893,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s08-kitchen-0.wav",
+          "text": "Day twenty. You're four foot one, the height of a ten-year-old. Kitchen counters reach your chin, and every chair is a small climb.",
+          "tokens": 133,
+          "seconds": 8.192,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/shrinking/s08-kitchen-1.wav",
+          "text": "People talk over your head now, literally. Car seats, desks and sinks were all built for someone bigger. The house is slowly becoming an obstacle course.",
+          "tokens": 164,
+          "seconds": 9.8773,
+          "fromFrame": 249
+        }
+      ]
+    },
+    {
+      "id": "s09-strong",
+      "from": 2552,
+      "durationInFrames": 591,
+      "voiceSeconds": 19.448,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s09-strong-0.wav",
+          "text": "But something strange happens: you feel stronger. When a body shrinks, its weight drops much faster than its strength. Scientists call it the square-cube law.",
+          "tokens": 165,
+          "seconds": 9.8773,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/shrinking/s09-strong-1.wav",
+          "text": "Shrink to half your height, and your muscles get about four times weaker, but your body gets eight times lighter. So for your size, you're twice as strong.",
+          "tokens": 158,
+          "seconds": 9.4507,
+          "fromFrame": 299
+        }
+      ]
+    },
+    {
+      "id": "s10-cold",
+      "from": 3143,
+      "durationInFrames": 513,
+      "voiceSeconds": 16.8453,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s10-cold-0.wav",
+          "text": "You're also cold, all the time. Small bodies lose heat faster, because they have more skin for their size. So you eat, and eat, just to stay warm.",
+          "tokens": 161,
+          "seconds": 9.664,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/shrinking/s10-cold-1.wav",
+          "text": "That's why tiny animals like shrews and hummingbirds have to eat almost constantly. Now you're joining the club.",
+          "tokens": 119,
+          "seconds": 7.0613,
+          "fromFrame": 293
+        }
+      ]
+    },
+    {
+      "id": "s11-stairs",
+      "from": 3656,
+      "durationInFrames": 301,
+      "voiceSeconds": 9.7707,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s11-stairs-0.wav",
+          "text": "Day forty. You're two foot five, as small as a toddler. Every stair is a ledge. Door handles are out of reach. Your tape measure becomes a rope.",
+          "tokens": 149,
+          "seconds": 9.7707,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s12-voice",
+      "from": 3957,
+      "durationInFrames": 247,
+      "voiceSeconds": 7.9573,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s12-voice-0.wav",
+          "text": "Even your voice changes. Shorter vocal cords vibrate faster, so the smaller you get, the higher and squeakier you sound.",
+          "tokens": 131,
+          "seconds": 7.9573,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s13-shadow",
+      "from": 4204,
+      "durationInFrames": 287,
+      "voiceSeconds": 9.3147,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s13-shadow-0.wav",
+          "text": "And for the first time, everything in your life feels bigger than you.",
+          "tokens": 67,
+          "seconds": 3.84,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/shrinking/s13-shadow-1.wav",
+          "text": "The empty house feels like a giant's castle, and you're the only one in it who's still shrinking.",
+          "tokens": 99,
+          "seconds": 5.3547,
+          "fromFrame": 118
+        }
+      ]
+    },
+    {
+      "id": "s14-heart",
+      "from": 4491,
+      "durationInFrames": 288,
+      "voiceSeconds": 9.3227,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s14-heart-0.wav",
+          "text": "Your heart speeds up too. Small animals have fast heartbeats. A mouse's heart can beat hundreds of times a minute, and yours is heading that way.",
+          "tokens": 155,
+          "seconds": 9.3227,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s15-carpet",
+      "from": 4779,
+      "durationInFrames": 565,
+      "voiceSeconds": 18.552,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s15-carpet-0.wav",
+          "text": "Day sixty. You're nine inches tall. The carpet is a jungle, crumbs are boulders, and crossing your living room takes the whole morning.",
+          "tokens": 141,
+          "seconds": 8.5547,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/shrinking/s15-carpet-1.wav",
+          "text": "Dust bunnies roll past like tumbleweeds. A dropped coin is a giant silver wall. You've walked across this room a thousand times, but never like this.",
+          "tokens": 161,
+          "seconds": 9.8773,
+          "fromFrame": 260
+        }
+      ]
+    },
+    {
+      "id": "s16-cat",
+      "from": 5344,
+      "durationInFrames": 358,
+      "voiceSeconds": 11.6613,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s16-cat-0.wav",
+          "text": "And the cat has noticed you. To a cat, you're no longer the owner. You're a toy, or worse.",
+          "tokens": 90,
+          "seconds": 5.1413,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/shrinking/s16-cat-1.wav",
+          "text": "It crouches. Its tail flicks. And you run, faster than you've ever run, for the dark gap under the couch.",
+          "tokens": 106,
+          "seconds": 6.4,
+          "fromFrame": 157
+        }
+      ]
+    },
+    {
+      "id": "s17-fall",
+      "from": 5702,
+      "durationInFrames": 552,
+      "voiceSeconds": 18.1253,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s17-fall-0.wav",
+          "text": "But being small has surprises. A fall that would hurt a full-sized person barely bothers a mouse. Small bodies hit the ground with much less force for their size.",
+          "tokens": 170,
+          "seconds": 10.6027,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/shrinking/s17-fall-1.wav",
+          "text": "Air slows you down, and your tiny body weighs so little that the landing is soft. You dust yourself off and keep going.",
+          "tokens": 127,
+          "seconds": 7.4027,
+          "fromFrame": 321
+        }
+      ]
+    },
+    {
+      "id": "s18-cookie",
+      "from": 6254,
+      "durationInFrames": 226,
+      "voiceSeconds": 7.2747,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s18-cookie-0.wav",
+          "text": "And you're strong for your size. You lift a cookie bigger than your whole body. Pound for pound, you've never been this powerful.",
+          "tokens": 126,
+          "seconds": 7.2747,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s19-water",
+      "from": 6480,
+      "durationInFrames": 534,
+      "voiceSeconds": 17.528,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s19-water-0.wav",
+          "text": "Day sixty-six. Three inches tall. Water stops behaving like water. Surface tension turns a single drop into a sticky trap you can barely escape.",
+          "tokens": 163,
+          "seconds": 10.3467,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/shrinking/s19-water-1.wav",
+          "text": "For insects, a single raindrop can be as dangerous as a flood. You pull, and pull, and finally pop free.",
+          "tokens": 116,
+          "seconds": 7.0613,
+          "fromFrame": 313
+        }
+      ]
+    },
+    {
+      "id": "s20-low",
+      "from": 7014,
+      "durationInFrames": 382,
+      "voiceSeconds": 12.4507,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s20-low-0.wav",
+          "text": "Day sixty-seven. Two inches. The house is a planet, the night is freezing, and you've never felt so small.",
+          "tokens": 112,
+          "seconds": 6.7627,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/shrinking/s20-low-1.wav",
+          "text": "The Shadow towers over you like a mountain. Even the ticking of the clock sounds like thunder.",
+          "tokens": 95,
+          "seconds": 5.568,
+          "fromFrame": 206
+        }
+      ]
+    },
+    {
+      "id": "s21-climb",
+      "from": 7396,
+      "durationInFrames": 222,
+      "voiceSeconds": 7.1253,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s21-climb-0.wav",
+          "text": "But in the morning, a sunbeam lands on the windowsill. So you climb. One pull at a time. And when you reach the top...",
+          "tokens": 124,
+          "seconds": 7.1253,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s22-world",
+      "from": 7618,
+      "durationInFrames": 345,
+      "voiceSeconds": 11.2213,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s22-world-0.wav",
+          "text": "...there's a whole world you never noticed. Forests in a flowerpot. Diamonds of dew. An ant carrying a leaf many times its own size. Small isn't nothing. It's just different.",
+          "tokens": 186,
+          "seconds": 11.2213,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s23-dandelion",
+      "from": 7963,
+      "durationInFrames": 355,
+      "voiceSeconds": 11.576,
+      "chunks": [
+        {
+          "file": "voice/shrinking/s23-dandelion-0.wav",
+          "text": "Tomorrow, you'll be smaller than anyone can see. But today, the world has never looked bigger... or more beautiful.",
+          "tokens": 120,
+          "seconds": 6.8907,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/shrinking/s23-dandelion-1.wav",
+          "text": "So you hold on tight, let the wind take you, and drift out into the sunlight.",
+          "tokens": 86,
+          "seconds": 4.5653,
+          "fromFrame": 210
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 8318,
+      "durationInFrames": 94,
+      "voiceSeconds": 2.8587,
+      "chunks": [
+        {
+          "file": "voice/shrinking/title-0.wav",
+          "text": "The smaller you get, the bigger the world becomes.",
+          "tokens": 48,
+          "seconds": 2.8587,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

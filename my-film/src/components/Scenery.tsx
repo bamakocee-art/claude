@@ -2762,3 +2762,233 @@ export const WarnSign: React.FC<{ x: number; y: number; text: string; rot?: numb
     </g>
   );
 };
+
+// =====================================================================
+// Shrinking-film props (first used in "What If You Shrunk 1 Inch Every Day?")
+// Macro sets are drawn at "giant" scale directly, so line widths stay normal.
+// =====================================================================
+
+// Doorframe with pencil height marks (count = marks, from the top down).
+export const Doorframe: React.FC<{ t: number; x: number; marks: number; top?: number; step?: number }> = ({ t, x, marks, top = 470, step = 14 }) => {
+  const st = useArtStyle();
+  return (
+    <g filter={st.propFilter}>
+      <WobblyRect x={x} y={300} w={36} h={GROUND - 300} t={t} seed={801} fill="url(#hatchLight)" />
+      <WobblyRect x={x + 250} y={300} w={36} h={GROUND - 300} t={t} seed={802} fill="url(#hatchLight)" />
+      <WobblyRect x={x} y={280} w={286} h={36} t={t} seed={803} fill="url(#hatchLight)" />
+      {Array.from({ length: marks }, (_, i) => (
+        <g key={i}>
+          <line x1={x + 4} y1={top + i * step} x2={x + 34} y2={top + i * step} stroke={st.outline} strokeWidth={3} />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+// Carpet seen from mouse height: blades of "grass", crumb boulders, a couch leg pillar.
+export const CarpetJungle: React.FC<{ t: number; scroll?: number; night?: number; floorY?: number }> = ({ t, scroll = 0, night = 0, floorY = 880 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const layer = (n: number, speed: number, hMin: number, hMax: number, seed: number, op: number) => (
+    <g opacity={op}>
+      {Array.from({ length: n }, (_, i) => {
+        const span = W + 200;
+        const x = ((((hash(i + seed) * span - scroll * speed) % span) + span) % span) - 100;
+        const h = hMin + hash(i + seed + 9) * (hMax - hMin);
+        const lean = (hash(i + seed + 3) - 0.5) * 40 + Math.sin(t * 0.03 + i) * 4;
+        return <path key={i} d={`M ${x - 7} ${floorY} Q ${x + lean * 0.5} ${floorY - h * 0.6} ${x + lean} ${floorY - h} Q ${x + lean * 0.4 + 4} ${floorY - h * 0.5} ${x + 7} ${floorY} Z`} fill="url(#hatchLight)" stroke={ink} strokeWidth={2} />;
+      })}
+    </g>
+  );
+  return (
+    <g>
+      <rect width={W} height={H} fill="#EDE6D6" />
+      <rect x={0} y={0} width={W} height={floorY - 300} fill="url(#hatchLight)" opacity={0.4} />
+      {/* far wall skirting, giant */}
+      <rect x={0} y={floorY - 420} width={W} height={120} fill="url(#hatchLight)" stroke={ink} strokeWidth={3} opacity={0.7} />
+      {layer(40, 0.4, 60, 140, 10, 0.55)}
+      {/* couch leg pillar */}
+      <g filter={st.propFilter}>
+        <WobblyRect x={((1400 - scroll * 0.7) % (W + 600)) - 300} y={0} w={160} h={floorY} t={t} seed={811} fill="url(#hatch)" />
+      </g>
+      {/* crumb boulders */}
+      {[300, 980, 1650].map((cx, i) => {
+        const x = ((((cx - scroll) % (W + 400)) + W + 400) % (W + 400)) - 200;
+        return <path key={i} d={`M ${x - 70} ${floorY} Q ${x - 80} ${floorY - 90} ${x - 10} ${floorY - 110} Q ${x + 70} ${floorY - 100} ${x + 80} ${floorY} Z`} fill="#E8D7B8" stroke={ink} strokeWidth={3} />;
+      })}
+      <rect x={0} y={floorY} width={W} height={H - floorY} fill="url(#hatch)" opacity={0.5} />
+      <line x1={0} y1={floorY} x2={W} y2={floorY} stroke={ink} strokeWidth={4} />
+      {layer(55, 1.2, 90, 220, 50, 1)}
+      {night > 0 ? <rect width={W} height={H} fill="#141018" opacity={night * 0.75} /> : null}
+    </g>
+  );
+};
+// Front blades drawn over the hero (so he walks "in" the carpet).
+export const CarpetFront: React.FC<{ t: number; scroll?: number; floorY?: number }> = ({ t, scroll = 0, floorY = 880 }) => {
+  const st = useArtStyle();
+  return (
+    <g>
+      {Array.from({ length: 22 }, (_, i) => {
+        const span = W + 200;
+        const x = ((((hash(i + 90) * span - scroll * 1.8) % span) + span) % span) - 100;
+        const h = 60 + hash(i + 99) * 90;
+        const lean = (hash(i + 93) - 0.5) * 30 + Math.sin(t * 0.04 + i) * 4;
+        return <path key={i} d={`M ${x - 9} ${H} Q ${x + lean * 0.5} ${floorY + 60 - h * 0.6} ${x + lean} ${floorY + 60 - h} Q ${x + lean * 0.4 + 5} ${floorY + 60 - h * 0.5} ${x + 9} ${H} Z`} fill="url(#hatch)" stroke={st.outline} strokeWidth={2} />;
+      })}
+    </g>
+  );
+};
+
+// A pencil house cat. Seen giant: (x, y) = bottom centre of its chest; s = scale.
+export const Cat: React.FC<{ t: number; x: number; y: number; s?: number; facing?: 1 | -1; crouch?: number; paw?: number; mouthOpen?: number }> = ({ t, x, y, s = 1, facing = -1, crouch = 0, paw = 0, mouthOpen = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const tail = Math.sin(t * 0.15) * 30;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      {/* tail */}
+      <path d={`M 160 -60 Q 260 ${-140 + tail} 220 ${-260 + tail}`} stroke={ink} strokeWidth={30} fill="none" strokeLinecap="round" />
+      <path d={`M 160 -60 Q 260 ${-140 + tail} 220 ${-260 + tail}`} stroke="#9B958A" strokeWidth={22} fill="none" strokeLinecap="round" />
+      {/* body */}
+      <ellipse cx={80} cy={-90 + crouch * 30} rx={170} ry={100 - crouch * 20} fill="url(#hatch)" stroke={ink} strokeWidth={5} />
+      {/* legs */}
+      <path d={`M 160 -20 L 170 0 M 30 -20 L 20 0`} stroke={ink} strokeWidth={26} strokeLinecap="round" />
+      {/* swiping paw */}
+      <path d={`M -40 -110 Q ${-120 - paw * 120} ${-80 + paw * 30} ${-150 - paw * 180} ${-20 + paw * 20}`} stroke={ink} strokeWidth={34} fill="none" strokeLinecap="round" />
+      <path d={`M -40 -110 Q ${-120 - paw * 120} ${-80 + paw * 30} ${-150 - paw * 180} ${-20 + paw * 20}`} stroke="#9B958A" strokeWidth={26} fill="none" strokeLinecap="round" />
+      {/* head */}
+      <g transform={`translate(-70 ${-190 + crouch * 50})`}>
+        <path d="M -95 -40 L -80 -150 L -20 -85 Z M 95 -40 L 80 -150 L 20 -85 Z" fill="#9B958A" stroke={ink} strokeWidth={5} strokeLinejoin="round" />
+        <circle r={110} fill="#B5AFA3" stroke={ink} strokeWidth={5} />
+        {[-42, 42].map((ex) => (
+          <g key={ex}>
+            <ellipse cx={ex} cy={-10} rx={26} ry={30} fill="#F2C14E" stroke={ink} strokeWidth={4} />
+            <ellipse cx={ex} cy={-10} rx={5} ry={24} fill={ink} />
+          </g>
+        ))}
+        <path d="M -10 30 L 10 30 L 0 42 Z" fill={ink} />
+        <path d={`M 0 42 q -20 ${16 + mouthOpen * 30} -40 4 M 0 42 q 20 ${16 + mouthOpen * 30} 40 4`} stroke={ink} strokeWidth={4} fill={mouthOpen > 0 ? ink : "none"} />
+        {[-1, 1].map((sd) =>
+          [0, 1, 2].map((k) => <line key={`${sd}${k}`} x1={sd * 40} y1={35 + k * 10} x2={sd * 150} y2={20 + k * 22} stroke={ink} strokeWidth={2.5} />),
+        )}
+      </g>
+    </g>
+  );
+};
+
+export const GiantCookie: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => {
+  const st = useArtStyle();
+  return (
+    <g filter={st.propFilter}>
+      <circle cx={x} cy={y} r={r} fill="#E2B983" stroke={st.outline} strokeWidth={5} />
+      {Array.from({ length: 9 }, (_, i) => (
+        <ellipse key={i} cx={x + Math.cos(i * 2.4) * r * 0.6 * hash(i + 3)} cy={y + Math.sin(i * 2.4) * r * 0.6 * hash(i + 5)} rx={r * 0.09} ry={r * 0.07} fill="#5A3E2B" />
+      ))}
+    </g>
+  );
+};
+
+// A big wobbling water drop resting on the floor at (x, floorY).
+export const WaterDrop: React.FC<{ t: number; x: number; floorY: number; r: number; pull?: number }> = ({ t, x, floorY, r, pull = 0 }) => {
+  const st = useArtStyle();
+  const wob = Math.sin(t * 0.3) * 6;
+  const left = x - r - pull * 60;
+  return (
+    <g>
+      <path
+        d={`M ${left} ${floorY} Q ${x - r - wob - pull * 40} ${floorY - r * 1.2} ${x} ${floorY - r * 1.3 + wob} Q ${x + r + wob} ${floorY - r * 1.2} ${x + r} ${floorY} Z`}
+        fill="#DCEBF2"
+        fillOpacity={0.7}
+        stroke={st.outline}
+        strokeWidth={4}
+      />
+      <path d={`M ${x - r * 0.4} ${floorY - r * 0.95} q ${r * 0.2} -${r * 0.2} ${r * 0.45} -${r * 0.15}`} stroke="#fff" strokeWidth={8} fill="none" strokeLinecap="round" />
+    </g>
+  );
+};
+
+// Curtain folds seen up close (vertical), scrolled by `scroll`.
+export const CurtainWall: React.FC<{ t: number; scroll: number; light?: number }> = ({ t, scroll, light = 0 }) => {
+  const st = useArtStyle();
+  return (
+    <g>
+      <rect width={W} height={H} fill="#EFE7D6" />
+      {Array.from({ length: 9 }, (_, i) => (
+        <path key={i} d={`M ${i * 240 + 60} 0 Q ${i * 240 + 130 + Math.sin(t * 0.02 + i) * 6} ${H / 2} ${i * 240 + 60} ${H}`} stroke={st.outline} strokeWidth={3} fill="none" opacity={0.5} />
+      ))}
+      {Array.from({ length: 14 }, (_, i) => {
+        const y = ((((i * 160 + scroll) % 1280) + 1280) % 1280) - 100;
+        return <line key={`h${i}`} x1={0} y1={y} x2={W} y2={y} stroke={st.outline} strokeWidth={1} opacity={0.15} />;
+      })}
+      {light > 0 ? <rect width={W} height={H} fill={st.windowColor} opacity={light * 0.18} /> : null}
+    </g>
+  );
+};
+
+// Windowsill world at insect scale: flowerpot cliff, moss forest, dew, an ant with a leaf.
+export const SillWorld: React.FC<{ t: number; antX: number; sillY?: number }> = ({ t, antX, sillY = 760 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  return (
+    <g>
+      <rect width={W} height={H} fill="#FFF4D6" />
+      <Glow id="sill-sun" cx={1500} cy={260} r={900} color={st.windowColor} intensity={1} />
+      {/* window frame far behind */}
+      <rect x={-40} y={60} width={W + 80} height={60} fill="url(#hatchLight)" stroke={ink} strokeWidth={4} opacity={0.6} />
+      {/* flowerpot cliff */}
+      <g filter={st.propFilter}>
+        <path d={`M 1180 ${sillY} L 1240 260 L 1920 260 L 1920 ${sillY} Z`} fill="#E0A27A" stroke={ink} strokeWidth={5} />
+        <rect x={1220} y={220} width={720} height={60} fill="#D48F65" stroke={ink} strokeWidth={5} />
+        {/* moss "trees" on the soil */}
+        {Array.from({ length: 8 }, (_, i) => {
+          const x = 1260 + i * 85;
+          const h = 90 + (i % 3) * 40;
+          return (
+            <g key={i}>
+              <line x1={x} y1={222} x2={x + Math.sin(t * 0.03 + i) * 4} y2={222 - h} stroke={ink} strokeWidth={5} />
+              <circle cx={x + Math.sin(t * 0.03 + i) * 4} cy={222 - h} r={30 + (i % 2) * 12} fill="url(#hatchLight)" stroke={ink} strokeWidth={3} />
+            </g>
+          );
+        })}
+      </g>
+      {/* sill surface */}
+      <rect x={0} y={sillY} width={W} height={H - sillY} fill="#ECE5D6" />
+      <line x1={0} y1={sillY} x2={W} y2={sillY} stroke={ink} strokeWidth={5} />
+      {/* dew drops */}
+      {[220, 560, 900, 1080].map((x, i) => (
+        <g key={i}>
+          <ellipse cx={x} cy={sillY - 30 - (i % 2) * 10} rx={36 + (i % 2) * 16} ry={30 + (i % 2) * 12} fill="#E6F2F6" fillOpacity={0.7} stroke={ink} strokeWidth={3} />
+          <path d={`M ${x - 14} ${sillY - 46} l 6 -6`} stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.6 + 0.4 * Math.sin(t * 0.2 + i)} />
+        </g>
+      ))}
+      {/* ant carrying a leaf */}
+      <g transform={`translate(${antX} ${sillY})`} filter={st.propFilter}>
+        <path d="M -140 -120 Q -40 -230 80 -150 Q -30 -110 -140 -120 Z" fill="url(#hatchLight)" stroke={ink} strokeWidth={3} />
+        <line x1={-140} y1={-120} x2={80} y2={-150} stroke={ink} strokeWidth={2} />
+        <ellipse cx={-50} cy={-40} rx={34} ry={24} fill={ink} />
+        <ellipse cx={0} cy={-40} rx={18} ry={14} fill={ink} />
+        <circle cx={34} cy={-46} r={18} fill={ink} />
+        {[-60, -30, 0].map((lx, k) => (
+          <path key={k} d={`M ${lx} -30 l ${-14 + Math.sin(t * 0.8 + k) * 8} 30 M ${lx} -30 l ${14 + Math.sin(t * 0.8 + k + 1) * 8} 30`} stroke={ink} strokeWidth={4} />
+        ))}
+        <path d="M 46 -58 q 20 -30 40 -20 M 40 -60 q 10 -34 34 -36" stroke={ink} strokeWidth={3} fill="none" />
+      </g>
+    </g>
+  );
+};
+
+// A dandelion seed (parachute). (x, y) = bottom of the stalk.
+export const DandelionSeed: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => {
+  const st = useArtStyle();
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s}) rotate(${Math.sin(t * 0.05) * 6})`}>
+      <line x1={0} y1={0} x2={0} y2={-260} stroke={st.outline} strokeWidth={4} />
+      <ellipse cx={0} cy={10} rx={10} ry={18} fill="#B9A67E" stroke={st.outline} strokeWidth={3} />
+      {Array.from({ length: 15 }, (_, i) => {
+        const a = Math.PI + (i / 14) * Math.PI;
+        return <line key={i} x1={0} y1={-260} x2={Math.cos(a) * 160} y2={-260 + Math.sin(a) * 90} stroke={st.outline} strokeWidth={2} opacity={0.8} />;
+      })}
+      <path d="M -160 -260 Q 0 -390 160 -260" stroke={st.outline} strokeWidth={2} fill="none" opacity={0.4} />
+    </g>
+  );
+};

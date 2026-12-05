@@ -11,6 +11,7 @@ Render any of them from the `my-film` folder with `npx remotion render <composit
 | 4 | What If You Didn't Sleep for 11 Days? | REST | 2:28 | `NoSleep` | `out/no-sleep.mp4` | none (text + SFX) | 2026-12-02 |
 | 5 | What If You Were Trapped in a Grocery Store Forever? | GROW | 2:28 | `Grocery` | `out/grocery.mp4` | none (text + SFX) | 2026-12-02 |
 | 6 | What If You Could Never Feel Pain? | ALARM | 4:57 | `NeverFeelPain` | `out/never-feel-pain.mp4` | Kokoro `am_michael` 1.05x | 2026-12-04 |
+| 7 | What If You Shrunk 1 Inch Every Single Day? | SMALL | 4:49 | `Shrinking` | `out/shrinking.mp4` | Kokoro `am_michael` 1.05x | 2026-12-05 |
 
 ## Notes
 
@@ -20,3 +21,4 @@ Render any of them from the `my-film` folder with `npx remotion render <composit
 4. **No Sleep** — apartment set, hallucination wobble, hours-awake counter, red mug, on-screen safety note. Thumbnails: `NoSleep-Thumbnails`.
 5. **Grocery** — store set, spoiling food, cans-left counter, growing garden, red apron; narrator captions moved to the bottom of the frame for readability. Thumbnails: `Grocery-Thumbnails` (including "-Extreme" versions).
 6. **Never Feel Pain** — first narrated film (31 voiceover clips, scenes locked to voice + 0.25 s). Hour 1 → Day 3 → Week 2 → Month 3 → Year 1 stages, injury counter to x47, red medical bracelet, nerve/eye/belly diagrams, Shadow reveal in Year 1. Voice clips are levelled automatically by `npm run voice`.
+7. **Shrinking** — 23 narrated scenes (voice-locked), day + height counters with size comparisons (10-year-old → toddler → cat → mouse → beetle), square-cube law explainer, baggy-clothes look, red tape measure, macro sets (carpet jungle, cat, water drop, windowsill world), dandelion-seed ending. Thumbnail: `Thumb-ShrinkSplit` (channel split-screen standard).

@@ -11,6 +11,8 @@ import { GROCERY_FRAMES, Grocery } from "./films/grocery/Grocery";
 import { ThumbCansLeft, ThumbCansLeftExtreme, ThumbDay1000, ThumbDay1000Extreme, ThumbLockedIn, ThumbLockedInExtreme } from "./films/grocery/Thumbnails";
 import { NeverFeelPain, PAIN_FRAMES } from "./films/never-feel-pain/NeverFeelPain";
 import { ThumbPainSplit } from "./films/never-feel-pain/Thumbnails";
+import { Shrinking, SHRINK_FRAMES } from "./films/shrinking/Shrinking";
+import { ThumbShrinkSplit } from "./films/shrinking/Thumbnails";
 import { ChannelAvatar, ChannelBanner, ChannelBannerGuides } from "./channel/ChannelArt";
 import { ThumbBeforeAfter, ThumbWhyGetUp, ThumbYearLater } from "./films/year-in-bed/Thumbnails";
 import { ARTSTYLES, HOUSE_STYLE } from "./styles/styles";
@@ -27,6 +29,7 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
       <Composition id="NeverFeelPain" component={NeverFeelPain} durationInFrames={PAIN_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="Shrinking" component={Shrinking} durationInFrames={SHRINK_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Grocery" component={Grocery} durationInFrames={GROCERY_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="NoSleep" component={NoSleep} durationInFrames={NOSLEEP_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Trench" component={Trench} durationInFrames={TRENCH_FRAMES} fps={30} width={1920} height={1080} />
@@ -56,6 +59,9 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="NeverFeelPain-Thumbnails">
         <Composition id="Thumb-PainSplit" component={ThumbPainSplit} durationInFrames={1} fps={30} width={1280} height={720} />
+      </Folder>
+      <Folder name="Shrinking-Thumbnails">
+        <Composition id="Thumb-ShrinkSplit" component={ThumbShrinkSplit} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
       <Folder name="Channel-Art">
         <Composition id="Channel-Avatar" component={ChannelAvatar} durationInFrames={1} fps={30} width={800} height={800} />

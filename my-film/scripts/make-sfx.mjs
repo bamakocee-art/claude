@@ -809,4 +809,87 @@ writeWav(
   );
 }
 
+// ---------- ZIP: a quick downward "shrink" zip ----------
+{
+  let ph = 0;
+  writeWav(
+    "zip",
+    make(0.28, (t, i, n) => {
+      const p = i / n;
+      ph += (1400 - 1100 * p) / SR;
+      return (sine(ph) * 0.6 + Math.sign(sine(ph * 0.5)) * 0.2) * Math.sin(Math.PI * p);
+    }),
+    0.4,
+  );
+}
+
+// ---------- SQUEAK2: a tiny high-pitched "voice" babble ----------
+{
+  let ph = 0;
+  writeWav(
+    "squeakvoice",
+    make(0.7, (t) => {
+      const syl = Math.max(0, sine(t * 9));
+      ph += (900 + 400 * sine(t * 13) + 200 * sine(t * 3)) / SR;
+      return (sine(ph) + 0.3 * sine(ph * 2)) * syl * Math.min(1, t * 30) * Math.min(1, (0.7 - t) * 10);
+    }),
+    0.35,
+  );
+}
+
+// ---------- MEOW: a cat's meow ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "meow",
+    make(0.9, (t, i, n) => {
+      const p = i / n;
+      const pitch = 420 + 260 * Math.sin(Math.PI * Math.min(1, p * 1.4)) - 120 * p;
+      ph += pitch / SR;
+      const saw = (ph % 1) * 2 - 1;
+      const formant = 700 + 1300 * Math.sin(Math.PI * p);
+      return f(saw, formant, 0.25).band * Math.sin(Math.PI * p) ** 0.6;
+    }),
+    0.45,
+  );
+}
+
+// ---------- HISS: an angry cat hiss ----------
+{
+  const f = svf();
+  writeWav(
+    "hiss",
+    make(0.8, (t, i, n) => f(noise(), 5000, 0.4).high * Math.min(1, t * 30) * Math.min(1, (n - i) / SR / 0.2)),
+    0.4,
+  );
+}
+
+// ---------- PLOP: popping free of a water drop ----------
+{
+  let ph = 0;
+  writeWav(
+    "plop",
+    make(0.3, (t) => {
+      ph += (300 + 1600 * t) / SR;
+      return sine(ph) * Math.min(1, t * 200) * Math.exp(-t * 14);
+    }),
+    0.5,
+  );
+}
+
+// ---------- WIND: a soft breeze (4s) ----------
+{
+  const f = svf();
+  writeWav(
+    "wind",
+    make(4, (t, i, n) => {
+      const fade = Math.min(1, t / 0.8, (n - i) / SR / 0.8);
+      const gust = 0.5 + 0.5 * sine(t * 0.4) * sine(t * 0.13);
+      return f(noise(), 400 + 500 * gust, 0.3).band * (0.4 + 0.6 * gust) * fade;
+    }),
+    0.4,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

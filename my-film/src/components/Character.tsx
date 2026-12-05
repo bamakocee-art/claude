@@ -32,7 +32,8 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | null;
+  baggy?: number; // 0..1 clothes that are too big (shirt, sleeves over the hands, pooled cuffs)
   injury?: Injury; // visible injuries (cartoon, no gore)
   capDrop?: number; // nightcap lifted this far above the head (for putting it on)
   shadow?: boolean; // draw as The Shadow
@@ -105,6 +106,7 @@ export const Character: React.FC<Props> = ({
   tired = 0,
   twitch = 0,
   injury = {},
+  baggy = 0,
   parts = "all",
 }) => {
   const st = useArtStyle();
@@ -273,6 +275,8 @@ export const Character: React.FC<Props> = ({
   const capSway = Math.sin(t * 0.05) * 6;
   const showBack = parts !== "front";
   const showFront = parts !== "back";
+  // a baggy sleeve whose hand is above the middle of the head is drawn behind the head
+  const raisedSleeve = (i: number) => !shadow && baggy > 0 && showFront && arms[i][2][1] < headY;
 
   const limb = ([a, c, b]: [Pt, Pt, Pt], key: string, w = limbW) => (
     <g key={key}>
@@ -309,6 +313,20 @@ export const Character: React.FC<Props> = ({
           ) : null}
 
           <ellipse cx={0} cy={bodyY} rx={bodyRx} ry={bodyRy} fill={fill} stroke={line} strokeWidth={lineW} />
+          {!shadow && baggy > 0 ? (
+            <g>
+              <path
+                d={`M -44 ${bodyY - 46} L 44 ${bodyY - 46} L ${52 + 22 * baggy} ${bodyY + 46 + 34 * baggy} Q 0 ${bodyY + 62 + 44 * baggy} ${-52 - 22 * baggy} ${bodyY + 46 + 34 * baggy} Z`}
+                fill="#ECE5D6"
+                stroke={ink}
+                strokeWidth={lineW}
+                strokeLinejoin="round"
+              />
+              {legs.map((l, i) => (
+                <ellipse key={`cuff${i}`} cx={l[2][0] + 4} cy={l[2][1] - 4} rx={18 + 16 * baggy} ry={7 + 5 * baggy} fill="url(#hatchLight)" stroke={ink} strokeWidth={2.5} />
+              ))}
+            </g>
+          ) : null}
           {!shadow
             ? [
                 [-14, bodyY - 20, 30],
@@ -340,6 +358,17 @@ export const Character: React.FC<Props> = ({
             </g>
           ) : null}
 
+          {item === "tape" && !shadow ? (
+            <g>
+              <rect x={-46} y={headY + 54} width={92} height={18} rx={8} fill={st.scarf} stroke={ink} strokeWidth={2.5} />
+              {[-30, -15, 0, 15, 30].map((tx) => (
+                <line key={tx} x1={tx} y1={headY + 56} x2={tx} y2={headY + 63} stroke={ink} strokeWidth={1.5} />
+              ))}
+              <path d={`M 28 ${headY + 66} Q ${40 + Math.sin(t * 0.08) * 4} ${headY + 110} ${30 + Math.sin(t * 0.08) * 6} ${bodyY + 24}`} stroke={ink} strokeWidth={17} fill="none" strokeLinecap="round" />
+              <path d={`M 28 ${headY + 66} Q ${40 + Math.sin(t * 0.08) * 4} ${headY + 110} ${30 + Math.sin(t * 0.08) * 6} ${bodyY + 24}`} stroke={st.scarf} strokeWidth={12} fill="none" strokeLinecap="round" />
+              <rect x={16 + Math.sin(t * 0.08) * 6} y={bodyY + 18} width={30} height={26} rx={6} fill="#E4DCCB" stroke={ink} strokeWidth={2.5} />
+            </g>
+          ) : null}
           {item === "scarf" && !shadow ? (
             <g>
               <path
@@ -353,6 +382,16 @@ export const Character: React.FC<Props> = ({
             </g>
           ) : null}
 
+          {/* baggy sleeves raised above the head go behind it, so they never hide the face */}
+          {arms.map(([a, c, b], i) => (raisedSleeve(i) ? (
+                <g key={`rs${i}`}>
+                  {limb([a, c, b], `ra${i}`)}
+                  <g >
+                    <path d={limbPath(a, c, b)} stroke={ink} strokeWidth={limbW + 12 + 16 * baggy + lineW * 2} fill="none" strokeLinecap="round" />
+                    <path d={limbPath(a, c, b)} stroke="#ECE5D6" strokeWidth={limbW + 12 + 16 * baggy} fill="none" strokeLinecap="round" />
+                  </g>
+                </g>
+              ) : null))}
           <g transform={`rotate(${headRot} 0 ${headY + 64})`}>
             <circle cx={0} cy={headY} r={74} fill={fill} stroke={line} strokeWidth={lineW} />
 
@@ -497,7 +536,15 @@ export const Character: React.FC<Props> = ({
 
       {showFront ? (
         <>
-          {arms.map((a, i) => limb(a, `a${i}`))}
+          {arms.map((a, i) => (raisedSleeve(i) ? null : limb(a, `a${i}`)))}
+          {!shadow && baggy > 0
+            ? arms.map(([a, c, b], i) => (raisedSleeve(i) ? null : (
+                <g key={`sl${i}`}>
+                  <path d={limbPath(a, c, b)} stroke={ink} strokeWidth={limbW + 12 + 16 * baggy + lineW * 2} fill="none" strokeLinecap="round" />
+                  <path d={limbPath(a, c, b)} stroke="#ECE5D6" strokeWidth={limbW + 12 + 16 * baggy} fill="none" strokeLinecap="round" />
+                </g>
+              )))
+            : null}
           {!shadow && injury.armCast ? (
             <g>
               <path d={limbPath(mid(arms[1][0], arms[1][1]), arms[1][1], arms[1][2])} stroke={ink} strokeWidth={limbW + 18} fill="none" strokeLinecap="round" />

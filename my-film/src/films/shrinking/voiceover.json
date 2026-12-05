@@ -1,0 +1,159 @@
+{
+  "scenes": [
+    {
+      "id": "s01-door",
+      "chunks": [
+        "Every morning, you wake up exactly one inch shorter. Tomorrow, another inch. And nothing in the world can stop it."
+      ]
+    },
+    {
+      "id": "s02-countdown",
+      "chunks": [
+        "What if you shrunk one inch every single day? You start at five foot nine. That gives you sixty-nine days before you reach... well, let's find out."
+      ]
+    },
+    {
+      "id": "s03-science",
+      "chunks": [
+        "Real people can't shrink like this. But the science of being small is very real, and it gets very strange, very fast.",
+        "It all comes down to one simple rule: when something shrinks, its length, its surface and its weight don't shrink at the same speed."
+      ]
+    },
+    {
+      "id": "s04-baggy",
+      "chunks": [
+        "Day two. Two inches gone. Your jeans drag on the floor, your sleeves swallow your hands, and every pair of shoes suddenly feels like a pair of boats."
+      ]
+    },
+    {
+      "id": "s05-tape",
+      "chunks": [
+        "So you start measuring yourself every single morning, just to be sure. And every single morning, the number is smaller."
+      ]
+    },
+    {
+      "id": "s06-shelf",
+      "chunks": [
+        "By day five, the top shelf is out of reach. Mirrors hang a little too high. The world has started, very slowly, to grow."
+      ]
+    },
+    {
+      "id": "s07-week",
+      "chunks": [
+        "After one week, you've lost seven inches. Doctors are baffled. Your friends think you're slouching. And you've got sixty-two days left."
+      ]
+    },
+    {
+      "id": "s08-kitchen",
+      "chunks": [
+        "Day twenty. You're four foot one, the height of a ten-year-old. Kitchen counters reach your chin, and every chair is a small climb.",
+        "People talk over your head now, literally. Car seats, desks and sinks were all built for someone bigger. The house is slowly becoming an obstacle course."
+      ]
+    },
+    {
+      "id": "s09-strong",
+      "chunks": [
+        "But something strange happens: you feel stronger. When a body shrinks, its weight drops much faster than its strength. Scientists call it the square-cube law.",
+        "Shrink to half your height, and your muscles get about four times weaker, but your body gets eight times lighter. So for your size, you're twice as strong."
+      ]
+    },
+    {
+      "id": "s10-cold",
+      "chunks": [
+        "You're also cold, all the time. Small bodies lose heat faster, because they have more skin for their size. So you eat, and eat, just to stay warm.",
+        "That's why tiny animals like shrews and hummingbirds have to eat almost constantly. Now you're joining the club."
+      ]
+    },
+    {
+      "id": "s11-stairs",
+      "chunks": [
+        "Day forty. You're two foot five, as small as a toddler. Every stair is a ledge. Door handles are out of reach. Your tape measure becomes a rope."
+      ]
+    },
+    {
+      "id": "s12-voice",
+      "chunks": [
+        "Even your voice changes. Shorter vocal cords vibrate faster, so the smaller you get, the higher and squeakier you sound."
+      ]
+    },
+    {
+      "id": "s13-shadow",
+      "chunks": [
+        "And for the first time, everything in your life feels bigger than you.",
+        "The empty house feels like a giant's castle, and you're the only one in it who's still shrinking."
+      ]
+    },
+    {
+      "id": "s14-heart",
+      "chunks": [
+        "Your heart speeds up too. Small animals have fast heartbeats. A mouse's heart can beat hundreds of times a minute, and yours is heading that way."
+      ]
+    },
+    {
+      "id": "s15-carpet",
+      "chunks": [
+        "Day sixty. You're nine inches tall. The carpet is a jungle, crumbs are boulders, and crossing your living room takes the whole morning.",
+        "Dust bunnies roll past like tumbleweeds. A dropped coin is a giant silver wall. You've walked across this room a thousand times, but never like this."
+      ]
+    },
+    {
+      "id": "s16-cat",
+      "chunks": [
+        "And the cat has noticed you. To a cat, you're no longer the owner. You're a toy, or worse.",
+        "It crouches. Its tail flicks. And you run, faster than you've ever run, for the dark gap under the couch."
+      ]
+    },
+    {
+      "id": "s17-fall",
+      "chunks": [
+        "But being small has surprises. A fall that would hurt a full-sized person barely bothers a mouse. Small bodies hit the ground with much less force for their size.",
+        "Air slows you down, and your tiny body weighs so little that the landing is soft. You dust yourself off and keep going."
+      ]
+    },
+    {
+      "id": "s18-cookie",
+      "chunks": [
+        "And you're strong for your size. You lift a cookie bigger than your whole body. Pound for pound, you've never been this powerful."
+      ]
+    },
+    {
+      "id": "s19-water",
+      "chunks": [
+        "Day sixty-six. Three inches tall. Water stops behaving like water. Surface tension turns a single drop into a sticky trap you can barely escape.",
+        "For insects, a single raindrop can be as dangerous as a flood. You pull, and pull, and finally pop free."
+      ]
+    },
+    {
+      "id": "s20-low",
+      "chunks": [
+        "Day sixty-seven. Two inches. The house is a planet, the night is freezing, and you've never felt so small.",
+        "The Shadow towers over you like a mountain. Even the ticking of the clock sounds like thunder."
+      ]
+    },
+    {
+      "id": "s21-climb",
+      "chunks": [
+        "But in the morning, a sunbeam lands on the windowsill. So you climb. One pull at a time. And when you reach the top..."
+      ]
+    },
+    {
+      "id": "s22-world",
+      "chunks": [
+        "...there's a whole world you never noticed. Forests in a flowerpot. Diamonds of dew. An ant carrying a leaf many times its own size. Small isn't nothing. It's just different."
+      ]
+    },
+    {
+      "id": "s23-dandelion",
+      "chunks": [
+        "Tomorrow, you'll be smaller than anyone can see. But today, the world has never looked bigger... or more beautiful.",
+        "So you hold on tight, let the wind take you, and drift out into the sunlight."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "The smaller you get, the bigger the world becomes."
+      ]
+    }
+  ]
+}
