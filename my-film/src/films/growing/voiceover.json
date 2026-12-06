@@ -1,0 +1,165 @@
+{
+  "scenes": [
+    {
+      "id": "s01-door",
+      "chunks": [
+        "Every morning, you wake up one inch taller. Tomorrow, another inch. And the day after that, another. And it never, ever stops."
+      ]
+    },
+    {
+      "id": "s02-countdown",
+      "chunks": [
+        "What if you never stopped growing? You start at five foot nine. Just one inch a day doesn't sound like much. But in one year, you'd be taller than a three-story building."
+      ]
+    },
+    {
+      "id": "s03-science",
+      "chunks": [
+        "Normally, the ends of your bones have growth plates. They're like little construction zones, and around the end of your teens, they close for good.",
+        "Yours never do. And that one tiny difference is about to change everything."
+      ]
+    },
+    {
+      "id": "s04-clothes",
+      "chunks": [
+        "Day five. Your shirt rides up over your belly. Your sleeves stop at your elbows. And your favorite jeans? They're shorts now."
+      ]
+    },
+    {
+      "id": "s05-bed",
+      "chunks": [
+        "Day twelve. Your feet hang off the end of the bed, and your blanket only reaches your knees. Every night, you sleep a little more folded.",
+        "Hotel beds are worse. Airplane seats are impossible."
+      ]
+    },
+    {
+      "id": "s06-car",
+      "chunks": [
+        "Day twenty. You fold yourself into the car, knees at your chin, head bent against the roof. After one try, you decide to walk everywhere."
+      ]
+    },
+    {
+      "id": "s07-kitchen",
+      "chunks": [
+        "Day thirty. Eight foot three. You duck under every light, every doorway, every shelf. Your coffee mug looks like a thimble.",
+        "People stop staring at you. They start staring up."
+      ]
+    },
+    {
+      "id": "s08-record",
+      "chunks": [
+        "Day thirty-eight. Eight foot eleven. You're now as tall as the tallest person who ever lived.",
+        "His name was Robert Wadlow. He needed leg braces to walk, and he could barely feel his own feet. His body was simply too tall for itself."
+      ]
+    },
+    {
+      "id": "s09-dizzy",
+      "chunks": [
+        "You stand up too fast, and the whole room tilts.",
+        "Your heart has to push blood further and further uphill to reach your brain. Giraffes have huge, powerful hearts built for exactly that. You don't."
+      ]
+    },
+    {
+      "id": "s10-squarecube",
+      "chunks": [
+        "Last time, we shrank, and got stronger for our size. Growing does the exact opposite.",
+        "When you double your height, your bones and muscles only get about four times stronger. But your body gets eight times heavier. Every inch you grow, you get a little weaker for your size."
+      ]
+    },
+    {
+      "id": "s11-knees",
+      "chunks": [
+        "Day ninety. Thirteen feet tall. Your knees creak with every step, and the floorboards bend under you. Walking starts to feel like carrying a piano up a hill.",
+        "Stairs become your worst enemy. Every chair you sit on groans like it's about to give up."
+      ]
+    },
+    {
+      "id": "s12-hot",
+      "chunks": [
+        "And you're always hot. Big bodies trap heat. That's why elephants flap their giant ears to cool down.",
+        "You don't have giant ears. So you just sweat. A lot."
+      ]
+    },
+    {
+      "id": "s13-voice",
+      "chunks": [
+        "Your voice drops lower and lower, until every word comes out as a rumble. When you say hello, the windows rattle, and the neighbor's dog runs for its life."
+      ]
+    },
+    {
+      "id": "s14-outside",
+      "chunks": [
+        "Day one forty-seven. Eighteen feet. As tall as a giraffe. One morning, you can't fit through your own front door anymore.",
+        "So you crawl outside, and you sleep in the yard, under a tarp."
+      ]
+    },
+    {
+      "id": "s15-shadow",
+      "chunks": [
+        "And for the first time, something whispers to you. You're too much. You don't fit anywhere."
+      ]
+    },
+    {
+      "id": "s16-town",
+      "chunks": [
+        "Day two fifty. Twenty-six feet. As tall as a house. You step over cars like they're puddles. Power lines brush your chest. Every step has to be careful, because one wrong move breaks something.",
+        "Kids wave at you from the sidewalk. Their parents pull them a little closer."
+      ]
+    },
+    {
+      "id": "s17-food",
+      "chunks": [
+        "And you are always, always hungry. A body this big needs tens of thousands of calories a day. Breakfast is a whole crate of apples. Lunch is a bathtub of soup."
+      ]
+    },
+    {
+      "id": "s18-trip",
+      "chunks": [
+        "Then, one afternoon, you trip on a curb.",
+        "When you were small, falling barely hurt. But the bigger you are, the harder you hit. You fall slowly, and you land like a truck."
+      ]
+    },
+    {
+      "id": "s19-bones",
+      "chunks": [
+        "Day three hundred. Your bones are under so much weight, tiny cracks start to form.",
+        "This is why there are no giant people, and why the biggest land animals have legs as thick as tree trunks. Eventually, your own weight becomes the enemy."
+      ]
+    },
+    {
+      "id": "s20-low",
+      "chunks": [
+        "Day three sixty-five. Thirty-six feet tall. You sit alone on a hill above the town, too big for every house, every road, every room.",
+        "And the shadow just keeps growing with you.",
+        "From up here, the town lights look like a toy. A world you used to fit inside, and never will again."
+      ]
+    },
+    {
+      "id": "s21-ocean",
+      "chunks": [
+        "Then, at sunrise, you hear it. Waves. Because there is one place on Earth built for giants."
+      ]
+    },
+    {
+      "id": "s22-float",
+      "chunks": [
+        "You wade into the sea, and the water lifts you. The weight on your bones just melts away.",
+        "That's why the biggest animal that has ever lived doesn't live on land. The ocean holds it up.",
+        "For the first time in months, nothing hurts. You just float, and breathe, and listen to the waves."
+      ]
+    },
+    {
+      "id": "s23-whale",
+      "chunks": [
+        "Something huge glides up beside you. A blue whale, bigger than you, gentle and calm.",
+        "For the first time in a whole year, you're the small one. And for the first time... you finally have room."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "The world didn't get smaller. You just needed more room."
+      ]
+    }
+  ]
+}

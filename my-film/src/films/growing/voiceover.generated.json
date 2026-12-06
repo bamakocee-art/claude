@@ -1,0 +1,489 @@
+{
+  "film": "growing",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 8445,
+  "scenes": [
+    {
+      "id": "s01-door",
+      "from": 0,
+      "durationInFrames": 245,
+      "voiceSeconds": 7.8933,
+      "chunks": [
+        {
+          "file": "voice/growing/s01-door-0.wav",
+          "text": "Every morning, you wake up one inch taller. Tomorrow, another inch. And the day after that, another. And it never, ever stops.",
+          "tokens": 134,
+          "seconds": 7.8933,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s02-countdown",
+      "from": 245,
+      "durationInFrames": 309,
+      "voiceSeconds": 10.048,
+      "chunks": [
+        {
+          "file": "voice/growing/s02-countdown-0.wav",
+          "text": "What if you never stopped growing? You start at five foot nine. Just one inch a day doesn't sound like much. But in one year, you'd be taller than a three-story building.",
+          "tokens": 183,
+          "seconds": 10.048,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s03-science",
+      "from": 554,
+      "durationInFrames": 407,
+      "voiceSeconds": 13.304,
+      "chunks": [
+        {
+          "file": "voice/growing/s03-science-0.wav",
+          "text": "Normally, the ends of your bones have growth plates. They're like little construction zones, and around the end of your teens, they close for good.",
+          "tokens": 149,
+          "seconds": 8.4053,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s03-science-1.wav",
+          "text": "Yours never do. And that one tiny difference is about to change everything.",
+          "tokens": 80,
+          "seconds": 4.7787,
+          "fromFrame": 255
+        }
+      ]
+    },
+    {
+      "id": "s04-clothes",
+      "from": 961,
+      "durationInFrames": 247,
+      "voiceSeconds": 7.9787,
+      "chunks": [
+        {
+          "file": "voice/growing/s04-clothes-0.wav",
+          "text": "Day five. Your shirt rides up over your belly. Your sleeves stop at your elbows. And your favorite jeans? They're shorts now.",
+          "tokens": 130,
+          "seconds": 7.9787,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s05-bed",
+      "from": 1208,
+      "durationInFrames": 371,
+      "voiceSeconds": 12.1093,
+      "chunks": [
+        {
+          "file": "voice/growing/s05-bed-0.wav",
+          "text": "Day twelve. Your feet hang off the end of the bed, and your blanket only reaches your knees. Every night, you sleep a little more folded.",
+          "tokens": 143,
+          "seconds": 8.2773,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s05-bed-1.wav",
+          "text": "Hotel beds are worse. Airplane seats are impossible.",
+          "tokens": 57,
+          "seconds": 3.712,
+          "fromFrame": 251
+        }
+      ]
+    },
+    {
+      "id": "s06-car",
+      "from": 1579,
+      "durationInFrames": 276,
+      "voiceSeconds": 8.9387,
+      "chunks": [
+        {
+          "file": "voice/growing/s06-car-0.wav",
+          "text": "Day twenty. You fold yourself into the car, knees at your chin, head bent against the roof. After one try, you decide to walk everywhere.",
+          "tokens": 149,
+          "seconds": 8.9387,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s07-kitchen",
+      "from": 1855,
+      "durationInFrames": 327,
+      "voiceSeconds": 10.6373,
+      "chunks": [
+        {
+          "file": "voice/growing/s07-kitchen-0.wav",
+          "text": "Day thirty. Eight foot three. You duck under every light, every doorway, every shelf. Your coffee mug looks like a thimble.",
+          "tokens": 125,
+          "seconds": 7.488,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s07-kitchen-1.wav",
+          "text": "People stop staring at you. They start staring up.",
+          "tokens": 55,
+          "seconds": 3.0293,
+          "fromFrame": 228
+        }
+      ]
+    },
+    {
+      "id": "s08-record",
+      "from": 2182,
+      "durationInFrames": 466,
+      "voiceSeconds": 15.2667,
+      "chunks": [
+        {
+          "file": "voice/growing/s08-record-0.wav",
+          "text": "Day thirty-eight. Eight foot eleven. You're now as tall as the tallest person who ever lived.",
+          "tokens": 93,
+          "seconds": 5.632,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s08-record-1.wav",
+          "text": "His name was Robert Wadlow. He needed leg braces to walk, and he could barely feel his own feet. His body was simply too tall for itself.",
+          "tokens": 156,
+          "seconds": 9.5147,
+          "fromFrame": 172
+        }
+      ]
+    },
+    {
+      "id": "s09-dizzy",
+      "from": 2648,
+      "durationInFrames": 371,
+      "voiceSeconds": 12.088,
+      "chunks": [
+        {
+          "file": "voice/growing/s09-dizzy-0.wav",
+          "text": "You stand up too fast, and the whole room tilts.",
+          "tokens": 53,
+          "seconds": 2.88,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s09-dizzy-1.wav",
+          "text": "Your heart has to push blood further and further uphill to reach your brain. Giraffes have huge, powerful hearts built for exactly that. You don't.",
+          "tokens": 154,
+          "seconds": 9.088,
+          "fromFrame": 90
+        }
+      ]
+    },
+    {
+      "id": "s10-squarecube",
+      "from": 3019,
+      "durationInFrames": 517,
+      "voiceSeconds": 16.9733,
+      "chunks": [
+        {
+          "file": "voice/growing/s10-squarecube-0.wav",
+          "text": "Last time, we shrank, and got stronger for our size. Growing does the exact opposite.",
+          "tokens": 94,
+          "seconds": 5.6107,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s10-squarecube-1.wav",
+          "text": "When you double your height, your bones and muscles only get about four times stronger. But your body gets eight times heavier. Every inch you grow, you get a little weaker for your size.",
+          "tokens": 195,
+          "seconds": 11.2427,
+          "fromFrame": 171
+        }
+      ]
+    },
+    {
+      "id": "s11-knees",
+      "from": 3536,
+      "durationInFrames": 476,
+      "voiceSeconds": 15.608,
+      "chunks": [
+        {
+          "file": "voice/growing/s11-knees-0.wav",
+          "text": "Day ninety. Thirteen feet tall. Your knees creak with every step, and the floorboards bend under you. Walking starts to feel like carrying a piano up a hill.",
+          "tokens": 168,
+          "seconds": 10.0907,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s11-knees-1.wav",
+          "text": "Stairs become your worst enemy. Every chair you sit on groans like it's about to give up.",
+          "tokens": 95,
+          "seconds": 5.3973,
+          "fromFrame": 306
+        }
+      ]
+    },
+    {
+      "id": "s12-hot",
+      "from": 4012,
+      "durationInFrames": 311,
+      "voiceSeconds": 10.104,
+      "chunks": [
+        {
+          "file": "voice/growing/s12-hot-0.wav",
+          "text": "And you're always hot. Big bodies trap heat. That's why elephants flap their giant ears to cool down.",
+          "tokens": 109,
+          "seconds": 6.6773,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s12-hot-1.wav",
+          "text": "You don't have giant ears. So you just sweat. A lot.",
+          "tokens": 61,
+          "seconds": 3.3067,
+          "fromFrame": 203
+        }
+      ]
+    },
+    {
+      "id": "s13-voice",
+      "from": 4323,
+      "durationInFrames": 305,
+      "voiceSeconds": 9.8987,
+      "chunks": [
+        {
+          "file": "voice/growing/s13-voice-0.wav",
+          "text": "Your voice drops lower and lower, until every word comes out as a rumble. When you say hello, the windows rattle, and the neighbor's dog runs for its life.",
+          "tokens": 163,
+          "seconds": 9.8987,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s14-outside",
+      "from": 4628,
+      "durationInFrames": 364,
+      "voiceSeconds": 11.8747,
+      "chunks": [
+        {
+          "file": "voice/growing/s14-outside-0.wav",
+          "text": "Day one forty-seven. Eighteen feet. As tall as a giraffe. One morning, you can't fit through your own front door anymore.",
+          "tokens": 130,
+          "seconds": 8.064,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s14-outside-1.wav",
+          "text": "So you crawl outside, and you sleep in the yard, under a tarp.",
+          "tokens": 70,
+          "seconds": 3.6907,
+          "fromFrame": 245
+        }
+      ]
+    },
+    {
+      "id": "s15-shadow",
+      "from": 4992,
+      "durationInFrames": 157,
+      "voiceSeconds": 4.9707,
+      "chunks": [
+        {
+          "file": "voice/growing/s15-shadow-0.wav",
+          "text": "And for the first time, something whispers to you. You're too much. You don't fit anywhere.",
+          "tokens": 87,
+          "seconds": 4.9707,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s16-town",
+      "from": 5149,
+      "durationInFrames": 520,
+      "voiceSeconds": 17.0587,
+      "chunks": [
+        {
+          "file": "voice/growing/s16-town-0.wav",
+          "text": "Day two fifty. Twenty-six feet. As tall as a house. You step over cars like they're puddles. Power lines brush your chest. Every step has to be careful, because one wrong move breaks something.",
+          "tokens": 202,
+          "seconds": 12.608,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s16-town-1.wav",
+          "text": "Kids wave at you from the sidewalk. Their parents pull them a little closer.",
+          "tokens": 77,
+          "seconds": 4.3307,
+          "fromFrame": 381
+        }
+      ]
+    },
+    {
+      "id": "s17-food",
+      "from": 5669,
+      "durationInFrames": 329,
+      "voiceSeconds": 10.7093,
+      "chunks": [
+        {
+          "file": "voice/growing/s17-food-0.wav",
+          "text": "And you are always, always hungry. A body this big needs tens of thousands of calories a day. Breakfast is a whole crate of apples. Lunch is a bathtub of soup.",
+          "tokens": 172,
+          "seconds": 10.7093,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s18-trip",
+      "from": 5998,
+      "durationInFrames": 311,
+      "voiceSeconds": 10.104,
+      "chunks": [
+        {
+          "file": "voice/growing/s18-trip-0.wav",
+          "text": "Then, one afternoon, you trip on a curb.",
+          "tokens": 45,
+          "seconds": 2.496,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s18-trip-1.wav",
+          "text": "When you were small, falling barely hurt. But the bigger you are, the harder you hit. You fall slowly, and you land like a truck.",
+          "tokens": 134,
+          "seconds": 7.488,
+          "fromFrame": 78
+        }
+      ]
+    },
+    {
+      "id": "s19-bones",
+      "from": 6309,
+      "durationInFrames": 458,
+      "voiceSeconds": 14.9893,
+      "chunks": [
+        {
+          "file": "voice/growing/s19-bones-0.wav",
+          "text": "Day three hundred. Your bones are under so much weight, tiny cracks start to form.",
+          "tokens": 92,
+          "seconds": 5.1413,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s19-bones-1.wav",
+          "text": "This is why there are no giant people, and why the biggest land animals have legs as thick as tree trunks. Eventually, your own weight becomes the enemy.",
+          "tokens": 161,
+          "seconds": 9.728,
+          "fromFrame": 157
+        }
+      ]
+    },
+    {
+      "id": "s20-low",
+      "from": 6767,
+      "durationInFrames": 537,
+      "voiceSeconds": 17.6267,
+      "chunks": [
+        {
+          "file": "voice/growing/s20-low-0.wav",
+          "text": "Day three sixty-five. Thirty-six feet tall. You sit alone on a hill above the town, too big for every house, every road, every room.",
+          "tokens": 146,
+          "seconds": 9.1307,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s20-low-1.wav",
+          "text": "And the shadow just keeps growing with you.",
+          "tokens": 44,
+          "seconds": 2.24,
+          "fromFrame": 277
+        },
+        {
+          "file": "voice/growing/s20-low-2.wav",
+          "text": "From up here, the town lights look like a toy. A world you used to fit inside, and never will again.",
+          "tokens": 107,
+          "seconds": 6.016,
+          "fromFrame": 348
+        }
+      ]
+    },
+    {
+      "id": "s21-ocean",
+      "from": 7304,
+      "durationInFrames": 181,
+      "voiceSeconds": 5.76,
+      "chunks": [
+        {
+          "file": "voice/growing/s21-ocean-0.wav",
+          "text": "Then, at sunrise, you hear it. Waves. Because there is one place on Earth built for giants.",
+          "tokens": 96,
+          "seconds": 5.76,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s22-float",
+      "from": 7485,
+      "durationInFrames": 509,
+      "voiceSeconds": 16.7093,
+      "chunks": [
+        {
+          "file": "voice/growing/s22-float-0.wav",
+          "text": "You wade into the sea, and the water lifts you. The weight on your bones just melts away.",
+          "tokens": 95,
+          "seconds": 5.2053,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s22-float-1.wav",
+          "text": "That's why the biggest animal that has ever lived doesn't live on land. The ocean holds it up.",
+          "tokens": 97,
+          "seconds": 5.5893,
+          "fromFrame": 159
+        },
+        {
+          "file": "voice/growing/s22-float-2.wav",
+          "text": "For the first time in months, nothing hurts. You just float, and breathe, and listen to the waves.",
+          "tokens": 99,
+          "seconds": 5.6747,
+          "fromFrame": 331
+        }
+      ]
+    },
+    {
+      "id": "s23-whale",
+      "from": 7994,
+      "durationInFrames": 348,
+      "voiceSeconds": 11.3413,
+      "chunks": [
+        {
+          "file": "voice/growing/s23-whale-0.wav",
+          "text": "Something huge glides up beside you. A blue whale, bigger than you, gentle and calm.",
+          "tokens": 90,
+          "seconds": 5.3547,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/growing/s23-whale-1.wav",
+          "text": "For the first time in a whole year, you're the small one. And for the first time... you finally have room.",
+          "tokens": 103,
+          "seconds": 5.8667,
+          "fromFrame": 164
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 8342,
+      "durationInFrames": 103,
+      "voiceSeconds": 3.1787,
+      "chunks": [
+        {
+          "file": "voice/growing/title-0.wav",
+          "text": "The world didn't get smaller. You just needed more room.",
+          "tokens": 61,
+          "seconds": 3.1787,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

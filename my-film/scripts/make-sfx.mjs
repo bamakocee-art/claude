@@ -892,4 +892,91 @@ writeWav(
   );
 }
 
+// ---------- BONK: head hitting a door frame ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "bonk",
+    make(0.35, (t) => {
+      ph += (520 - 300 * Math.min(1, t * 6)) / SR;
+      return (sine(ph) * 0.8 + f(noise(), 900, 0.5).band * 0.6 * Math.exp(-t * 60)) * Math.exp(-t * 11);
+    }),
+    0.5,
+  );
+}
+
+// ---------- PING: a shirt button popping off ----------
+{
+  let ph = 0;
+  writeWav(
+    "ping",
+    make(0.5, (t) => {
+      ph += 2600 / SR;
+      return (sine(ph) + 0.4 * sine(ph * 2.7)) * Math.min(1, t * 400) * Math.exp(-t * 9);
+    }),
+    0.35,
+  );
+}
+
+// ---------- BOOM: a giant's footstep (low thump + floor rumble) ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "boom",
+    make(1.1, (t) => {
+      ph += (70 - 35 * Math.min(1, t * 3)) / SR;
+      return (sine(ph) * 1.0 + f(noise(), 160, 0.6).low * 2.5) * Math.min(1, t * 300) * Math.exp(-t * 4.5);
+    }),
+    0.6,
+  );
+}
+
+// ---------- RATTLE: windows shaking ----------
+{
+  const f = svf();
+  writeWav(
+    "rattle",
+    make(0.9, (t, i, n) => {
+      const buzz = Math.max(0, sine(t * 28)) ** 6;
+      return f(noise(), 3200, 0.3).band * buzz * Math.min(1, t * 40) * Math.min(1, (n - i) / SR / 0.3);
+    }),
+    0.4,
+  );
+}
+
+// ---------- RUMBLEVOICE: a giant's deep "hello" ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "rumblevoice",
+    make(1.0, (t, i, n) => {
+      const p = i / n;
+      ph += (62 + 10 * sine(t * 2)) / SR;
+      const saw = (ph % 1) * 2 - 1;
+      const syl = Math.sin(Math.PI * Math.min(1, p * 2)) * (p < 0.5 ? 1 : 0) + Math.sin(Math.PI * Math.max(0, p * 2 - 1)) * (p >= 0.5 ? 1 : 0);
+      return f(saw, 300 + 250 * p, 0.3).band * syl;
+    }),
+    0.55,
+  );
+}
+
+// ---------- WHALE: a long, gentle whale call ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "whale",
+    make(3.2, (t, i, n) => {
+      const p = i / n;
+      ph += (180 + 220 * Math.sin(Math.PI * p) - 60 * p) / SR;
+      const tone = sine(ph) + 0.35 * sine(ph * 2.01) + 0.15 * sine(ph * 3.02);
+      return f(tone, 900, 0.4).low * Math.sin(Math.PI * p) ** 0.8;
+    }),
+    0.45,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

@@ -2992,3 +2992,111 @@ export const DandelionSeed: React.FC<{ x: number; y: number; s?: number; t: numb
     </g>
   );
 };
+
+// ---------------- "Never Stopped Growing" props (sizes in px-per-inch `s`, so everything shares one real-world scale) ----------------
+
+// A two-storey house seen from the front: 30 ft wide, 18 ft walls, 8 ft roof, a door and windows. `x` = left edge.
+export const HouseFront: React.FC<{ t: number; x: number; floor: number; s: number; seed?: number; lit?: number; doorOpen?: number; shake?: number }> = ({ t, x, floor, s, seed = 1, lit = 0, doorOpen = 0, shake = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const w = 360 * s;
+  const wallH = 216 * s;
+  const top = floor - wallH;
+  const roofH = 96 * s;
+  const doorW = 36 * s;
+  const doorH = 80 * s;
+  const dx = x + w * 0.42;
+  const win = (wx: number, wy: number, k: number) => {
+    const j = Math.sin(t * 2.2 + k) * shake * 3;
+    return (
+      <g key={k} transform={`translate(${j} 0)`}>
+        <rect x={wx} y={wy} width={40 * s} height={44 * s} fill={lit > 0 ? "#F2C14E" : "#ECE5D6"} opacity={lit > 0 ? 0.4 + 0.6 * lit : 1} stroke={ink} strokeWidth={3} />
+        <line x1={wx + 20 * s} y1={wy} x2={wx + 20 * s} y2={wy + 44 * s} stroke={ink} strokeWidth={2} />
+        <line x1={wx} y1={wy + 22 * s} x2={wx + 40 * s} y2={wy + 22 * s} stroke={ink} strokeWidth={2} />
+      </g>
+    );
+  };
+  return (
+    <g filter={st.propFilter}>
+      <WobblyRect x={x} y={top} w={w} h={wallH} t={t} seed={900 + seed} fill={seed % 2 ? "url(#hatchLight)" : "#ECE5D6"} />
+      <path d={`M ${x - 16 * s} ${top} L ${x + w / 2} ${top - roofH} L ${x + w + 16 * s} ${top} Z`} fill="url(#hatch)" stroke={ink} strokeWidth={3} strokeLinejoin="round" />
+      <rect x={x + w * 0.74} y={top - roofH * 0.75} width={22 * s} height={roofH * 0.5} fill="#ECE5D6" stroke={ink} strokeWidth={3} />
+      {win(x + 40 * s, top + 30 * s, 1)}
+      {win(x + w - 80 * s, top + 30 * s, 2)}
+      {win(x + 40 * s, top + 130 * s, 3)}
+      {win(x + w - 80 * s, top + 130 * s, 4)}
+      <rect x={dx} y={floor - doorH} width={doorW} height={doorH} fill={doorOpen > 0 ? "#2A2A2A" : "#ECE5D6"} opacity={doorOpen > 0 ? 0.8 : 1} stroke={ink} strokeWidth={3} />
+      {doorOpen > 0 ? <rect x={dx} y={floor - doorH} width={doorW * (1 - doorOpen)} height={doorH} fill="#ECE5D6" stroke={ink} strokeWidth={3} /> : <circle cx={dx + doorW - 7 * s} cy={floor - doorH / 2} r={2.5 * s + 1} fill={ink} />}
+    </g>
+  );
+};
+
+// A small car, side view: 15 ft long, about 5 ft tall. `x` = centre, `facing` 1 = nose right.
+export const SmallCar: React.FC<{ t: number; x: number; floor: number; s: number; facing?: 1 | -1; seed?: number }> = ({ t, x, floor, s, facing = 1, seed = 1 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const L = 180 * s;
+  const wr = 13 * s;
+  return (
+    <g filter={st.propFilter} transform={`translate(${x} ${floor}) scale(${facing} 1)`}>
+      <path d={`M ${-L / 2} ${-wr} L ${-L / 2} ${-34 * s} Q ${-L / 2} ${-38 * s} ${-L / 2 + 10 * s} ${-38 * s} L ${-L * 0.25} ${-38 * s} L ${-L * 0.14} ${-58 * s} L ${L * 0.2} ${-58 * s} L ${L * 0.32} ${-38 * s} L ${L / 2 - 6 * s} ${-36 * s} Q ${L / 2} ${-34 * s} ${L / 2} ${-26 * s} L ${L / 2} ${-wr} Z`} fill={seed % 2 ? "url(#hatchLight)" : "#ECE5D6"} stroke={ink} strokeWidth={3} strokeLinejoin="round" />
+      <path d={`M ${-L * 0.21} ${-40 * s} L ${-L * 0.12} ${-54 * s} L ${L * 0.18} ${-54 * s} L ${L * 0.27} ${-40 * s} Z`} fill="#F3EEE3" stroke={ink} strokeWidth={2.5} />
+      <line x1={L * 0.03} y1={-54 * s} x2={L * 0.03} y2={-40 * s} stroke={ink} strokeWidth={2.5} />
+      {[-L * 0.3, L * 0.3].map((wx, i) => (
+        <g key={i}>
+          <circle cx={wx} cy={-wr} r={wr} fill={ink} />
+          <circle cx={wx} cy={-wr} r={wr * 0.45} fill="#ECE5D6" />
+        </g>
+      ))}
+      <rect x={-L / 2} y={0} width={1} height={1} opacity={t * 0} />
+    </g>
+  );
+};
+
+// A wooden utility pole with sagging power lines to the next pole `gap` px away.
+export const PowerPole: React.FC<{ t: number; x: number; floor: number; s: number; gap: number; height?: number }> = ({ t, x, floor, s, gap, height = 400 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const top = floor - height * s;
+  return (
+    <g filter={st.propFilter}>
+      <WobblyRect x={x - 5 * s} y={top} w={10 * s} h={height * s} t={t} seed={950} fill="url(#hatch)" />
+      <rect x={x - 40 * s} y={top + 20 * s} width={80 * s} height={7 * s} fill={ink} />
+      {[-34, 0, 34].map((o) => (
+        <path key={o} d={`M ${x + o * s} ${top + 20 * s} Q ${x + gap / 2 + o * s} ${top + 70 * s} ${x + gap + o * s} ${top + 20 * s}`} stroke={ink} strokeWidth={2.5} fill="none" />
+      ))}
+    </g>
+  );
+};
+
+// A blue whale, side view, nose toward `facing`. `x,y` = middle of the body; `s` = overall scale (length about 1000*s px).
+export const BlueWhale: React.FC<{ t: number; x: number; y: number; s?: number; facing?: 1 | -1 }> = ({ t, x, y, s = 1, facing = -1 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const tail = Math.sin(t * 0.06) * 18;
+  return (
+    <g filter={st.propFilter} transform={`translate(${x} ${y}) scale(${-facing * s} ${s})`}>
+      {/* body: nose on the right in local space (flipped by facing) */}
+      <path
+        d={`M 500 10 Q 520 -40 440 -70 Q 200 -120 -100 -80 Q -350 -45 -470 -10 L -560 ${-50 + tail} Q -600 ${-60 + tail} -590 ${-30 + tail} L -520 0 L -590 ${30 + tail} Q -600 ${60 + tail} -560 ${50 + tail} L -470 10 Q -300 60 -100 75 Q 250 100 440 60 Q 510 45 500 10 Z`}
+        fill="#B8C7D3"
+        stroke={ink}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      <path d="M -470 -10 Q -300 -50 -100 -70 Q 200 -105 430 -62" stroke="url(#hatchLight)" strokeWidth={30} fill="none" opacity={0.6} />
+      {/* throat grooves */}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <path key={i} d={`M ${470 - i * 10} ${40 + i * 5} Q ${250} ${80 + i * 4} ${60} ${70 + i * 2}`} stroke={ink} strokeWidth={2} fill="none" opacity={0.5} />
+      ))}
+      {/* flipper */}
+      <path d={`M 230 40 Q 170 ${120 + tail * 0.5} 90 ${150 + tail * 0.5} Q 130 90 170 45 Z`} fill="#A3B4C2" stroke={ink} strokeWidth={3} strokeLinejoin="round" />
+      {/* small dorsal fin */}
+      <path d="M -330 -38 Q -310 -70 -280 -52 Z" fill="#A3B4C2" stroke={ink} strokeWidth={3} />
+      {/* mouth line + eye */}
+      <path d="M 505 12 Q 420 30 330 24" stroke={ink} strokeWidth={3} fill="none" />
+      <circle cx={340} cy={6} r={7} fill={ink} />
+      <path d="M 326 -8 Q 340 -16 354 -8" stroke={ink} strokeWidth={2} fill="none" />
+    </g>
+  );
+};

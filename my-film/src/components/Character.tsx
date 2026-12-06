@@ -32,7 +32,9 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | null;
+  capSmall?: number; // "cap": 0 = fits, 1 = far too small, perched on top of a big head
+  tight?: number; // 0..1 clothes that are too small (shirt rides up over the belly, sleeves stop short)
   baggy?: number; // 0..1 clothes that are too big (shirt, sleeves over the hands, pooled cuffs)
   injury?: Injury; // visible injuries (cartoon, no gore)
   capDrop?: number; // nightcap lifted this far above the head (for putting it on)
@@ -107,6 +109,8 @@ export const Character: React.FC<Props> = ({
   twitch = 0,
   injury = {},
   baggy = 0,
+  capSmall = 0,
+  tight = 0,
   parts = "all",
 }) => {
   const st = useArtStyle();
@@ -299,6 +303,18 @@ export const Character: React.FC<Props> = ({
       {showBack ? (
         <>
           {legs.map((l, i) => limb(l, `l${i}`))}
+          {!shadow && tight > 0
+            ? legs.map(([a, c], i) => {
+                const k = 0.9 - 0.55 * tight;
+                const e: Pt = [a[0] + (c[0] - a[0]) * k, a[1] + (c[1] - a[1]) * k];
+                return (
+                  <g key={`tp${i}`}>
+                    <path d={`M ${a[0]} ${a[1] - 6} L ${e[0]} ${e[1]}`} stroke={ink} strokeWidth={limbW + 12 + lineW * 2} strokeLinecap="butt" />
+                    <path d={`M ${a[0]} ${a[1] - 6} L ${e[0]} ${e[1]}`} stroke="#8FA3B8" strokeWidth={limbW + 12} strokeLinecap="butt" />
+                  </g>
+                );
+              })
+            : null}
           {!shadow && injury.legCast ? (
             <g>
               <path d={limbPath(mid(legs[1][0], legs[1][1]), legs[1][1], legs[1][2])} stroke={ink} strokeWidth={limbW + 22} fill="none" strokeLinecap="round" />
@@ -313,6 +329,15 @@ export const Character: React.FC<Props> = ({
           ) : null}
 
           <ellipse cx={0} cy={bodyY} rx={bodyRx} ry={bodyRy} fill={fill} stroke={line} strokeWidth={lineW} />
+          {!shadow && tight > 0 ? (
+            <g>
+              <clipPath id={`tight-${Math.round(tight * 50)}`}>
+                <rect x={-200} y={bodyY - 200} width={400} height={200 + bodyRy * (0.85 - 0.6 * tight)} />
+              </clipPath>
+              <ellipse cx={0} cy={bodyY} rx={bodyRx + 2} ry={bodyRy + 2} fill="#ECE5D6" stroke={ink} strokeWidth={lineW} clipPath={`url(#tight-${Math.round(tight * 50)})`} />
+              <line x1={-bodyRx * Math.sqrt(1 - (0.85 - 0.6 * tight) ** 2)} y1={bodyY + bodyRy * (0.85 - 0.6 * tight)} x2={bodyRx * Math.sqrt(1 - (0.85 - 0.6 * tight) ** 2)} y2={bodyY + bodyRy * (0.85 - 0.6 * tight)} stroke={ink} strokeWidth={lineW} />
+            </g>
+          ) : null}
           {!shadow && baggy > 0 ? (
             <g>
               <path
@@ -504,6 +529,22 @@ export const Character: React.FC<Props> = ({
                 <rect x={76} y={headY - 47} width={9} height={16} rx={3} fill={HEADLAMP_LENS} stroke={ink} strokeWidth={2} />
               </g>
             ) : null}
+            {item === "cap" && !shadow
+              ? (() => {
+                  const k = 1 - 0.62 * capSmall;
+                  const w = 70 * k;
+                  const by = headY - Math.sqrt(Math.max(0, 74 * 74 - w * w)) + 4;
+                  const tilt = capSmall * 12;
+                  return (
+                    <g transform={`rotate(${tilt} 0 ${by})`}>
+                      <path d={`M ${w - 8} ${by} Q ${w + 30 * k} ${by - 4} ${w + 58 * k} ${by + 6} L ${w - 8} ${by + 8} Z`} fill={st.scarf} stroke={ink} strokeWidth={lineW} strokeLinejoin="round" />
+                      <path d={`M ${-w} ${by} Q ${-w} ${by - 58 * k} 0 ${by - 60 * k} Q ${w} ${by - 58 * k} ${w} ${by} Z`} fill={st.scarf} stroke={ink} strokeWidth={lineW} strokeLinejoin="round" />
+                      <path d={`M 0 ${by - 60 * k} L ${w * 0.35} ${by}`} stroke={ink} strokeWidth={2} opacity={0.5} />
+                      <circle cx={0} cy={by - 60 * k} r={5 * k + 2} fill={st.scarf} stroke={ink} strokeWidth={2} />
+                    </g>
+                  );
+                })()
+              : null}
             {item === "nightcap" && !shadow ? (
               <g transform={`translate(0 ${-capDrop})`}>
                 <path
@@ -544,6 +585,18 @@ export const Character: React.FC<Props> = ({
                   <path d={limbPath(a, c, b)} stroke="#ECE5D6" strokeWidth={limbW + 12 + 16 * baggy} fill="none" strokeLinecap="round" />
                 </g>
               )))
+            : null}
+          {!shadow && tight > 0
+            ? arms.map(([a, c], i) => {
+                const k = 0.75 - 0.45 * tight;
+                const e: Pt = [a[0] + (c[0] - a[0]) * k, a[1] + (c[1] - a[1]) * k];
+                return (
+                  <g key={`ts${i}`}>
+                    <path d={`M ${a[0]} ${a[1]} L ${e[0]} ${e[1]}`} stroke={ink} strokeWidth={limbW + 10 + lineW * 2} strokeLinecap="round" />
+                    <path d={`M ${a[0]} ${a[1]} L ${e[0]} ${e[1]}`} stroke="#ECE5D6" strokeWidth={limbW + 10} strokeLinecap="round" />
+                  </g>
+                );
+              })
             : null}
           {!shadow && injury.armCast ? (
             <g>
