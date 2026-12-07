@@ -1,0 +1,162 @@
+{
+  "scenes": [
+    {
+      "id": "s01-alarm",
+      "chunks": [
+        "At exactly seven a.m., your brain gets an upgrade. One minute later, it doubles. Then it doubles again. And it never, ever stops."
+      ]
+    },
+    {
+      "id": "s02-graph",
+      "chunks": [
+        "What if your IQ doubled every single minute? You start at a perfectly normal one hundred. Thirty minutes later, it's over one hundred billion."
+      ]
+    },
+    {
+      "id": "s03-science",
+      "chunks": [
+        "IQ is really a ranking. It compares you to everyone else, and most people land somewhere around one hundred.",
+        "Past about two hundred, there's simply no one left to compare you to. So from here on, think of it as pure thinking power."
+      ]
+    },
+    {
+      "id": "s04-crossword",
+      "chunks": [
+        "Minute one. IQ two hundred. You finish the crossword before your coffee is poured. And suddenly you notice everything. Thirty-seven floor tiles. A dripping tap. A picture hanging two degrees crooked."
+      ]
+    },
+    {
+      "id": "s05-books",
+      "chunks": [
+        "Minute two. Four hundred. You read a whole book in the time it takes to sneeze. Then another. Then the entire shelf.",
+        "History, chemistry, poetry, you remember every single word."
+      ]
+    },
+    {
+      "id": "s06-languages",
+      "chunks": [
+        "Minute three. Eight hundred. Languages just click. Spanish, French, Italian, German. By breakfast, you speak more languages than you can name."
+      ]
+    },
+    {
+      "id": "s07-toaster",
+      "chunks": [
+        "Minute four. Sixteen hundred. The broken toaster that's been sitting there for months? You rewire it in seconds. Now it makes perfect toast every single time.",
+        "You're starting to feel unstoppable."
+      ]
+    },
+    {
+      "id": "s08-hungry",
+      "chunks": [
+        "But there's a cost. Your brain is only about two percent of your body weight, yet it burns around twenty percent of your energy.",
+        "Double its work, and then double it again, and you are starving, sweating, and overheating."
+      ]
+    },
+    {
+      "id": "s09-glass",
+      "chunks": [
+        "Minute six. You knock a glass off the table. It falls... so... slowly.",
+        "Thinking faster means time feels slower. When your brain runs sixty-four times faster, one minute feels like a whole hour. You catch the glass with time to spare."
+      ]
+    },
+    {
+      "id": "s10-friend",
+      "chunks": [
+        "Your best friend walks in and says hello. Except it takes forever.",
+        "By the time she finishes that one word, you've thought for hours. You've read a book. You've planned your whole week. Conversations become agony."
+      ]
+    },
+    {
+      "id": "s11-whiteboard",
+      "chunks": [
+        "Minute eight. Twenty-five thousand. You fill the walls with ideas. New medicines. Cleaner energy. Better batteries. In a single minute, you could rethink almost everything."
+      ]
+    },
+    {
+      "id": "s12-neurons",
+      "chunks": [
+        "But your brain has a speed limit. Signals in your nerves travel at about four hundred and thirty kilometers an hour, and no faster.",
+        "To keep doubling, your brain would have to completely reinvent the way it thinks. So let's say it does."
+      ]
+    },
+    {
+      "id": "s13-freeze",
+      "chunks": [
+        "Minute twelve. IQ four hundred thousand. One minute now feels like three whole days. Outside, a bird hangs in the air, mid flap. Raindrops float like glass beads. The world has become a photograph.",
+        "Even the steam from your coffee has stopped rising."
+      ]
+    },
+    {
+      "id": "s14-shadow",
+      "chunks": [
+        "And in all that silence, something new starts talking to you. No one will ever understand you."
+      ]
+    },
+    {
+      "id": "s15-alone",
+      "chunks": [
+        "Minute fifteen. Three million. You walk outside into a frozen street. People stopped mid-step. A dog stopped mid-bark. You wave your hand in front of a stranger's face. Nothing.",
+        "You have more time than anyone who has ever lived, and no one to spend it with."
+      ]
+    },
+    {
+      "id": "s16-talk",
+      "chunks": [
+        "You try to talk to your friend. You write notes and hold them up. But to her, they flash past in less than a blink. From where you're standing, she won't even see them for months."
+      ]
+    },
+    {
+      "id": "s17-low",
+      "chunks": [
+        "Minute eighteen. Twenty-six million. Every answer in the universe is within reach.",
+        "And it has never felt so empty.",
+        "You sit on the floor in a house full of answers, and there's no one to tell."
+      ]
+    },
+    {
+      "id": "s18-smile",
+      "chunks": [
+        "Then you look at your friend again. She's frozen in the middle of a laugh.",
+        "And you realize something no amount of thinking could ever tell you. You don't need to figure that laugh out. You just need to feel it."
+      ]
+    },
+    {
+      "id": "s19-letters",
+      "chunks": [
+        "So you get to work. Not for yourself, but for everyone. You write down everything you've learned. Cures. Answers. Ideas. Thousands of notebooks, all written in what, to the world, is less than a minute."
+      ]
+    },
+    {
+      "id": "s20-note",
+      "chunks": [
+        "Minute twenty-five. Three billion. On the fridge, you leave one last note. Not an equation. Just three simple things. Slow down. Listen. Be kind."
+      ]
+    },
+    {
+      "id": "s21-sit",
+      "chunks": [
+        "Then you sit down beside your friend, right there in the sunlight. And for the first time all morning, you stop trying to think.",
+        "The sunbeam is warm on your face. Your friend's laugh is right there, caught in the air."
+      ]
+    },
+    {
+      "id": "s22-forever",
+      "chunks": [
+        "Minute thirty. Over one hundred billion. At this speed, a single minute feels like two thousand years.",
+        "And you choose to spend it right here. One laugh. One sunbeam. One moment, stretched out forever."
+      ]
+    },
+    {
+      "id": "s23-end",
+      "chunks": [
+        "Maybe the smartest thing a mind can ever do... is know when it's enough."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "You don't need to know everything to be enough."
+      ]
+    }
+  ]
+}

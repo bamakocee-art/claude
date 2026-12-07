@@ -3100,3 +3100,21 @@ export const BlueWhale: React.FC<{ t: number; x: number; y: number; s?: number; 
     </g>
   );
 };
+
+// A small sketchy dog, side view, facing right. `run` animates the legs; `bark` opens the mouth.
+export const Dog: React.FC<{ x: number; floor: number; t: number; run?: number; bark?: number; s?: number }> = ({ x, floor, t, run = 0, bark = 0, s = 1 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const leg = Math.sin(t * 1.2) * 10 * run;
+  return (
+    <g stroke={ink} strokeWidth={3} strokeLinecap="round" transform={`translate(${x} ${floor}) scale(${s})`}>
+      <ellipse cx={0} cy={-30} rx={34} ry={16} fill="#ECE5D6" />
+      <circle cx={34} cy={-46} r={14} fill="#ECE5D6" />
+      <path d="M 30 -58 l -6 -12 l 12 6" fill="#ECE5D6" />
+      {bark > 0 ? <path d={`M 44 -44 l 14 ${-4 - 6 * bark} M 44 -42 l 14 ${2 + 6 * bark}`} fill="none" /> : null}
+      <line x1={-20} y1={-18} x2={-20 + leg} y2={0} />
+      <line x1={20} y1={-18} x2={20 - leg} y2={0} />
+      <path d="M -34 -34 q -16 -14 -10 -24" fill="none" />
+    </g>
+  );
+};

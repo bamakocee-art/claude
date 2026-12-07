@@ -979,4 +979,78 @@ writeWav(
   );
 }
 
+// ---------- ALARM: an old bell alarm clock ringing ----------
+{
+  let ph = 0;
+  writeWav(
+    "alarm",
+    make(1.4, (t, i, n) => {
+      ph += 2100 / SR;
+      const strike = Math.max(0, sine(t * 22)) ** 4;
+      return (sine(ph) + 0.5 * sine(ph * 2.76) + 0.3 * sine(ph * 5.4)) * (0.35 + 0.65 * strike) * Math.min(1, (n - i) / SR / 0.1);
+    }),
+    0.4,
+  );
+}
+
+// ---------- FLUTTER: pages flipping fast ----------
+{
+  const f = svf();
+  writeWav(
+    "flutter",
+    make(0.9, (t, i, n) => {
+      const flick = Math.max(0, sine(t * 26)) ** 8;
+      return f(noise(), 2600, 0.5).band * (0.2 + flick) * Math.sin((Math.PI * i) / n);
+    }),
+    0.4,
+  );
+}
+
+// ---------- SCRIBBLE: a pencil scribbling ----------
+{
+  const f = svf();
+  writeWav(
+    "scribble",
+    make(0.8, (t, i, n) => {
+      const stroke = 0.4 + 0.6 * Math.abs(sine(t * 9 + sine(t * 3) * 0.4));
+      return f(noise(), 4200, 0.6).band * stroke * Math.min(1, t * 40, (n - i) / SR / 0.08);
+    }),
+    0.3,
+  );
+}
+
+// ---------- STRETCHVOICE: a friend's "heyyyy" slowed right down ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "stretchvoice",
+    make(2.6, (t, i, n) => {
+      const p = i / n;
+      ph += (150 + 30 * sine(t * 0.6) - 25 * p) / SR;
+      const saw = (ph % 1) * 2 - 1;
+      const formant = 500 + 900 * Math.min(1, p * 3);
+      return f(saw, formant, 0.3).band * Math.min(1, t * 6) * Math.min(1, (n - i) / SR / 0.4);
+    }),
+    0.4,
+  );
+}
+
+// ---------- FREEZE: time stopping (a rising glassy shimmer) ----------
+{
+  let ph1 = 0;
+  let ph2 = 0;
+  writeWav(
+    "freeze",
+    make(1.8, (t, i, n) => {
+      const p = i / n;
+      ph1 += (600 + 1400 * p) / SR;
+      ph2 += (906 + 2100 * p) / SR;
+      const sparkle = 0.6 + 0.4 * sine(t * 17);
+      return (sine(ph1) + 0.6 * sine(ph2)) * sparkle * Math.min(1, t * 4) * Math.min(1, (n - i) / SR / 0.6);
+    }),
+    0.3,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

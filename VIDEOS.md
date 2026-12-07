@@ -13,6 +13,7 @@ Render any of them from the `my-film` folder with `npx remotion render <composit
 | 6 | What If You Could Never Feel Pain? | ALARM | 4:57 | `NeverFeelPain` | `out/never-feel-pain.mp4` | Kokoro `am_michael` 1.05x | 2026-12-04 |
 | 7 | What If You Shrunk 1 Inch Every Single Day? | SMALL | 4:49 | `Shrinking` | `out/shrinking.mp4` | Kokoro `am_michael` 1.05x | 2026-12-05 |
 | 8 | What If You Never Stopped Growing? | ROOM | 4:50 | `Growing` | `out/growing.mp4` | Kokoro `am_michael` 1.05x | 2026-12-06 |
+| 9 | What If Your IQ Doubled Every Minute? | ENOUGH | 4:45 | `IQDoubling` | `out/iq-doubling.mp4` | Kokoro `am_michael` 1.05x | 2026-12-07 |
 
 ## Notes
 
@@ -24,3 +25,4 @@ Render any of them from the `my-film` folder with `npx remotion render <composit
 6. **Never Feel Pain** — first narrated film (31 voiceover clips, scenes locked to voice + 0.25 s). Hour 1 → Day 3 → Week 2 → Month 3 → Year 1 stages, injury counter to x47, red medical bracelet, nerve/eye/belly diagrams, Shadow reveal in Year 1. Voice clips are levelled automatically by `npm run voice`.
 7. **Shrinking** — 23 narrated scenes (voice-locked), day + height counters with size comparisons (10-year-old → toddler → cat → mouse → beetle), square-cube law explainer, baggy-clothes look, red tape measure, macro sets (carpet jungle, cat, water drop, windowsill world), dandelion-seed ending. Thumbnail: `Thumb-ShrinkSplit` (channel split-screen standard).
 8. **Growing** — mirror of Shrinking: one inch a day upward, 23 voice-locked scenes, height counter with comparisons (tallest human ever → giraffe → house → 3-story building), growth-plate and square-cube explainers, too-small clothes (`tight`), red cap that ends up perched on his head (`capSmall`), indoor 5.39 px/in and outdoor 2 px/in scales, new props HouseFront/SmallCar/PowerPole/BlueWhale, ocean ending with a blue whale. Thumbnail: `Thumb-GrowSplit`.
+9. **IQ Doubling** — 23 voice-locked scenes, MINUTE / IQ / "1 min feels like" counters (doubling maths), idea bulb that brightens each doubling, red glasses (new `glasses` item), his friend (new `tint` + `hair` props), bell-curve, brain-energy and neuron speed-limit explainers, frozen-time world (cool wash), warm sunbeam ending. New shared prop `Dog`. Thumbnail: `Thumb-IQSplit`.

@@ -32,7 +32,9 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | null;
+  tint?: string; // body colour override (other people: friends, passers-by)
+  hair?: boolean; // a ponytail (his friend)
   capSmall?: number; // "cap": 0 = fits, 1 = far too small, perched on top of a big head
   tight?: number; // 0..1 clothes that are too small (shirt rides up over the belly, sleeves stop short)
   baggy?: number; // 0..1 clothes that are too big (shirt, sleeves over the hands, pooled cuffs)
@@ -110,6 +112,8 @@ export const Character: React.FC<Props> = ({
   injury = {},
   baggy = 0,
   capSmall = 0,
+  tint,
+  hair = false,
   tight = 0,
   parts = "all",
 }) => {
@@ -270,7 +274,7 @@ export const Character: React.FC<Props> = ({
   const eyesX = [8, 40];
   const innerX = 24;
 
-  const fill = shadow ? st.shadow.fill : st.hero.fill;
+  const fill = shadow ? st.shadow.fill : (tint ?? st.hero.fill);
   const line = shadow ? st.shadow.line : st.hero.line;
   const limbW = shadow ? st.hero.limbWidth * 1.1 : st.hero.limbWidth * (0.4 + 0.85 * m);
   const lineW = st.hero.lineWidth;
@@ -418,6 +422,12 @@ export const Character: React.FC<Props> = ({
                 </g>
               ) : null))}
           <g transform={`rotate(${headRot} 0 ${headY + 64})`}>
+            {hair && !shadow ? (
+              <g>
+                <path d={`M -58 ${headY - 40} Q -118 ${headY - 30} -112 ${headY + 40} Q -96 ${headY + 10} -70 ${headY - 6} Z`} fill="#6B4E3D" stroke={ink} strokeWidth={lineW} strokeLinejoin="round" />
+                <circle cx={-66} cy={headY - 40} r={16} fill="#6B4E3D" stroke={ink} strokeWidth={lineW} />
+              </g>
+            ) : null}
             <circle cx={0} cy={headY} r={74} fill={fill} stroke={line} strokeWidth={lineW} />
 
             {shadow ? (
@@ -527,6 +537,14 @@ export const Character: React.FC<Props> = ({
                 <path d={`M -70 ${headY - 20} Q 0 ${headY - 66} 70 ${headY - 34}`} stroke={ink} strokeWidth={2} fill="none" opacity={0.5} />
                 <rect x={52} y={headY - 52} width={30} height={26} rx={6} fill={st.scarf} stroke={ink} strokeWidth={lineW} />
                 <rect x={76} y={headY - 47} width={9} height={16} rx={3} fill={HEADLAMP_LENS} stroke={ink} strokeWidth={2} />
+              </g>
+            ) : null}
+            {item === "glasses" && !shadow ? (
+              <g fill="none" stroke={st.scarf} strokeWidth={5}>
+                <circle cx={eyesX[0]} cy={headY - 4} r={17} />
+                <circle cx={eyesX[1]} cy={headY - 4} r={17} />
+                <path d={`M ${eyesX[0] + 17} ${headY - 6} Q ${(eyesX[0] + eyesX[1]) / 2} ${headY - 12} ${eyesX[1] - 17} ${headY - 6}`} />
+                <path d={`M ${eyesX[0] - 17} ${headY - 8} L -52 ${headY - 14}`} />
               </g>
             ) : null}
             {item === "cap" && !shadow

@@ -15,6 +15,8 @@ import { Shrinking, SHRINK_FRAMES } from "./films/shrinking/Shrinking";
 import { ThumbShrinkSplit } from "./films/shrinking/Thumbnails";
 import { Growing, GROW_FRAMES } from "./films/growing/Growing";
 import { ThumbGrowSplit } from "./films/growing/Thumbnails";
+import { IQ_FRAMES, IQDoubling } from "./films/iq/IQ";
+import { ThumbIQSplit } from "./films/iq/Thumbnails";
 import { ChannelAvatar, ChannelBanner, ChannelBannerGuides } from "./channel/ChannelArt";
 import { ThumbBeforeAfter, ThumbWhyGetUp, ThumbYearLater } from "./films/year-in-bed/Thumbnails";
 import { ARTSTYLES, HOUSE_STYLE } from "./styles/styles";
@@ -33,6 +35,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="NeverFeelPain" component={NeverFeelPain} durationInFrames={PAIN_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Shrinking" component={Shrinking} durationInFrames={SHRINK_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Growing" component={Growing} durationInFrames={GROW_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="IQDoubling" component={IQDoubling} durationInFrames={IQ_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Grocery" component={Grocery} durationInFrames={GROCERY_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="NoSleep" component={NoSleep} durationInFrames={NOSLEEP_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Trench" component={Trench} durationInFrames={TRENCH_FRAMES} fps={30} width={1920} height={1080} />
@@ -68,6 +71,9 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="Growing-Thumbnails">
         <Composition id="Thumb-GrowSplit" component={ThumbGrowSplit} durationInFrames={1} fps={30} width={1280} height={720} />
+      </Folder>
+      <Folder name="IQDoubling-Thumbnails">
+        <Composition id="Thumb-IQSplit" component={ThumbIQSplit} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
       <Folder name="Channel-Art">
         <Composition id="Channel-Avatar" component={ChannelAvatar} durationInFrames={1} fps={30} width={800} height={800} />

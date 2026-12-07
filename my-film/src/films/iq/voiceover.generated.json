@@ -1,0 +1,468 @@
+{
+  "film": "iq",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 8285,
+  "scenes": [
+    {
+      "id": "s01-alarm",
+      "from": 0,
+      "durationInFrames": 278,
+      "voiceSeconds": 9.0027,
+      "chunks": [
+        {
+          "file": "voice/iq/s01-alarm-0.wav",
+          "text": "At exactly seven a.m., your brain gets an upgrade. One minute later, it doubles. Then it doubles again. And it never, ever stops.",
+          "tokens": 142,
+          "seconds": 9.0027,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s02-graph",
+      "from": 278,
+      "durationInFrames": 279,
+      "voiceSeconds": 9.024,
+      "chunks": [
+        {
+          "file": "voice/iq/s02-graph-0.wav",
+          "text": "What if your IQ doubled every single minute? You start at a perfectly normal one hundred. Thirty minutes later, it's over one hundred billion.",
+          "tokens": 157,
+          "seconds": 9.024,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s03-science",
+      "from": 557,
+      "durationInFrames": 442,
+      "voiceSeconds": 14.4773,
+      "chunks": [
+        {
+          "file": "voice/iq/s03-science-0.wav",
+          "text": "IQ is really a ranking. It compares you to everyone else, and most people land somewhere around one hundred.",
+          "tokens": 120,
+          "seconds": 6.912,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s03-science-1.wav",
+          "text": "Past about two hundred, there's simply no one left to compare you to. So from here on, think of it as pure thinking power.",
+          "tokens": 131,
+          "seconds": 7.4453,
+          "fromFrame": 210
+        }
+      ]
+    },
+    {
+      "id": "s04-crossword",
+      "from": 999,
+      "durationInFrames": 400,
+      "voiceSeconds": 13.0773,
+      "chunks": [
+        {
+          "file": "voice/iq/s04-crossword-0.wav",
+          "text": "Minute one. IQ two hundred. You finish the crossword before your coffee is poured. And suddenly you notice everything. Thirty-seven floor tiles. A dripping tap. A picture hanging two degrees crooked.",
+          "tokens": 209,
+          "seconds": 13.0773,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s05-books",
+      "from": 1399,
+      "durationInFrames": 342,
+      "voiceSeconds": 11.1493,
+      "chunks": [
+        {
+          "file": "voice/iq/s05-books-0.wav",
+          "text": "Minute two. Four hundred. You read a whole book in the time it takes to sneeze. Then another. Then the entire shelf.",
+          "tokens": 119,
+          "seconds": 7.0613,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s05-books-1.wav",
+          "text": "History, chemistry, poetry, you remember every single word.",
+          "tokens": 65,
+          "seconds": 3.968,
+          "fromFrame": 215
+        }
+      ]
+    },
+    {
+      "id": "s06-languages",
+      "from": 1741,
+      "durationInFrames": 282,
+      "voiceSeconds": 9.1307,
+      "chunks": [
+        {
+          "file": "voice/iq/s06-languages-0.wav",
+          "text": "Minute three. Eight hundred. Languages just click. Spanish, French, Italian, German. By breakfast, you speak more languages than you can name.",
+          "tokens": 155,
+          "seconds": 9.1307,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s07-toaster",
+      "from": 2023,
+      "durationInFrames": 374,
+      "voiceSeconds": 12.216,
+      "chunks": [
+        {
+          "file": "voice/iq/s07-toaster-0.wav",
+          "text": "Minute four. Sixteen hundred. The broken toaster that's been sitting there for months? You rewire it in seconds. Now it makes perfect toast every single time.",
+          "tokens": 167,
+          "seconds": 10.048,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s07-toaster-1.wav",
+          "text": "You're starting to feel unstoppable.",
+          "tokens": 36,
+          "seconds": 2.048,
+          "fromFrame": 305
+        }
+      ]
+    },
+    {
+      "id": "s08-hungry",
+      "from": 2397,
+      "durationInFrames": 389,
+      "voiceSeconds": 12.6853,
+      "chunks": [
+        {
+          "file": "voice/iq/s08-hungry-0.wav",
+          "text": "But there's a cost. Your brain is only about two percent of your body weight, yet it burns around twenty percent of your energy.",
+          "tokens": 135,
+          "seconds": 7.5307,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s08-hungry-1.wav",
+          "text": "Double its work, and then double it again, and you are starving, sweating, and overheating.",
+          "tokens": 93,
+          "seconds": 5.0347,
+          "fromFrame": 229
+        }
+      ]
+    },
+    {
+      "id": "s09-glass",
+      "from": 2786,
+      "durationInFrames": 472,
+      "voiceSeconds": 15.48,
+      "chunks": [
+        {
+          "file": "voice/iq/s09-glass-0.wav",
+          "text": "Minute six. You knock a glass off the table. It falls... so... slowly.",
+          "tokens": 77,
+          "seconds": 4.5653,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s09-glass-1.wav",
+          "text": "Thinking faster means time feels slower. When your brain runs sixty-four times faster, one minute feels like a whole hour. You catch the glass with time to spare.",
+          "tokens": 170,
+          "seconds": 10.7947,
+          "fromFrame": 140
+        }
+      ]
+    },
+    {
+      "id": "s10-friend",
+      "from": 3258,
+      "durationInFrames": 387,
+      "voiceSeconds": 12.6213,
+      "chunks": [
+        {
+          "file": "voice/iq/s10-friend-0.wav",
+          "text": "Your best friend walks in and says hello. Except it takes forever.",
+          "tokens": 70,
+          "seconds": 3.9253,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s10-friend-1.wav",
+          "text": "By the time she finishes that one word, you've thought for hours. You've read a book. You've planned your whole week. Conversations become agony.",
+          "tokens": 141,
+          "seconds": 8.576,
+          "fromFrame": 121
+        }
+      ]
+    },
+    {
+      "id": "s11-whiteboard",
+      "from": 3645,
+      "durationInFrames": 334,
+      "voiceSeconds": 10.8587,
+      "chunks": [
+        {
+          "file": "voice/iq/s11-whiteboard-0.wav",
+          "text": "Minute eight. Twenty-five thousand. You fill the walls with ideas. New medicines. Cleaner energy. Better batteries. In a single minute, you could rethink almost everything.",
+          "tokens": 175,
+          "seconds": 10.8587,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s12-neurons",
+      "from": 3979,
+      "durationInFrames": 436,
+      "voiceSeconds": 14.264,
+      "chunks": [
+        {
+          "file": "voice/iq/s12-neurons-0.wav",
+          "text": "But your brain has a speed limit. Signals in your nerves travel at about four hundred and thirty kilometers an hour, and no faster.",
+          "tokens": 141,
+          "seconds": 8.1067,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s12-neurons-1.wav",
+          "text": "To keep doubling, your brain would have to completely reinvent the way it thinks. So let's say it does.",
+          "tokens": 106,
+          "seconds": 6.0373,
+          "fromFrame": 246
+        }
+      ]
+    },
+    {
+      "id": "s13-freeze",
+      "from": 4415,
+      "durationInFrames": 515,
+      "voiceSeconds": 16.9093,
+      "chunks": [
+        {
+          "file": "voice/iq/s13-freeze-0.wav",
+          "text": "Minute twelve. IQ four hundred thousand. One minute now feels like three whole days. Outside, a bird hangs in the air, mid flap. Raindrops float like glass beads. The world has become a photograph.",
+          "tokens": 218,
+          "seconds": 13.9947,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s13-freeze-1.wav",
+          "text": "Even the steam from your coffee has stopped rising.",
+          "tokens": 52,
+          "seconds": 2.7947,
+          "fromFrame": 423
+        }
+      ]
+    },
+    {
+      "id": "s14-shadow",
+      "from": 4930,
+      "durationInFrames": 181,
+      "voiceSeconds": 5.7813,
+      "chunks": [
+        {
+          "file": "voice/iq/s14-shadow-0.wav",
+          "text": "And in all that silence, something new starts talking to you. No one will ever understand you.",
+          "tokens": 99,
+          "seconds": 5.7813,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s15-alone",
+      "from": 5111,
+      "durationInFrames": 496,
+      "voiceSeconds": 16.2693,
+      "chunks": [
+        {
+          "file": "voice/iq/s15-alone-0.wav",
+          "text": "Minute fifteen. Three million. You walk outside into a frozen street. People stopped mid-step. A dog stopped mid-bark. You wave your hand in front of a stranger's face. Nothing.",
+          "tokens": 192,
+          "seconds": 11.4987,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s15-alone-1.wav",
+          "text": "You have more time than anyone who has ever lived, and no one to spend it with.",
+          "tokens": 84,
+          "seconds": 4.6507,
+          "fromFrame": 348
+        }
+      ]
+    },
+    {
+      "id": "s16-talk",
+      "from": 5607,
+      "durationInFrames": 312,
+      "voiceSeconds": 10.1333,
+      "chunks": [
+        {
+          "file": "voice/iq/s16-talk-0.wav",
+          "text": "You try to talk to your friend. You write notes and hold them up. But to her, they flash past in less than a blink. From where you're standing, she won't even see them for months.",
+          "tokens": 186,
+          "seconds": 10.1333,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s17-low",
+      "from": 5919,
+      "durationInFrames": 360,
+      "voiceSeconds": 11.7173,
+      "chunks": [
+        {
+          "file": "voice/iq/s17-low-0.wav",
+          "text": "Minute eighteen. Twenty-six million. Every answer in the universe is within reach.",
+          "tokens": 85,
+          "seconds": 5.1413,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s17-low-1.wav",
+          "text": "And it has never felt so empty.",
+          "tokens": 35,
+          "seconds": 2.0907,
+          "fromFrame": 157
+        },
+        {
+          "file": "voice/iq/s17-low-2.wav",
+          "text": "You sit on the floor in a house full of answers, and there's no one to tell.",
+          "tokens": 74,
+          "seconds": 4.2453,
+          "fromFrame": 224
+        }
+      ]
+    },
+    {
+      "id": "s18-smile",
+      "from": 6279,
+      "durationInFrames": 346,
+      "voiceSeconds": 11.256,
+      "chunks": [
+        {
+          "file": "voice/iq/s18-smile-0.wav",
+          "text": "Then you look at your friend again. She's frozen in the middle of a laugh.",
+          "tokens": 70,
+          "seconds": 3.7547,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s18-smile-1.wav",
+          "text": "And you realize something no amount of thinking could ever tell you. You don't need to figure that laugh out. You just need to feel it.",
+          "tokens": 140,
+          "seconds": 7.3813,
+          "fromFrame": 116
+        }
+      ]
+    },
+    {
+      "id": "s19-letters",
+      "from": 6625,
+      "durationInFrames": 393,
+      "voiceSeconds": 12.8213,
+      "chunks": [
+        {
+          "file": "voice/iq/s19-letters-0.wav",
+          "text": "So you get to work. Not for yourself, but for everyone. You write down everything you've learned. Cures. Answers. Ideas. Thousands of notebooks, all written in what, to the world, is less than a minute.",
+          "tokens": 209,
+          "seconds": 12.8213,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s20-note",
+      "from": 7018,
+      "durationInFrames": 288,
+      "voiceSeconds": 9.3227,
+      "chunks": [
+        {
+          "file": "voice/iq/s20-note-0.wav",
+          "text": "Minute twenty-five. Three billion. On the fridge, you leave one last note. Not an equation. Just three simple things. Slow down. Listen. Be kind.",
+          "tokens": 157,
+          "seconds": 9.3227,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s21-sit",
+      "from": 7306,
+      "durationInFrames": 380,
+      "voiceSeconds": 12.408,
+      "chunks": [
+        {
+          "file": "voice/iq/s21-sit-0.wav",
+          "text": "Then you sit down beside your friend, right there in the sunlight. And for the first time all morning, you stop trying to think.",
+          "tokens": 130,
+          "seconds": 7.168,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s21-sit-1.wav",
+          "text": "The sunbeam is warm on your face. Your friend's laugh is right there, caught in the air.",
+          "tokens": 84,
+          "seconds": 5.12,
+          "fromFrame": 218
+        }
+      ]
+    },
+    {
+      "id": "s22-forever",
+      "from": 7686,
+      "durationInFrames": 387,
+      "voiceSeconds": 12.6427,
+      "chunks": [
+        {
+          "file": "voice/iq/s22-forever-0.wav",
+          "text": "Minute thirty. Over one hundred billion. At this speed, a single minute feels like two thousand years.",
+          "tokens": 109,
+          "seconds": 6.5707,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/iq/s22-forever-1.wav",
+          "text": "And you choose to spend it right here. One laugh. One sunbeam. One moment, stretched out forever.",
+          "tokens": 103,
+          "seconds": 5.952,
+          "fromFrame": 200
+        }
+      ]
+    },
+    {
+      "id": "s23-end",
+      "from": 8073,
+      "durationInFrames": 133,
+      "voiceSeconds": 4.1813,
+      "chunks": [
+        {
+          "file": "voice/iq/s23-end-0.wav",
+          "text": "Maybe the smartest thing a mind can ever do... is know when it's enough.",
+          "tokens": 75,
+          "seconds": 4.1813,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 8206,
+      "durationInFrames": 79,
+      "voiceSeconds": 2.368,
+      "chunks": [
+        {
+          "file": "voice/iq/title-0.wav",
+          "text": "You don't need to know everything to be enough.",
+          "tokens": 46,
+          "seconds": 2.368,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}
