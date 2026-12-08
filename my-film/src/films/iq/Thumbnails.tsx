@@ -275,38 +275,119 @@ const MegaBrainHead: React.FC<{ cx: number; cy: number; s: number }> = ({ cx, cy
   const eyes = [-30, 30];
   const zig = [-74, -56, -38, -20, -2, 16, 34, 52, 70, 78].map((x, i) => [x, -40 + (i % 2 ? -12 : 8)] as [number, number]);
   const zigPath = zig.map(([x, y], i) => `${i ? "L" : "M"} ${P(x, y)}`).join(" ");
-  const lobes: [number, number, number, string][] = [
-    [-60, -66, 34, NEON_A],
-    [-26, -98, 40, NEON_B],
-    [18, -104, 40, NEON_A],
-    [58, -78, 36, NEON_B],
-    [-36, -54, 34, NEON_B],
-    [14, -60, 38, NEON_A],
-    [56, -46, 28, NEON_A],
-    [-70, -38, 24, NEON_A],
-    [-4, -132, 26, NEON_B],
-  ];
+  // a real-looking brain, front view: two scalloped hemispheres, a centre fissure and folded gyri
+  const hemi = (hx: number) => {
+    const n = 22;
+    const pts = Array.from({ length: n }, (_, i) => {
+      const a = (i / n) * Math.PI * 2;
+      return [hx + Math.cos(a) * 54, -86 + Math.sin(a) * 62] as [number, number];
+    });
+    let d = `M ${P(...pts[0])}`;
+    pts.forEach((p0, i) => {
+      const p1 = pts[(i + 1) % n];
+      const mx = (p0[0] + p1[0]) / 2;
+      const my = (p0[1] + p1[1]) / 2;
+      const ox = mx - hx;
+      const oy = my + 86;
+      const k = 1.14 + (i % 3) * 0.03; // bump outward, a little uneven
+      d += ` Q ${P(hx + ox * k, -86 + (oy - 2) * k)} ${P(...p1)}`;
+    });
+    return d + " Z";
+  };
+  // a wiggly fold line through the hemisphere
+  const fold = (x0: number, y0: number, x1: number, y1: number, amp: number, waves: number) => {
+    let d = `M ${P(x0, y0)}`;
+    const segs = waves * 2;
+    for (let i = 0; i < segs; i++) {
+      const a = i / segs;
+      const b = (i + 1) / segs;
+      const ax = x0 + (x1 - x0) * a;
+      const ay = y0 + (y1 - y0) * a;
+      const bx = x0 + (x1 - x0) * b;
+      const by = y0 + (y1 - y0) * b;
+      const nx = -(y1 - y0);
+      const ny = x1 - x0;
+      const len = Math.hypot(nx, ny);
+      const sg = i % 2 ? -1 : 1;
+      d += ` Q ${P((ax + bx) / 2 + (nx / len) * amp * sg, (ay + by) / 2 + (ny / len) * amp * sg)} ${P(bx, by)}`;
+    }
+    return d;
+  };
+  // organic meandering folds: seeded random walks of curves, so it reads as a brain not a grid
+  const gyri = (side: number) => {
+    let seed = side > 0 ? 7 : 3;
+    const rnd = () => {
+      seed = (seed * 9301 + 49297) % 233280;
+      return seed / 233280;
+    };
+    const out: string[] = [];
+    const starts: [number, number][] = [];
+    for (let gy = -140; gy <= -40; gy += 22) for (let gx = 10; gx <= 96; gx += 24) starts.push([gx + (gy % 44 ? 12 : 0) + (rnd() - 0.5) * 6, gy + (rnd() - 0.5) * 6]);
+    starts.forEach(([sx, sy]) => {
+      let x = sx;
+      let y = sy;
+      let ang = rnd() * Math.PI * 2;
+      let d = `M ${P(side * x, y)}`;
+      const steps = 3;
+      for (let i = 0; i < steps; i++) {
+        ang += (rnd() > 0.5 ? 1 : -1) * (0.9 + rnd() * 1.2);
+        const len = 10 + rnd() * 5;
+        const nx = x + Math.cos(ang) * len;
+        const ny = y + Math.sin(ang) * len;
+        const bend = (rnd() - 0.5) * 16;
+        const cxp = (x + nx) / 2 - Math.sin(ang) * bend;
+        const cyp = (y + ny) / 2 + Math.cos(ang) * bend;
+        d += ` Q ${P(side * cxp, cyp)} ${P(side * nx, ny)}`;
+        x = nx;
+        y = ny;
+      }
+      out.push(d);
+    });
+    return out;
+  };
   return (
     <g>
       <defs>
         <clipPath id="megaHead">
           <circle cx={cx} cy={cy} r={R - 5} />
         </clipPath>
+        <linearGradient id="brainFill" gradientUnits="userSpaceOnUse" x1={cx} y1={cy - 150 * s} x2={cx} y2={cy - 30 * s}>
+          <stop offset="0" stopColor="#9C7BFF" />
+          <stop offset="0.55" stopColor={NEON_A} />
+          <stop offset="1" stopColor="#3E7BFF" />
+        </linearGradient>
+        <clipPath id="hemiL">
+          <path d={hemi(-44)} />
+        </clipPath>
+        <clipPath id="hemiR">
+          <path d={hemi(44)} />
+        </clipPath>
       </defs>
       {/* brain glow */}
-      <ellipse cx={cx} cy={cy - 84 * s} rx={110 * s} ry={78 * s} fill={NEON_B} opacity={0.75} filter="url(#glowNeon)" />
-      {lobes.map(([x, y, r, c], i) => (
-        <circle key={i} cx={cx + x * s} cy={cy + y * s} r={r * s} fill={c} stroke="#E8F6FF" strokeWidth={3 * s} />
-      ))}
+      <ellipse cx={cx} cy={cy - 86 * s} rx={112 * s} ry={80 * s} fill={NEON_B} opacity={0.75} filter="url(#glowNeon)" />
       {[
-        `M ${P(-66, -74)} q ${10 * s} ${-14 * s} ${22 * s} ${-2 * s} q ${10 * s} ${12 * s} ${22 * s} 0`,
-        `M ${P(-20, -118)} q ${12 * s} ${10 * s} ${4 * s} ${24 * s} q ${-8 * s} ${12 * s} ${8 * s} ${20 * s}`,
-        `M ${P(26, -116)} q ${14 * s} ${4 * s} ${10 * s} ${20 * s} q ${-4 * s} ${14 * s} ${14 * s} ${18 * s}`,
-        `M ${P(-44, -58)} q ${12 * s} ${8 * s} ${26 * s} ${-2 * s}`,
-        `M ${P(40, -66)} q ${10 * s} ${10 * s} ${22 * s} ${2 * s}`,
-      ].map((d, i) => (
-        <path key={i} d={d} stroke="#E8F6FF" strokeWidth={2.6 * s} fill="none" strokeLinecap="round" />
+        [-44, "hemiL", -1],
+        [44, "hemiR", 1],
+      ].map(([hx, id, side]) => (
+        <g key={id as string}>
+          <path d={hemi(hx as number)} fill="url(#brainFill)" stroke="#0B0620" strokeWidth={5 * s} strokeLinejoin="round" />
+          <g clipPath={`url(#${id})`}>
+            {/* dark grooves between folds */}
+            <rect x={cx - 200 * s} y={cy - 200 * s} width={400 * s} height={300 * s} fill="#24106E" />
+            {/* the folds: rounded tubes with an outline, a body and a highlight */}
+            {gyri(side as number).map((d, i) => (
+              <g key={i}>
+                <path d={d} stroke="#140A40" strokeWidth={20 * s} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                <path d={d} stroke="url(#brainFill)" strokeWidth={15 * s} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                <path d={d} stroke="#D6EEFF" strokeWidth={2.4 * s} fill="none" strokeLinecap="round" strokeLinejoin="round" transform={`translate(${-2.4 * s} ${-3 * s})`} opacity={0.55} />
+              </g>
+            ))}
+          </g>
+          <path d={hemi(hx as number)} fill="none" stroke="#CFEFFF" strokeWidth={1.6 * s} opacity={0.8} />
+        </g>
       ))}
+      {/* centre fissure */}
+      <path d={fold(0, -150, 0, -40, 2.5, 4)} stroke="#0B0620" strokeWidth={4 * s} fill="none" strokeLinecap="round" />
       {/* skin below the break */}
       <g clipPath="url(#megaHead)">
         <path d={`${zigPath} L ${P(90, 90)} L ${P(-90, 90)} Z`} fill={SKIN} />
