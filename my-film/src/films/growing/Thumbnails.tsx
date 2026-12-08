@@ -5,6 +5,7 @@ import React from "react";
 import { useT } from "../../styles/StyleContext";
 import { Character } from "../../components/Character";
 import { Defs, HouseFront, PowerPole, SmallCar } from "../../components/Scenery";
+import { Arrow, Burst, FrontFace, HookText } from "../../components/Thumb";
 import { JaggedDivider, SplitBackgrounds, Thumb, THUMB_GREEN, THUMB_INK as INK, THUMB_RED as RED, ThumbBadge as Badge, ThumbTitle as Title } from "../../components/Thumb";
 
 export const ThumbGrowSplit: React.FC = () => {
@@ -68,6 +69,53 @@ export const ThumbGrowSplit: React.FC = () => {
       <Badge text={`5'9"`} x={70} y={258} fill={THUMB_GREEN} rotate={-3} />
       <Title text="DAY 365" x={40} y={16} size={220} color={RED} align="right" rotate={3} glow="rgba(255,255,255,0.85)" />
       <Badge text="36 FT" x={1520} y={258} fill={RED} icon rotate={3} />
+    </Thumb>
+  );
+};
+
+// ======================================================================
+// Single-scene thumbnail: a 36-foot hero towering over a house, cap perched on top, shirt far too small.
+// Bottom-right corner kept empty for YouTube's duration badge.
+// ======================================================================
+export const ThumbGrowSingle: React.FC = () => {
+  const t = useT();
+  const s = 3.3;
+  const cx = 1200;
+  const cy = 600;
+  const floor = cy + 212 * s; // his feet, well below the frame
+  return (
+    <Thumb>
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 62% 30%, #8FE0FF 0%, #3C9BFF 30%, #1F4FC4 62%, #0B1A5E 100%)" }} />
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+        <Defs t={t} />
+        <Burst cx={cx} cy={cy - 120} color="#FFFFFF" opacity={0.22} />
+        {/* clouds drifting past at his head height */}
+        {[
+          [1740, 210, 1],
+          [1760, 560, 0.75],
+        ].map(([x, y, k], i) => (
+          <g key={i} fill="#FFFFFF" stroke={INK} strokeWidth={6}>
+            <ellipse cx={x} cy={y} rx={150 * k} ry={52 * k} />
+            <circle cx={x - 60 * k} cy={y - 30 * k} r={54 * k} />
+            <circle cx={x + 40 * k} cy={y - 44 * k} r={66 * k} />
+            <ellipse cx={x} cy={y + 4 * k} rx={140 * k} ry={44 * k} stroke="none" />
+          </g>
+        ))}
+        {/* a two-storey house: its roof only reaches his chest */}
+        <HouseFront t={t} x={190} floor={floor} s={1.85} seed={2} lit={1} />
+
+        <g filter="url(#sticker)">
+          <Character x={cx} y={floor} t={t} scale={s} facing={1} item="cap" capSmall={1} tight={1} hands={[[cx - 290, cy + 30], [cx + 290, cy + 30]]} />
+        </g>
+        <FrontFace cx={cx} cy={cy} s={s} mode="shock" coverTop={-50} />
+        {/* the ground shaking */}
+        {[-1, 1].map((sg) => (
+          <path key={sg} d={`M ${cx + sg * 290} ${cy - 330} l ${sg * 50} -40 m ${-sg * 6} 70 l ${sg * 66} -10`} stroke="#FFFFFF" strokeWidth={13} strokeLinecap="round" />
+        ))}
+
+        <Arrow from={[560, 470]} to={[500, 730]} width={34} />
+      </svg>
+      <HookText top="36 FEET" bottom="TALL!" size={205} />
     </Thumb>
   );
 };

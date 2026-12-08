@@ -246,3 +246,104 @@ export const JaggedDivider: React.FC = () => (
     <path d={ZIG} stroke="#FFD23F" strokeWidth={16} fill="none" strokeLinejoin="miter" />
   </>
 );
+
+// ======================================================================
+// Single-scene thumbnail kit (one zoomed-in subject, one text hook, one arrow).
+// ======================================================================
+export const HOOK_YELLOW = "#FFE14D";
+const SKIN = "#F4B26A";
+
+// one bold hook, top-left: a white line and a yellow line, thick black outline
+export const HookText: React.FC<{ top: string; bottom: string; size?: number; x?: number; y?: number }> = ({ top, bottom, size = 210, x = 44, y = 64 }) => (
+  <div
+    style={{
+      position: "absolute",
+      left: x,
+      top: y,
+      fontFamily: "Caveat",
+      fontWeight: 700,
+      fontSize: size,
+      lineHeight: 0.92,
+      WebkitTextStroke: `${Math.round(size / 8)}px #0B0B14`,
+      paintOrder: "stroke fill",
+      rotate: "-5deg",
+      transformOrigin: "0 0",
+      textShadow: "0 10px 0 #0B0B14",
+      whiteSpace: "nowrap",
+    }}
+  >
+    <div style={{ color: "#FFFFFF" }}>{top}</div>
+    <div style={{ color: HOOK_YELLOW }}>{bottom}</div>
+  </div>
+);
+
+// a yellow lightning bolt / energy zap
+export const ThumbBolt: React.FC<{ x: number; y: number; s: number; rot: number; color?: string }> = ({ x, y, s, rot, color = HOOK_YELLOW }) => {
+  const d = "M 10 -60 L -22 6 L 2 6 L -12 60 L 26 -10 L 2 -10 L 18 -60 Z";
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      <path d={d} fill={color} opacity={0.8} filter="url(#glowWhite)" />
+      <path d={d} fill={color} stroke="#0B0B14" strokeWidth={5} strokeLinejoin="round" />
+    </g>
+  );
+};
+
+// A big frontal face drawn over the hero's head (cx, cy = head centre; s = the Character scale).
+// mode "shock": eyes huge, brows shot up, screaming mouth. "grin": manic wide grin.
+export const FrontFace: React.FC<{
+  cx: number;
+  cy: number;
+  s: number;
+  mode: "shock" | "grin";
+  glowEyes?: boolean;
+  sweat?: boolean;
+  coverTop?: number; // local y above which the default face isn't covered (keeps hats intact)
+}> = ({ cx, cy, s, mode, glowEyes = false, sweat = true, coverTop = -60 }) => {
+  const P = (x: number, y: number) => `${cx + x * s} ${cy + y * s}`;
+  const ink = "#1E1E1E";
+  const id = `ff-${Math.round(cx)}-${Math.round(cy)}`;
+  const eyes = [-30, 30];
+  const line = (d: string, w: number) => <path d={d} stroke={ink} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+  return (
+    <g>
+      <defs>
+        <clipPath id={id}>
+          <rect x={cx - 80 * s} y={cy + coverTop * s} width={160 * s} height={160 * s} />
+        </clipPath>
+      </defs>
+      <circle cx={cx} cy={cy} r={74 * s - 6} fill={SKIN} clipPath={`url(#${id})`} />
+      {glowEyes &&
+        eyes.map((ex, i) => <ellipse key={`h${i}`} cx={cx + ex * s} cy={cy - 8 * s} rx={28 * s} ry={24 * s} fill="#FFFFFF" opacity={0.9} filter="url(#glowWhite)" />)}
+      {eyes.map((ex, i) => (
+        <g key={`e${i}`}>
+          <ellipse cx={cx + ex * s} cy={cy - 8 * s} rx={16 * s} ry={mode === "grin" ? 16 * s : 18 * s} fill="#FFFFFF" stroke={ink} strokeWidth={3 * s} />
+          <circle cx={cx + ex * s + (mode === "grin" ? (i ? -3 : 3) * s : 0)} cy={cy - 6 * s} r={(mode === "grin" ? 5 : 3.4) * s} fill={ink} />
+        </g>
+      ))}
+      {mode === "shock" ? (
+        <>
+          {line(`M ${P(-56, -36)} Q ${P(-32, -52)} ${P(-10, -40)}`, 6 * s)}
+          {line(`M ${P(10, -40)} Q ${P(32, -52)} ${P(56, -36)}`, 6 * s)}
+          <ellipse cx={cx} cy={cy + 42 * s} rx={22 * s} ry={26 * s} fill="#3A1418" stroke={ink} strokeWidth={4 * s} />
+          <path d={`M ${P(-15, 25)} Q ${P(0, 17)} ${P(15, 25)} L ${P(14, 30)} Q ${P(0, 24)} ${P(-14, 30)} Z`} fill="#FFFFFF" />
+          <ellipse cx={cx} cy={cy + 58 * s} rx={12 * s} ry={7 * s} fill="#F27A8A" />
+        </>
+      ) : (
+        <>
+          {line(`M ${P(-54, -30)} Q ${P(-32, -50)} ${P(-10, -34)}`, 6 * s)}
+          {line(`M ${P(10, -34)} Q ${P(32, -50)} ${P(54, -30)}`, 6 * s)}
+          <path d={`M ${P(-46, 18)} Q ${P(0, 30)} ${P(46, 18)} Q ${P(40, 66)} ${P(0, 68)} Q ${P(-40, 66)} ${P(-46, 18)} Z`} fill="#3A1418" stroke={ink} strokeWidth={4 * s} strokeLinejoin="round" />
+          <path d={`M ${P(-42, 21)} Q ${P(0, 32)} ${P(42, 21)} L ${P(39, 32)} Q ${P(0, 42)} ${P(-39, 32)} Z`} fill="#FFFFFF" />
+          <path d={`M ${P(-22, 60)} Q ${P(0, 50)} ${P(22, 60)} Q ${P(0, 68)} ${P(-22, 60)} Z`} fill="#F27A8A" />
+        </>
+      )}
+      {sweat &&
+        [
+          [62, -2, 1],
+          [-66, 6, 0.85],
+        ].map(([x, y, k], i) => (
+          <path key={i} d={`M ${P(x, y)} q ${-7 * s * k} ${12 * s * k} 0 ${16 * s * k} q ${7 * s * k} ${-4 * s * k} 0 ${-16 * s * k} Z`} fill="#7FC8F8" stroke={ink} strokeWidth={2.5 * s} />
+        ))}
+    </g>
+  );
+};

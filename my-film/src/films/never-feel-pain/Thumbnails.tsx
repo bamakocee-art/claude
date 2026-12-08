@@ -5,6 +5,7 @@ import React from "react";
 import { useT } from "../../styles/StyleContext";
 import { Character } from "../../components/Character";
 import { Defs, Glow } from "../../components/Scenery";
+import { Arrow, Burst, FrontFace, HookText, ThumbBolt } from "../../components/Thumb";
 import { JaggedDivider, SplitBackgrounds, Thumb, THUMB_GREEN, THUMB_INK as INK, THUMB_RED as RED, ThumbBadge as Badge, ThumbTitle as Title } from "../../components/Thumb";
 
 
@@ -117,6 +118,80 @@ export const ThumbPainSplit: React.FC = () => {
       <Badge text="0% PAIN" x={70} y={258} fill={THUMB_GREEN} rotate={-3} />
       <Title text="YEAR 1" x={40} y={16} size={220} color={RED} align="right" rotate={3} glow="rgba(255,255,255,0.85)" />
       <Badge text="DANGER" x={1450} y={258} fill={RED} icon rotate={3} />
+    </Thumb>
+  );
+};
+
+// ======================================================================
+// Single-scene thumbnail: one zoomed-in hero grinning with his hand flat on a red-hot burner.
+// Bottom-right corner kept empty for YouTube's duration badge.
+// ======================================================================
+export const ThumbPainSingle: React.FC = () => {
+  const t = useT();
+  const s = 3.2;
+  const cx = 1220;
+  const cy = 600;
+  const burner: [number, number] = [700, 930];
+  const flame = (x: number, y: number, k: number) => `M ${x} ${y} q ${-38 * k} ${-60 * k} ${-6 * k} ${-130 * k} q ${6 * k} ${50 * k} ${30 * k} ${60 * k} q ${18 * k} ${-30 * k} ${8 * k} ${-60 * k} q ${44 * k} ${60 * k} ${14 * k} ${130 * k} Z`;
+  return (
+    <Thumb>
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 60% 40%, #B3182C 0%, #6A0A1C 38%, #2A0410 70%, #0E0106 100%)" }} />
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+        <Defs t={t} />
+        <Burst cx={burner[0]} cy={burner[1]} color="#FF6A2A" opacity={0.3} />
+        <Glow id="pain-fire" cx={burner[0]} cy={burner[1] - 60} r={620} color="#FF5A1F" intensity={1} />
+
+        {/* the stove top */}
+        <rect x={330} y={burner[1] + 10} width={740} height={260} rx={14} fill="#3A3A44" stroke={INK} strokeWidth={9} />
+        <rect x={330} y={burner[1] + 10} width={740} height={34} rx={10} fill="#55555F" stroke={INK} strokeWidth={6} />
+        <ellipse cx={burner[0]} cy={burner[1] + 18} rx={190} ry={36} fill={RED} stroke={INK} strokeWidth={8} filter="url(#glowRed)" />
+        <ellipse cx={burner[0]} cy={burner[1] + 18} rx={130} ry={20} fill="#FFB020" />
+
+        {/* flames licking up round his hand */}
+        <g filter="url(#glowRed)">
+          {[
+            [560, 1.2, "#FF5A1F"],
+            [640, 1.6, "#FF7A1F"],
+            [790, 1.5, "#FF5A1F"],
+            [860, 1.1, "#FF7A1F"],
+          ].map(([x, k, c], i) => (
+            <path key={i} d={flame(x as number, burner[1] + 10, k as number)} fill={c as string} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          ))}
+        </g>
+        {[
+          [575, 1.2 * 0.55],
+          [655, 1.6 * 0.55],
+          [805, 1.5 * 0.55],
+          [870, 1.1 * 0.55],
+        ].map(([x, k], i) => (
+          <path key={i} d={flame(x, burner[1] + 8, k)} fill="#FFE14D" />
+        ))}
+
+        {/* the hero: zoomed right in, grinning, hand flat on the fire */}
+        <g filter="url(#sticker)">
+          <Character x={cx} y={cy + 212 * s} t={t} scale={s} facing={1} hands={[[cx + 330, cy + 40], [burner[0] + 10, burner[1] - 10]]} />
+        </g>
+        <FrontFace cx={cx} cy={cy} s={s} mode="grin" sweat={false} />
+        {/* plasters */}
+        {[
+          [cx - 34 * s, cy - 58 * s, -24],
+          [cx + 50 * s, cy + 22 * s, 30],
+        ].map(([x, y, r], i) => (
+          <g key={i} transform={`rotate(${r} ${x} ${y})`}>
+            <rect x={x - 30 * s * 0.6} y={y - 9 * s * 0.6} width={60 * s * 0.6} height={18 * s * 0.6} rx={8} fill="#F3DCC0" stroke={INK} strokeWidth={6} />
+            <rect x={x - 8 * s * 0.6} y={y - 9 * s * 0.6} width={16 * s * 0.6} height={18 * s * 0.6} fill="#E3C3A0" stroke={INK} strokeWidth={4} />
+          </g>
+        ))}
+        {/* sizzle marks */}
+        {[-1, 1].map((sg) => (
+          <path key={sg} d={`M ${burner[0] + sg * 120} ${burner[1] - 120} l ${sg * 40} -40 m ${-sg * 14} 54 l ${sg * 52} -14`} stroke="#FFFFFF" strokeWidth={12} strokeLinecap="round" />
+        ))}
+        <ThumbBolt x={cx + 420} y={cy - 360} s={1.3} rot={20} />
+        <ThumbBolt x={cx - 420} y={cy - 280} s={1.1} rot={-25} />
+
+        <Arrow from={[430, 500]} to={[burner[0] - 30, burner[1] - 170]} width={34} />
+      </svg>
+      <HookText top="PAIN:" bottom="0%" size={230} />
     </Thumb>
   );
 };

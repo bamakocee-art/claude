@@ -10,11 +10,11 @@ import { ThumbDay1Day11, ThumbHours, ThumbWhoIsThat } from "./films/no-sleep/Thu
 import { GROCERY_FRAMES, Grocery } from "./films/grocery/Grocery";
 import { ThumbCansLeft, ThumbCansLeftExtreme, ThumbDay1000, ThumbDay1000Extreme, ThumbLockedIn, ThumbLockedInExtreme } from "./films/grocery/Thumbnails";
 import { NeverFeelPain, PAIN_FRAMES } from "./films/never-feel-pain/NeverFeelPain";
-import { ThumbPainSplit } from "./films/never-feel-pain/Thumbnails";
+import { ThumbPainSplit, ThumbPainSingle } from "./films/never-feel-pain/Thumbnails";
 import { Shrinking, SHRINK_FRAMES } from "./films/shrinking/Shrinking";
-import { ThumbShrinkSplit } from "./films/shrinking/Thumbnails";
+import { ThumbShrinkSplit, ThumbShrinkSingle } from "./films/shrinking/Thumbnails";
 import { Growing, GROW_FRAMES } from "./films/growing/Growing";
-import { ThumbGrowSplit } from "./films/growing/Thumbnails";
+import { ThumbGrowSplit, ThumbGrowSingle } from "./films/growing/Thumbnails";
 import { IQ_FRAMES, IQDoubling } from "./films/iq/IQ";
 import { ThumbIQSingle, ThumbIQSplit } from "./films/iq/Thumbnails";
 import { ChannelAvatar, ChannelBanner, ChannelBannerGuides } from "./channel/ChannelArt";
@@ -65,12 +65,15 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="NeverFeelPain-Thumbnails">
         <Composition id="Thumb-PainSplit" component={ThumbPainSplit} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-PainSingle" component={ThumbPainSingle} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
       <Folder name="Shrinking-Thumbnails">
         <Composition id="Thumb-ShrinkSplit" component={ThumbShrinkSplit} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-ShrinkSingle" component={ThumbShrinkSingle} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
       <Folder name="Growing-Thumbnails">
         <Composition id="Thumb-GrowSplit" component={ThumbGrowSplit} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-GrowSingle" component={ThumbGrowSingle} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
       <Folder name="IQDoubling-Thumbnails">
         <Composition id="Thumb-IQSplit" component={ThumbIQSplit} durationInFrames={1} fps={30} width={1280} height={720} />

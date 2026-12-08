@@ -5,6 +5,7 @@ import React from "react";
 import { useT } from "../../styles/StyleContext";
 import { Character } from "../../components/Character";
 import { Cat, Defs, Glow } from "../../components/Scenery";
+import { Arrow, Burst, FrontFace, HookText } from "../../components/Thumb";
 import { JaggedDivider, SplitBackgrounds, Thumb, THUMB_GREEN, THUMB_INK as INK, THUMB_RED as RED, ThumbBadge as Badge, ThumbTitle as Title } from "../../components/Thumb";
 
 export const ThumbShrinkSplit: React.FC = () => {
@@ -63,6 +64,63 @@ export const ThumbShrinkSplit: React.FC = () => {
       <Badge text={`5'9"`} x={70} y={258} fill={THUMB_GREEN} rotate={-3} />
       <Title text="DAY 68" x={40} y={16} size={220} color={RED} align="right" rotate={3} glow="rgba(255,255,255,0.85)" />
       <Badge text="1 INCH" x={1450} y={258} fill={RED} icon rotate={3} />
+    </Thumb>
+  );
+};
+
+// ======================================================================
+// Single-scene thumbnail: the 1-inch hero zoomed right in, a giant cat looming over him.
+// Bottom-right corner kept empty for YouTube's duration badge.
+// ======================================================================
+export const ThumbShrinkSingle: React.FC = () => {
+  const t = useT();
+  const s = 3.1;
+  const cx = 1000;
+  const cy = 660;
+  const cc: [number, number] = [1580, 250]; // cat face centre
+  return (
+    <Thumb>
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 55% 45%, #8A33D6 0%, #4A1592 35%, #220A55 65%, #0A0320 100%)" }} />
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+        <Defs t={t} />
+        <Burst cx={cx} cy={cy} color="#B07BFF" opacity={0.3} />
+        {/* the giant cat's face looming over him (top-right, clear of the corner) */}
+        <g filter="url(#sticker)">
+          <g stroke={INK} strokeWidth={10} strokeLinejoin="round">
+            <path d={`M ${cc[0] - 300} ${cc[1] - 120} L ${cc[0] - 250} ${cc[1] - 430} L ${cc[0] - 60} ${cc[1] - 260} Z`} fill="#9A9AA6" />
+            <path d={`M ${cc[0] + 300} ${cc[1] - 120} L ${cc[0] + 250} ${cc[1] - 430} L ${cc[0] + 60} ${cc[1] - 260} Z`} fill="#9A9AA6" />
+            <path d={`M ${cc[0] - 250} ${cc[1] - 170} L ${cc[0] - 228} ${cc[1] - 350} L ${cc[0] - 120} ${cc[1] - 250} Z`} fill="#F2A0B0" strokeWidth={6} />
+            <ellipse cx={cc[0]} cy={cc[1]} rx={360} ry={310} fill="#A9A9B4" />
+          </g>
+        </g>
+        {[-1, 1].map((sg) => (
+          <g key={sg}>
+            <ellipse cx={cc[0] + sg * 140} cy={cc[1] - 40} rx={100} ry={80} fill="#FFE14D" opacity={0.85} filter="url(#glowWhite)" />
+            <ellipse cx={cc[0] + sg * 140} cy={cc[1] - 40} rx={82} ry={66} fill="#FFD23A" stroke={INK} strokeWidth={9} />
+            <ellipse cx={cc[0] + sg * 140 - sg * 30} cy={cc[1] - 40} rx={14} ry={58} fill="#141414" />
+            <circle cx={cc[0] + sg * 140 - sg * 10} cy={cc[1] - 66} r={12} fill="#FFFFFF" />
+          </g>
+        ))}
+        <path d={`M ${cc[0] - 34} ${cc[1] + 50} L ${cc[0] + 34} ${cc[1] + 50} L ${cc[0]} ${cc[1] + 84} Z`} fill="#E87A90" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        {/* open mouth with fangs */}
+        <path d={`M ${cc[0] - 110} ${cc[1] + 110} Q ${cc[0]} ${cc[1] + 270} ${cc[0] + 110} ${cc[1] + 110} Q ${cc[0]} ${cc[1] + 140} ${cc[0] - 110} ${cc[1] + 110} Z`} fill="#3A1418" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        {[-1, 1].map((sg) => (
+          <path key={`f${sg}`} d={`M ${cc[0] + sg * 80} ${cc[1] + 122} l ${sg * -18} 54 l ${sg * -16} -50 Z`} fill="#FFFFFF" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        ))}
+        {[-1, 1].map((sg) =>
+          [-30, 0, 30].map((dy) => (
+            <path key={`w${sg}${dy}`} d={`M ${cc[0] + sg * 170} ${cc[1] + 90 + dy * 0.4} q ${sg * 140} ${dy - 20} ${sg * 300} ${dy * 2}`} stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+          )),
+        )}
+        <Glow id="shrink-hero" cx={cx} cy={cy} r={520} color="#FFF3B0" intensity={0.9} />
+        <g filter="url(#sticker)">
+          <Character x={cx} y={cy + 212 * s} t={t} scale={s} facing={1} baggy={1} hands={[[cx - 280, cy + 60], [cx + 270, cy + 20]]} />
+        </g>
+        <FrontFace cx={cx} cy={cy} s={s} mode="shock" />
+
+        <Arrow from={[440, 500]} to={[cx - 270, cy - 150]} width={34} />
+      </svg>
+      <HookText top="1 INCH" bottom="TALL" size={230} />
     </Thumb>
   );
 };
