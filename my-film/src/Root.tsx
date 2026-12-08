@@ -16,7 +16,7 @@ import { ThumbShrinkSplit } from "./films/shrinking/Thumbnails";
 import { Growing, GROW_FRAMES } from "./films/growing/Growing";
 import { ThumbGrowSplit } from "./films/growing/Thumbnails";
 import { IQ_FRAMES, IQDoubling } from "./films/iq/IQ";
-import { ThumbIQSplit } from "./films/iq/Thumbnails";
+import { ThumbIQSingle, ThumbIQSplit } from "./films/iq/Thumbnails";
 import { ChannelAvatar, ChannelBanner, ChannelBannerGuides } from "./channel/ChannelArt";
 import { ThumbBeforeAfter, ThumbWhyGetUp, ThumbYearLater } from "./films/year-in-bed/Thumbnails";
 import { ARTSTYLES, HOUSE_STYLE } from "./styles/styles";
@@ -74,6 +74,7 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="IQDoubling-Thumbnails">
         <Composition id="Thumb-IQSplit" component={ThumbIQSplit} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-IQSingle" component={ThumbIQSingle} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
       <Folder name="Channel-Art">
         <Composition id="Channel-Avatar" component={ChannelAvatar} durationInFrames={1} fps={30} width={800} height={800} />

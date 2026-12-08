@@ -8,7 +8,7 @@ import React from "react";
 import { useT } from "../../styles/StyleContext";
 import { Character } from "../../components/Character";
 import { Defs, Glow } from "../../components/Scenery";
-import { JaggedDivider, SplitBackgrounds, Thumb, THUMB_GREEN, THUMB_INK as INK, THUMB_RED as RED, ThumbBadge as Badge, ThumbTitle as Title } from "../../components/Thumb";
+import { Arrow, Burst, JaggedDivider, SplitBackgrounds, Thumb, THUMB_GREEN, THUMB_INK as INK, THUMB_RED as RED, ThumbBadge as Badge, ThumbTitle as Title } from "../../components/Thumb";
 
 const SKIN = "#F4B26A";
 const GLASS = "#E8283C";
@@ -243,6 +243,193 @@ export const ThumbIQSplit: React.FC = () => {
       <Badge text="IQ 200" x={70} y={232} fill={THUMB_GREEN} rotate={-3} />
       <Title text="MINUTE 30" x={30} y={16} size={160} color={RED} align="right" rotate={3} glow="rgba(255,255,255,0.85)" />
       <Badge text="IQ ∞" x={1590} y={232} fill={RED} icon rotate={3} />
+    </Thumb>
+  );
+};
+
+// ======================================================================
+// Single-scene thumbnail (Grocery "-Extreme" composition: one zoomed-in subject, one text hook, one arrow).
+// No split screen, no divider, no pill badges. Bottom-right corner kept empty for the duration badge.
+// ======================================================================
+const NEON_A = "#7B5CFF";
+const NEON_B = "#4FC3FF";
+const BOLT = "#FFE14D";
+
+const Bolt: React.FC<{ x: number; y: number; s: number; rot: number }> = ({ x, y, s, rot }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <path d="M 10 -60 L -22 6 L 2 6 L -12 60 L 26 -10 L 2 -10 L 18 -60 Z" fill={BOLT} stroke={INK} strokeWidth={5} strokeLinejoin="round" filter="url(#glowBolt)" />
+    <path d="M 10 -60 L -22 6 L 2 6 L -12 60 L 26 -10 L 2 -10 L 18 -60 Z" fill={BOLT} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+  </g>
+);
+
+const Equation: React.FC<{ x: number; y: number; text: string; size: number; rot: number; color?: string }> = ({ x, y, text, size, rot, color = "#FFFFFF" }) => (
+  <text x={x} y={y} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={size} fill={color} stroke="#0B0620" strokeWidth={size * 0.12} paintOrder="stroke" transform={`rotate(${rot} ${x} ${y})`} filter="url(#glowSoft)">
+    {text}
+  </text>
+);
+
+// the shocked face, drawn frontal and big; neon brain bursting out of the top
+const MegaBrainHead: React.FC<{ cx: number; cy: number; s: number }> = ({ cx, cy, s }) => {
+  const P = (x: number, y: number) => `${cx + x * s} ${cy + y * s}`;
+  const R = 74 * s;
+  const eyes = [-30, 30];
+  const zig = [-74, -56, -38, -20, -2, 16, 34, 52, 70, 78].map((x, i) => [x, -40 + (i % 2 ? -12 : 8)] as [number, number]);
+  const zigPath = zig.map(([x, y], i) => `${i ? "L" : "M"} ${P(x, y)}`).join(" ");
+  const lobes: [number, number, number, string][] = [
+    [-60, -66, 34, NEON_A],
+    [-26, -98, 40, NEON_B],
+    [18, -104, 40, NEON_A],
+    [58, -78, 36, NEON_B],
+    [-36, -54, 34, NEON_B],
+    [14, -60, 38, NEON_A],
+    [56, -46, 28, NEON_A],
+    [-70, -38, 24, NEON_A],
+    [-4, -132, 26, NEON_B],
+  ];
+  return (
+    <g>
+      <defs>
+        <clipPath id="megaHead">
+          <circle cx={cx} cy={cy} r={R - 5} />
+        </clipPath>
+      </defs>
+      {/* brain glow */}
+      <ellipse cx={cx} cy={cy - 84 * s} rx={110 * s} ry={78 * s} fill={NEON_B} opacity={0.75} filter="url(#glowNeon)" />
+      {lobes.map(([x, y, r, c], i) => (
+        <circle key={i} cx={cx + x * s} cy={cy + y * s} r={r * s} fill={c} stroke="#E8F6FF" strokeWidth={3 * s} />
+      ))}
+      {[
+        `M ${P(-66, -74)} q ${10 * s} ${-14 * s} ${22 * s} ${-2 * s} q ${10 * s} ${12 * s} ${22 * s} 0`,
+        `M ${P(-20, -118)} q ${12 * s} ${10 * s} ${4 * s} ${24 * s} q ${-8 * s} ${12 * s} ${8 * s} ${20 * s}`,
+        `M ${P(26, -116)} q ${14 * s} ${4 * s} ${10 * s} ${20 * s} q ${-4 * s} ${14 * s} ${14 * s} ${18 * s}`,
+        `M ${P(-44, -58)} q ${12 * s} ${8 * s} ${26 * s} ${-2 * s}`,
+        `M ${P(40, -66)} q ${10 * s} ${10 * s} ${22 * s} ${2 * s}`,
+      ].map((d, i) => (
+        <path key={i} d={d} stroke="#E8F6FF" strokeWidth={2.6 * s} fill="none" strokeLinecap="round" />
+      ))}
+      {/* skin below the break */}
+      <g clipPath="url(#megaHead)">
+        <path d={`${zigPath} L ${P(90, 90)} L ${P(-90, 90)} Z`} fill={SKIN} />
+      </g>
+      <g filter="url(#glowNeon)">
+        <path d={zigPath} stroke={NEON_B} strokeWidth={4 * s} fill="none" strokeLinejoin="round" />
+      </g>
+      <path d={zigPath} stroke="#FFFFFF" strokeWidth={1.6 * s} fill="none" strokeLinejoin="round" />
+      {/* glowing white eyes */}
+      {eyes.map((ex, i) => (
+        <ellipse key={`h${i}`} cx={cx + ex * s} cy={cy - 8 * s} rx={28 * s} ry={24 * s} fill="#FFFFFF" opacity={0.9} filter="url(#glowWhite)" />
+      ))}
+      {eyes.map((ex, i) => (
+        <g key={`e${i}`}>
+          <ellipse cx={cx + ex * s} cy={cy - 8 * s} rx={16 * s} ry={18 * s} fill="#FFFFFF" stroke={INK} strokeWidth={3 * s} />
+          <circle cx={cx + ex * s} cy={cy - 6 * s} r={3.4 * s} fill={INK} />
+        </g>
+      ))}
+      {/* his red glasses */}
+      {eyes.map((ex, i) => (
+        <circle key={`g${i}`} cx={cx + ex * s} cy={cy - 8 * s} r={22 * s} fill="none" stroke={GLASS} strokeWidth={4.5 * s} />
+      ))}
+      <L d={`M ${P(-8, -10)} Q ${P(0, -16)} ${P(8, -10)}`} w={4 * s} c={GLASS} />
+      {/* brows shot up */}
+      <L d={`M ${P(-58, -36)} Q ${P(-34, -50)} ${P(-10, -40)}`} w={6 * s} />
+      <L d={`M ${P(10, -40)} Q ${P(34, -50)} ${P(58, -36)}`} w={6 * s} />
+      {/* huge open mouth */}
+      <ellipse cx={cx} cy={cy + 44 * s} rx={24 * s} ry={28 * s} fill={MOUTH} stroke={INK} strokeWidth={4 * s} />
+      <path d={`M ${P(-16, 26)} Q ${P(0, 18)} ${P(16, 26)} L ${P(15, 31)} Q ${P(0, 25)} ${P(-15, 31)} Z`} fill="#FFFFFF" />
+      <ellipse cx={cx} cy={cy + 61 * s} rx={13 * s} ry={8 * s} fill={TONGUE} />
+      {/* sweat */}
+      {[
+        [64, -2, 1],
+        [-68, 6, 0.85],
+      ].map(([x, y, k], i) => (
+        <path key={i} d={`M ${P(x, y)} q ${-7 * s * k} ${12 * s * k} 0 ${16 * s * k} q ${7 * s * k} ${-4 * s * k} 0 ${-16 * s * k} Z`} fill="#7FC8F8" stroke={INK} strokeWidth={2.5 * s} />
+      ))}
+    </g>
+  );
+};
+
+export const ThumbIQSingle: React.FC = () => {
+  const t = useT();
+  const s = 3.3;
+  const cx = 1190;
+  const cy = 650; // head centre
+  const charY = cy + 212 * s;
+  return (
+    <Thumb>
+      {/* vibrant dark blue / purple background */}
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 62% 38%, #4B2BC2 0%, #2A1680 32%, #150B4A 62%, #070320 100%)" }} />
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+        <Defs t={t} />
+        <defs>
+          <filter id="glowNeon" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation={26} result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="glowBolt" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation={14} />
+          </filter>
+          <filter id="glowSoft" x="-30%" y="-60%" width="160%" height="220%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation={8} result="b" />
+            <feFlood floodColor={NEON_B} floodOpacity={0.8} />
+            <feComposite in2="b" operator="in" result="g" />
+            <feMerge>
+              <feMergeNode in="g" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <Burst cx={cx} cy={cy - 260} color="#6E5BFF" opacity={0.35} />
+        <Glow id="iq-halo" cx={cx} cy={cy - 260} r={760} color={NEON_B} intensity={0.75} />
+
+        {/* floating maths, swirling round him (nothing in the bottom-right corner) */}
+        <Equation x={1700} y={250} text="E=mc²" size={96} rot={12} />
+        <Equation x={1760} y={520} text="∑ n²" size={88} rot={-10} color="#BFE8FF" />
+        <Equation x={1640} y={720} text="π" size={120} rot={8} color={BOLT} />
+        <Equation x={640} y={720} text="√x" size={100} rot={-14} color="#BFE8FF" />
+        <Equation x={430} y={920} text="∫ f(x) dx" size={86} rot={-6} />
+        <Equation x={720} y={960} text="a²+b²=c²" size={70} rot={8} color="#BFE8FF" />
+        <Equation x={1500} y={110} text="∞" size={110} rot={-8} color={BOLT} />
+
+        {/* the hero: head + upper body fill most of the frame */}
+        <g filter="url(#sticker)">
+          <Character x={cx} y={charY} t={t} scale={s} facing={1} brow={1} mouth={-0.6} hands={[[cx - 300, cy + 90], [cx + 300, cy + 90]]} />
+        </g>
+        <MegaBrainHead cx={cx} cy={cy} s={s} />
+
+        {/* lightning bolts crackling off the brain */}
+        <Bolt x={cx - 400} y={cy - 40} s={1.4} rot={-25} />
+        <Bolt x={cx + 470} y={cy - 330} s={1.6} rot={22} />
+        <Bolt x={cx - 360} y={cy - 520} s={1.0} rot={-40} />
+        <Bolt x={cx + 340} y={cy - 540} s={1.1} rot={35} />
+
+        {/* the red arrow from the text to the brain */}
+        <Arrow from={[520, 540]} to={[cx - 300, cy - 300]} width={34} />
+      </svg>
+
+      {/* one bold hook, top-left: white "IQ:" + yellow number, thick black outline */}
+      <div
+        style={{
+          position: "absolute",
+          left: 44,
+          top: 6,
+          fontFamily: "Caveat",
+          fontWeight: 700,
+          fontSize: 210,
+          lineHeight: 0.92,
+          WebkitTextStroke: "26px #0B0B14",
+          paintOrder: "stroke fill",
+          rotate: "-5deg",
+          transformOrigin: "0 0",
+          textShadow: "0 10px 0 #0B0B14",
+        }}
+      >
+        <div style={{ color: "#FFFFFF" }}>IQ:</div>
+        <div style={{ color: BOLT }}>1,000,000</div>
+      </div>
     </Thumb>
   );
 };
