@@ -1,0 +1,511 @@
+{
+  "film": "wolves",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 8796,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 362,
+      "voiceSeconds": 11.8107,
+      "chunks": [
+        {
+          "file": "voice/wolves/s01-hook-0.wav",
+          "text": "This boy is sixteen. He has never met another human. He can't say a single word.",
+          "tokens": 90,
+          "seconds": 5.312,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s01-hook-1.wav",
+          "text": "And the wolves who raised him didn't eat him. By the end of this video, you'll know the insane reason why.",
+          "tokens": 111,
+          "seconds": 6.3787,
+          "fromFrame": 162
+        }
+      ]
+    },
+    {
+      "id": "s02-crash",
+      "from": 362,
+      "durationInFrames": 385,
+      "voiceSeconds": 12.5573,
+      "chunks": [
+        {
+          "file": "voice/wolves/s02-crash-0.wav",
+          "text": "It starts with a small plane, a blizzard, and a crash on the Arctic ice. The rescue team pulls out every survivor. Except one.",
+          "tokens": 134,
+          "seconds": 8.4053,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s02-crash-1.wav",
+          "text": "A baby in a red blanket, who has simply vanished into the storm.",
+          "tokens": 71,
+          "seconds": 4.032,
+          "fromFrame": 255
+        }
+      ]
+    },
+    {
+      "id": "s03-found",
+      "from": 747,
+      "durationInFrames": 347,
+      "voiceSeconds": 11.3067,
+      "chunks": [
+        {
+          "file": "voice/wolves/s03-found-0.wav",
+          "text": "Two days later, miles away, a pack of Arctic wolves finds him in the snow. And let's be honest: in real life, a baby wouldn't last one night out here. It's minus forty.",
+          "tokens": 189,
+          "seconds": 11.3067,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s04-luna",
+      "from": 1094,
+      "durationInFrames": 337,
+      "voiceSeconds": 10.9573,
+      "chunks": [
+        {
+          "file": "voice/wolves/s04-luna-0.wav",
+          "text": "But one wolf steps forward. A scarred grey female, with something strange around her neck. Keep an eye on that.",
+          "tokens": 121,
+          "seconds": 7.0187,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s04-luna-1.wav",
+          "text": "She sniffs him, picks him up by the blanket, and carries him home.",
+          "tokens": 71,
+          "seconds": 3.8187,
+          "fromFrame": 214
+        }
+      ]
+    },
+    {
+      "id": "s05-den",
+      "from": 1431,
+      "durationInFrames": 376,
+      "voiceSeconds": 12.2667,
+      "chunks": [
+        {
+          "file": "voice/wolves/s05-den-0.wav",
+          "text": "Arctic wolves can't dig into frozen ground, so they den in rock caves. He sleeps buried in a pile of fur, warm for the first time. To the pack, he's just a strange, bald pup.",
+          "tokens": 196,
+          "seconds": 12.2667,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s06-pups",
+      "from": 1807,
+      "durationInFrames": 368,
+      "voiceSeconds": 12.0027,
+      "chunks": [
+        {
+          "file": "voice/wolves/s06-pups-0.wav",
+          "text": "Here's the first problem. Wolf pups open their eyes at two weeks and are out exploring at eight.",
+          "tokens": 103,
+          "seconds": 5.696,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s06-pups-1.wav",
+          "text": "By the time he can sit up, his brothers and sisters are already chasing hares. He can't even crawl.",
+          "tokens": 108,
+          "seconds": 6.1867,
+          "fromFrame": 174
+        }
+      ]
+    },
+    {
+      "id": "s07-food",
+      "from": 2175,
+      "durationInFrames": 443,
+      "voiceSeconds": 14.4987,
+      "chunks": [
+        {
+          "file": "voice/wolves/s07-food-0.wav",
+          "text": "Wolves feed pups by carrying meat home in their stomachs and coughing it back up. Disgusting? Yes. But it's soft, warm and full of nutrients.",
+          "tokens": 149,
+          "seconds": 9.4293,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s07-food-1.wav",
+          "text": "Raw organs even give him vitamin C, which his body can't make on its own.",
+          "tokens": 89,
+          "seconds": 4.9493,
+          "fromFrame": 286
+        }
+      ]
+    },
+    {
+      "id": "s08-fours",
+      "from": 2618,
+      "durationInFrames": 331,
+      "voiceSeconds": 10.7733,
+      "chunks": [
+        {
+          "file": "voice/wolves/s08-fours-0.wav",
+          "text": "At three, he finally walks. On all fours. Everyone around him moves that way, so why wouldn't he? His palms turn into thick pads, and his knees go hard as leather.",
+          "tokens": 181,
+          "seconds": 10.7733,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s09-senses",
+      "from": 2949,
+      "durationInFrames": 426,
+      "voiceSeconds": 13.944,
+      "chunks": [
+        {
+          "file": "voice/wolves/s09-senses-0.wav",
+          "text": "He learns to speak wolf. Flattened ears mean back off. A tail held high means the boss is coming.",
+          "tokens": 101,
+          "seconds": 6.2933,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s09-senses-1.wav",
+          "text": "A wolf can hear a howl almost ten miles away across open tundra. He can't, but he learns to watch them listen.",
+          "tokens": 126,
+          "seconds": 7.5307,
+          "fromFrame": 192
+        }
+      ]
+    },
+    {
+      "id": "s10-night",
+      "from": 3375,
+      "durationInFrames": 400,
+      "voiceSeconds": 13.0693,
+      "chunks": [
+        {
+          "file": "voice/wolves/s10-night-0.wav",
+          "text": "Then comes the darkness. This far north, the sun sets in October and doesn't come back until late February. Four months of night.",
+          "tokens": 140,
+          "seconds": 8.3413,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s10-night-1.wav",
+          "text": "His fingers go white, then numb. Frostbite takes the tip of one ear.",
+          "tokens": 73,
+          "seconds": 4.608,
+          "fromFrame": 253
+        }
+      ]
+    },
+    {
+      "id": "s11-shadow",
+      "from": 3775,
+      "durationInFrames": 216,
+      "voiceSeconds": 6.9467,
+      "chunks": [
+        {
+          "file": "voice/wolves/s11-shadow-0.wav",
+          "text": "And in the dark, a voice starts. You're not one of them.",
+          "tokens": 58,
+          "seconds": 3.3067,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s11-shadow-1.wav",
+          "text": "He looks at his hands. No claws. No fur. No fangs.",
+          "tokens": 60,
+          "seconds": 3.52,
+          "fromFrame": 102
+        }
+      ]
+    },
+    {
+      "id": "s12-hunt",
+      "from": 3991,
+      "durationInFrames": 411,
+      "voiceSeconds": 13.432,
+      "chunks": [
+        {
+          "file": "voice/wolves/s12-hunt-0.wav",
+          "text": "Arctic wolves hunt musk oxen, animals as heavy as four grown men. The pack can hit nearly forty miles an hour. In deep snow, he manages ten.",
+          "tokens": 160,
+          "seconds": 10.176,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s12-hunt-1.wav",
+          "text": "Every hunt, he arrives when the meat is already gone.",
+          "tokens": 55,
+          "seconds": 3.136,
+          "fromFrame": 308
+        }
+      ]
+    },
+    {
+      "id": "s13-rank",
+      "from": 4402,
+      "durationInFrames": 292,
+      "voiceSeconds": 9.472,
+      "chunks": [
+        {
+          "file": "voice/wolves/s13-rank-0.wav",
+          "text": "In a pack, everyone has a place. He's at the very bottom. He eats last. He gets the bones. Only the old grey female ever saves him a scrap.",
+          "tokens": 156,
+          "seconds": 9.472,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s14-gone",
+      "from": 4694,
+      "durationInFrames": 317,
+      "voiceSeconds": 10.296,
+      "chunks": [
+        {
+          "file": "voice/wolves/s14-gone-0.wav",
+          "text": "At nine, it happens. The herd moves on, and the pack has to follow fast, thirty miles a day. He falls behind.",
+          "tokens": 119,
+          "seconds": 7.424,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s14-gone-1.wav",
+          "text": "One night he wakes up, and the pack is gone.",
+          "tokens": 47,
+          "seconds": 2.752,
+          "fromFrame": 226
+        }
+      ]
+    },
+    {
+      "id": "s15-alone",
+      "from": 5011,
+      "durationInFrames": 228,
+      "voiceSeconds": 7.3173,
+      "chunks": [
+        {
+          "file": "voice/wolves/s15-alone-0.wav",
+          "text": "Alone. Minus fifty. No fur. They left you. He curls up inside what's left of his red blanket, and waits.",
+          "tokens": 117,
+          "seconds": 7.3173,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s16-rock",
+      "from": 5239,
+      "durationInFrames": 314,
+      "voiceSeconds": 10.1893,
+      "chunks": [
+        {
+          "file": "voice/wolves/s16-rock-0.wav",
+          "text": "But then he does something no wolf has ever done. He picks up a rock. He smashes it into another rock. And he gets an edge.",
+          "tokens": 133,
+          "seconds": 7.68,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s16-rock-1.wav",
+          "text": "Humans don't grow fangs. We make them.",
+          "tokens": 45,
+          "seconds": 2.3893,
+          "fromFrame": 234
+        }
+      ]
+    },
+    {
+      "id": "s17-tools",
+      "from": 5553,
+      "durationInFrames": 321,
+      "voiceSeconds": 10.432,
+      "chunks": [
+        {
+          "file": "voice/wolves/s17-tools-0.wav",
+          "text": "He cuts hide from an old carcass and wraps it around his body. Now he has fur. He sharpens a long bone into a spear. Now he has claws that reach six feet.",
+          "tokens": 176,
+          "seconds": 10.432,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s18-caribou",
+      "from": 5874,
+      "durationInFrames": 371,
+      "voiceSeconds": 12.088,
+      "chunks": [
+        {
+          "file": "voice/wolves/s18-caribou-0.wav",
+          "text": "And he discovers his real superpower. Wolves are sprinters. Humans are endurance machines.",
+          "tokens": 98,
+          "seconds": 6.1013,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s18-caribou-1.wav",
+          "text": "He tracks a lone caribou for hours, never stopping, until it simply can't run anymore.",
+          "tokens": 96,
+          "seconds": 5.8667,
+          "fromFrame": 186
+        }
+      ]
+    },
+    {
+      "id": "s19-return",
+      "from": 6245,
+      "durationInFrames": 304,
+      "voiceSeconds": 9.8693,
+      "chunks": [
+        {
+          "file": "voice/wolves/s19-return-0.wav",
+          "text": "That's how he finds the pack again, starving after a failed hunt. He walks into the middle of them and drops the meat.",
+          "tokens": 126,
+          "seconds": 6.9547,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s19-return-1.wav",
+          "text": "And for the first time ever, he doesn't eat last.",
+          "tokens": 51,
+          "seconds": 2.7947,
+          "fromFrame": 212
+        }
+      ]
+    },
+    {
+      "id": "s20-team",
+      "from": 6549,
+      "durationInFrames": 380,
+      "voiceSeconds": 12.3867,
+      "chunks": [
+        {
+          "file": "voice/wolves/s20-team-0.wav",
+          "text": "Over the next years, he becomes the pack's strangest member. The wolves chase. He throws. Together they bring down prey no single wolf could.",
+          "tokens": 149,
+          "seconds": 8.9813,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s20-team-1.wav",
+          "text": "Still not one of them. But the voice is quieter now.",
+          "tokens": 57,
+          "seconds": 3.2853,
+          "fromFrame": 273
+        }
+      ]
+    },
+    {
+      "id": "s21-heli",
+      "from": 6929,
+      "durationInFrames": 456,
+      "voiceSeconds": 14.9253,
+      "chunks": [
+        {
+          "file": "voice/wolves/s21-heli-0.wav",
+          "text": "Then one summer, a sound he's never heard. A helicopter. A team counting wolves spots something running with the pack. Something on two legs.",
+          "tokens": 142,
+          "seconds": 8.8747,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s21-heli-1.wav",
+          "text": "Sadly, kids who grow up without language past about twelve almost never learn to speak fully.",
+          "tokens": 105,
+          "seconds": 5.9307,
+          "fromFrame": 269
+        }
+      ]
+    },
+    {
+      "id": "s22-twist",
+      "from": 7385,
+      "durationInFrames": 431,
+      "voiceSeconds": 14.1147,
+      "chunks": [
+        {
+          "file": "voice/wolves/s22-twist-0.wav",
+          "text": "But one scientist isn't looking at the boy. She's staring at the old grey wolf. At the faded red collar around its neck.",
+          "tokens": 129,
+          "seconds": 8.064,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s22-twist-1.wav",
+          "text": "Because that's not a wild wolf. That's Luna. Her husky-wolf. The dog that was on the plane.",
+          "tokens": 92,
+          "seconds": 5.9307,
+          "fromFrame": 245
+        }
+      ]
+    },
+    {
+      "id": "s23-truth",
+      "from": 7816,
+      "durationInFrames": 463,
+      "voiceSeconds": 15.16,
+      "chunks": [
+        {
+          "file": "voice/wolves/s23-truth-0.wav",
+          "text": "Sixteen years ago, Luna didn't steal the baby. She dragged him out of the burning wreck, got lost in the blizzard, and found the only family that could keep him alive. A wild pack.",
+          "tokens": 190,
+          "seconds": 11.4347,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s23-truth-1.wav",
+          "text": "And the scientist? She's his mother. She never stopped searching.",
+          "tokens": 62,
+          "seconds": 3.6053,
+          "fromFrame": 346
+        }
+      ]
+    },
+    {
+      "id": "s24-end",
+      "from": 8279,
+      "durationInFrames": 449,
+      "voiceSeconds": 14.6907,
+      "chunks": [
+        {
+          "file": "voice/wolves/s24-end-0.wav",
+          "text": "She holds out a shaking hand. Luna walks down the ridge, and lays her head in it. The boy looks at the wolves. Then at the woman.",
+          "tokens": 136,
+          "seconds": 7.9147,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wolves/s24-end-1.wav",
+          "text": "And he does the only thing that's ever felt like his own language. He howls. And the whole pack howls back.",
+          "tokens": 112,
+          "seconds": 6.656,
+          "fromFrame": 241
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 8728,
+      "durationInFrames": 68,
+      "voiceSeconds": 2.0053,
+      "chunks": [
+        {
+          "file": "voice/wolves/title-0.wav",
+          "text": "Family isn't who you look like.",
+          "tokens": 35,
+          "seconds": 2.0053,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

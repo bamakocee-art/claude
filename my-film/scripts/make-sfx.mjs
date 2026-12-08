@@ -1053,4 +1053,109 @@ writeWav(
   );
 }
 
+
+// ======================= WOLVES FILM =======================
+// ---------- HOWL: a wolf howl (rising, held, falling pitch with breathy vibrato) ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "howl",
+    make(3.2, (t, i, n) => {
+      const p = i / n;
+      const pitch = p < 0.25 ? 380 + 340 * (p / 0.25) : p < 0.75 ? 720 + 20 * sine(t * 5) : 720 - 300 * ((p - 0.75) / 0.25);
+      ph += pitch / SR;
+      const tone = sine(ph) + 0.25 * sine(ph * 2) + 0.08 * sine(ph * 3);
+      const breath = f(noise(), pitch * 1.5, 0.4).band * 0.25;
+      const env = Math.min(1, t * 3) * Math.min(1, (n - i) / SR / 0.8);
+      return (tone * 0.8 + breath) * env;
+    }),
+    0.45,
+  );
+}
+
+// ---------- WIND: an Arctic gale (filtered noise with slow gusts) ----------
+{
+  const f = svf();
+  writeWav(
+    "wind",
+    make(6, (t, i, n) => {
+      const gust = 0.55 + 0.3 * sine(t * 0.23) + 0.15 * sine(t * 0.71 + 1);
+      const cut = 300 + 500 * gust;
+      const env = Math.min(1, t * 1.5) * Math.min(1, (n - i) / SR / 1.5);
+      return f(noise(), cut, 0.15).band * gust * env;
+    }),
+    0.5,
+  );
+}
+
+// ---------- CRUNCH: a footstep in deep snow ----------
+{
+  const f = svf();
+  writeWav(
+    "crunch",
+    make(0.28, (t, i, n) => {
+      const grain = rand() < 0.35 ? noise() : 0;
+      return f(grain, 2200, 0.5).band * Math.exp(-t * 14) * Math.min(1, t * 120);
+    }),
+    0.5,
+  );
+}
+
+// ---------- GROWL: a low wolf growl ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "growl",
+    make(1.4, (t, i, n) => {
+      ph += (95 + 12 * sine(t * 7)) / SR;
+      const buzz = ((ph % 1) * 2 - 1) * (0.6 + 0.4 * sine(t * 31));
+      const env = Math.min(1, t * 8) * Math.min(1, (n - i) / SR / 0.3);
+      return f(buzz + 0.3 * noise(), 420, 0.5).low * env;
+    }),
+    0.5,
+  );
+}
+
+// ---------- HELI: helicopter rotor thump ----------
+{
+  const f = svf();
+  writeWav(
+    "heli",
+    make(5, (t, i, n) => {
+      const beat = (t * 11) % 1;
+      const thump = Math.exp(-beat * 12);
+      const body = f(noise(), 180, 0.3).low * thump * 2.2;
+      const whine = 0.05 * sine(t * 1450);
+      const env = Math.min(1, t * 0.8) * Math.min(1, (n - i) / SR / 1);
+      return (body + whine) * env;
+    }),
+    0.45,
+  );
+}
+
+// ---------- CRASH: plane crash (engine dive, impact, scattered debris) ----------
+{
+  const f = svf();
+  const g = svf();
+  let ph = 0;
+  writeWav(
+    "crash",
+    make(3.2, (t, i, n) => {
+      let v = 0;
+      if (t < 1.1) {
+        ph += (260 - 120 * t) / SR;
+        v += (((ph % 1) * 2 - 1) * 0.35 + f(noise(), 900, 0.4).band * 0.4) * Math.min(1, t * 3);
+      } else {
+        const k = t - 1.1;
+        v += g(noise(), 250 + 1200 * Math.exp(-k * 4), 0.2).low * Math.exp(-k * 1.6) * 1.6;
+        if (rand() < 0.004 * Math.exp(-k)) v += noise() * 0.6;
+      }
+      return v * Math.min(1, (n - i) / SR / 0.5);
+    }),
+    0.8,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");
