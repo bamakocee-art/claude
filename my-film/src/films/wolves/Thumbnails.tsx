@@ -30,9 +30,21 @@ export const ThumbWolvesSingle: React.FC = () => {
         {/* snow ground */}
         <path d="M 0 900 Q 600 860 1920 910 L 1920 1080 L 0 1080 Z" fill="#EEF3F7" stroke="#0B0B14" strokeWidth={6} />
 
-        {/* white wolves with glowing eyes behind him */}
-        <Wolf x={1720} floor={760} t={t} s={1.15} facing={-1} eyesGlow mouthOpen={0.5} earsFlat />
-        <Wolf x={720} floor={720} t={t} s={0.9} facing={1} eyesGlow mouthOpen={0.3} />
+        {/* wild white wolves closing in: snarling, hackles up, eyes glowing, breath steaming */}
+        <Glow id="th-eyesR" cx={1600} cy={560} r={260} color="#FFB020" intensity={0.45} />
+        <Glow id="th-eyesL" cx={720} cy={560} r={220} color="#FFB020" intensity={0.4} />
+        <Wolf x={1770} floor={830} t={t} s={1.5} facing={-1} snarl mouthOpen={0.8} earsFlat headDown={0.25} />
+        <Wolf x={560} floor={800} t={t} s={1.2} facing={1} snarl mouthOpen={0.7} earsFlat headDown={0.25} />
+        {[
+          [1490, 610, 1],
+          [830, 580, -1],
+        ].map(([bx, by, dir], i) => (
+          <g key={i} opacity={0.7}>
+            {[0, 1, 2].map((j) => (
+              <circle key={j} cx={bx + dir * (-20 - j * 34)} cy={by - j * 22} r={16 + j * 10} fill="#FFFFFF" />
+            ))}
+          </g>
+        ))}
 
         {/* the boy, zoomed right in */}
         <g filter="url(#sticker)">
@@ -42,7 +54,7 @@ export const ThumbWolvesSingle: React.FC = () => {
 
         {/* Luna, close in front: grey, with the faded red collar */}
         <g filter="url(#sticker)">
-          <Wolf x={300} floor={1210} t={t} s={2.3} facing={1} fill="#B9B6B0" collar mouthOpen={0.2} />
+          <Wolf x={300} floor={1210} t={t} s={2.3} facing={1} fill="#B9B6B0" collar snarl mouthOpen={0.5} earsFlat />
         </g>
         <circle cx={300 + 98 * 2.3} cy={1210 - 152 * 2.3} r={95} fill="none" stroke="#FFE14D" strokeWidth={9} strokeDasharray="22 14" />
 

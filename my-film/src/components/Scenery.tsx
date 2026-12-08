@@ -3140,8 +3140,9 @@ export type WolfProps = {
   collar?: boolean; // Luna's faded red collar
   eyesGlow?: boolean;
   carry?: React.ReactNode; // drawn at the mouth (in head space, at 170,-150)
+  snarl?: boolean; // bared fangs, wrinkled snout, angry brow, raised hackles, glowing eyes
 };
-export const Wolf: React.FC<WolfProps> = ({ x, floor, t, s = 1, facing = 1, run = 0, phase = 0, walk = 0, howl = 0, headDown = 0, lie = false, earsFlat = false, tailUp = 0, mouthOpen = 0, fill = "#F7F3EA", collar = false, eyesGlow = false, carry }) => {
+export const Wolf: React.FC<WolfProps> = ({ x, floor, t, s = 1, facing = 1, run = 0, phase = 0, walk = 0, howl = 0, headDown = 0, lie = false, earsFlat = false, tailUp = 0, mouthOpen = 0, fill = "#F7F3EA", collar = false, eyesGlow = false, carry, snarl = false }) => {
   const st = useArtStyle();
   const ink = st.outline;
   const g = t * (0.55 * run + 0.22 * walk) + phase;
@@ -3188,6 +3189,24 @@ export const Wolf: React.FC<WolfProps> = ({ x, floor, t, s = 1, facing = 1, run 
       {/* body */}
       <ellipse cx={0} cy={bodyY + breathe * 0.3} rx={lie ? 104 : 98} ry={(lie ? 44 : 44) + breathe} fill={fill} stroke={ink} strokeWidth={3.5} />
       <ellipse cx={0} cy={bodyY + breathe * 0.3} rx={lie ? 104 : 98} ry={(lie ? 44 : 44) + breathe} fill="url(#hatchLight)" opacity={0.35} />
+      {snarl && !lie ? (
+        <path
+          d={
+            `M -86 ${bodyY - 20} ` +
+            Array.from({ length: 16 }, (_, i) => {
+              const x0 = -80 + i * 10;
+              const yTop = bodyY - 44 * Math.sqrt(Math.max(0, 1 - (x0 / 98) ** 2)) - 2;
+              const h = (x0 > -10 ? 14 : 8) + ((i * 7) % 5) * 2;
+              return `L ${x0 + 3 + (i % 2) * 2} ${yTop - h} L ${x0 + 8} ${yTop + 3}`;
+            }).join(" ") +
+            ` L 90 ${bodyY - 40} Z`
+          }
+          fill={fill}
+          stroke={ink}
+          strokeWidth={3}
+          strokeLinejoin="round"
+        />
+      ) : null}
       <circle cx={66} cy={bodyY - 8} r={46} fill={fill} stroke={ink} strokeWidth={3.5} />
       <path d={`M 40 ${bodyY - 40} q 14 30 0 60`} stroke={fill} strokeWidth={14} />
       {/* near legs */}
@@ -3216,7 +3235,7 @@ export const Wolf: React.FC<WolfProps> = ({ x, floor, t, s = 1, facing = 1, run 
         <path d={`M ${hx + 14} ${hy - 12} L ${hx + 62} ${hy + 2} Q ${hx + 66} ${hy + 10} ${hx + 58} ${hy + 12} L ${hx + 22} ${hy + 14}`} fill={fill} stroke={ink} strokeWidth={3.5} strokeLinejoin="round" />
         <path d={`M ${hx + 20} ${hy + 14} L ${hx + 52} ${hy + 14 + 22 * mouthOpen} L ${hx + 18} ${hy + 26}`} fill={mouthOpen > 0.1 ? "#3A1418" : fill} stroke={ink} strokeWidth={3} strokeLinejoin="round" />
         <circle cx={hx + 62} cy={hy + 4} r={5.5} fill={ink} />
-        {lie || howl > 0.6 ? (
+        {snarl ? null : lie || howl > 0.6 ? (
           <path d={`M ${hx + 4} ${hy - 6} q 8 5 16 0`} stroke={ink} strokeWidth={3} fill="none" />
         ) : (
           <g>
@@ -3224,6 +3243,28 @@ export const Wolf: React.FC<WolfProps> = ({ x, floor, t, s = 1, facing = 1, run 
             <circle cx={hx + 12} cy={hy - 6} r={4.5} fill={glow ? "#FFE14D" : ink} stroke={glow ? ink : "none"} strokeWidth={1.5} />
           </g>
         )}
+        {snarl ? (
+          <g>
+            {/* upper teeth + big fangs */}
+            {[30, 37].map((tx) => (
+              <path key={tx} d={`M ${hx + tx} ${hy + 13} l 3.5 8 l 3.5 -8`} fill="#FFFFFF" stroke={ink} strokeWidth={1.5} strokeLinejoin="round" />
+            ))}
+            <path d={`M ${hx + 45} ${hy + 11} l 6 ${18 + 8 * mouthOpen} l 5 ${-18 - 8 * mouthOpen} Z`} fill="#FFFFFF" stroke={ink} strokeWidth={2.2} strokeLinejoin="round" />
+            <path d={`M ${hx + 19} ${hy + 12} l 5 ${15 + 6 * mouthOpen} l 5 ${-15 - 6 * mouthOpen} Z`} fill="#FFFFFF" stroke={ink} strokeWidth={2.2} strokeLinejoin="round" />
+            {/* lower fang */}
+            <path d={`M ${hx + 36} ${hy + 15 + 16 * mouthOpen} l 4 -14 l 4 14 Z`} fill="#FFFFFF" stroke={ink} strokeWidth={2} strokeLinejoin="round" />
+            {/* wrinkled snout */}
+            <path d={`M ${hx + 28} ${hy - 8} q 4 -5 8 0 M ${hx + 36} ${hy - 6} q 4 -5 8 0 M ${hx + 44} ${hy - 3} q 4 -5 8 0`} stroke={ink} strokeWidth={2.2} fill="none" />
+            {/* angry brow */}
+            <path d={`M ${hx - 4} ${hy - 20} L ${hx + 24} ${hy - 9}`} stroke={ink} strokeWidth={5} strokeLinecap="round" />
+            {/* glowing slit eye */}
+            <ellipse cx={hx + 12} cy={hy - 4} rx={16} ry={10} fill="#FFE14D" opacity={0.85} filter="url(#glowWhite)" />
+            <path d={`M ${hx + 2} ${hy - 6} Q ${hx + 12} ${hy - 12} ${hx + 22} ${hy - 4} Q ${hx + 12} ${hy + 1} ${hx + 2} ${hy - 6} Z`} fill="#FFE14D" stroke={ink} strokeWidth={2} />
+            <ellipse cx={hx + 13} cy={hy - 5} rx={1.6} ry={4} fill={ink} />
+            {/* drool */}
+            <path d={`M ${hx + 46} ${hy + 18 + 18 * mouthOpen} q 2 10 -1 16`} stroke="#CFE3F0" strokeWidth={2.5} fill="none" strokeLinecap="round" />
+          </g>
+        ) : null}
         {carry ? <g transform={`translate(${hx + 40} ${hy + 22})`}>{carry}</g> : null}
       </g>
     </g>
