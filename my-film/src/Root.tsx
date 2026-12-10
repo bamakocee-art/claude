@@ -19,6 +19,8 @@ import { IQ_FRAMES, IQDoubling } from "./films/iq/IQ";
 import { ThumbIQSingle, ThumbIQSplit } from "./films/iq/Thumbnails";
 import { RaisedByWolves, WOLVES_FRAMES } from "./films/wolves/Wolves";
 import { ThumbWolvesSingle } from "./films/wolves/Thumbnails";
+import { TrappedInGame, GAME_FRAMES } from "./films/game/Game";
+import { ThumbGameSingle } from "./films/game/Thumbnails";
 import { ChannelAvatar, ChannelBanner, ChannelBannerGuides } from "./channel/ChannelArt";
 import { ThumbBeforeAfter, ThumbWhyGetUp, ThumbYearLater } from "./films/year-in-bed/Thumbnails";
 import { ARTSTYLES, HOUSE_STYLE } from "./styles/styles";
@@ -37,6 +39,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="NeverFeelPain" component={NeverFeelPain} durationInFrames={PAIN_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Shrinking" component={Shrinking} durationInFrames={SHRINK_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Growing" component={Growing} durationInFrames={GROW_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="TrappedInGame" component={TrappedInGame} durationInFrames={GAME_FRAMES} fps={30} width={1920} height={1080} />
+        <Folder name="TrappedInGame-Thumbnails">
+          <Composition id="Thumb-GameSingle" component={ThumbGameSingle} durationInFrames={1} fps={30} width={1280} height={720} />
+        </Folder>
       <Composition id="RaisedByWolves" component={RaisedByWolves} durationInFrames={WOLVES_FRAMES} fps={30} width={1920} height={1080} />
         <Folder name="RaisedByWolves-Thumbnails">
           <Composition id="Thumb-WolvesSingle" component={ThumbWolvesSingle} durationInFrames={1} fps={30} width={1280} height={720} />

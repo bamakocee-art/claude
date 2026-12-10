@@ -32,7 +32,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | null;
   tint?: string; // body colour override (other people: friends, passers-by)
   hair?: boolean; // a ponytail (his friend)
   capSmall?: number; // "cap": 0 = fits, 1 = far too small, perched on top of a big head
@@ -537,6 +537,15 @@ export const Character: React.FC<Props> = ({
                 <path d={`M -70 ${headY - 20} Q 0 ${headY - 66} 70 ${headY - 34}`} stroke={ink} strokeWidth={2} fill="none" opacity={0.5} />
                 <rect x={52} y={headY - 52} width={30} height={26} rx={6} fill={st.scarf} stroke={ink} strokeWidth={lineW} />
                 <rect x={76} y={headY - 47} width={9} height={16} rx={3} fill={HEADLAMP_LENS} stroke={ink} strokeWidth={2} />
+              </g>
+            ) : null}
+            {item === "headband" && !shadow ? (
+              <g>
+                {/* red sweatband across the forehead, two knot tails fluttering behind */}
+                <path d={`M -60 ${headY - 34} Q -90 ${headY - 30 + Math.sin(t * 0.3) * 6} -112 ${headY - 8 + Math.sin(t * 0.3 + 1) * 8}`} stroke={st.scarf} strokeWidth={11} fill="none" strokeLinecap="round" />
+                <path d={`M -60 ${headY - 30} Q -84 ${headY - 14 + Math.sin(t * 0.3 + 2) * 6} -100 ${headY + 10 + Math.sin(t * 0.3 + 3) * 8}`} stroke={st.scarf} strokeWidth={10} fill="none" strokeLinecap="round" />
+                <path d={`M -63 ${headY - 40} Q 0 ${headY - 52} 63 ${headY - 40}`} stroke={ink} strokeWidth={22} fill="none" />
+                <path d={`M -63 ${headY - 40} Q 0 ${headY - 52} 63 ${headY - 40}`} stroke={st.scarf} strokeWidth={17} fill="none" />
               </g>
             ) : null}
             {item === "glasses" && !shadow ? (

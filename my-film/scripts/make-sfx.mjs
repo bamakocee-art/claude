@@ -1158,4 +1158,113 @@ writeWav(
   );
 }
 
+// ======================= VIDEO GAME FILM =======================
+const square = (ph) => ((ph % 1) < 0.5 ? 1 : -1);
+const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
+// ---------- COIN: two quick square-wave blips ----------
+{
+  let ph = 0;
+  writeWav(
+    "coin",
+    make(0.35, (t) => {
+      ph += (t < 0.07 ? noteHz(83) : noteHz(88)) / SR;
+      return square(ph) * 0.5 * Math.exp(-Math.max(0, t - 0.07) * 9);
+    }),
+    0.35,
+  );
+}
+// ---------- POWERUP: rising 8-bit arpeggio ----------
+{
+  let ph = 0;
+  const seq = [60, 64, 67, 72, 64, 67, 72, 76, 67, 72, 76, 79];
+  writeWav(
+    "powerup",
+    make(0.9, (t, i, n) => {
+      const k = Math.min(seq.length - 1, Math.floor(t / 0.06));
+      ph += noteHz(seq[k] + 12) / SR;
+      return square(ph) * 0.5 * Math.min(1, (n - i) / SR / 0.2);
+    }),
+    0.35,
+  );
+}
+// ---------- HURT: falling blip ----------
+{
+  let ph = 0;
+  writeWav(
+    "hurt",
+    make(0.4, (t) => {
+      ph += (900 - 1800 * t) / SR;
+      return square(ph) * 0.5 * (1 - t / 0.4);
+    }),
+    0.35,
+  );
+}
+// ---------- GAMEOVER: slow sad descending jingle ----------
+{
+  let ph = 0;
+  const seq = [67, 66, 65, 64, 60];
+  writeWav(
+    "gameover",
+    make(2.2, (t, i, n) => {
+      const k = Math.min(seq.length - 1, Math.floor(t / 0.32));
+      ph += noteHz(seq[k]) / SR;
+      const env = k === seq.length - 1 ? Math.exp(-(t - 1.28) * 2) : 1 - ((t % 0.32) / 0.32) * 0.4;
+      return (square(ph) * 0.4 + 0.2 * Math.sin(2 * Math.PI * ph)) * env;
+    }),
+    0.35,
+  );
+}
+// ---------- GLITCH: digital crackle and stutter ----------
+{
+  let held = 0;
+  let ph = 0;
+  writeWav(
+    "glitch",
+    make(1.2, (t, i, n) => {
+      if (i % 400 === 0) held = noise();
+      ph += (200 + 1800 * Math.abs(held)) / SR;
+      const gate = Math.sin(t * 90) > -0.2 ? 1 : 0;
+      return (square(ph) * 0.5 + held * 0.3) * gate * Math.min(1, (n - i) / SR / 0.2);
+    }),
+    0.3,
+  );
+}
+// ---------- LASER: big charging beam ----------
+{
+  let ph = 0;
+  const f = svf();
+  writeWav(
+    "laser",
+    make(1.6, (t, i, n) => {
+      const charge = t < 0.5;
+      ph += (charge ? 200 + 1200 * (t / 0.5) : 1400 - 600 * (t - 0.5)) / SR;
+      const tone = square(ph) * 0.4 + f(noise(), 2000, 0.3).band * (charge ? 0.1 : 0.5);
+      return tone * Math.min(1, t * 6) * Math.min(1, (n - i) / SR / 0.4);
+    }),
+    0.35,
+  );
+}
+// ---------- CHIPTUNE: a cheerful 8-bar loop (8 s), square lead + triangle bass ----------
+{
+  let ph1 = 0;
+  let ph2 = 0;
+  const lead = [72, 76, 79, 76, 77, 76, 74, 72, 74, 77, 81, 77, 79, 77, 76, 74, 72, 76, 79, 84, 83, 79, 77, 76, 74, 76, 77, 74, 72, 72, 67, 72];
+  const bass = [48, 48, 53, 53, 55, 55, 48, 48];
+  const beat = 0.25;
+  writeWav(
+    "chiptune",
+    make(8, (t) => {
+      const k = Math.floor(t / beat) % lead.length;
+      const b = Math.floor(t / 1) % bass.length;
+      ph1 += noteHz(lead[k]) / SR;
+      ph2 += noteHz(bass[b]) / SR;
+      const within = (t % beat) / beat;
+      const env = within < 0.8 ? 1 - within * 0.5 : (1 - within) * 3;
+      const tri = 1 - 4 * Math.abs((ph2 % 1) - 0.5);
+      return square(ph1) * 0.25 * env + tri * 0.35;
+    }),
+    0.3,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

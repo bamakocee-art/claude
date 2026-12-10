@@ -3468,3 +3468,235 @@ export const RockDen: React.FC<{ x: number; floor: number; t: number; s?: number
     </g>
   );
 };
+
+// ======================= VIDEO GAME (game film) =======================
+export const BLOCK = 80;
+// one pencil game block (brick-ish square with a bevel)
+export const GameBlock: React.FC<{ x: number; y: number; size?: number; kind?: "ground" | "brick" | "crate" | "q" }> = ({ x, y, size = BLOCK, kind = "brick" }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const fill = kind === "ground" ? "#E8DCC4" : kind === "crate" ? "#D9B98A" : kind === "q" ? "#F2C14E" : "#ECE5D6";
+  return (
+    <g>
+      <rect x={x} y={y} width={size} height={size} fill={fill} stroke={ink} strokeWidth={3} />
+      {kind === "ground" ? <rect x={x} y={y} width={size} height={size * 0.22} fill="#9CC98A" stroke={ink} strokeWidth={3} /> : null}
+      {kind === "brick" ? <path d={`M ${x} ${y + size / 2} H ${x + size} M ${x + size / 2} ${y} V ${y + size / 2} M ${x + size / 4} ${y + size / 2} V ${y + size}`} stroke={ink} strokeWidth={2} /> : null}
+      {kind === "crate" ? <path d={`M ${x + 8} ${y + 8} L ${x + size - 8} ${y + size - 8} M ${x + size - 8} ${y + 8} L ${x + 8} ${y + size - 8}`} stroke={ink} strokeWidth={3} /> : null}
+      {kind === "q" ? (
+        <text x={x + size / 2} y={y + size * 0.72} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={size * 0.7} fill={ink}>
+          ?
+        </text>
+      ) : null}
+      <rect x={x} y={y} width={size} height={size} fill="url(#hatchLight)" opacity={0.35} />
+    </g>
+  );
+};
+// the game world: pale sky, frozen sun, drifting clouds, a ground of blocks (with optional pit gaps)
+export const GameWorld: React.FC<{ t: number; scroll?: number; floorY?: number; gaps?: [number, number][]; sunSmile?: boolean; dim?: number; flicker?: number }> = ({ t, scroll = 0, floorY = GROUND, gaps = [], sunSmile = true, dim = 0, flicker = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const off = -(scroll % BLOCK);
+  const cols = Math.ceil(W / BLOCK) + 2;
+  const inGap = (x: number) => gaps.some(([a, b]) => x + BLOCK > a && x < b);
+  return (
+    <g>
+      <rect width={W} height={H} fill="#D8E8F2" opacity={0.75} />
+      {/* frozen sun */}
+      <g>
+        <circle cx={1650} cy={200} r={70} fill="#F2C14E" stroke={ink} strokeWidth={4} />
+        {Array.from({ length: 8 }, (_, i) => {
+          const a = (i / 8) * Math.PI * 2;
+          return <line key={i} x1={1650 + Math.cos(a) * 88} y1={200 + Math.sin(a) * 88} x2={1650 + Math.cos(a) * 112} y2={200 + Math.sin(a) * 112} stroke={ink} strokeWidth={4} strokeLinecap="round" />;
+        })}
+        {sunSmile ? <path d="M 1625 215 q 25 20 50 0 M 1630 185 l 0 8 M 1670 185 l 0 8" stroke={ink} strokeWidth={4} fill="none" strokeLinecap="round" /> : null}
+      </g>
+      {/* clouds (they drift, the sun doesn't) */}
+      {[0, 1, 2].map((i) => {
+        const cx = ((i * 700 + t * 0.6 - scroll * 0.3) % (W + 400) + W + 400) % (W + 400) - 200;
+        const cy = 180 + i * 70;
+        return (
+          <g key={i} fill="#FBFAF6" stroke={ink} strokeWidth={3}>
+            <rect x={cx - 90} y={cy - 20} width={180} height={50} rx={25} />
+            <circle cx={cx - 30} cy={cy - 20} r={34} />
+            <circle cx={cx + 30} cy={cy - 28} r={42} />
+            <rect x={cx - 88} y={cy - 6} width={176} height={34} rx={17} stroke="none" />
+          </g>
+        );
+      })}
+      {/* far hills, blocky */}
+      <path d={`M 0 ${floorY} L 0 ${floorY - 160} L 240 ${floorY - 160} L 240 ${floorY - 260} L 520 ${floorY - 260} L 520 ${floorY - 120} L 900 ${floorY - 120} L 900 ${floorY - 220} L 1240 ${floorY - 220} L 1240 ${floorY - 140} L 1600 ${floorY - 140} L 1600 ${floorY - 240} L 1920 ${floorY - 240} L 1920 ${floorY} Z`} fill="#CFE2C6" stroke={ink} strokeWidth={3} opacity={0.8} transform={`translate(${-(scroll * 0.25) % 400} 0)`} />
+      {/* ground */}
+      {Array.from({ length: cols }, (_, i) => {
+        const x = off + i * BLOCK;
+        const wx = x + scroll;
+        if (inGap(wx)) return null;
+        return (
+          <g key={i}>
+            <GameBlock x={x} y={floorY} kind="ground" />
+            <GameBlock x={x} y={floorY + BLOCK} kind="brick" />
+            <GameBlock x={x} y={floorY + 2 * BLOCK} kind="brick" />
+          </g>
+        );
+      })}
+      {dim > 0 ? <rect width={W} height={H} fill="#101018" opacity={dim} /> : null}
+      {flicker > 0 && Math.sin(t * 2.7) > 0.3 ? <rect width={W} height={H} fill="#FFFFFF" opacity={0.25 * flicker} /> : null}
+    </g>
+  );
+};
+// a floating platform of n blocks
+export const Platform: React.FC<{ x: number; y: number; n: number; kind?: "brick" | "crate" | "q" }> = ({ x, y, n, kind = "brick" }) => (
+  <g>
+    {Array.from({ length: n }, (_, i) => (
+      <GameBlock key={i} x={x + i * BLOCK} y={y} kind={kind} />
+    ))}
+  </g>
+);
+// spinning coin
+export const GameCoin: React.FC<{ x: number; y: number; t: number; r?: number }> = ({ x, y, t, r = 26 }) => {
+  const st = useArtStyle();
+  const k = Math.abs(Math.cos(t * 0.15));
+  return (
+    <g>
+      <ellipse cx={x} cy={y} rx={Math.max(4, r * k)} ry={r} fill="#F2C14E" stroke={st.outline} strokeWidth={3} />
+      {k > 0.4 ? <line x1={x} y1={y - r * 0.5} x2={x} y2={y + r * 0.5} stroke={st.outline} strokeWidth={3} /> : null}
+    </g>
+  );
+};
+// a row of floor spikes
+export const SpikeRow: React.FC<{ x: number; floor: number; n: number }> = ({ x, floor, n }) => {
+  const st = useArtStyle();
+  return (
+    <path
+      d={`M ${x} ${floor} ` + Array.from({ length: n }, (_, i) => `L ${x + i * 40 + 20} ${floor - 50} L ${x + i * 40 + 40} ${floor}`).join(" ") + " Z"}
+      fill="#D9D3C6"
+      stroke={st.outline}
+      strokeWidth={3}
+      strokeLinejoin="round"
+    />
+  );
+};
+// spiky blob enemy (patrols on a loop). Facing left by default.
+export const SpikeBlob: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; hitbox?: number; squash?: number }> = ({ x, floor, t, s = 1, facing = -1, hitbox = 0, squash = 1 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const bob = Math.abs(Math.sin(t * 0.3)) * 6;
+  return (
+    <g transform={`translate(${x} ${floor - bob}) scale(${s * facing} ${s * squash})`} filter={st.propFilter}>
+      {Array.from({ length: 9 }, (_, i) => {
+        const a = Math.PI + (i / 8) * Math.PI;
+        return <path key={i} d={`M ${Math.cos(a - 0.15) * 50} ${-50 + Math.sin(a - 0.15) * 50} L ${Math.cos(a) * 76} ${-50 + Math.sin(a) * 76} L ${Math.cos(a + 0.15) * 50} ${-50 + Math.sin(a + 0.15) * 50} Z`} fill="#F7F3EA" stroke={ink} strokeWidth={3} strokeLinejoin="round" />;
+      })}
+      <ellipse cx={0} cy={-46} rx={56} ry={48} fill="#7DBB6E" stroke={ink} strokeWidth={3.5} />
+      <ellipse cx={0} cy={-46} rx={56} ry={48} fill="url(#hatchLight)" opacity={0.4} />
+      <circle cx={18} cy={-56} r={11} fill="#FFFFFF" stroke={ink} strokeWidth={2.5} />
+      <circle cx={-8} cy={-56} r={11} fill="#FFFFFF" stroke={ink} strokeWidth={2.5} />
+      <circle cx={22} cy={-54} r={4.5} fill={ink} />
+      <circle cx={-4} cy={-54} r={4.5} fill={ink} />
+      <path d="M -22 -74 L 2 -64 M 34 -74 L 10 -64" stroke={ink} strokeWidth={4} strokeLinecap="round" />
+      <path d="M -10 -26 q 14 -10 28 0" stroke={ink} strokeWidth={3} fill="none" />
+      <path d="M -40 -4 l -8 6 M 30 -4 l 8 6" stroke={ink} strokeWidth={5} strokeLinecap="round" />
+      {hitbox > 0 ? <rect x={-80} y={-130} width={160} height={130} fill="#E8283C" opacity={0.18 * hitbox} stroke="#E8283C" strokeWidth={4} strokeDasharray="10 6" /> : null}
+    </g>
+  );
+};
+// the final boss: a big boxy robot with a glowing red visor and an arm cannon. Faces left.
+export const RobotBoss: React.FC<{ x: number; floor: number; t: number; s?: number; charge?: number; hurt?: number }> = ({ x, floor, t, s = 1, charge = 0, hurt = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const sway = Math.sin(t * 0.1) * 4;
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s})`} filter={st.propFilter}>
+      <rect x={-90} y={-120} width={60} height={120} fill="#B5B0A6" stroke={ink} strokeWidth={4} />
+      <rect x={30} y={-120} width={60} height={120} fill="#B5B0A6" stroke={ink} strokeWidth={4} />
+      <g transform={`translate(0 ${sway})`}>
+        <rect x={-150} y={-420} width={300} height={310} rx={20} fill="#CFCAC0" stroke={ink} strokeWidth={5} />
+        <rect x={-150} y={-420} width={300} height={310} rx={20} fill="url(#hatch)" opacity={0.35} />
+        <rect x={-110} y={-560} width={220} height={150} rx={16} fill="#CFCAC0" stroke={ink} strokeWidth={5} />
+        <rect x={-90} y={-520} width={180} height={50} rx={14} fill="#E8283C" stroke={ink} strokeWidth={4} />
+        <Glow id={`visor-${Math.round(x)}`} cx={0} cy={-495} r={140} color="#E8283C" intensity={0.6 + 0.4 * Math.sin(t * 0.2)} />
+        <line x1={0} y1={-560} x2={0} y2={-610} stroke={ink} strokeWidth={6} />
+        <circle cx={0} cy={-618} r={12} fill="#E8283C" stroke={ink} strokeWidth={3} />
+        {[-60, 0, 60].map((bx) => (
+          <circle key={bx} cx={bx} cy={-300} r={16} fill="#ECE5D6" stroke={ink} strokeWidth={3} />
+        ))}
+        {/* cannon arm pointing left */}
+        <rect x={-300} y={-330} width={170} height={70} rx={14} fill="#B5B0A6" stroke={ink} strokeWidth={4} />
+        <circle cx={-300} cy={-295} r={34} fill="#2A2A2A" stroke={ink} strokeWidth={4} />
+        {charge > 0 ? (
+          <g>
+            <Glow id={`charge-${Math.round(x)}`} cx={-300} cy={-295} r={120 + 80 * charge} color="#FF5A3C" intensity={charge} />
+            <circle cx={-300} cy={-295} r={18 + 20 * charge} fill="#FFE14D" stroke={ink} strokeWidth={3} />
+          </g>
+        ) : null}
+        <rect x={130} y={-380} width={60} height={160} rx={14} fill="#B5B0A6" stroke={ink} strokeWidth={4} />
+      </g>
+      {hurt > 0 ? <rect x={-160} y={-570} width={320} height={460} rx={20} fill="#FFFFFF" opacity={0.6 * hurt} /> : null}
+    </g>
+  );
+};
+// checkpoint flag
+export const Checkpoint: React.FC<{ x: number; floor: number; t: number; on?: boolean }> = ({ x, floor, t, on = false }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const w = Math.sin(t * 0.25) * 6;
+  return (
+    <g>
+      <line x1={x} y1={floor} x2={x} y2={floor - 220} stroke={ink} strokeWidth={7} strokeLinecap="round" />
+      <path d={`M ${x} ${floor - 218} Q ${x + 50} ${floor - 210 + w} ${x + 100} ${floor - 190} Q ${x + 50} ${floor - 170 - w} ${x} ${floor - 160} Z`} fill={on ? "#D6455D" : "#ECE5D6"} stroke={ink} strokeWidth={3.5} />
+      <circle cx={x} cy={floor - 224} r={9} fill="#F2C14E" stroke={ink} strokeWidth={3} />
+    </g>
+  );
+};
+// a giant ghostly game controller in the sky (the player's hands are outside the world)
+export const SkyController: React.FC<{ x: number; y: number; s?: number; press?: number; opacity?: number }> = ({ x, y, s = 1, press = 0, opacity = 0.7 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={opacity}>
+      <path d="M -260 -40 Q -250 -110 -160 -110 L 160 -110 Q 250 -110 260 -40 L 290 120 Q 300 190 230 190 Q 180 190 150 120 L 120 70 L -120 70 L -150 120 Q -180 190 -230 190 Q -300 190 -290 120 Z" fill="#ECE5D6" stroke={ink} strokeWidth={6} />
+      <path d="M -190 -30 h 30 v -30 h 30 v 30 h 30 v 30 h -30 v 30 h -30 v -30 h -30 Z" fill="#B5B0A6" stroke={ink} strokeWidth={4} />
+      <circle cx={140} cy={-20} r={26} fill="#B5B0A6" stroke={ink} strokeWidth={4} />
+      <circle cx={200} cy={20} r={26 - 6 * press} fill={press > 0.5 ? "#E8283C" : "#B5B0A6"} stroke={ink} strokeWidth={4} />
+      <text x={200} y={30} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={28} fill={ink}>
+        A
+      </text>
+    </g>
+  );
+};
+// a speech bubble with text
+export const SpeechBubble: React.FC<{ x: number; y: number; text: string; size?: number; tail?: [number, number]; fill?: string; opacity?: number }> = ({ x, y, text, size = 42, tail, fill = "#FBFAF6", opacity = 1 }) => {
+  const st = useArtStyle();
+  const w = text.length * size * 0.42 + 50;
+  const h = size * 1.6;
+  return (
+    <g opacity={opacity}>
+      {tail ? <path d={`M ${x - 20} ${y + h / 2 - 4} L ${tail[0]} ${tail[1]} L ${x + 20} ${y + h / 2 - 4} Z`} fill={fill} stroke={st.outline} strokeWidth={3.5} strokeLinejoin="round" /> : null}
+      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h / 2} fill={fill} stroke={st.outline} strokeWidth={3.5} />
+      {tail ? <rect x={x - 18} y={y + h / 2 - 8} width={36} height={8} fill={fill} /> : null}
+      <text x={x} y={y + size * 0.32} textAnchor="middle" fontFamily="Caveat" fontWeight={600} fontSize={size} fill={st.outline}>
+        {text}
+      </text>
+    </g>
+  );
+};
+// green code showing through a tear in the world
+export const CodeLayer: React.FC<{ x: number; y: number; w: number; h: number; t: number; hot?: boolean }> = ({ x, y, w, h, t, hot = false }) => {
+  const cols = Math.floor(w / 46);
+  const rows = Math.floor(h / 46);
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} fill="#0E1A12" stroke="#2A2A2A" strokeWidth={4} />
+      {Array.from({ length: cols * rows }, (_, i) => {
+        const c = i % cols;
+        const r = Math.floor(i / cols);
+        const v = Math.floor(hash(i * 3.7 + Math.floor(t / 6)) * 256);
+        const txt = hot && (i * 7) % 11 === 0 ? "255" : v.toString(2).slice(0, 3);
+        return (
+          <text key={i} x={x + 12 + c * 46} y={y + 34 + r * 46} fontFamily="monospace" fontSize={22} fill={txt === "255" ? "#FFE14D" : "#59E07A"} opacity={0.4 + 0.6 * hash(i + Math.floor(t / 4))}>
+            {txt}
+          </text>
+        );
+      })}
+    </g>
+  );
+};

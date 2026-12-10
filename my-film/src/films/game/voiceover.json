@@ -1,0 +1,164 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chunks": [
+        "You have three lives. You just lost one.",
+        "And in this world, dying doesn't just hurt. It puts you back at the start. And you remember every single time."
+      ]
+    },
+    {
+      "id": "s02-wake",
+      "chunks": [
+        "What if you were trapped inside a video game for a hundred days? You wake up somewhere flat, bright and strangely simple.",
+        "And you can only go one way. Right.",
+        "No wind. No smell. Just a cheerful little tune that plays on a loop, and never, ever ends."
+      ]
+    },
+    {
+      "id": "s03-frames",
+      "chunks": [
+        "Here's the first creepy fact. Most games redraw the world sixty times a second. Between those frames, nothing exists. Not the ground. Not the sky. Not even you.",
+        "Computers can't draw everything at once, so you're living inside a flipbook. Sixty pages every second."
+      ]
+    },
+    {
+      "id": "s04-physics",
+      "chunks": [
+        "But the physics are amazing. You can jump four times your own height and steer in mid-air.",
+        "Run off a ledge, and for a split second you don't fall. Game designers call it coyote time. It's real. They hide it to make you feel lucky."
+      ]
+    },
+    {
+      "id": "s05-power",
+      "chunks": [
+        "Then you find your first power-up. A red headband. Nothing has ever felt so good.",
+        "Suddenly you jump higher. You run faster. And for the first time in this strange place, you feel like the hero."
+      ]
+    },
+    {
+      "id": "s06-enemy",
+      "chunks": [
+        "Then you meet the enemies. Here's a secret: in most games, the danger zones are drawn smaller than they look, to keep things fair.",
+        "Not here. Here, you're the one who gets hit."
+      ]
+    },
+    {
+      "id": "s07-gameover",
+      "chunks": [
+        "Lose all three lives, and it's game over. Everything resets. The coins, the enemies, the level. Everything except your memory.",
+        "By the end of your first week, you've seen those two words forty times."
+      ]
+    },
+    {
+      "id": "s08-villager",
+      "chunks": [
+        "You're not alone. There's a villager. But he only says one sentence. Forever. He's said it four thousand times. He'll never say anything else.",
+        "You ask him questions. You yell. You beg. He just smiles. Nice weather in Level One!"
+      ]
+    },
+    {
+      "id": "s09-frozen",
+      "chunks": [
+        "Then you notice what's missing. You never get hungry. You never get tired. You never age. Your body is frozen, exactly as it was on day one.",
+        "There's no night here, either. The sun never moves. Every day is the same bright, perfect afternoon."
+      ]
+    },
+    {
+      "id": "s10-speedrun",
+      "chunks": [
+        "So you study. Every enemy moves in a perfect loop. Learn the loops, and the level becomes a dance. Real speedrunners memorise games down to a single frame.",
+        "By day fourteen, you can finish the whole level without being touched. Not even once."
+      ]
+    },
+    {
+      "id": "s11-glitch",
+      "chunks": [
+        "On day twenty-three, you clip through a wall. Behind it is the code.",
+        "Old games stored numbers in tiny boxes that could only count to two hundred and fifty-five. Push past that, and one famous arcade classic simply broke."
+      ]
+    },
+    {
+      "id": "s12-shadow",
+      "chunks": [
+        "And then a voice. You're just pixels. And sometimes, your legs move before you've decided to move them."
+      ]
+    },
+    {
+      "id": "s13-puppet",
+      "chunks": [
+        "You realise someone else is playing. A player. You're a puppet. Every jump, every death. Maybe none of it was ever your choice.",
+        "You try to stand perfectly still. Your legs keep walking anyway."
+      ]
+    },
+    {
+      "id": "s14-p1",
+      "chunks": [
+        "Then, on day forty, a new character drops from the sky. It jumps when the controller presses. It stops when the controller stops.",
+        "And it has a label above its head. Player One."
+      ]
+    },
+    {
+      "id": "s15-npc",
+      "chunks": [
+        "You don't have a label. You were never the player. You're a background character.",
+        "And that means every choice you made for forty days was yours."
+      ]
+    },
+    {
+      "id": "s16-quit",
+      "chunks": [
+        "But Player One keeps losing to the final boss. Again. And again.",
+        "Fifty tries. A hundred. Two hundred. Every time, your whole world resets around you.",
+        "And then, from outside the sky, a voice. A kid. This game is too hard. I'm quitting."
+      ]
+    },
+    {
+      "id": "s17-fade",
+      "chunks": [
+        "If the game shuts off, everything in it is gone. The villager. The levels. You. You can't stop him."
+      ]
+    },
+    {
+      "id": "s18-help",
+      "chunks": [
+        "So you do the one thing a background character never does. You help.",
+        "You use seventy days of memorised patterns. You open shortcuts. You clear the way, in secret.",
+        "A hidden bridge, dropped right on time. A crate, shoved in front of a fireball. A switch, flicked before he even gets there."
+      ]
+    },
+    {
+      "id": "s19-easier",
+      "chunks": [
+        "Outside the sky, the kid's voice changes. Wait. I think I can do this."
+      ]
+    },
+    {
+      "id": "s20-boss",
+      "chunks": [
+        "Day ninety-nine. Final boss. The robot fires straight at Player One. And you jump in front of it. Last life. Gone."
+      ]
+    },
+    {
+      "id": "s21-continue",
+      "chunks": [
+        "Black screen. One word. Continue? The seconds tick down. Nine. Eight. Seven.",
+        "And from outside the sky, a tiny click."
+      ]
+    },
+    {
+      "id": "s22-end",
+      "chunks": [
+        "You respawn. Player One wins. The villager says something new, for the first time ever.",
+        "And in the credits, there's a name the kid points at, and shouts to his friend. There's a secret character who helps you!",
+        "Day one hundred. You're still trapped. But for the first time, you don't mind."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "You're not the player. You never were."
+      ]
+    }
+  ]
+}
