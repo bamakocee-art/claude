@@ -1267,4 +1267,126 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+
+// ======================= APES FILM =======================
+// ---------- CHESTBEAT: a gorilla drumming its chest (hollow, fast low thumps) ----------
+{
+  const f = svf();
+  const hits = [0, 0.11, 0.2, 0.3, 0.38, 0.47, 0.55, 0.64, 0.72, 0.8];
+  writeWav(
+    "chestbeat",
+    make(1.3, (t) => {
+      let v = 0;
+      for (const h of hits) {
+        const d = t - h;
+        if (d >= 0 && d < 0.18) v += (sine(d * 110) + 0.5 * sine(d * 170)) * Math.exp(-d * 30);
+      }
+      return f(v + noise() * 0.02, 400, 0.4).low;
+    }),
+    0.6,
+  );
+}
+
+// ---------- ROAR: a big gorilla roar (low growly bark, falling pitch) ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "roar",
+    make(1.4, (t, i, n) => {
+      const pitch = 150 - 60 * (i / n) + 8 * sine(t * 23);
+      ph += pitch / SR;
+      const tone = sine(ph) + 0.6 * sine(ph * 2) + 0.4 * sine(ph * 3) + 0.2 * sine(ph * 5);
+      const rasp = f(noise(), 700, 0.5).band * 0.9;
+      const env = Math.min(1, t * 12) * Math.min(1, (n - i) / SR / 0.6);
+      return (tone * 0.5 + rasp) * env * (0.7 + 0.3 * sine(t * 31));
+    }),
+    0.55,
+  );
+}
+
+// ---------- GRUNT: a soft gorilla "hmm" (contact call) ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "grunt",
+    make(0.5, (t, i, n) => {
+      ph += (110 - 20 * (i / n)) / SR;
+      const tone = sine(ph) + 0.4 * sine(ph * 2);
+      const env = Math.sin(Math.PI * (i / n));
+      return f(tone + noise() * 0.1, 500, 0.6).low * env;
+    }),
+    0.45,
+  );
+}
+
+// ---------- JUNGLE: a calm jungle bed (insects + distant bird whistles), 8 s loop ----------
+{
+  const f = svf();
+  const g = svf();
+  writeWav(
+    "jungle",
+    make(8, (t, i, n) => {
+      const insects = g(noise(), 5200, 0.2).band * (0.5 + 0.5 * sine(t * 9)) * 0.35;
+      let birds = 0;
+      const calls = [0.6, 2.1, 3.4, 5.2, 6.7];
+      for (const c of calls) {
+        const d = t - c;
+        if (d > 0 && d < 0.45) birds += sine(d * (1800 + 900 * sine(d * 6))) * Math.sin((Math.PI * d) / 0.45) * 0.5;
+      }
+      const hum = f(noise(), 300, 0.3).band * 0.3;
+      const edge = Math.min(1, t * 2) * Math.min(1, (n - i) / SR / 0.5);
+      return (insects + birds + hum) * edge;
+    }),
+    0.4,
+  );
+}
+
+// ---------- RAIN: heavy tropical rain (bright noise with random drops), 6 s ----------
+{
+  const f = svf();
+  writeWav(
+    "rain",
+    make(6, (t, i, n) => {
+      const hiss = f(noise(), 3000, 0.3).band;
+      const drop = rand() < 0.002 ? noise() * 3 : 0;
+      const edge = Math.min(1, t * 2) * Math.min(1, (n - i) / SR / 0.5);
+      return (hiss * 0.6 + drop) * edge;
+    }),
+    0.45,
+  );
+}
+
+// ---------- RUSTLE: leaves and branches being moved ----------
+{
+  const f = svf();
+  writeWav(
+    "rustle",
+    make(0.7, (t, i, n) => {
+      const crack = rand() < 0.08 ? noise() : noise() * 0.2;
+      const env = Math.sin(Math.PI * (i / n)) * (0.6 + 0.4 * sine(t * 17));
+      return f(crack, 2600, 0.6).band * env;
+    }),
+    0.5,
+  );
+}
+
+// ---------- SNARL: a leopard's rasping snarl ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "snarl",
+    make(1.1, (t, i, n) => {
+      ph += (90 + 30 * sine(t * 3)) / SR;
+      const saw = 2 * (ph % 1) - 1;
+      const rasp = f(noise() + saw * 0.5, 1100, 0.6).band;
+      const pulse = 0.5 + 0.5 * Math.max(0, sine(t * 14));
+      return rasp * pulse * Math.min(1, t * 20) * Math.min(1, (n - i) / SR / 0.3);
+    }),
+    0.5,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

@@ -1,0 +1,165 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chunks": [
+        "This boy is fifteen. He has never seen a human face.",
+        "Nobody has ever taught him a single word. But in a few minutes, he's going to have a full conversation with a human, without making a sound. And how he learned to do it will blow your mind."
+      ]
+    },
+    {
+      "id": "s02-flood",
+      "chunks": [
+        "Fifteen years earlier, a flash flood tears through a riverside village in the middle of the night.",
+        "One basket floats away into the dark. Inside it, a baby, wrapped in red."
+      ]
+    },
+    {
+      "id": "s03-found",
+      "chunks": [
+        "Two days downstream, the basket snags on a fallen tree. A mountain gorilla lifts it out. She lost her own baby only a week ago.",
+        "And there's something odd about her. A tiny metal ring, clipped to one ear."
+      ]
+    },
+    {
+      "id": "s04-silverback",
+      "chunks": [
+        "The troop isn't sure. The silverback, the giant in charge, weighs almost two hundred kilos. One swipe could end this.",
+        "He sniffs the baby. And walks away. In gorilla, that's a yes."
+      ]
+    },
+    {
+      "id": "s05-carry",
+      "chunks": [
+        "Baby gorillas grab their mother's fur and hang on. Human babies can't.",
+        "So she does something gorillas almost never do. For months, she walks on three limbs, carrying you in one arm."
+      ]
+    },
+    {
+      "id": "s06-food",
+      "chunks": [
+        "An adult gorilla eats up to thirty kilos of leaves and stems a day. Your stomach can't handle most of it.",
+        "You live on the fruit she finds, on termites, on honey. And you are always hungry."
+      ]
+    },
+    {
+      "id": "s07-cloth",
+      "chunks": [
+        "One day, he finds the old basket rotting by the river. Inside is a faded red cloth.",
+        "He doesn't know why it matters. But he never takes it off again."
+      ]
+    },
+    {
+      "id": "s08-nests",
+      "chunks": [
+        "Every evening, gorillas build a brand-new bed of bent branches. Never the same one twice.",
+        "By five, you can build one in minutes. You've slept in over a thousand beds."
+      ]
+    },
+    {
+      "id": "s09-signs",
+      "chunks": [
+        "And there's something no scientist would expect. His mother keeps making shapes with her hands.",
+        "A touch to the lips before food. Two fists together before sleep. Wild gorillas don't do this. But he copies every single one."
+      ]
+    },
+    {
+      "id": "s10-knuckles",
+      "chunks": [
+        "You try to walk like them, on your knuckles. But gorilla wrists are built for it. Yours bend and bleed.",
+        "On the ground, you're slow. In the trees, you're too heavy for thin branches, and too weak for thick ones."
+      ]
+    },
+    {
+      "id": "s11-weak",
+      "chunks": [
+        "By eight, gorillas your age are already several times stronger than you. Every play fight ends with you face down in the mud.",
+        "And a quiet voice starts to grow. You're too weak."
+      ]
+    },
+    {
+      "id": "s12-leopard",
+      "chunks": [
+        "Then one night, a leopard. The silverback charges, roaring, and it runs.",
+        "But you froze. Couldn't climb. Couldn't fight. Couldn't even roar. You'll get them killed."
+      ]
+    },
+    {
+      "id": "s13-fever",
+      "chunks": [
+        "In the long rains, you drink bad water. A fever that won't break.",
+        "The troop has to move on to find food, and they go. All except one. For six days, she stays beside you, and barely eats."
+      ]
+    },
+    {
+      "id": "s14-hands",
+      "chunks": [
+        "When the fever breaks, something changes. You stop trying to be a gorilla. Your hands can do things theirs can't.",
+        "You fish termites out with a stick, by the hundred. You weave leaves into a roof. You carry water."
+      ]
+    },
+    {
+      "id": "s15-spring",
+      "chunks": [
+        "And when a drought hits, it's you who remembers the hidden spring three valleys away.",
+        "You lead the way. And for the first time, the silverback walks behind you."
+      ]
+    },
+    {
+      "id": "s16-snares",
+      "chunks": [
+        "Then the forest fills with something new. Wire snares, set by poachers. But you build traps too, so you know how they work.",
+        "Every morning, you walk ahead and pull them apart. Wild gorillas have really been seen doing this."
+      ]
+    },
+    {
+      "id": "s17-camera",
+      "chunks": [
+        "Then one morning, a click. A camera, hidden in a tree.",
+        "Days later, a team of researchers creeps through the ferns, and freezes. A boy, sitting with mountain gorillas."
+      ]
+    },
+    {
+      "id": "s18-window",
+      "chunks": [
+        "And they all fear the same thing. Children who grow up with no language past about twelve almost never learn to speak fully.",
+        "Fifteen years of silence. They expect a boy with no words at all."
+      ]
+    },
+    {
+      "id": "s19-tag",
+      "chunks": [
+        "But the oldest researcher isn't looking at the boy. She's staring at the mother's ear. A metal tag. Number seven.",
+        "Twenty years ago, she worked at a sanctuary that taught orphaned gorillas sign language. Gorillas really can learn hundreds of signs.",
+        "Number seven was released into the wild. Nobody ever saw her again."
+      ]
+    },
+    {
+      "id": "s20-hello",
+      "chunks": [
+        "So she tries. Slowly, she signs: hello. The boy stares.",
+        "Then his hands move. Hello. Friend? And then he points at the gorilla beside him, and signs one more word. Mother."
+      ]
+    },
+    {
+      "id": "s21-taught",
+      "chunks": [
+        "He was never without language. For fifteen years, a gorilla passed on the words humans once taught her, to a human child.",
+        "And it may have saved his mind."
+      ]
+    },
+    {
+      "id": "s22-both",
+      "chunks": [
+        "The researcher asks him, in signs, to come with them. He looks at the camp. He looks at his mother.",
+        "She touches his red scarf, and signs: go. And he answers with the one word nobody expected. Both."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "She gave him the words humans gave her."
+      ]
+    }
+  ]
+}

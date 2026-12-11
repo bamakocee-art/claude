@@ -1,0 +1,516 @@
+{
+  "film": "apes",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 8188,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 459,
+      "voiceSeconds": 15.032,
+      "chunks": [
+        {
+          "file": "voice/apes/s01-hook-0.wav",
+          "text": "This boy is fifteen. He has never seen a human face.",
+          "tokens": 59,
+          "seconds": 3.392,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s01-hook-1.wav",
+          "text": "Nobody has ever taught him a single word. But in a few minutes, he's going to have a full conversation with a human, without making a sound. And how he learned to do it will blow your mind.",
+          "tokens": 206,
+          "seconds": 11.52,
+          "fromFrame": 105
+        }
+      ]
+    },
+    {
+      "id": "s02-flood",
+      "from": 459,
+      "durationInFrames": 328,
+      "voiceSeconds": 10.6587,
+      "chunks": [
+        {
+          "file": "voice/apes/s02-flood-0.wav",
+          "text": "Fifteen years earlier, a flash flood tears through a riverside village in the middle of the night.",
+          "tokens": 92,
+          "seconds": 5.312,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s02-flood-1.wav",
+          "text": "One basket floats away into the dark. Inside it, a baby, wrapped in red.",
+          "tokens": 80,
+          "seconds": 5.2267,
+          "fromFrame": 162
+        }
+      ]
+    },
+    {
+      "id": "s03-found",
+      "from": 787,
+      "durationInFrames": 410,
+      "voiceSeconds": 13.3893,
+      "chunks": [
+        {
+          "file": "voice/apes/s03-found-0.wav",
+          "text": "Two days downstream, the basket snags on a fallen tree. A mountain gorilla lifts it out. She lost her own baby only a week ago.",
+          "tokens": 146,
+          "seconds": 8.8107,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s03-found-1.wav",
+          "text": "And there's something odd about her. A tiny metal ring, clipped to one ear.",
+          "tokens": 75,
+          "seconds": 4.4587,
+          "fromFrame": 267
+        }
+      ]
+    },
+    {
+      "id": "s04-silverback",
+      "from": 1197,
+      "durationInFrames": 348,
+      "voiceSeconds": 11.32,
+      "chunks": [
+        {
+          "file": "voice/apes/s04-silverback-0.wav",
+          "text": "The troop isn't sure. The silverback, the giant in charge, weighs almost two hundred kilos. One swipe could end this.",
+          "tokens": 129,
+          "seconds": 7.4453,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s04-silverback-1.wav",
+          "text": "He sniffs the baby. And walks away. In gorilla, that's a yes.",
+          "tokens": 64,
+          "seconds": 3.7547,
+          "fromFrame": 226
+        }
+      ]
+    },
+    {
+      "id": "s05-carry",
+      "from": 1545,
+      "durationInFrames": 352,
+      "voiceSeconds": 11.4693,
+      "chunks": [
+        {
+          "file": "voice/apes/s05-carry-0.wav",
+          "text": "Baby gorillas grab their mother's fur and hang on. Human babies can't.",
+          "tokens": 75,
+          "seconds": 4.5013,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s05-carry-1.wav",
+          "text": "So she does something gorillas almost never do. For months, she walks on three limbs, carrying you in one arm.",
+          "tokens": 120,
+          "seconds": 6.848,
+          "fromFrame": 138
+        }
+      ]
+    },
+    {
+      "id": "s06-food",
+      "from": 1897,
+      "durationInFrames": 364,
+      "voiceSeconds": 11.8533,
+      "chunks": [
+        {
+          "file": "voice/apes/s06-food-0.wav",
+          "text": "An adult gorilla eats up to thirty kilos of leaves and stems a day. Your stomach can't handle most of it.",
+          "tokens": 115,
+          "seconds": 6.912,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s06-food-1.wav",
+          "text": "You live on the fruit she finds, on termites, on honey. And you are always hungry.",
+          "tokens": 89,
+          "seconds": 4.8213,
+          "fromFrame": 210
+        }
+      ]
+    },
+    {
+      "id": "s07-cloth",
+      "from": 2261,
+      "durationInFrames": 293,
+      "voiceSeconds": 9.4853,
+      "chunks": [
+        {
+          "file": "voice/apes/s07-cloth-0.wav",
+          "text": "One day, he finds the old basket rotting by the river. Inside is a faded red cloth.",
+          "tokens": 94,
+          "seconds": 5.696,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s07-cloth-1.wav",
+          "text": "He doesn't know why it matters. But he never takes it off again.",
+          "tokens": 68,
+          "seconds": 3.6693,
+          "fromFrame": 174
+        }
+      ]
+    },
+    {
+      "id": "s08-nests",
+      "from": 2554,
+      "durationInFrames": 335,
+      "voiceSeconds": 10.8933,
+      "chunks": [
+        {
+          "file": "voice/apes/s08-nests-0.wav",
+          "text": "Every evening, gorillas build a brand-new bed of bent branches. Never the same one twice.",
+          "tokens": 95,
+          "seconds": 6.0373,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s08-nests-1.wav",
+          "text": "By five, you can build one in minutes. You've slept in over a thousand beds.",
+          "tokens": 81,
+          "seconds": 4.736,
+          "fromFrame": 184
+        }
+      ]
+    },
+    {
+      "id": "s09-signs",
+      "from": 2889,
+      "durationInFrames": 426,
+      "voiceSeconds": 13.9227,
+      "chunks": [
+        {
+          "file": "voice/apes/s09-signs-0.wav",
+          "text": "And there's something no scientist would expect. His mother keeps making shapes with her hands.",
+          "tokens": 94,
+          "seconds": 5.248,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s09-signs-1.wav",
+          "text": "A touch to the lips before food. Two fists together before sleep. Wild gorillas don't do this. But he copies every single one.",
+          "tokens": 141,
+          "seconds": 8.5547,
+          "fromFrame": 161
+        }
+      ]
+    },
+    {
+      "id": "s10-knuckles",
+      "from": 3315,
+      "durationInFrames": 387,
+      "voiceSeconds": 12.6213,
+      "chunks": [
+        {
+          "file": "voice/apes/s10-knuckles-0.wav",
+          "text": "You try to walk like them, on your knuckles. But gorilla wrists are built for it. Yours bend and bleed.",
+          "tokens": 111,
+          "seconds": 6.4213,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s10-knuckles-1.wav",
+          "text": "On the ground, you're slow. In the trees, you're too heavy for thin branches, and too weak for thick ones.",
+          "tokens": 105,
+          "seconds": 6.08,
+          "fromFrame": 196
+        }
+      ]
+    },
+    {
+      "id": "s11-weak",
+      "from": 3702,
+      "durationInFrames": 335,
+      "voiceSeconds": 10.8933,
+      "chunks": [
+        {
+          "file": "voice/apes/s11-weak-0.wav",
+          "text": "By eight, gorillas your age are already several times stronger than you. Every play fight ends with you face down in the mud.",
+          "tokens": 129,
+          "seconds": 7.5947,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s11-weak-1.wav",
+          "text": "And a quiet voice starts to grow. You're too weak.",
+          "tokens": 54,
+          "seconds": 3.1787,
+          "fromFrame": 231
+        }
+      ]
+    },
+    {
+      "id": "s12-leopard",
+      "from": 4037,
+      "durationInFrames": 279,
+      "voiceSeconds": 9.0373,
+      "chunks": [
+        {
+          "file": "voice/apes/s12-leopard-0.wav",
+          "text": "Then one night, a leopard. The silverback charges, roaring, and it runs.",
+          "tokens": 75,
+          "seconds": 4.352,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s12-leopard-1.wav",
+          "text": "But you froze. Couldn't climb. Couldn't fight. Couldn't even roar. You'll get them killed.",
+          "tokens": 90,
+          "seconds": 4.5653,
+          "fromFrame": 134
+        }
+      ]
+    },
+    {
+      "id": "s13-fever",
+      "from": 4316,
+      "durationInFrames": 378,
+      "voiceSeconds": 12.3227,
+      "chunks": [
+        {
+          "file": "voice/apes/s13-fever-0.wav",
+          "text": "In the long rains, you drink bad water. A fever that won't break.",
+          "tokens": 68,
+          "seconds": 4.032,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s13-fever-1.wav",
+          "text": "The troop has to move on to find food, and they go. All except one. For six days, she stays beside you, and barely eats.",
+          "tokens": 136,
+          "seconds": 8.1707,
+          "fromFrame": 124
+        }
+      ]
+    },
+    {
+      "id": "s14-hands",
+      "from": 4694,
+      "durationInFrames": 385,
+      "voiceSeconds": 12.5573,
+      "chunks": [
+        {
+          "file": "voice/apes/s14-hands-0.wav",
+          "text": "When the fever breaks, something changes. You stop trying to be a gorilla. Your hands can do things theirs can't.",
+          "tokens": 117,
+          "seconds": 6.5707,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s14-hands-1.wav",
+          "text": "You fish termites out with a stick, by the hundred. You weave leaves into a roof. You carry water.",
+          "tokens": 103,
+          "seconds": 5.8667,
+          "fromFrame": 200
+        }
+      ]
+    },
+    {
+      "id": "s15-spring",
+      "from": 5079,
+      "durationInFrames": 284,
+      "voiceSeconds": 9.208,
+      "chunks": [
+        {
+          "file": "voice/apes/s15-spring-0.wav",
+          "text": "And when a drought hits, it's you who remembers the hidden spring three valleys away.",
+          "tokens": 83,
+          "seconds": 4.736,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s15-spring-1.wav",
+          "text": "You lead the way. And for the first time, the silverback walks behind you.",
+          "tokens": 76,
+          "seconds": 4.352,
+          "fromFrame": 145
+        }
+      ]
+    },
+    {
+      "id": "s16-snares",
+      "from": 5363,
+      "durationInFrames": 422,
+      "voiceSeconds": 13.816,
+      "chunks": [
+        {
+          "file": "voice/apes/s16-snares-0.wav",
+          "text": "Then the forest fills with something new. Wire snares, set by poachers. But you build traps too, so you know how they work.",
+          "tokens": 131,
+          "seconds": 7.68,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s16-snares-1.wav",
+          "text": "Every morning, you walk ahead and pull them apart. Wild gorillas have really been seen doing this.",
+          "tokens": 105,
+          "seconds": 6.016,
+          "fromFrame": 234
+        }
+      ]
+    },
+    {
+      "id": "s17-camera",
+      "from": 5785,
+      "durationInFrames": 321,
+      "voiceSeconds": 10.424,
+      "chunks": [
+        {
+          "file": "voice/apes/s17-camera-0.wav",
+          "text": "Then one morning, a click. A camera, hidden in a tree.",
+          "tokens": 57,
+          "seconds": 3.3707,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s17-camera-1.wav",
+          "text": "Days later, a team of researchers creeps through the ferns, and freezes. A boy, sitting with mountain gorillas.",
+          "tokens": 111,
+          "seconds": 6.9333,
+          "fromFrame": 104
+        }
+      ]
+    },
+    {
+      "id": "s18-window",
+      "from": 6106,
+      "durationInFrames": 367,
+      "voiceSeconds": 11.96,
+      "chunks": [
+        {
+          "file": "voice/apes/s18-window-0.wav",
+          "text": "And they all fear the same thing. Children who grow up with no language past about twelve almost never learn to speak fully.",
+          "tokens": 135,
+          "seconds": 7.488,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s18-window-1.wav",
+          "text": "Fifteen years of silence. They expect a boy with no words at all.",
+          "tokens": 72,
+          "seconds": 4.352,
+          "fromFrame": 228
+        }
+      ]
+    },
+    {
+      "id": "s19-tag",
+      "from": 6473,
+      "durationInFrames": 605,
+      "voiceSeconds": 19.888,
+      "chunks": [
+        {
+          "file": "voice/apes/s19-tag-0.wav",
+          "text": "But the oldest researcher isn't looking at the boy. She's staring at the mother's ear. A metal tag. Number seven.",
+          "tokens": 114,
+          "seconds": 6.7627,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s19-tag-1.wav",
+          "text": "Twenty years ago, she worked at a sanctuary that taught orphaned gorillas sign language. Gorillas really can learn hundreds of signs.",
+          "tokens": 141,
+          "seconds": 8.512,
+          "fromFrame": 206
+        },
+        {
+          "file": "voice/apes/s19-tag-2.wav",
+          "text": "Number seven was released into the wild. Nobody ever saw her again.",
+          "tokens": 75,
+          "seconds": 4.3733,
+          "fromFrame": 465
+        }
+      ]
+    },
+    {
+      "id": "s20-hello",
+      "from": 7078,
+      "durationInFrames": 345,
+      "voiceSeconds": 11.2347,
+      "chunks": [
+        {
+          "file": "voice/apes/s20-hello-0.wav",
+          "text": "So she tries. Slowly, she signs: hello. The boy stares.",
+          "tokens": 61,
+          "seconds": 3.84,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s20-hello-1.wav",
+          "text": "Then his hands move. Hello. Friend? And then he points at the gorilla beside him, and signs one more word. Mother.",
+          "tokens": 123,
+          "seconds": 7.2747,
+          "fromFrame": 118
+        }
+      ]
+    },
+    {
+      "id": "s21-taught",
+      "from": 7423,
+      "durationInFrames": 303,
+      "voiceSeconds": 9.8267,
+      "chunks": [
+        {
+          "file": "voice/apes/s21-taught-0.wav",
+          "text": "He was never without language. For fifteen years, a gorilla passed on the words humans once taught her, to a human child.",
+          "tokens": 131,
+          "seconds": 7.7227,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s21-taught-1.wav",
+          "text": "And it may have saved his mind.",
+          "tokens": 33,
+          "seconds": 1.984,
+          "fromFrame": 235
+        }
+      ]
+    },
+    {
+      "id": "s22-both",
+      "from": 7726,
+      "durationInFrames": 385,
+      "voiceSeconds": 12.5573,
+      "chunks": [
+        {
+          "file": "voice/apes/s22-both-0.wav",
+          "text": "The researcher asks him, in signs, to come with them. He looks at the camp. He looks at his mother.",
+          "tokens": 101,
+          "seconds": 5.6107,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/apes/s22-both-1.wav",
+          "text": "She touches his red scarf, and signs: go. And he answers with the one word nobody expected. Both.",
+          "tokens": 108,
+          "seconds": 6.8267,
+          "fromFrame": 171
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 8111,
+      "durationInFrames": 77,
+      "voiceSeconds": 2.304,
+      "chunks": [
+        {
+          "file": "voice/apes/title-0.wav",
+          "text": "She gave him the words humans gave her.",
+          "tokens": 45,
+          "seconds": 2.304,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}
