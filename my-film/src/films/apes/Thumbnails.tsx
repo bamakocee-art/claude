@@ -1,11 +1,11 @@
 // YouTube thumbnail for "What If You Were Raised by Apes in the Jungle?" (1280x720 still).
 // Single-scene style: the boy zoomed in and shocked, a roaring silverback behind him,
-// and the red arrow teasing the twist: his gorilla mother's ear tag (#7).
+// and his gorilla mother's circled ear tag (#7) teasing the twist.
 import React from "react";
 import { useT } from "../../styles/StyleContext";
 import { Character } from "../../components/Character";
 import { Defs, Glow, Gorilla } from "../../components/Scenery";
-import { Arrow, Burst, FrontFace, HookText, Thumb } from "../../components/Thumb";
+import { Burst, FrontFace, HookText, Thumb } from "../../components/Thumb";
 
 const INK = "#0B0B14";
 
@@ -55,7 +55,6 @@ export const ThumbApesSingle: React.FC = () => {
         <text x={tagX + 10} y={tagY + 130} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={84} fill="#FFE14D" stroke={INK} strokeWidth={12} paintOrder="stroke">
           #7
         </text>
-        <Arrow from={[90, 450]} to={[tagX - 48, tagY - 26]} width={34} />
       </svg>
       <HookText top="RAISED BY" bottom="APES" size={200} />
     </Thumb>
