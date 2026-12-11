@@ -35,9 +35,10 @@ export const ThumbApesSingle: React.FC = () => {
         ))}
 
         {/* the silverback, roaring behind him */}
-        <Glow id="th-roar" cx={1560} cy={560} r={420} color="#FF5A3C" intensity={0.45} />
+        <Glow id="th-roar" cx={1560} cy={560} r={460} color="#FF5A3C" intensity={0.6} />
+        <Glow id="th-roar2" cx={360} cy={640} r={360} color="#FF5A3C" intensity={0.5} />
         <g filter="url(#sticker)">
-          <Gorilla x={1620} floor={1420} t={t} s={2.15} facing={-1} pose="stand" silverback roar={1} brow={-1} />
+          <Gorilla x={1620} floor={1420} t={t} s={2.15} facing={-1} pose="stand" silverback fierce roar={0.6} chestBeat={1} />
         </g>
 
         {/* the boy, zoomed right in */}
@@ -48,7 +49,7 @@ export const ThumbApesSingle: React.FC = () => {
 
         {/* his gorilla mother, close, with the ear tag */}
         <g filter="url(#sticker)">
-          <Gorilla x={mx} floor={mf} t={t} s={ms} facing={1} pose="sit" tag brow={0.6} />
+          <Gorilla x={mx} floor={mf} t={t} s={ms} facing={1} pose="sit" tag fierce roar={0.3} />
         </g>
         <circle cx={tagX} cy={tagY} r={46} fill="none" stroke="#FFE14D" strokeWidth={9} strokeDasharray="20 12" />
         <text x={tagX + 10} y={tagY + 130} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={84} fill="#FFE14D" stroke={INK} strokeWidth={12} paintOrder="stroke">

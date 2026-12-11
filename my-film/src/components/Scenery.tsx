@@ -3744,6 +3744,7 @@ export type GorillaProps = {
   carryAt?: LPt;
   fill?: string;
   roar?: number; // 0..1 big open-mouth roar with teeth
+  fierce?: boolean; // bristling fur, heavy V brow, glowing eyes, bared fangs, drool
 };
 export const GORILLA_FUR = "#68625C";
 const GORILLA_FACE = "#A39283";
@@ -3769,6 +3770,7 @@ export const Gorilla: React.FC<GorillaProps> = ({
   carryAt,
   fill = GORILLA_FUR,
   roar = 0,
+  fierce = false,
 }) => {
   const st = useArtStyle();
   const ink = st.outline;
@@ -3784,6 +3786,21 @@ export const Gorilla: React.FC<GorillaProps> = ({
     return (
       <g transform={`rotate(${rot} ${hx - 20} ${hy + 30})`}>
         {silverback ? <path d={`M ${hx - 40} ${hy - 30} Q ${hx - 12} ${hy - 98} ${hx + 18} ${hy - 40} Z`} fill={fill} stroke={ink} strokeWidth={3.5} strokeLinejoin="round" /> : null}
+        {fierce ? (
+          <path
+            d={Array.from({ length: 15 }, (_, i) => {
+              const a = Math.PI * (0.95 + (i / 14) * 1.15);
+              const r0 = 50;
+              const r1 = 78 + (i % 2) * 14;
+              const a2 = a + 0.26;
+              return `${i ? "L" : "M"} ${hx + Math.cos(a) * r0} ${hy + Math.sin(a) * r0} L ${hx + Math.cos(a + 0.13) * r1} ${hy + Math.sin(a + 0.13) * r1} L ${hx + Math.cos(a2) * r0} ${hy + Math.sin(a2) * r0}`;
+            }).join(" ")}
+            fill={fill}
+            stroke={ink}
+            strokeWidth={3}
+            strokeLinejoin="round"
+          />
+        ) : null}
         <ellipse cx={hx} cy={hy} rx={54} ry={58} fill={fill} stroke={ink} strokeWidth={3.5} />
         <ellipse cx={hx} cy={hy} rx={54} ry={58} fill="url(#hatchLight)" opacity={0.35} />
         {/* ear (+ tag) */}
@@ -3796,14 +3813,31 @@ export const Gorilla: React.FC<GorillaProps> = ({
         ) : null}
         {/* face mask */}
         <ellipse cx={hx + 28} cy={hy + 10} rx={32} ry={40} fill={GORILLA_FACE} stroke={ink} strokeWidth={3} />
+        {fierce ? (
+          <g>
+            {/* glowing eye, heavy V brow, wrinkled snout, bared fangs */}
+            <circle cx={hx + 36} cy={hy - 2} r={20} fill="#FFB020" opacity={0.45} />
+            <path d={`M ${hx + 24} ${hy - 4} Q ${hx + 36} ${hy - 14} ${hx + 48} ${hy - 2} Q ${hx + 36} ${hy + 4} ${hx + 24} ${hy - 4} Z`} fill="#FFE14D" stroke={ink} strokeWidth={2.5} />
+            <ellipse cx={hx + 37} cy={hy - 4} rx={2.5} ry={6} fill={ink} />
+            <path d={`M ${hx + 2} ${hy - 34} L ${hx + 40} ${hy - 10} L ${hx + 64} ${hy - 26}`} stroke={ink} strokeWidth={13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={`M ${hx + 44} ${hy + 2} q 6 -4 12 0 M ${hx + 42} ${hy + 8} q 8 -4 16 0`} stroke={ink} strokeWidth={2.5} fill="none" />
+            <ellipse cx={hx + 54} cy={hy + 16} rx={8} ry={5} fill={ink} />
+            <path d={`M ${hx + 10} ${hy + 26} Q ${hx + 40} ${hy + 22} ${hx + 70} ${hy + 26} Q ${hx + 66} ${hy + 72 + 20 * roar} ${hx + 40} ${hy + 76 + 20 * roar} Q ${hx + 14} ${hy + 72 + 20 * roar} ${hx + 10} ${hy + 26} Z`} fill="#5A1E22" stroke={ink} strokeWidth={3.5} />
+            <path d={`M ${hx + 16} ${hy + 27} l 6 26 l 7 -24 Z M ${hx + 56} ${hy + 25} l 6 26 l 6 -24 Z`} fill="#FBFAF6" stroke={ink} strokeWidth={2} strokeLinejoin="round" />
+            <path d={`M ${hx + 30} ${hy + 25} l 4 9 l 4 -9 M ${hx + 40} ${hy + 25} l 4 9 l 4 -9`} fill="#FBFAF6" stroke={ink} strokeWidth={1.5} />
+            <path d={`M ${hx + 20} ${hy + 72 + 20 * roar} l 6 -18 l 6 16 Z M ${hx + 50} ${hy + 74 + 20 * roar} l 6 -18 l 6 16 Z`} fill="#FBFAF6" stroke={ink} strokeWidth={2} strokeLinejoin="round" />
+            <path d={`M ${hx + 62} ${hy + 50} q 4 24 -2 44`} stroke="#DDEFF7" strokeWidth={5} fill="none" strokeLinecap="round" />
+            <path d={`M ${hx + 62} ${hy + 50} q 4 24 -2 44`} stroke={ink} strokeWidth={1.2} fill="none" />
+          </g>
+        ) : null}
         {/* brow ridge */}
-        <path d={`M ${hx + 6} ${hy - 16 + brow * 4} Q ${hx + 30} ${hy - 30 - brow * 6 + (brow < 0 ? 8 : 0)} ${hx + 58} ${hy - 14 + (brow < 0 ? 8 : 0)}`} stroke={ink} strokeWidth={9} fill="none" strokeLinecap="round" />
+        {fierce ? null : <path d={`M ${hx + 6} ${hy - 16 + brow * 4} Q ${hx + 30} ${hy - 30 - brow * 6 + (brow < 0 ? 8 : 0)} ${hx + 58} ${hy - 14 + (brow < 0 ? 8 : 0)}`} stroke={ink} strokeWidth={9} fill="none" strokeLinecap="round" />}
         {/* eye */}
-        {eyesClosed || blink ? <path d={`M ${hx + 28} ${hy - 4} q 7 5 14 0`} stroke={ink} strokeWidth={3} fill="none" /> : <circle cx={hx + 36} cy={hy - 4} r={5} fill={ink} />}
+        {fierce ? null : eyesClosed || blink ? <path d={`M ${hx + 28} ${hy - 4} q 7 5 14 0`} stroke={ink} strokeWidth={3} fill="none" /> : <circle cx={hx + 36} cy={hy - 4} r={5} fill={ink} />}
         {/* nostrils */}
-        <ellipse cx={hx + 52} cy={hy + 12} rx={6} ry={4} fill={ink} />
+        {fierce ? null : <ellipse cx={hx + 52} cy={hy + 12} rx={6} ry={4} fill={ink} />}
         {/* mouth */}
-        {mo > 0.05 ? (
+        {fierce ? null : mo > 0.05 ? (
           <g>
             <path d={`M ${hx + 18 - 6 * roar} ${hy + 28} Q ${hx + 40} ${hy + 30 + (34 + 34 * roar) * mo} ${hx + 60 + 4 * roar} ${hy + 28} Z`} fill="#4A2A2A" stroke={ink} strokeWidth={3} />
             {roar > 0.3 ? <path d={`M ${hx + 26} ${hy + 31} l 5 10 l 5 -10 M ${hx + 46} ${hy + 31} l 5 10 l 5 -10`} fill="#FBFAF6" stroke={ink} strokeWidth={1.5} /> : null}
