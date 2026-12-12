@@ -1,0 +1,509 @@
+{
+  "film": "animalwar",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 7767,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 321,
+      "voiceSeconds": 10.424,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s01-hook-0.wav",
+          "text": "Thirty days ago, every animal on Earth turned on humans.",
+          "tokens": 64,
+          "seconds": 3.776,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s01-hook-1.wav",
+          "text": "Today, the whole war comes down to one dog. And by the end of this video, you'll know which side she chose.",
+          "tokens": 115,
+          "seconds": 6.528,
+          "fromFrame": 116
+        }
+      ]
+    },
+    {
+      "id": "s02-morning",
+      "from": 321,
+      "durationInFrames": 339,
+      "voiceSeconds": 11.0427,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s02-morning-0.wav",
+          "text": "Day one starts like any other. You grab the leash, ready for her morning walk.",
+          "tokens": 86,
+          "seconds": 4.8,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s02-morning-1.wav",
+          "text": "But your dog won't move. She's staring at the window. And every pigeon on the street is staring back.",
+          "tokens": 103,
+          "seconds": 6.1227,
+          "fromFrame": 147
+        }
+      ]
+    },
+    {
+      "id": "s03-run",
+      "from": 660,
+      "durationInFrames": 360,
+      "voiceSeconds": 11.7467,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s03-run-0.wav",
+          "text": "Then she slips her collar and runs. And she's not the only one.",
+          "tokens": 68,
+          "seconds": 3.8827,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s03-run-1.wav",
+          "text": "Nine hundred million dogs. Six hundred million cats. Every pet on Earth walks out the door at the exact same moment.",
+          "tokens": 131,
+          "seconds": 7.744,
+          "fromFrame": 120
+        }
+      ]
+    },
+    {
+      "id": "s04-city",
+      "from": 1020,
+      "durationInFrames": 462,
+      "voiceSeconds": 15.1387,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s04-city-0.wav",
+          "text": "Day two, the city animals strike first. Billions of pigeons black out the sky. Rats pour up from the sewers.",
+          "tokens": 117,
+          "seconds": 7.0827,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s04-city-1.wav",
+          "text": "Some cities have roughly one rat for every person living there. And the crows\u2026 crows can remember a human face for years.",
+          "tokens": 129,
+          "seconds": 7.936,
+          "fromFrame": 216
+        }
+      ]
+    },
+    {
+      "id": "s05-crow",
+      "from": 1482,
+      "durationInFrames": 153,
+      "voiceSeconds": 4.8347,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s05-crow-0.wav",
+          "text": "That's the scary part. They don't just attack.",
+          "tokens": 47,
+          "seconds": 2.624,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s05-crow-1.wav",
+          "text": "They remember exactly who you are.",
+          "tokens": 37,
+          "seconds": 2.0907,
+          "fromFrame": 82
+        }
+      ]
+    },
+    {
+      "id": "s06-bears",
+      "from": 1635,
+      "durationInFrames": 335,
+      "voiceSeconds": 10.8933,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s06-bears-0.wav",
+          "text": "Day five, the big ones arrive. A grizzly bear can weigh as much as four grown men, and run faster than an Olympic sprinter.",
+          "tokens": 130,
+          "seconds": 8.0213,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s06-bears-1.wav",
+          "text": "A fence won't stop it. Neither will a truck.",
+          "tokens": 44,
+          "seconds": 2.752,
+          "fromFrame": 244
+        }
+      ]
+    },
+    {
+      "id": "s07-hippos",
+      "from": 1970,
+      "durationInFrames": 382,
+      "voiceSeconds": 12.472,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s07-hippos-0.wav",
+          "text": "In Africa, the deadliest big animal isn't the lion. It's the hippo. Three tonnes of bad temper that can outrun you on land.",
+          "tokens": 128,
+          "seconds": 8.3413,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s07-hippos-1.wav",
+          "text": "Elephants walk straight through farm fences like they're made of string.",
+          "tokens": 71,
+          "seconds": 4.0107,
+          "fromFrame": 253
+        }
+      ]
+    },
+    {
+      "id": "s08-orcas",
+      "from": 2352,
+      "durationInFrames": 431,
+      "voiceSeconds": 14.1147,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s08-orcas-0.wav",
+          "text": "And the oceans? In real life, orcas have been doing this for years already.",
+          "tokens": 79,
+          "seconds": 4.7147,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s08-orcas-1.wav",
+          "text": "Since twenty twenty, they've rammed hundreds of boats off the coast of Spain and Portugal, snapping off their rudders. Nobody knows exactly why.",
+          "tokens": 150,
+          "seconds": 9.28,
+          "fromFrame": 145
+        }
+      ]
+    },
+    {
+      "id": "s09-bandana",
+      "from": 2783,
+      "durationInFrames": 255,
+      "voiceSeconds": 8.2267,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s09-bandana-0.wav",
+          "text": "On day nine, you see her. Far down the empty street. A dog with a red bandana, watching you.",
+          "tokens": 104,
+          "seconds": 5.952,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s09-bandana-1.wav",
+          "text": "You grip the leash. Then she's gone.",
+          "tokens": 35,
+          "seconds": 2.1547,
+          "fromFrame": 182
+        }
+      ]
+    },
+    {
+      "id": "s10-fight",
+      "from": 3038,
+      "durationInFrames": 358,
+      "voiceSeconds": 11.6613,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s10-fight-0.wav",
+          "text": "But humans aren't helpless. We have tools, cities, and teamwork. Big animals can be fenced in, scared off, and tracked from the sky.",
+          "tokens": 141,
+          "seconds": 8.2773,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s10-fight-1.wav",
+          "text": "For a few days, it actually looks like we might win.",
+          "tokens": 59,
+          "seconds": 3.264,
+          "fromFrame": 251
+        }
+      ]
+    },
+    {
+      "id": "s11-hum",
+      "from": 3396,
+      "durationInFrames": 239,
+      "voiceSeconds": 7.7147,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s11-hum-0.wav",
+          "text": "Then, on day twelve, you hear it. A hum, coming from the horizon.",
+          "tokens": 68,
+          "seconds": 3.9253,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s11-hum-1.wav",
+          "text": "The small ones have joined. And that's when the war really starts.",
+          "tokens": 67,
+          "seconds": 3.6693,
+          "fromFrame": 121
+        }
+      ]
+    },
+    {
+      "id": "s12-mosquito",
+      "from": 3635,
+      "durationInFrames": 415,
+      "voiceSeconds": 13.56,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s12-mosquito-0.wav",
+          "text": "The deadliest animal on Earth isn't a shark or a snake. It's the mosquito.",
+          "tokens": 78,
+          "seconds": 4.6507,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s12-mosquito-1.wav",
+          "text": "Even in peacetime, the diseases mosquitoes carry kill hundreds of thousands of people every single year. Now imagine they were aiming.",
+          "tokens": 141,
+          "seconds": 8.7893,
+          "fromFrame": 143
+        }
+      ]
+    },
+    {
+      "id": "s13-ants",
+      "from": 4050,
+      "durationInFrames": 394,
+      "voiceSeconds": 12.856,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s13-ants-0.wav",
+          "text": "Then the ground starts moving. There are about twenty quadrillion ants on Earth.",
+          "tokens": 85,
+          "seconds": 4.544,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s13-ants-1.wav",
+          "text": "That's two and a half million ants for every human alive. Together, they weigh more than all the wild birds and mammals combined.",
+          "tokens": 135,
+          "seconds": 8.192,
+          "fromFrame": 139
+        }
+      ]
+    },
+    {
+      "id": "s14-bees",
+      "from": 4444,
+      "durationInFrames": 332,
+      "voiceSeconds": 10.808,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s14-bees-0.wav",
+          "text": "But the worst attack is quiet. The bees simply stop.",
+          "tokens": 57,
+          "seconds": 3.3493,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s14-bees-1.wav",
+          "text": "Three out of every four kinds of crops we grow need pollinators. Without them, the shelves start emptying. Fast.",
+          "tokens": 123,
+          "seconds": 7.3387,
+          "fromFrame": 104
+        }
+      ]
+    },
+    {
+      "id": "s15-low",
+      "from": 4776,
+      "durationInFrames": 277,
+      "voiceSeconds": 8.9733,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s15-low-0.wav",
+          "text": "Day eighteen. You haven't seen another person in days. The power is out. All you have left is an empty leash.",
+          "tokens": 114,
+          "seconds": 6.784,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s15-low-1.wav",
+          "text": "She left you. Everything left you.",
+          "tokens": 35,
+          "seconds": 2.0693,
+          "fromFrame": 207
+        }
+      ]
+    },
+    {
+      "id": "s16-alley",
+      "from": 5053,
+      "durationInFrames": 287,
+      "voiceSeconds": 9.3147,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s16-alley-0.wav",
+          "text": "Day twenty, a bear corners you in an alley. There's nowhere left to run.",
+          "tokens": 73,
+          "seconds": 4.224,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s16-alley-1.wav",
+          "text": "Then, from the end of the street\u2026 a bark. The bear turns away, and follows the sound.",
+          "tokens": 87,
+          "seconds": 4.9707,
+          "fromFrame": 130
+        }
+      ]
+    },
+    {
+      "id": "s17-sightings",
+      "from": 5340,
+      "durationInFrames": 396,
+      "voiceSeconds": 12.9413,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s17-sightings-0.wav",
+          "text": "It happens again. And again. A swarm of rats turns away at the last second. Bins crash over, blocking a street full of crows.",
+          "tokens": 135,
+          "seconds": 8.5973,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s17-sightings-1.wav",
+          "text": "Every time you're trapped, something leads them away from you. Six times.",
+          "tokens": 73,
+          "seconds": 4.224,
+          "fromFrame": 261
+        }
+      ]
+    },
+    {
+      "id": "s18-turn",
+      "from": 5736,
+      "durationInFrames": 366,
+      "voiceSeconds": 11.9173,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s18-turn-0.wav",
+          "text": "So you stop hiding. You follow the trail. And for the first time in this war, you stop fighting back.",
+          "tokens": 108,
+          "seconds": 6.016,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s18-turn-1.wav",
+          "text": "You leave out water for the strays. You plant flowers for the bees. The voice is quieter now.",
+          "tokens": 93,
+          "seconds": 5.7813,
+          "fromFrame": 184
+        }
+      ]
+    },
+    {
+      "id": "s19-biscuit",
+      "from": 6102,
+      "durationInFrames": 371,
+      "voiceSeconds": 12.088,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s19-biscuit-0.wav",
+          "text": "On day twenty-eight, she finally lets you catch up. Up close, the bandana is a torn strip of the blanket from her bed.",
+          "tokens": 128,
+          "seconds": 7.5947,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s19-biscuit-1.wav",
+          "text": "It's Biscuit. She never left you. She's been guarding you this whole war.",
+          "tokens": 73,
+          "seconds": 4.3733,
+          "fromFrame": 231
+        }
+      ]
+    },
+    {
+      "id": "s20-refuge",
+      "from": 6473,
+      "durationInFrames": 510,
+      "voiceSeconds": 16.7387,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s20-refuge-0.wav",
+          "text": "Then she leads you over the hill to the animals' side. You expect an army camp.",
+          "tokens": 85,
+          "seconds": 4.864,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s20-refuge-1.wav",
+          "text": "But it's not. It's burned forest, dried up rivers, and animals with nowhere left to go. They didn't start this war to win. They started it because they were running out of places to live.",
+          "tokens": 197,
+          "seconds": 11.7547,
+          "fromFrame": 149
+        }
+      ]
+    },
+    {
+      "id": "s21-choice",
+      "from": 6983,
+      "durationInFrames": 273,
+      "voiceSeconds": 8.8453,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s21-choice-0.wav",
+          "text": "Which brings us back to day thirty. Eight billion humans on one side. Every animal on Earth on the other.",
+          "tokens": 110,
+          "seconds": 6.6347,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s21-choice-1.wav",
+          "text": "And one dog in the middle, choosing.",
+          "tokens": 37,
+          "seconds": 2.0907,
+          "fromFrame": 202
+        }
+      ]
+    },
+    {
+      "id": "s22-end",
+      "from": 7256,
+      "durationInFrames": 437,
+      "voiceSeconds": 14.2853,
+      "chunks": [
+        {
+          "file": "voice/animalwar/s22-end-0.wav",
+          "text": "She walks back to you, and sits down at your feet. The bear sits down too. The crows go quiet.",
+          "tokens": 103,
+          "seconds": 5.9947,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/animalwar/s22-end-1.wav",
+          "text": "Because if one animal can still trust one human\u2026 maybe this war doesn't have to end with a winner. Maybe it ends with sharing the planet.",
+          "tokens": 145,
+          "seconds": 8.1707,
+          "fromFrame": 183
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 7693,
+      "durationInFrames": 74,
+      "voiceSeconds": 2.1973,
+      "chunks": [
+        {
+          "file": "voice/animalwar/title-0.wav",
+          "text": "She was never on their side or yours.",
+          "tokens": 40,
+          "seconds": 2.1973,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

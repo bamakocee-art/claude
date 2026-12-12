@@ -1486,4 +1486,96 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+
+// ======================= ANIMAL WAR FILM =======================
+// ---------- FLOCK: a flock of wings taking off ----------
+{
+  const f = svf();
+  writeWav(
+    "flock",
+    make(1.6, (t, i, n) => {
+      const p = i / n;
+      const flap = 0.5 + 0.5 * sine(t * (14 + 6 * rand()));
+      const env = Math.min(1, t * 8) * (1 - p) ** 1.5;
+      return f(noise(), 900 + 600 * flap, 0.6).band * flap * env * 1.6;
+    }),
+    0.45,
+  );
+}
+// ---------- CAW: two crow calls ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "caw",
+    make(1.0, (t) => {
+      let amp = 0;
+      for (const g of [0, 0.45]) {
+        const d = t - g;
+        if (d > 0 && d < 0.32) amp = Math.sin((Math.PI * d) / 0.32) ** 0.5;
+      }
+      const pitch = 420 - 120 * ((t % 0.45) / 0.45);
+      ph += pitch / SR;
+      const tone = sine(ph) + 0.6 * sine(ph * 2) + 0.4 * sine(ph * 3);
+      return (tone * 0.4 + f(noise(), 1400, 0.5).band * 1.3) * amp;
+    }),
+    0.5,
+  );
+}
+// ---------- BARK: two dog barks ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "bark",
+    make(0.8, (t) => {
+      let amp = 0;
+      let d0 = 0;
+      for (const g of [0, 0.36]) {
+        const d = t - g;
+        if (d > 0 && d < 0.18) {
+          amp = Math.min(1, d * 60) * (1 - d / 0.18) ** 1.2;
+          d0 = d;
+        }
+      }
+      const pitch = 380 + 220 * Math.exp(-d0 * 25);
+      ph += pitch / SR;
+      return (sine(ph) * 0.5 + 0.35 * sine(ph * 2) + f(noise(), 900, 0.4).band * 1.4) * amp;
+    }),
+    0.6,
+  );
+}
+// ---------- SWARM: insect hum, wobbling (loopable bed, 4 s) ----------
+{
+  const ph = [0, 0, 0, 0, 0];
+  const base = [520, 547, 590, 610, 655];
+  writeWav(
+    "swarm",
+    make(4, (t, i, n) => {
+      let v = 0;
+      base.forEach((b, k) => {
+        ph[k] += (b + 18 * sine(t * (1.3 + k * 0.4))) / SR;
+        v += sine(ph[k]) + 0.4 * sine(ph[k] * 2);
+      });
+      const edge = Math.min(1, t * 4, (n - i) / SR * 4);
+      return v * 0.2 * edge;
+    }),
+    0.4,
+  );
+}
+// ---------- SIREN: rising and falling wail ----------
+{
+  let ph = 0;
+  writeWav(
+    "siren",
+    make(3, (t, i, n) => {
+      const pitch = 650 + 300 * sine(t * 0.5 - 0.25);
+      ph += pitch / SR;
+      const edge = Math.min(1, t * 3, (n - i) / SR * 3);
+      return (sine(ph) + 0.25 * sine(ph * 3)) * edge;
+    }),
+    0.35,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

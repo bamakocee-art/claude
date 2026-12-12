@@ -32,7 +32,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | null;
   tint?: string; // body colour override (other people: friends, passers-by)
   hair?: boolean; // a ponytail (his friend)
   capSmall?: number; // "cap": 0 = fits, 1 = far too small, perched on top of a big head
@@ -664,6 +664,23 @@ export const Character: React.FC<Props> = ({
                 const wx = h[0] + (c[0] - h[0]) * 0.18;
                 const wy = h[1] + (c[1] - h[1]) * 0.18;
                 return <ellipse cx={wx} cy={wy} rx={limbW * 0.75 + 4} ry={limbW * 0.75 + 4} fill={st.scarf} stroke={ink} strokeWidth={2} />;
+              })()
+            : null}
+          {item === "leash" && !shadow
+            ? (() => {
+                // a red dog leash wrapped round the back wrist, the clip end dangling
+                const [, c, h] = arms[0];
+                const wx = h[0] + (c[0] - h[0]) * 0.2;
+                const wy = h[1] + (c[1] - h[1]) * 0.2;
+                const sway = Math.sin(t * 0.08) * 6;
+                return (
+                  <g>
+                    <path d={`M ${wx} ${wy} q ${8 + sway} 40 ${sway} 70`} stroke={ink} strokeWidth={8} fill="none" strokeLinecap="round" />
+                    <path d={`M ${wx} ${wy} q ${8 + sway} 40 ${sway} 70`} stroke={st.scarf} strokeWidth={4.5} fill="none" strokeLinecap="round" />
+                    <rect x={wx + sway - 5} y={wy + 68} width={10} height={14} rx={3} fill="#C4CCD2" stroke={ink} strokeWidth={2} />
+                    <ellipse cx={wx} cy={wy} rx={limbW * 0.75 + 4} ry={limbW * 0.75 + 4} fill={st.scarf} stroke={ink} strokeWidth={2} />
+                  </g>
+                );
               })()
             : null}
           {item === "mug" && !shadow
