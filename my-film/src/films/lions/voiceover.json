@@ -1,0 +1,171 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chunks": [
+        "This boy has lived with lions for ten years.",
+        "Tonight, twenty armed hunters are coming to kill his pride. He's going to stand between them. And the hunter leading them is the one person on Earth he should never have to face."
+      ]
+    },
+    {
+      "id": "s02-village",
+      "chunks": [
+        "Ten years earlier. A drought. In a village at the edge of the savanna, a girl ties a red bead anklet on her little brother.",
+        "That night, he toddles after a goat, out into the tall grass. And he doesn't come back."
+      ]
+    },
+    {
+      "id": "s03-tracks",
+      "chunks": [
+        "At sunrise, the village finds only one thing. Lion tracks.",
+        "Everyone knows what that means. His sister never forgets it."
+      ]
+    },
+    {
+      "id": "s04-cubs",
+      "chunks": [
+        "But two miles away, under an acacia tree, a toddler is asleep in a pile of lion cubs.",
+        "Nobody knows why the lions didn't eat him. Not yet."
+      ]
+    },
+    {
+      "id": "s05-creche",
+      "chunks": [
+        "Lionesses raise their cubs together, in a group scientists call a creche.",
+        "Any mother will feed, clean and guard any cub. To them, you're just one more mouth.",
+        "And one lioness, the one who found you, never lets you out of her sight."
+      ]
+    },
+    {
+      "id": "s06-sleep",
+      "chunks": [
+        "Lions sleep up to twenty hours a day. You can't.",
+        "So you spend the hottest hours of your childhood awake, alone, watching a pile of snoring lions.",
+        "And in the heat, lions just stop. Their bodies can't cool down fast enough. Yours can. Remember that."
+      ]
+    },
+    {
+      "id": "s07-food",
+      "chunks": [
+        "A lion can eat forty kilos of meat in one meal, then nothing for days. You always eat last.",
+        "Raw meat makes you sick. You live on scraps, wild fruit and termites."
+      ]
+    },
+    {
+      "id": "s08-night",
+      "chunks": [
+        "At night, lions see about six times better than you. You see almost nothing.",
+        "So you learn to walk in the dark holding on to your mother's tail.",
+        "Out there, hyenas whoop and cackle in the dark. You learn to hate that sound."
+      ]
+    },
+    {
+      "id": "s09-prey",
+      "chunks": [
+        "Lion cubs grow fast. By two, they outweigh you. Play fights get rough. Claws are claws.",
+        "And a cold voice starts whispering. You're prey."
+      ]
+    },
+    {
+      "id": "s10-takeover",
+      "chunks": [
+        "Then the worst day in a pride's life. Two new males fight their way in and drive out the old king.",
+        "And new males do something terrible. They kill every cub that isn't theirs.",
+        "Mothers run. Cubs hide. Nobody is safe."
+      ]
+    },
+    {
+      "id": "s11-climb",
+      "chunks": [
+        "The lionesses scatter. His mother hides him in a thorn bush. A male finds the scent and comes closer.",
+        "So he does the one thing no cub can. He climbs."
+      ]
+    },
+    {
+      "id": "s12-low",
+      "chunks": [
+        "His mother survives, but she's hurt. She can't hunt. The pride is scattered, the drought is back. Nine days with no food, and you're nine years old.",
+        "You'll die out here."
+      ]
+    },
+    {
+      "id": "s13-hyenas",
+      "chunks": [
+        "But you have something lions don't. You can sweat. You can move in the midday heat that knocks lions out.",
+        "And you can do something real hunters have done for thousands of years. Walk straight up to hyenas on a kill, look huge, and take it."
+      ]
+    },
+    {
+      "id": "s14-fire",
+      "chunks": [
+        "You drag the meat home and feed her.",
+        "When lightning starts a grass fire, you carry a burning branch back. Nothing in the night comes near it.",
+        "Day after day, you keep her alive."
+      ]
+    },
+    {
+      "id": "s15-lookout",
+      "chunks": [
+        "Slowly, the pride rebuilds. And it has a new job for you. You climb. You watch. When you call, the lions move.",
+        "The voice is quieter now."
+      ]
+    },
+    {
+      "id": "s16-cattle",
+      "chunks": [
+        "Then the new males start raiding the village cattle.",
+        "And the villagers blame the one pride everybody talks about. The one with the strange cub that walks on two legs.",
+        "Thirty cows in one month. The village is scared, and it's angry."
+      ]
+    },
+    {
+      "id": "s17-hunter",
+      "chunks": [
+        "The hunters are led by a young woman. For ten years, she's tracked lions.",
+        "Because when she was ten, lions took her little brother."
+      ]
+    },
+    {
+      "id": "s18-standoff",
+      "chunks": [
+        "She aims her spear at an old lioness. And a boy jumps in front of it. Arms wide. Not running.",
+        "In the torchlight, something red flashes at his ankle. Beads. Her beads."
+      ]
+    },
+    {
+      "id": "s19-truth",
+      "chunks": [
+        "Here's what nobody knew. That night, it wasn't lions that found him first. It was hyenas.",
+        "The lioness heard him cry, and charged straight through them.",
+        "The tracks in the dust didn't show lions taking him. They showed lions saving him."
+      ]
+    },
+    {
+      "id": "s20-spear",
+      "chunks": [
+        "Her spear hits the dirt. For ten years, she hunted the animal that raised her brother.",
+        "And the animal she was about to kill is the reason he's alive."
+      ]
+    },
+    {
+      "id": "s21-lights",
+      "chunks": [
+        "So they try something new. Flashing lights around the cattle at night.",
+        "It's a real idea, invented by a real eleven-year-old boy in Kenya, and lions really do stay away. Nobody has to die."
+      ]
+    },
+    {
+      "id": "s22-end",
+      "chunks": [
+        "Lions live about fifteen years in the wild. Hers are almost done. So for one last night, he stays beside her. She sniffs his anklet, the way she did the very first night.",
+        "And at sunrise, he walks home with his sister. Behind him, from the ridge, comes one long, low roar."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "The tracks said lions took him."
+      ]
+    }
+  ]
+}

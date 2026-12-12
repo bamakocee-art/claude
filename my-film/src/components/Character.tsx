@@ -32,7 +32,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | null;
   tint?: string; // body colour override (other people: friends, passers-by)
   hair?: boolean; // a ponytail (his friend)
   capSmall?: number; // "cap": 0 = fits, 1 = far too small, perched on top of a big head
@@ -332,6 +332,27 @@ export const Character: React.FC<Props> = ({
             <ellipse cx={legs[1][2][0]} cy={legs[1][2][1] - 6} rx={(10 + 12 * (injury.ankleSwell ?? 0)) * 0.8} ry={(8 + 9 * (injury.ankleSwell ?? 0)) * 0.7} fill={st.scarf} opacity={0.35 * (injury.ankleSwell ?? 0)} />
           ) : null}
 
+          {!shadow && item === "anklet"
+            ? (() => {
+                // a band of red beads just above the front foot
+                const [, k, f] = legs[1];
+                const dx = k[0] - f[0];
+                const dy = k[1] - f[1];
+                const len = Math.hypot(dx, dy) || 1;
+                const px = f[0] + (dx / len) * (limbW * 0.9 + 6);
+                const py = f[1] + (dy / len) * (limbW * 0.9 + 6);
+                const nx = -dy / len;
+                const ny = dx / len;
+                const r = limbW * 0.28 + 3;
+                return (
+                  <g>
+                    {[-1, -0.5, 0, 0.5, 1].map((q) => (
+                      <circle key={q} cx={px + nx * q * (limbW * 0.55 + 3)} cy={py + ny * q * (limbW * 0.55 + 3)} r={r} fill={st.scarf} stroke={ink} strokeWidth={2} />
+                    ))}
+                  </g>
+                );
+              })()
+            : null}
           <ellipse cx={0} cy={bodyY} rx={bodyRx} ry={bodyRy} fill={fill} stroke={line} strokeWidth={lineW} />
           {!shadow && tight > 0 ? (
             <g>

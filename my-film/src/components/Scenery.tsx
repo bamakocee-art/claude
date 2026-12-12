@@ -4201,3 +4201,361 @@ export const TermiteMound: React.FC<{ x: number; floor: number; s?: number }> = 
     </g>
   );
 };
+
+// ======================= SAVANNA / LIONS =======================
+export type LionProps = {
+  x: number;
+  floor: number;
+  t: number;
+  s?: number;
+  facing?: 1 | -1;
+  mane?: boolean; // adult male
+  cub?: boolean; // bigger head, faint spots
+  walk?: number; // 0..1
+  run?: number; // 0..1
+  phase?: number;
+  lie?: boolean; // lying down, head up (sphinx)
+  sleep?: boolean; // lying flat, head down on the paws, eyes shut
+  headDown?: number; // 0..1 (eating, sniffing)
+  roar?: number; // 0..1 head up, jaws wide
+  fierce?: boolean; // snarl: wrinkled muzzle, fangs, glowing slit eyes
+  eyesClosed?: boolean;
+  eyesGlow?: boolean;
+  wounded?: boolean; // scratches + a limp
+  carry?: React.ReactNode; // drawn at the mouth (local 0,0 = jaws)
+  fill?: string;
+};
+export const LION_FUR = "#E3CB9A";
+const LION_MANE = "#B98C52";
+export const Lion: React.FC<LionProps> = ({ x, floor, t, s = 1, facing = 1, mane = false, cub = false, walk = 0, run = 0, phase = 0, lie = false, sleep = false, headDown = 0, roar = 0, fierce = false, eyesClosed = false, eyesGlow = false, wounded = false, carry, fill = LION_FUR }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const g = t * (0.5 * run + 0.2 * walk) + phase;
+  const sw = 34 * run + 16 * walk;
+  const bob = lie || sleep ? 0 : -Math.abs(Math.sin(g)) * 10 * run;
+  const breathe = Math.sin(t * 0.1 + phase) * (sleep ? 3 : 1.2);
+  const down = lie || sleep;
+  const bodyY = down ? -56 : -150;
+  const blink = Math.floor(t + phase * 31 + 40) % 89 < 3;
+  const limp = wounded && !down ? Math.max(0, Math.sin(g)) * 6 : 0;
+  const leg = (hx: number, a: number, k: number, w = 26) => {
+    const hy = bodyY + 26;
+    const rad = (a * Math.PI) / 180;
+    const len = -hy;
+    const kx = hx + Math.sin(rad) * len * 0.5 + 8 * k;
+    const ky = hy + len * 0.5;
+    const fx = hx + Math.sin(rad) * len;
+    const fy = Math.min(0, hy + Math.cos(rad) * len) - bob;
+    const d = `M ${hx} ${hy} Q ${kx} ${ky} ${fx} ${fy}`;
+    return (
+      <g>
+        <path d={d} stroke={ink} strokeWidth={w + 8} fill="none" strokeLinecap="round" />
+        <path d={d} stroke={fill} strokeWidth={w} fill="none" strokeLinecap="round" />
+        <ellipse cx={fx + 8} cy={fy - 6} rx={18} ry={10} fill={fill} stroke={ink} strokeWidth={3} />
+      </g>
+    );
+  };
+  // head position
+  const hx = down ? 170 : 172;
+  const hy = sleep ? -40 : down ? -118 : -205 + 40 * headDown;
+  const headRot = -28 * roar + 30 * headDown + (sleep ? 10 : 0);
+  const hk = cub ? 1.3 : 1;
+  const glow = eyesGlow || fierce;
+  const mo = Math.max(roar, fierce ? 0.45 : 0);
+  const tailA = Math.sin(t * 0.08 + phase) * 8;
+  const head = (
+    <g transform={`translate(${hx} ${hy}) rotate(${headRot}) scale(${hk})`}>
+      {mane ? (
+        <path
+          d={Array.from({ length: 22 }, (_, i) => {
+            const a = (i / 22) * Math.PI * 2;
+            const r0 = 70;
+            const r1 = 96 + (i % 2) * 12 + (fierce ? 10 : 0);
+            const a2 = a + (Math.PI * 2) / 22;
+            return `${i ? "L" : "M"} ${-14 + Math.cos(a) * r0} ${Math.sin(a) * r0} L ${-14 + Math.cos(a + 0.14) * r1} ${Math.sin(a + 0.14) * r1} L ${-14 + Math.cos(a2) * r0} ${Math.sin(a2) * r0}`;
+          }).join(" ") + " Z"}
+          fill={LION_MANE}
+          stroke={ink}
+          strokeWidth={3.5}
+          strokeLinejoin="round"
+        />
+      ) : null}
+      {mane ? <circle cx={-14} cy={0} r={72} fill={LION_MANE} /> : null}
+      {mane ? <circle cx={-14} cy={0} r={72} fill="url(#hatch)" opacity={0.35} /> : null}
+      {/* ear */}
+      <circle cx={-22} cy={-38} r={15} fill={fill} stroke={ink} strokeWidth={3} />
+      <circle cx={-22} cy={-38} r={7} fill="#5A4636" opacity={0.6} />
+      <ellipse cx={0} cy={0} rx={50} ry={44} fill={fill} stroke={ink} strokeWidth={3.5} />
+      <ellipse cx={0} cy={0} rx={50} ry={44} fill="url(#hatchLight)" opacity={0.3} />
+      {/* muzzle */}
+      <ellipse cx={40} cy={14} rx={30} ry={22} fill="#F2E4C4" stroke={ink} strokeWidth={3} />
+      <path d="M 62 2 L 52 2 L 57 10 Z" fill="#5A3A30" stroke={ink} strokeWidth={2} strokeLinejoin="round" />
+      {/* eye */}
+      {glow ? <circle cx={22} cy={-12} r={14} fill="#FFB020" opacity={0.45} /> : null}
+      {eyesClosed || sleep || (blink && !glow) ? (
+        <path d="M 14 -12 q 8 5 16 0" stroke={ink} strokeWidth={3} fill="none" />
+      ) : glow ? (
+        <g>
+          <path d="M 12 -12 Q 22 -20 32 -11 Q 22 -6 12 -12 Z" fill="#FFE14D" stroke={ink} strokeWidth={2.5} />
+          <ellipse cx={22} cy={-12} rx={2} ry={5} fill={ink} />
+        </g>
+      ) : (
+        <circle cx={22} cy={-12} r={5} fill={ink} />
+      )}
+      {fierce ? <path d="M 6 -26 L 26 -18 L 40 -26" stroke={ink} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : <path d="M 12 -24 q 10 -5 20 0" stroke={ink} strokeWidth={3} fill="none" />}
+      {fierce ? <path d="M 40 -4 q 6 -3 12 0 M 38 2 q 7 -3 14 0" stroke={ink} strokeWidth={2} fill="none" /> : null}
+      {/* mouth */}
+      {mo > 0.05 ? (
+        <g>
+          <path d={`M 24 26 Q 46 ${26 + 44 * mo} 66 22 L 60 20 Q 44 22 24 26 Z`} fill="#5A1E22" stroke={ink} strokeWidth={3} />
+          <path d="M 30 25 l 4 14 l 4 -13 M 54 22 l 4 14 l 4 -14" fill="#FBFAF6" stroke={ink} strokeWidth={1.5} />
+          {mo > 0.4 ? <path d={`M 34 ${24 + 38 * mo} l 4 -12 l 4 12 M 52 ${22 + 38 * mo} l 4 -12 l 4 12`} fill="#FBFAF6" stroke={ink} strokeWidth={1.5} /> : null}
+        </g>
+      ) : (
+        <path d="M 56 12 q -4 14 -16 14 M 56 12 q 2 14 12 12" stroke={ink} strokeWidth={2.5} fill="none" />
+      )}
+      {carry ? <g transform="translate(56 34)">{carry}</g> : null}
+      {cub ? [0, 1, 2].map((i) => <circle key={i} cx={-20 + i * 12} cy={18 + (i % 2) * 6} r={3} fill={ink} opacity={0.25} />) : null}
+    </g>
+  );
+  let body: React.ReactNode;
+  if (down) {
+    body = (
+      <g>
+        {/* tail */}
+        <path d={`M -130 ${bodyY + 6} Q -200 ${bodyY + 40} -250 ${-8 + tailA}`} stroke={ink} strokeWidth={14} fill="none" strokeLinecap="round" />
+        <path d={`M -130 ${bodyY + 6} Q -200 ${bodyY + 40} -250 ${-8 + tailA}`} stroke={fill} strokeWidth={8} fill="none" strokeLinecap="round" />
+        <ellipse cx={-256} cy={-8 + tailA} rx={16} ry={11} fill="#7A5A3A" stroke={ink} strokeWidth={2.5} />
+        <ellipse cx={0} cy={bodyY + breathe * 0.4} rx={150} ry={50 + breathe} fill={fill} stroke={ink} strokeWidth={3.5} />
+        <ellipse cx={0} cy={bodyY} rx={150} ry={50} fill="url(#hatchLight)" opacity={0.3} />
+        <ellipse cx={-90} cy={-40} rx={56} ry={40} fill={fill} stroke={ink} strokeWidth={3} />
+        {/* front paws forward */}
+        <path d={`M 90 -40 L 200 -12`} stroke={ink} strokeWidth={30} strokeLinecap="round" />
+        <path d={`M 90 -40 L 200 -12`} stroke={fill} strokeWidth={22} strokeLinecap="round" />
+        {mane ? <ellipse cx={110} cy={-80} rx={70} ry={60} fill={LION_MANE} stroke={ink} strokeWidth={3} /> : null}
+        {head}
+      </g>
+    );
+  } else {
+    body = (
+      <g>
+        <g opacity={0.85}>
+          {leg(-80, -Math.sin(g + 1.3) * sw, -1)}
+          {leg(96, Math.sin(g + 1.6) * sw, 1)}
+        </g>
+        <g transform={`rotate(${tailA} -130 ${bodyY - 10})`}>
+          <path d={`M -130 ${bodyY - 10} Q -200 ${bodyY - 4} -230 ${bodyY + 90}`} stroke={ink} strokeWidth={14} fill="none" strokeLinecap="round" />
+          <path d={`M -130 ${bodyY - 10} Q -200 ${bodyY - 4} -230 ${bodyY + 90}`} stroke={fill} strokeWidth={8} fill="none" strokeLinecap="round" />
+          <ellipse cx={-232} cy={bodyY + 98} rx={12} ry={17} fill="#7A5A3A" stroke={ink} strokeWidth={2.5} />
+        </g>
+        <ellipse cx={0} cy={bodyY + breathe * 0.4 + limp} rx={140} ry={54 + breathe} fill={fill} stroke={ink} strokeWidth={3.5} />
+        <ellipse cx={0} cy={bodyY + limp} rx={140} ry={54} fill="url(#hatchLight)" opacity={0.3} />
+        {mane ? <path d={`M 60 ${bodyY - 40} Q 170 ${bodyY - 110} 190 ${bodyY - 20} Q 170 ${bodyY + 60} 90 ${bodyY + 40} Z`} fill={LION_MANE} stroke={ink} strokeWidth={3} /> : null}
+        {wounded ? <path d={`M -30 ${bodyY - 30} l 30 28 M -14 ${bodyY - 36} l 30 28 M 2 ${bodyY - 40} l 30 28`} stroke="#B8484E" strokeWidth={4} strokeLinecap="round" /> : null}
+        {leg(-60, Math.sin(g) * sw, -1)}
+        {leg(116, -Math.sin(g + 0.4) * sw, 1)}
+        {head}
+      </g>
+    );
+  }
+  return (
+    <g transform={`translate(${x} ${floor + bob}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      {body}
+    </g>
+  );
+};
+
+// A spotted hyena, side-on (sloping back, round ears). Origin = floor centre.
+export const Hyena: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; run?: number; phase?: number; cower?: number; laugh?: number; eyesGlow?: boolean }> = ({ x, floor, t, s = 1, facing = 1, run = 0, phase = 0, cower = 0, laugh = 0, eyesGlow = false }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const fill = "#C9BBA0";
+  const g = t * 0.5 * run + phase;
+  const sw = 30 * run;
+  const leg = (hx: number, hy: number, a: number) => {
+    const rad = (a * Math.PI) / 180;
+    const len = -hy;
+    const fx = hx + Math.sin(rad) * len;
+    const d = `M ${hx} ${hy} Q ${hx + Math.sin(rad) * len * 0.5 + 6} ${hy + len * 0.5} ${fx} 0`;
+    return (
+      <g>
+        <path d={d} stroke={ink} strokeWidth={22} fill="none" strokeLinecap="round" />
+        <path d={d} stroke={fill} strokeWidth={15} fill="none" strokeLinecap="round" />
+      </g>
+    );
+  };
+  const tilt = -14 + 10 * cower;
+  const lo = 30 * cower;
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      <g opacity={0.85}>
+        {leg(-70, -110 + lo, -Math.sin(g + 1.2) * sw)}
+        {leg(70, -140 + lo, Math.sin(g + 1.5) * sw)}
+      </g>
+      <path d={`M -105 ${-128 + lo} q -40 20 -36 70`} stroke={ink} strokeWidth={10} fill="none" strokeLinecap="round" />
+      <g transform={`rotate(${tilt} 0 ${-140 + lo})`}>
+        <ellipse cx={0} cy={-140 + lo} rx={118} ry={46} fill={fill} stroke={ink} strokeWidth={3.5} />
+        {Array.from({ length: 12 }, (_, i) => (
+          <circle key={i} cx={-80 + (i % 6) * 32} cy={-150 + lo + Math.floor(i / 6) * 22} r={6} fill="#5A4A3A" opacity={0.7} />
+        ))}
+        <path d={`M 30 ${-184 + lo} l 8 -14 l 8 12 l 8 -14 l 8 12 l 8 -12`} stroke={ink} strokeWidth={3} fill="none" />
+      </g>
+      {leg(-50, -110 + lo, Math.sin(g) * sw)}
+      {leg(90, -150 + lo, -Math.sin(g + 0.4) * sw)}
+      <g transform={`translate(130 ${-176 + lo + 30 * cower})`}>
+        <circle cx={-10} cy={-34} r={14} fill={fill} stroke={ink} strokeWidth={3} />
+        <ellipse cx={0} cy={0} rx={40} ry={34} fill={fill} stroke={ink} strokeWidth={3.5} />
+        <path d={`M 20 -6 L 70 6 Q 74 18 62 ${22 + 12 * laugh} L 22 ${22 + 8 * laugh} Z`} fill="#3E342C" stroke={ink} strokeWidth={3} strokeLinejoin="round" />
+        {laugh > 0.2 ? <path d={`M 30 ${14 + 4 * laugh} l 4 8 l 4 -8 M 46 ${14 + 6 * laugh} l 4 8 l 4 -8`} fill="#FBFAF6" stroke={ink} strokeWidth={1.2} /> : null}
+        {eyesGlow ? <circle cx={12} cy={-10} r={11} fill="#F2C14E" opacity={0.5} /> : null}
+        <circle cx={12} cy={-10} r={4.5} fill={eyesGlow ? "#F2C14E" : ink} stroke={ink} strokeWidth={1} />
+      </g>
+    </g>
+  );
+};
+
+// a flat-topped acacia tree. Origin = floor at the trunk.
+export const Acacia: React.FC<{ x: number; floor: number; s?: number; dry?: number }> = ({ x, floor, s = 1, dry = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const leaf = dry > 0 ? "#D9CFAE" : "#CDD8B0";
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s})`} filter={st.propFilter}>
+      <path d="M -14 0 Q -6 -150 -20 -260 L 20 -260 Q 8 -150 14 0 Z" fill="#ECE5D6" stroke={ink} strokeWidth={3.5} />
+      <path d="M -10 -200 Q -80 -240 -150 -300 M 10 -220 Q 90 -260 170 -310 M 0 -250 L 0 -320" stroke={ink} strokeWidth={9} fill="none" strokeLinecap="round" />
+      <path d="M -260 -300 Q -250 -360 -120 -370 Q 0 -400 140 -372 Q 270 -362 270 -306 Q 140 -286 0 -296 Q -140 -284 -260 -300 Z" fill={leaf} stroke={ink} strokeWidth={3.5} />
+      <path d="M -260 -300 Q -250 -360 -120 -370 Q 0 -400 140 -372 Q 270 -362 270 -306 Q 140 -286 0 -296 Q -140 -284 -260 -300 Z" fill="url(#hatchLight)" opacity={0.4} />
+    </g>
+  );
+};
+
+// the African savanna. Characters stand on floorY.
+export const Savanna: React.FC<{ t: number; scroll?: number; night?: number; dusk?: number; dry?: number; heat?: number; floorY?: number; trees?: number; sun?: boolean; moon?: boolean }> = ({ t, scroll = 0, night = 0, dusk = 0, dry = 0, heat = 0, floorY = GROUND, trees = 1, sun = true, moon = false }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const far = (((-scroll * 0.15) % 1400) + 1400) % 1400;
+  const mid = (((-scroll * 0.45) % 900) + 900) % 900;
+  const near = (((-scroll) % 300) + 300) % 300;
+  const ground = dry > 0 ? "#EBDDBC" : "#E7DFC0";
+  return (
+    <g>
+      <rect width={W} height={H} fill={dusk > 0 ? "#F6DDB8" : "#F7EBD2"} opacity={0.7} />
+      {dusk > 0 ? <rect width={W} height={floorY} fill="#F2A65A" opacity={0.25 * dusk} /> : null}
+      {sun && night < 0.5 ? <Glow id="sav-sun" cx={1600} cy={200} r={360} color="#F2B33D" intensity={0.55 * (1 - night)} /> : null}
+      {sun && night < 0.5 ? <circle cx={1600} cy={200} r={60} fill="#F2C14E" stroke={ink} strokeWidth={3} /> : null}
+      {/* far hills */}
+      <g transform={`translate(${far - 1400} 0)`}>
+        {[0, 1, 2].map((r) => (
+          <path key={r} d={`M ${r * 1400} ${floorY} Q ${r * 1400 + 300} ${floorY - 130} ${r * 1400 + 620} ${floorY - 60} Q ${r * 1400 + 900} ${floorY - 190} ${r * 1400 + 1400} ${floorY} Z`} fill="#F1E8D2" stroke={ink} strokeWidth={3} />
+        ))}
+      </g>
+      {/* mid acacias */}
+      {trees > 0 ? (
+        <g transform={`translate(${mid - 900} 0)`}>
+          {[0, 1, 2, 3].map((i) => (
+            <g key={i} opacity={0.8}>
+              <Acacia x={i * 900 + 250} floor={floorY} s={0.55} dry={dry} />
+            </g>
+          ))}
+        </g>
+      ) : null}
+      {/* ground */}
+      <rect x={0} y={floorY} width={W} height={H - floorY} fill={ground} />
+      <line x1={0} y1={floorY} x2={W} y2={floorY} stroke={ink} strokeWidth={3} />
+      {/* grass tufts */}
+      <g transform={`translate(${near - 300} 0)`}>
+        {Array.from({ length: 9 }, (_, i) => {
+          const gx = i * 300 + 40;
+          const sway = Math.sin(t * 0.06 + i) * 5;
+          return (
+            <g key={i}>
+              {[-14, -4, 6, 16].map((o) => (
+                <path key={o} d={`M ${gx + o} ${floorY + 4} q ${o * 0.6 + sway} -40 ${o * 1.4 + sway * 1.6} -70`} stroke={ink} strokeWidth={2.5} fill="none" />
+              ))}
+              <path d={`M ${gx + 120} ${floorY + 60} q 30 -8 60 0`} stroke={ink} strokeWidth={2} fill="none" opacity={0.4} />
+            </g>
+          );
+        })}
+      </g>
+      {dry > 0
+        ? Array.from({ length: 8 }, (_, i) => <path key={i} d={`M ${i * 260 + 60} ${floorY + 40 + (i % 3) * 40} l 40 10 l 20 -14 l 30 18`} stroke={ink} strokeWidth={2} fill="none" opacity={0.5} />)
+        : null}
+      {heat > 0
+        ? Array.from({ length: 6 }, (_, i) => (
+            <path key={i} d={`M ${i * 340 + 80} ${floorY - 30 - (i % 2) * 40} q 20 ${-10 + Math.sin(t * 0.3 + i) * 6} 40 0 q 20 ${10 - Math.sin(t * 0.3 + i) * 6} 40 0`} stroke={ink} strokeWidth={2} fill="none" opacity={0.35 * heat} />
+          ))
+        : null}
+      {night > 0 ? (
+        <g>
+          <rect width={W} height={H} fill="#121726" opacity={0.82 * night} />
+          {Array.from({ length: 60 }, (_, i) => (
+            <circle key={i} cx={hash(i * 3.7) * W} cy={hash(i * 8.3) * (floorY - 200)} r={1.5 + hash(i) * 2} fill="#F3EEE3" opacity={night * (0.5 + 0.5 * Math.sin(t * 0.1 + i))} />
+          ))}
+          {moon ? (
+            <g>
+              <Glow id="sav-moon" cx={1600} cy={190} r={260} color="#F2E7B0" intensity={0.5 * night} />
+              <circle cx={1600} cy={190} r={50} fill="#F7F1D8" stroke={ink} strokeWidth={3} />
+            </g>
+          ) : null}
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+// a burning torch (stick + flame). Origin = the flame base.
+export const Torch: React.FC<{ x: number; y: number; t: number; s?: number; rot?: number; id?: string }> = ({ x, y, t, s = 1, rot = 0, id = "torch" }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const fl = Math.sin(t * 0.9 + x) * 4;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      <Glow id={`${id}-${Math.round(x)}`} cx={0} cy={-30} r={230} color="#F2B33D" intensity={0.75} />
+      <path d="M 0 0 L -6 150" stroke={ink} strokeWidth={14} strokeLinecap="round" />
+      <path d="M 0 0 L -6 150" stroke="#B98C52" strokeWidth={8} strokeLinecap="round" />
+      <path d={`M -22 0 Q -26 -40 ${-4 + fl} -84 Q 12 -50 22 -26 Q 24 -6 0 4 Q -16 4 -22 0 Z`} fill="#F2B33D" stroke={ink} strokeWidth={3} />
+      <path d={`M -10 -2 Q -10 -26 ${fl * 0.6} -50 Q 10 -26 10 -6 Z`} fill="#FFE14D" />
+    </g>
+  );
+};
+
+// a thorn bush (hiding place). Origin = floor centre.
+export const ThornBush: React.FC<{ x: number; floor: number; s?: number }> = ({ x, floor, s = 1 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s})`} filter={st.propFilter}>
+      <path d="M -180 0 Q -200 -120 -100 -160 Q 0 -220 100 -170 Q 200 -130 180 0 Z" fill="#D5D6B4" stroke={ink} strokeWidth={4} />
+      <path d="M -180 0 Q -200 -120 -100 -160 Q 0 -220 100 -170 Q 200 -130 180 0 Z" fill="url(#hatch)" opacity={0.45} />
+      {Array.from({ length: 16 }, (_, i) => {
+        const a = Math.PI * (1.05 + (i / 15) * 0.9);
+        const bx = Math.cos(a) * 170;
+        const by = Math.sin(a) * 160 - 10;
+        return <path key={i} d={`M ${bx} ${by} l ${Math.cos(a) * 26} ${Math.sin(a) * 26}`} stroke={ink} strokeWidth={3} />;
+      })}
+    </g>
+  );
+};
+
+// a cattle fence with flashing lights ("lion lights"). on 0..1.
+export const FenceLights: React.FC<{ x0: number; x1: number; floor: number; t: number; on?: number }> = ({ x0, x1, floor, t, on = 1 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const n = Math.max(2, Math.round((x1 - x0) / 220));
+  return (
+    <g filter={st.propFilter}>
+      {Array.from({ length: n + 1 }, (_, i) => {
+        const px = x0 + ((x1 - x0) * i) / n;
+        const lit = on > 0 && (Math.floor(t / 6) + i) % 3 === 0;
+        return (
+          <g key={i}>
+            <rect x={px - 8} y={floor - 180} width={16} height={180} fill="#ECE5D6" stroke={ink} strokeWidth={3} />
+            {lit ? <Glow id={`fl-${i}-${Math.round(x0)}`} cx={px} cy={floor - 190} r={110} color="#F2C14E" intensity={0.8 * on} /> : null}
+            <circle cx={px} cy={floor - 192} r={14} fill={lit ? "#FFE14D" : "#8A8470"} stroke={ink} strokeWidth={3} />
+          </g>
+        );
+      })}
+      <path d={`M ${x0} ${floor - 130} L ${x1} ${floor - 130} M ${x0} ${floor - 70} L ${x1} ${floor - 70}`} stroke={ink} strokeWidth={3} />
+    </g>
+  );
+};

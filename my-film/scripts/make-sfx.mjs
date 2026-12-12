@@ -1389,4 +1389,101 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+
+// ======================= LIONS FILM =======================
+// ---------- LIONROAR: a lion's long roar, then a few falling grunts ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "lionroar",
+    make(3.4, (t) => {
+      // main roar 0..1.6 s, then grunts at 1.9, 2.4, 2.85
+      let amp = 0;
+      let pitch = 70;
+      if (t < 1.6) {
+        amp = Math.min(1, t * 4) * Math.min(1, (1.6 - t) * 2.5);
+        pitch = 95 + 45 * Math.sin(Math.PI * Math.min(1, t / 1.2));
+      } else {
+        for (const g of [1.9, 2.4, 2.85]) {
+          const d = t - g;
+          if (d > 0 && d < 0.35) {
+            amp = Math.sin((Math.PI * d) / 0.35) * 0.7;
+            pitch = 85 - d * 60;
+          }
+        }
+      }
+      ph += pitch / SR;
+      const tone = sine(ph) + 0.7 * sine(ph * 2) + 0.45 * sine(ph * 3) + 0.25 * sine(ph * 4);
+      const rasp = f(noise(), pitch * 6, 0.4).band * 1.2;
+      return (tone * 0.45 + rasp) * amp * (0.75 + 0.25 * sine(t * 28));
+    }),
+    0.6,
+  );
+}
+
+// ---------- HYENA: a rising "whoo-oop" call ----------
+{
+  let ph = 0;
+  writeWav(
+    "hyena",
+    make(1.2, (t, i, n) => {
+      const p = i / n;
+      const pitch = 260 + 700 * p * p;
+      ph += pitch / SR;
+      const env = Math.sin(Math.PI * p) ** 0.6;
+      return (sine(ph) + 0.2 * sine(ph * 2)) * env;
+    }),
+    0.4,
+  );
+}
+
+// ---------- CACKLE: hyenas giggling (fast pitched bursts) ----------
+{
+  let ph = 0;
+  writeWav(
+    "cackle",
+    make(1.4, (t, i, n) => {
+      const k = (t * 9) % 1;
+      const burst = k < 0.55 ? Math.sin((Math.PI * k) / 0.55) : 0;
+      const pitch = 520 + 160 * sine(t * 3) + 120 * k;
+      ph += pitch / SR;
+      const edge = Math.min(1, (n - i) / SR / 0.2);
+      return (sine(ph) + 0.4 * sine(ph * 3) + noise() * 0.15) * burst * edge;
+    }),
+    0.35,
+  );
+}
+
+// ---------- FIRE: a crackling fire / burning branch, 4 s ----------
+{
+  const f = svf();
+  writeWav(
+    "fire",
+    make(4, (t, i, n) => {
+      const roar = f(noise(), 500, 0.3).band * 0.5;
+      const crack = rand() < 0.0015 ? noise() * 4 : 0;
+      const edge = Math.min(1, t * 3) * Math.min(1, (n - i) / SR / 0.5);
+      return (roar + crack) * edge;
+    }),
+    0.45,
+  );
+}
+
+// ---------- SAVANNA: dry wind + cicadas, 8 s loop ----------
+{
+  const f = svf();
+  const g = svf();
+  writeWav(
+    "savanna",
+    make(8, (t, i, n) => {
+      const wind = f(noise(), 250 + 120 * sine(t * 0.2), 0.2).band * 0.6;
+      const cicada = g(noise(), 6800, 0.15).band * (0.5 + 0.5 * Math.max(0, sine(t * 23))) * (0.5 + 0.5 * sine(t * 0.4)) * 0.35;
+      const edge = Math.min(1, t * 2) * Math.min(1, (n - i) / SR / 0.5);
+      return (wind + cicada) * edge;
+    }),
+    0.4,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");
