@@ -18,7 +18,7 @@ Render any of them from the `my-film` folder with `npx remotion render <composit
 | 11 | What If You Were Trapped Inside a Video Game for 100 Days? | CONTINUE | 4:44 | `TrappedInGame` | `out/trapped-in-a-video-game.mp4` | Kokoro `am_michael` 1.05x | 2026-12-10 |
 | 12 | What If You Were Raised by Apes in the Jungle? | HANDS | 4:42 | `RaisedByApes` | `out/raised-by-apes.mp4` | Kokoro `am_michael` 1.05x | 2026-12-11 |
 | 13 | What If You Were Raised by Lions? | PRIDE | 4:39 | `RaisedByLions` | `out/raised-by-lions.mp4` | Kokoro `am_michael` 1.05x | 2026-12-12 |
-| 14 | What If Every Animal Declared War on Humans? | LOYAL | 4:31 | `AnimalWar` | `out/animal-war.mp4` | Kokoro `am_michael` 1.05x | 2026-12-12 |
+| 14 | What If Every Animal Declared War on Humans? | LOYAL | 4:28 | `AnimalWar` | `out/animal-war.mp4` | Kokoro `am_michael` 1.05x | 2026-12-12 |
 
 ## Notes
 
