@@ -4,13 +4,13 @@
 import React from "react";
 import { useT } from "../../styles/StyleContext";
 import { Character } from "../../components/Character";
-import { Bear, Defs, Glow, InsectCloud, Pigeon, Wolf } from "../../components/Scenery";
+import { Bear, Defs, Elephant, Glow, Hippo, InsectCloud, Mosquito, Pigeon, Rat, Wolf } from "../../components/Scenery";
 import { Burst, FrontFace, HookText, Thumb } from "../../components/Thumb";
 
 export const ThumbAnimalWarSingle: React.FC = () => {
   const t = useT();
   const s = 2.8;
-  const cx = 820;
+  const cx = 780;
   const cy = 600;
   const dogX = 1500;
   const dogFloor = 1090;
@@ -25,11 +25,23 @@ export const ThumbAnimalWarSingle: React.FC = () => {
           <Pigeon key={i} crow fly x={x} y={330 + (i % 2) * 70} t={t + i * 3} s={1.3} facing={-1} phase={i} eyesGlow />
         ))}
         <Glow id="th-aw" cx={1500} cy={640} r={520} color="#FF3B1F" intensity={0.55} />
+        {/* elephant charging in from the back, trunk raised */}
         <g filter="url(#sticker)">
-          <Bear x={1640} floor={1200} t={t} s={1.7} facing={-1} stand roar={1} eyesGlow />
+          <Elephant x={1360} floor={880} t={t} s={0.85} facing={-1} trunkUp={1} />
+        </g>
+        {/* a giant mosquito diving in */}
+        <g filter="url(#sticker)">
+          <Mosquito x={1020} y={430} t={t} s={1.6} facing={-1} />
+        </g>
+        <g filter="url(#sticker)">
+          <Bear x={1770} floor={1200} t={t} s={1.7} facing={-1} stand roar={1} eyesGlow />
         </g>
         <g filter="url(#sticker)">
           <Wolf x={1220} floor={1130} t={t} s={1.5} facing={-1} snarl fill="#B8BCC6" eyesGlow />
+        </g>
+        {/* hippo roaring at him from the left */}
+        <g filter="url(#sticker)">
+          <Hippo x={280} floor={1170} t={t} s={1.15} facing={1} roar={1} />
         </g>
         {/* the boy */}
         <g filter="url(#sticker)">
@@ -40,6 +52,11 @@ export const ThumbAnimalWarSingle: React.FC = () => {
         <g filter="url(#sticker)">
           <Wolf x={dogX} floor={dogFloor} t={t} s={1.15} facing={-1} floppy bandana fill="#E0B47A" />
         </g>
+        {[0, 1, 2, 3].map((i) => (
+          <g key={i} filter="url(#sticker)">
+            <Rat x={1060 + i * 150} y={1075 - (i % 2) * 14} t={t} s={1.5} facing={-1} phase={i * 2} />
+          </g>
+        ))}
         <circle cx={dogX - 100} cy={dogFloor - 150} r={95} fill="none" stroke="#FFE14D" strokeWidth={9} strokeDasharray="20 12" />
       </svg>
       <HookText top="ANIMALS" bottom="VS HUMANS" size={190} />
