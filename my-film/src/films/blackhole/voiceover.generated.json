@@ -1,0 +1,558 @@
+{
+  "film": "blackhole",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 8368,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 335,
+      "voiceSeconds": 10.8933,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s01-hook-0.wav",
+          "text": "This boy is about to swallow a black hole.",
+          "tokens": 44,
+          "seconds": 2.4107,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s01-hook-1.wav",
+          "text": "In one second, he'll either explode, get crushed into a dot, or swallow the entire Earth. Or the one thing nobody expects.",
+          "tokens": 133,
+          "seconds": 8.3627,
+          "fromFrame": 75
+        }
+      ]
+    },
+    {
+      "id": "s02-lab",
+      "from": 335,
+      "durationInFrames": 488,
+      "voiceSeconds": 16.0133,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s02-lab-0.wav",
+          "text": "First day at the world's biggest science lab. You've got new red goggles, a mop, and a very important job: don't touch anything.",
+          "tokens": 141,
+          "seconds": 8.3413,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s02-lab-1.wav",
+          "text": "Beneath your feet, seventeen miles of tunnel, where scientists smash tiny particles together at nearly the speed of light.",
+          "tokens": 129,
+          "seconds": 7.552,
+          "fromFrame": 253
+        }
+      ]
+    },
+    {
+      "id": "s03-glass",
+      "from": 823,
+      "durationInFrames": 484,
+      "voiceSeconds": 15.856,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s03-glass-0.wav",
+          "text": "At lunch, you leave your water next to the machine. Just for a second.",
+          "tokens": 74,
+          "seconds": 4.0107,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s03-glass-1.wav",
+          "text": "You don't see the flash from the pipe. And you definitely don't see what drops into the glass.",
+          "tokens": 97,
+          "seconds": 5.0133,
+          "fromFrame": 123
+        },
+        {
+          "file": "voice/blackhole/s03-glass-2.wav",
+          "text": "The machine hums. Somewhere inside, two beams of particles collide forty million times every second.",
+          "tokens": 107,
+          "seconds": 6.592,
+          "fromFrame": 277
+        }
+      ]
+    },
+    {
+      "id": "s04-gulp",
+      "from": 1307,
+      "durationInFrames": 147,
+      "voiceSeconds": 4.6213,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s04-gulp-0.wav",
+          "text": "You come back thirsty. You take a big gulp.",
+          "tokens": 46,
+          "seconds": 2.7733,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s04-gulp-1.wav",
+          "text": "And something goes down with it.",
+          "tokens": 30,
+          "seconds": 1.728,
+          "fromFrame": 86
+        }
+      ]
+    },
+    {
+      "id": "s05-freeze",
+      "from": 1454,
+      "durationInFrames": 496,
+      "voiceSeconds": 16.2827,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s05-freeze-0.wav",
+          "text": "Let's freeze time right here. One thousandth of a second after you swallowed a black hole.",
+          "tokens": 91,
+          "seconds": 5.4613,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s05-freeze-1.wav",
+          "text": "Because what happens next depends on one thing. How heavy it is.",
+          "tokens": 68,
+          "seconds": 3.8613,
+          "fromFrame": 167
+        },
+        {
+          "file": "voice/blackhole/s05-freeze-2.wav",
+          "text": "In this frozen moment, you can't move. But you can look around. And you're about to see every way this could go.",
+          "tokens": 117,
+          "seconds": 6.72,
+          "fromFrame": 286
+        }
+      ]
+    },
+    {
+      "id": "s06-what",
+      "from": 1950,
+      "durationInFrames": 575,
+      "voiceSeconds": 18.9067,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s06-what-0.wav",
+          "text": "A black hole is what you get when you squeeze something so small, its gravity becomes impossible to escape.",
+          "tokens": 110,
+          "seconds": 6.464,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s06-what-1.wav",
+          "text": "Not even light is fast enough to get out. And the more you squeeze, the stronger it pulls.",
+          "tokens": 95,
+          "seconds": 5.3547,
+          "fromFrame": 197
+        },
+        {
+          "file": "voice/blackhole/s06-what-2.wav",
+          "text": "Black holes in space are usually made when giant stars run out of fuel and collapse under their own weight.",
+          "tokens": 118,
+          "seconds": 6.848,
+          "fromFrame": 361
+        }
+      ]
+    },
+    {
+      "id": "s07-sizes",
+      "from": 2525,
+      "durationInFrames": 329,
+      "voiceSeconds": 10.7013,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s07-sizes-0.wav",
+          "text": "Squeeze the Sun into a black hole, and it's only about six kilometres across.",
+          "tokens": 86,
+          "seconds": 4.864,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s07-sizes-1.wav",
+          "text": "Squeeze the whole Earth, all six sextillion tonnes of it, and it's about the size of a coin.",
+          "tokens": 93,
+          "seconds": 5.7173,
+          "fromFrame": 149
+        }
+      ]
+    },
+    {
+      "id": "s08-earth",
+      "from": 2854,
+      "durationInFrames": 587,
+      "voiceSeconds": 19.2907,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s08-earth-0.wav",
+          "text": "So if the black hole in your stomach is the size of a coin, it weighs as much as the entire planet.",
+          "tokens": 101,
+          "seconds": 5.952,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s08-earth-1.wav",
+          "text": "You wouldn't even have time to feel it. The lab, the city, and then Earth itself would start falling into your stomach.",
+          "tokens": 121,
+          "seconds": 6.8693,
+          "fromFrame": 182
+        },
+        {
+          "file": "voice/blackhole/s08-earth-2.wav",
+          "text": "The Moon would drift away from the place where Earth used to be, circling a black hole the size of a coin.",
+          "tokens": 108,
+          "seconds": 6.2293,
+          "fromFrame": 391
+        }
+      ]
+    },
+    {
+      "id": "s09-rewind1",
+      "from": 3441,
+      "durationInFrames": 84,
+      "voiceSeconds": 2.5387,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s09-rewind1-0.wav",
+          "text": "Okay. Let's not do that one. Rewind.",
+          "tokens": 44,
+          "seconds": 2.5387,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s10-everest",
+      "from": 3525,
+      "durationInFrames": 447,
+      "voiceSeconds": 14.648,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s10-everest-0.wav",
+          "text": "Make it lighter. The mass of Mount Everest. Now it's smaller than a single atom.",
+          "tokens": 82,
+          "seconds": 5.0987,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s10-everest-1.wav",
+          "text": "But a metre away, its gravity is still six thousand eight hundred times stronger than Earth's. The mop, the chairs, and you, all get pulled into a point.",
+          "tokens": 160,
+          "seconds": 9.4293,
+          "fromFrame": 156
+        }
+      ]
+    },
+    {
+      "id": "s11-fall",
+      "from": 3972,
+      "durationInFrames": 603,
+      "voiceSeconds": 19.824,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s11-fall-0.wav",
+          "text": "Then it falls. Straight through the floor. Through the rock, through the core, out the other side of the planet, and back again.",
+          "tokens": 118,
+          "seconds": 6.9333,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s11-fall-1.wav",
+          "text": "Over and over, every eighty-four minutes, slowly eating the Earth from the inside.",
+          "tokens": 82,
+          "seconds": 5.1627,
+          "fromFrame": 211
+        },
+        {
+          "file": "voice/blackhole/s11-fall-2.wav",
+          "text": "Down inside the core, it would be eating hot iron. Very slowly at first. But a black hole never stops being hungry.",
+          "tokens": 128,
+          "seconds": 7.488,
+          "fromFrame": 370
+        }
+      ]
+    },
+    {
+      "id": "s12-rewind2",
+      "from": 4575,
+      "durationInFrames": 140,
+      "voiceSeconds": 4.3867,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s12-rewind2-0.wav",
+          "text": "Rewind again. One more try.",
+          "tokens": 33,
+          "seconds": 2.2187,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s12-rewind2-1.wav",
+          "text": "Every timeline ends the same.",
+          "tokens": 31,
+          "seconds": 2.048,
+          "fromFrame": 70
+        }
+      ]
+    },
+    {
+      "id": "s13-hawking",
+      "from": 4715,
+      "durationInFrames": 594,
+      "voiceSeconds": 19.5467,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s13-hawking-0.wav",
+          "text": "So make it tiny. The weight of a car. Now its gravity is weak.",
+          "tokens": 69,
+          "seconds": 4.0533,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s13-hawking-1.wav",
+          "text": "But Stephen Hawking discovered something strange. Tiny black holes glow. And the smaller they are, the hotter they burn.",
+          "tokens": 122,
+          "seconds": 7.6587,
+          "fromFrame": 125
+        },
+        {
+          "file": "voice/blackhole/s13-hawking-2.wav",
+          "text": "It's called Hawking radiation. Big black holes barely glow at all. But tiny ones are hotter than the centre of the Sun.",
+          "tokens": 127,
+          "seconds": 7.5947,
+          "fromFrame": 358
+        }
+      ]
+    },
+    {
+      "id": "s14-boom",
+      "from": 5309,
+      "durationInFrames": 303,
+      "voiceSeconds": 9.8267,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s14-boom-0.wav",
+          "text": "A one tonne black hole would burn away in less than a millionth of a second.",
+          "tokens": 75,
+          "seconds": 4.4373,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s14-boom-1.wav",
+          "text": "And it would release about four hundred times the energy of the biggest bomb ever built.",
+          "tokens": 89,
+          "seconds": 5.2693,
+          "fromFrame": 136
+        }
+      ]
+    },
+    {
+      "id": "s15-low",
+      "from": 5612,
+      "durationInFrames": 191,
+      "voiceSeconds": 6.1147,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s15-low-0.wav",
+          "text": "Too heavy, and it crushes you. Too light, and it explodes. There's no safe size.",
+          "tokens": 85,
+          "seconds": 4.736,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s15-low-1.wav",
+          "text": "You're already gone.",
+          "tokens": 18,
+          "seconds": 1.2587,
+          "fromFrame": 145
+        }
+      ]
+    },
+    {
+      "id": "s16-sign",
+      "from": 5803,
+      "durationInFrames": 270,
+      "voiceSeconds": 8.7387,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s16-sign-0.wav",
+          "text": "But wait. You're frozen, but your eyes can still move. They land on the sign on the wall.",
+          "tokens": 89,
+          "seconds": 5.4613,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s16-sign-1.wav",
+          "text": "Particle collider. Where did this black hole come from?",
+          "tokens": 57,
+          "seconds": 3.1573,
+          "fromFrame": 167
+        }
+      ]
+    },
+    {
+      "id": "s17-collider",
+      "from": 6073,
+      "durationInFrames": 555,
+      "voiceSeconds": 18.2453,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s17-collider-0.wav",
+          "text": "Some scientists once wondered if machines like this could make tiny black holes. If they ever do, they'd be made from just a few smashed particles.",
+          "tokens": 156,
+          "seconds": 9.3227,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s17-collider-1.wav",
+          "text": "Barely any mass at all. Lighter than a speck of dust. Lighter than a single virus.",
+          "tokens": 84,
+          "seconds": 5.376,
+          "fromFrame": 283
+        },
+        {
+          "file": "voice/blackhole/s17-collider-2.wav",
+          "text": "That's the kind of black hole that might have dropped into your glass.",
+          "tokens": 67,
+          "seconds": 3.3067,
+          "fromFrame": 448
+        }
+      ]
+    },
+    {
+      "id": "s18-cosmic",
+      "from": 6628,
+      "durationInFrames": 374,
+      "voiceSeconds": 12.1947,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s18-cosmic-0.wav",
+          "text": "And here's how we know they're harmless. Cosmic rays from space hit our planet with even more energy than any collider.",
+          "tokens": 128,
+          "seconds": 7.3813,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s18-cosmic-1.wav",
+          "text": "Every single day, for four and a half billion years. And the Earth is still here.",
+          "tokens": 83,
+          "seconds": 4.6933,
+          "fromFrame": 225
+        }
+      ]
+    },
+    {
+      "id": "s19-tiny",
+      "from": 7002,
+      "durationInFrames": 292,
+      "voiceSeconds": 9.464,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s19-tiny-0.wav",
+          "text": "A black hole that tiny would burn away before it could eat a single atom.",
+          "tokens": 77,
+          "seconds": 4.16,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s19-tiny-1.wav",
+          "text": "Gone in less than a trillionth of a trillionth of a second. The voice is quieter now.",
+          "tokens": 81,
+          "seconds": 5.184,
+          "fromFrame": 128
+        }
+      ]
+    },
+    {
+      "id": "s20-unfreeze",
+      "from": 7294,
+      "durationInFrames": 459,
+      "voiceSeconds": 15.0453,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s20-unfreeze-0.wav",
+          "text": "Unpause. The water lands. You swallow. You hiccup.",
+          "tokens": 51,
+          "seconds": 2.88,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s20-unfreeze-1.wav",
+          "text": "That's it. The energy it gave off? About the same as a mosquito flying past your face.",
+          "tokens": 90,
+          "seconds": 5.5467,
+          "fromFrame": 90
+        },
+        {
+          "file": "voice/blackhole/s20-unfreeze-2.wav",
+          "text": "No explosion. No crushing. No swallowing the planet. Just a tiny, warm fizz in your stomach.",
+          "tokens": 103,
+          "seconds": 6.3787,
+          "fromFrame": 260
+        }
+      ]
+    },
+    {
+      "id": "s21-scientist",
+      "from": 7753,
+      "durationInFrames": 288,
+      "voiceSeconds": 9.336,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s21-scientist-0.wav",
+          "text": "A scientist runs in, out of breath. Did anything strange just happen in here?",
+          "tokens": 84,
+          "seconds": 4.8853,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s21-scientist-1.wav",
+          "text": "And you, the only human in history to swallow a black hole, just shrug.",
+          "tokens": 79,
+          "seconds": 4.3307,
+          "fromFrame": 150
+        }
+      ]
+    },
+    {
+      "id": "s22-end",
+      "from": 8041,
+      "durationInFrames": 249,
+      "voiceSeconds": 8.0347,
+      "chunks": [
+        {
+          "file": "voice/blackhole/s22-end-0.wav",
+          "text": "You walk out into the sunset, still thirsty.",
+          "tokens": 47,
+          "seconds": 2.4747,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/blackhole/s22-end-1.wav",
+          "text": "Some days, the scariest thing in the universe turns out to be smaller than a mosquito's footstep.",
+          "tokens": 99,
+          "seconds": 5.44,
+          "fromFrame": 77
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 8290,
+      "durationInFrames": 78,
+      "voiceSeconds": 2.3467,
+      "chunks": [
+        {
+          "file": "voice/blackhole/title-0.wav",
+          "text": "Every timeline said he wouldn't survive.",
+          "tokens": 41,
+          "seconds": 2.3467,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

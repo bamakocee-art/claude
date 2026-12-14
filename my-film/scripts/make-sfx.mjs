@@ -1578,4 +1578,55 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+
+// ======================= BLACK HOLE FILM =======================
+// ---------- WARP: deep gravity hum that bends downward in pitch (loopable-ish, 4 s) ----------
+{
+  const f = svf();
+  let ph = 0;
+  let ph2 = 0;
+  writeWav(
+    "warp",
+    make(4, (t, i, n) => {
+      const bend = 1 + 0.25 * sine(t * 0.35);
+      ph += (48 * bend) / SR;
+      ph2 += (72 * bend) / SR;
+      const edge = Math.min(1, t * 3, ((n - i) / SR) * 3);
+      return (sine(ph) * 0.6 + sine(ph2) * 0.3 + f(noise(), 160 * bend, 0.3).low * 0.5) * edge;
+    }),
+    0.5,
+  );
+}
+// ---------- REWIND: VHS tape rewinding (fast chirpy squeals rising) ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "rewind",
+    make(1.2, (t, i, n) => {
+      const p = i / n;
+      const pitch = 300 + 2400 * p + 300 * sine(t * 23);
+      ph += pitch / SR;
+      const env = Math.min(1, t * 10) * Math.min(1, (1 - p) * 8);
+      return (sine(ph) * 0.35 + f(noise(), pitch, 0.6).band * 0.9) * env;
+    }),
+    0.4,
+  );
+}
+// ---------- HICCUP: a short throaty "hic" ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "hiccup",
+    make(0.35, (t) => {
+      const env = Math.min(1, t * 200) * Math.exp(-t * 18);
+      const pitch = 260 + 300 * Math.exp(-t * 30);
+      ph += pitch / SR;
+      return (sine(ph) * 0.6 + f(noise(), 1200, 0.5).band * 1.2) * env;
+    }),
+    0.5,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

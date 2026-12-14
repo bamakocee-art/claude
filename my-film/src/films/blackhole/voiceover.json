@@ -1,0 +1,171 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chunks": [
+        "This boy is about to swallow a black hole.",
+        "In one second, he'll either explode, get crushed into a dot, or swallow the entire Earth. Or the one thing nobody expects."
+      ]
+    },
+    {
+      "id": "s02-lab",
+      "chunks": [
+        "First day at the world's biggest science lab. You've got new red goggles, a mop, and a very important job: don't touch anything.",
+        "Beneath your feet, seventeen miles of tunnel, where scientists smash tiny particles together at nearly the speed of light."
+      ]
+    },
+    {
+      "id": "s03-glass",
+      "chunks": [
+        "At lunch, you leave your water next to the machine. Just for a second.",
+        "You don't see the flash from the pipe. And you definitely don't see what drops into the glass.",
+        "The machine hums. Somewhere inside, two beams of particles collide forty million times every second."
+      ]
+    },
+    {
+      "id": "s04-gulp",
+      "chunks": [
+        "You come back thirsty. You take a big gulp.",
+        "And something goes down with it."
+      ]
+    },
+    {
+      "id": "s05-freeze",
+      "chunks": [
+        "Let's freeze time right here. One thousandth of a second after you swallowed a black hole.",
+        "Because what happens next depends on one thing. How heavy it is.",
+        "In this frozen moment, you can't move. But you can look around. And you're about to see every way this could go."
+      ]
+    },
+    {
+      "id": "s06-what",
+      "chunks": [
+        "A black hole is what you get when you squeeze something so small, its gravity becomes impossible to escape.",
+        "Not even light is fast enough to get out. And the more you squeeze, the stronger it pulls.",
+        "Black holes in space are usually made when giant stars run out of fuel and collapse under their own weight."
+      ]
+    },
+    {
+      "id": "s07-sizes",
+      "chunks": [
+        "Squeeze the Sun into a black hole, and it's only about six kilometres across.",
+        "Squeeze the whole Earth, all six sextillion tonnes of it, and it's about the size of a coin."
+      ]
+    },
+    {
+      "id": "s08-earth",
+      "chunks": [
+        "So if the black hole in your stomach is the size of a coin, it weighs as much as the entire planet.",
+        "You wouldn't even have time to feel it. The lab, the city, and then Earth itself would start falling into your stomach.",
+        "The Moon would drift away from the place where Earth used to be, circling a black hole the size of a coin."
+      ]
+    },
+    {
+      "id": "s09-rewind1",
+      "chunks": [
+        "Okay. Let's not do that one. Rewind."
+      ]
+    },
+    {
+      "id": "s10-everest",
+      "chunks": [
+        "Make it lighter. The mass of Mount Everest. Now it's smaller than a single atom.",
+        "But a metre away, its gravity is still six thousand eight hundred times stronger than Earth's. The mop, the chairs, and you, all get pulled into a point."
+      ]
+    },
+    {
+      "id": "s11-fall",
+      "chunks": [
+        "Then it falls. Straight through the floor. Through the rock, through the core, out the other side of the planet, and back again.",
+        "Over and over, every eighty-four minutes, slowly eating the Earth from the inside.",
+        "Down inside the core, it would be eating hot iron. Very slowly at first. But a black hole never stops being hungry."
+      ]
+    },
+    {
+      "id": "s12-rewind2",
+      "chunks": [
+        "Rewind again. One more try.",
+        "Every timeline ends the same."
+      ]
+    },
+    {
+      "id": "s13-hawking",
+      "chunks": [
+        "So make it tiny. The weight of a car. Now its gravity is weak.",
+        "But Stephen Hawking discovered something strange. Tiny black holes glow. And the smaller they are, the hotter they burn.",
+        "It's called Hawking radiation. Big black holes barely glow at all. But tiny ones are hotter than the centre of the Sun."
+      ]
+    },
+    {
+      "id": "s14-boom",
+      "chunks": [
+        "A one tonne black hole would burn away in less than a millionth of a second.",
+        "And it would release about four hundred times the energy of the biggest bomb ever built."
+      ]
+    },
+    {
+      "id": "s15-low",
+      "chunks": [
+        "Too heavy, and it crushes you. Too light, and it explodes. There's no safe size.",
+        "You're already gone."
+      ]
+    },
+    {
+      "id": "s16-sign",
+      "chunks": [
+        "But wait. You're frozen, but your eyes can still move. They land on the sign on the wall.",
+        "Particle collider. Where did this black hole come from?"
+      ]
+    },
+    {
+      "id": "s17-collider",
+      "chunks": [
+        "Some scientists once wondered if machines like this could make tiny black holes. If they ever do, they'd be made from just a few smashed particles.",
+        "Barely any mass at all. Lighter than a speck of dust. Lighter than a single virus.",
+        "That's the kind of black hole that might have dropped into your glass."
+      ]
+    },
+    {
+      "id": "s18-cosmic",
+      "chunks": [
+        "And here's how we know they're harmless. Cosmic rays from space hit our planet with even more energy than any collider.",
+        "Every single day, for four and a half billion years. And the Earth is still here."
+      ]
+    },
+    {
+      "id": "s19-tiny",
+      "chunks": [
+        "A black hole that tiny would burn away before it could eat a single atom.",
+        "Gone in less than a trillionth of a trillionth of a second. The voice is quieter now."
+      ]
+    },
+    {
+      "id": "s20-unfreeze",
+      "chunks": [
+        "Unpause. The water lands. You swallow. You hiccup.",
+        "That's it. The energy it gave off? About the same as a mosquito flying past your face.",
+        "No explosion. No crushing. No swallowing the planet. Just a tiny, warm fizz in your stomach."
+      ]
+    },
+    {
+      "id": "s21-scientist",
+      "chunks": [
+        "A scientist runs in, out of breath. Did anything strange just happen in here?",
+        "And you, the only human in history to swallow a black hole, just shrug."
+      ]
+    },
+    {
+      "id": "s22-end",
+      "chunks": [
+        "You walk out into the sunset, still thirsty.",
+        "Some days, the scariest thing in the universe turns out to be smaller than a mosquito's footstep."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "Every timeline said he wouldn't survive."
+      ]
+    }
+  ]
+}

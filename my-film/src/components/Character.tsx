@@ -32,7 +32,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | "goggles" | null;
   tint?: string; // body colour override (other people: friends, passers-by)
   hair?: boolean; // a ponytail (his friend)
   capSmall?: number; // "cap": 0 = fits, 1 = far too small, perched on top of a big head
@@ -567,6 +567,20 @@ export const Character: React.FC<Props> = ({
                 <path d={`M -60 ${headY - 30} Q -84 ${headY - 14 + Math.sin(t * 0.3 + 2) * 6} -100 ${headY + 10 + Math.sin(t * 0.3 + 3) * 8}`} stroke={st.scarf} strokeWidth={10} fill="none" strokeLinecap="round" />
                 <path d={`M -63 ${headY - 40} Q 0 ${headY - 52} 63 ${headY - 40}`} stroke={ink} strokeWidth={22} fill="none" />
                 <path d={`M -63 ${headY - 40} Q 0 ${headY - 52} 63 ${headY - 40}`} stroke={st.scarf} strokeWidth={17} fill="none" />
+              </g>
+            ) : null}
+            {item === "goggles" && !shadow ? (
+              <g>
+                {/* red safety goggles pushed up on the forehead */}
+                <path d={`M -66 ${headY - 50} Q 0 ${headY - 64} 66 ${headY - 50}`} stroke={ink} strokeWidth={14} fill="none" />
+                <path d={`M -66 ${headY - 50} Q 0 ${headY - 64} 66 ${headY - 50}`} stroke={st.scarf} strokeWidth={9} fill="none" />
+                {[eyesX[0], eyesX[1]].map((ex, k) => (
+                  <g key={k}>
+                    <rect x={ex - 20} y={headY - 74} width={40} height={30} rx={12} fill={st.scarf} stroke={ink} strokeWidth={3} />
+                    <rect x={ex - 13} y={headY - 68} width={26} height={18} rx={8} fill="#DCEBF2" stroke={ink} strokeWidth={2} />
+                    <path d={`M ${ex - 8} ${headY - 64} l 6 -2`} stroke="#FBFAF6" strokeWidth={3} strokeLinecap="round" />
+                  </g>
+                ))}
               </g>
             ) : null}
             {item === "glasses" && !shadow ? (

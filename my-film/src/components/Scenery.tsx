@@ -4916,3 +4916,102 @@ export const RuinedCity: React.FC<{ t: number; night?: number; dusk?: number }> 
     </g>
   );
 };
+
+// ======================= BLACK HOLE PROPS =======================
+// a black hole: inky core, a thin bright photon ring, a tilted glowing accretion disc, and bent light around it
+export const BlackHoleDot: React.FC<{ x: number; y: number; t: number; r: number; glow?: number; disc?: boolean; hot?: number }> = ({ x, y, t, r, glow = 1, disc = true, hot = 0 }) => {
+  const spin = t * 4;
+  const discCol = hot > 0 ? `rgb(255,${Math.round(220 + 35 * hot)},${Math.round(160 + 95 * hot)})` : "#F2B33D";
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle cx={0} cy={0} r={r * 3.2} fill="url(#bhHalo)" opacity={0.5 * glow} />
+      <defs>
+        <radialGradient id="bhHalo">
+          <stop offset="0%" stopColor={hot > 0 ? "#FFFFFF" : "#F2B33D"} stopOpacity={0.9} />
+          <stop offset="60%" stopColor={hot > 0 ? "#BFD8F0" : "#D6455D"} stopOpacity={0.25} />
+          <stop offset="100%" stopColor="#000" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {disc ? (
+        <g transform="rotate(-12)">
+          <ellipse cx={0} cy={0} rx={r * 2.6} ry={r * 0.55} fill="none" stroke={discCol} strokeWidth={r * 0.35} opacity={0.85 * glow} />
+          <ellipse cx={0} cy={0} rx={r * 2.6} ry={r * 0.55} fill="none" stroke="#FFF4D6" strokeWidth={r * 0.08} strokeDasharray={`${r * 0.6} ${r * 0.4}`} strokeDashoffset={-spin * r * 0.1} opacity={0.9 * glow} />
+        </g>
+      ) : null}
+      <circle cx={0} cy={0} r={r * 1.18} fill="none" stroke="#FFF4D6" strokeWidth={Math.max(1.5, r * 0.1)} opacity={0.9 * glow} />
+      <circle cx={0} cy={0} r={r} fill="#05050A" />
+      {disc ? (
+        <g transform="rotate(-12)">
+          {/* front half of the disc, drawn over the core */}
+          <path d={`M ${-r * 2.6} 0 A ${r * 2.6} ${r * 0.55} 0 0 0 ${r * 2.6} 0`} fill="none" stroke={discCol} strokeWidth={r * 0.35} opacity={0.9 * glow} />
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+// the collider lab: curved tunnel wall, big beam pipe with blue magnets, warning sign, console
+export const ColliderLab: React.FC<{ t: number; flash?: number; sign?: boolean }> = ({ t, flash = 0, sign = true }) => {
+  void t;
+  const st = useArtStyle();
+  const ink = st.outline;
+  const pipeY = GROUND - 250;
+  return (
+    <g>
+      <rect x={0} y={0} width={W} height={H} fill="#E8E4DA" />
+      <path d={`M -100 ${GROUND} Q ${W / 2} -260 ${W + 100} ${GROUND}`} fill="#DDD7CA" stroke={ink} strokeWidth={4} />
+      <path d={`M -100 ${GROUND} Q ${W / 2} -260 ${W + 100} ${GROUND}`} fill="url(#hatchLight)" opacity={0.3} />
+      {[0.15, 0.32, 0.5, 0.68, 0.85].map((k, i) => (
+        <path key={i} d={`M ${k * W} ${GROUND} L ${k * W + (k - 0.5) * 80} ${GROUND - 560 + Math.abs(k - 0.5) * 520}`} stroke={ink} strokeWidth={2.5} opacity={0.4} />
+      ))}
+      {[220, 960, 1700].map((lx, i) => (
+        <g key={i}>
+          <rect x={lx - 50} y={150 + Math.abs(lx - 960) * 0.18} width={100} height={22} rx={8} fill="#FBF4D8" stroke={ink} strokeWidth={3} />
+        </g>
+      ))}
+      {/* beam pipe */}
+      <rect x={-20} y={pipeY - 34} width={W + 40} height={68} fill="#C9D3DA" stroke={ink} strokeWidth={4} />
+      <rect x={-20} y={pipeY - 34} width={W + 40} height={68} fill="url(#hatchLight)" opacity={0.35} />
+      {[160, 640, 1120, 1600].map((mx, i) => (
+        <g key={i}>
+          <rect x={mx} y={pipeY - 70} width={220} height={140} rx={10} fill="#6E9AD6" stroke={ink} strokeWidth={4} />
+          <rect x={mx} y={pipeY - 70} width={220} height={140} rx={10} fill="url(#hatch)" opacity={0.25} />
+          <circle cx={mx + 110} cy={pipeY} r={26} fill="#C9D3DA" stroke={ink} strokeWidth={3} />
+          <line x1={mx + 40} y1={pipeY + 70} x2={mx + 40} y2={GROUND} stroke={ink} strokeWidth={10} />
+          <line x1={mx + 180} y1={pipeY + 70} x2={mx + 180} y2={GROUND} stroke={ink} strokeWidth={10} />
+        </g>
+      ))}
+      {flash > 0 ? <rect x={0} y={pipeY - 40} width={W} height={80} fill="#FFF4D6" opacity={flash} /> : null}
+      {sign ? (
+        <g>
+          <rect x={1340} y={420} width={420} height={120} fill="#F2C14E" stroke={ink} strokeWidth={4} />
+          <text x={1550} y={470} textAnchor="middle" fontFamily={st.font} fontWeight={700} fontSize={40} fill={ink}>
+            PARTICLE COLLIDER
+          </text>
+          <text x={1550} y={516} textAnchor="middle" fontFamily={st.font} fontWeight={600} fontSize={30} fill={ink}>
+            DO NOT TOUCH
+          </text>
+        </g>
+      ) : null}
+      <rect x={0} y={GROUND} width={W} height={H - GROUND} fill="#CFC9BC" />
+      <path d={`M 0 ${GROUND} L ${W} ${GROUND}`} stroke={ink} strokeWidth={3} />
+    </g>
+  );
+};
+
+// Earth cut in half: crust, mantle, outer core, inner core
+export const EarthCutaway: React.FC<{ x: number; y: number; r: number; t: number }> = ({ x, y, r, t }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  void t;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle cx={0} cy={0} r={r} fill="#9CC3E6" stroke={ink} strokeWidth={4} />
+      <path d={`M ${-r * 0.7} ${-r * 0.5} q ${r * 0.2} ${-r * 0.3} ${r * 0.5} ${-r * 0.1} q ${r * 0.1} ${r * 0.3} ${-r * 0.2} ${r * 0.4} Z M ${r * 0.2} ${r * 0.3} q ${r * 0.3} ${-r * 0.2} ${r * 0.5} 0 q 0 ${r * 0.3} ${-r * 0.3} ${r * 0.4} Z`} fill="#8FB97A" stroke={ink} strokeWidth={3} />
+      <path d={`M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} Z`} fill="#D98A5A" stroke={ink} strokeWidth={4} />
+      <path d={`M 0 ${-r * 0.88} A ${r * 0.88} ${r * 0.88} 0 0 1 0 ${r * 0.88} Z`} fill="#E6A86A" stroke={ink} strokeWidth={2.5} />
+      <path d={`M 0 ${-r * 0.55} A ${r * 0.55} ${r * 0.55} 0 0 1 0 ${r * 0.55} Z`} fill="#F2C14E" stroke={ink} strokeWidth={2.5} />
+      <path d={`M 0 ${-r * 0.2} A ${r * 0.2} ${r * 0.2} 0 0 1 0 ${r * 0.2} Z`} fill="#FFF4D6" stroke={ink} strokeWidth={2.5} />
+    </g>
+  );
+};

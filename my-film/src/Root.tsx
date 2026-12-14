@@ -24,6 +24,8 @@ import { ThumbGameSingle } from "./films/game/Thumbnails";
 import { RaisedByApes, APES_FRAMES } from "./films/apes/Apes";
 import { RaisedByLions, LIONS_FRAMES } from "./films/lions/Lions";
 import { AnimalWar, ANIMALWAR_FRAMES } from "./films/animalwar/AnimalWar";
+import { SwallowedBlackHole, BLACKHOLE_FRAMES } from "./films/blackhole/BlackHole";
+import { ThumbBlackHoleSingle } from "./films/blackhole/Thumbnails";
 import { ThumbAnimalWarSingle } from "./films/animalwar/Thumbnails";
 import { ThumbLionsSingle } from "./films/lions/Thumbnails";
 import { ThumbApesSingle } from "./films/apes/Thumbnails";
@@ -45,6 +47,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="NeverFeelPain" component={NeverFeelPain} durationInFrames={PAIN_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Shrinking" component={Shrinking} durationInFrames={SHRINK_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Growing" component={Growing} durationInFrames={GROW_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="SwallowedBlackHole" component={SwallowedBlackHole} durationInFrames={BLACKHOLE_FRAMES} fps={30} width={1920} height={1080} />
+        <Folder name="SwallowedBlackHole-Thumbnails">
+          <Composition id="Thumb-BlackHoleSingle" component={ThumbBlackHoleSingle} durationInFrames={1} fps={30} width={1280} height={720} />
+        </Folder>
       <Composition id="AnimalWar" component={AnimalWar} durationInFrames={ANIMALWAR_FRAMES} fps={30} width={1920} height={1080} />
         <Folder name="AnimalWar-Thumbnails">
           <Composition id="Thumb-AnimalWarSingle" component={ThumbAnimalWarSingle} durationInFrames={1} fps={30} width={1280} height={720} />
