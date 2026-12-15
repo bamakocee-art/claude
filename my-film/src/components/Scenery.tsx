@@ -5015,3 +5015,63 @@ export const EarthCutaway: React.FC<{ x: number; y: number; r: number; t: number
     </g>
   );
 };
+
+// ======================= ANTIMATTER PROPS =======================
+// magnetic vacuum bubble: glass sphere, two magnet rings, a base, faint field lines
+export const VacuumBubble: React.FC<{ cx: number; cy: number; r: number; t: number; alarm?: number }> = ({ cx, cy, r, t, alarm = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  return (
+    <g>
+      <rect x={cx - r * 0.5} y={cy + r * 0.92} width={r} height={GROUND - cy - r * 0.92} fill="#C9C2B2" stroke={ink} strokeWidth={4} />
+      <rect x={cx - r * 0.5} y={cy + r * 0.92} width={r} height={GROUND - cy - r * 0.92} fill="url(#hatchLight)" opacity={0.35} />
+      <circle cx={cx} cy={cy} r={r} fill="#DCEBF2" opacity={0.35} />
+      {[0, 1, 2].map((i) => (
+        <ellipse key={i} cx={cx} cy={cy} rx={r * (0.5 + i * 0.2)} ry={r * 0.95} fill="none" stroke="#9CC3E6" strokeWidth={2} strokeDasharray="8 10" strokeDashoffset={-t * (1 + i)} opacity={0.5} />
+      ))}
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={ink} strokeWidth={5} />
+      <path d={`M ${cx - r * 0.7} ${cy - r * 0.55} Q ${cx - r * 0.5} ${cy - r * 0.85} ${cx - r * 0.1} ${cy - r * 0.92}`} stroke="#FBFAF6" strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.8} />
+      {[-1, 1].map((k) => (
+        <g key={k}>
+          <rect x={cx + k * r - 30} y={cy - r * 0.45} width={60} height={r * 0.9} rx={14} fill="#6E9AD6" stroke={ink} strokeWidth={4} />
+          <rect x={cx + k * r - 30} y={cy - r * 0.45} width={60} height={r * 0.9} rx={14} fill="url(#hatch)" opacity={0.25} />
+          {[0, 1, 2, 3].map((i) => (
+            <line key={i} x1={cx + k * r - 30} y1={cy - r * 0.3 + i * r * 0.2} x2={cx + k * r + 30} y2={cy - r * 0.3 + i * r * 0.2} stroke={ink} strokeWidth={2.5} />
+          ))}
+        </g>
+      ))}
+      <circle cx={cx + r * 0.62} cy={cy + r * 1.02} r={16} fill={alarm > 0 && Math.floor(t / 5) % 2 ? "#D6455D" : "#5A2A30"} stroke={ink} strokeWidth={3} />
+    </g>
+  );
+};
+export const Banana: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      <path d="M -60 -10 Q 0 40 70 -30 Q 20 10 -56 -22 Z" fill="#F2D24E" stroke={ink} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d="M 70 -30 l 8 -8" stroke={ink} strokeWidth={6} strokeLinecap="round" />
+      <path d="M -60 -10 l -8 4" stroke="#5A4A3A" strokeWidth={6} strokeLinecap="round" />
+    </g>
+  );
+};
+export const Whiteboard: React.FC<{ x: number; y: number; w?: number; h?: number; lines: string[]; color?: string; reveal?: number }> = ({ x, y, w = 380, h = 220, lines, color = "#2A2A2A", reveal = 1 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const total = lines.join("").length;
+  let left = Math.round(total * reveal);
+  return (
+    <g>
+      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={6} fill="#FBFAF6" stroke={ink} strokeWidth={5} />
+      {lines.map((ln, i) => {
+        const shown = ln.slice(0, Math.max(0, left));
+        left -= ln.length;
+        return (
+          <text key={i} x={x} y={y - h / 2 + 30 + ((i + 1) * (h - 40)) / (lines.length + 0.4)} textAnchor="middle" fontFamily={st.font} fontWeight={700} fontSize={Math.min(64, (w * 1.5) / Math.max(6, ln.length))} fill={color}>
+            {shown}
+          </text>
+        );
+      })}
+    </g>
+  );
+};

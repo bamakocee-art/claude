@@ -1,0 +1,529 @@
+{
+  "film": "antimatter",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 8579,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 385,
+      "voiceSeconds": 12.5787,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s01-hook-0.wav",
+          "text": "If this boy touches anything, a person, a chair, even the air, he explodes with sixty times the power of the biggest bomb ever built.",
+          "tokens": 139,
+          "seconds": 9.1947,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s01-hook-1.wav",
+          "text": "And by the end of this video, he's going to hug his mum.",
+          "tokens": 61,
+          "seconds": 3.264,
+          "fromFrame": 279
+        }
+      ]
+    },
+    {
+      "id": "s02-lab",
+      "from": 385,
+      "durationInFrames": 452,
+      "voiceSeconds": 14.7973,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s02-lab-0.wav",
+          "text": "It starts as bring your kid to work day. Your mum studies the strangest stuff in the universe. Antimatter.",
+          "tokens": 113,
+          "seconds": 6.72,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s02-lab-1.wav",
+          "text": "Her lab really exists. It's called the antimatter factory, and it has a few atoms of the stuff, floating in a magnetic trap.",
+          "tokens": 129,
+          "seconds": 7.9573,
+          "fromFrame": 205
+        }
+      ]
+    },
+    {
+      "id": "s03-flash",
+      "from": 837,
+      "durationInFrames": 498,
+      "voiceSeconds": 16.3467,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s03-flash-0.wav",
+          "text": "You lean in a little too close. The trap flickers. There's a flash.",
+          "tokens": 66,
+          "seconds": 3.712,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s03-flash-1.wav",
+          "text": "Alarms. The magnets slam on. And when the light clears, every single atom in your body has flipped.",
+          "tokens": 103,
+          "seconds": 6.2933,
+          "fromFrame": 114
+        },
+        {
+          "file": "voice/antimatter/s03-flash-2.wav",
+          "text": "The magnets catch you just in time. You're floating in the middle of the room, in a bubble of perfect nothing.",
+          "tokens": 107,
+          "seconds": 6.1013,
+          "fromFrame": 307
+        }
+      ]
+    },
+    {
+      "id": "s04-mirror",
+      "from": 1335,
+      "durationInFrames": 421,
+      "voiceSeconds": 13.7733,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s04-mirror-0.wav",
+          "text": "Antimatter is matter's mirror twin. Same mass. Opposite charge. Electrons become positive. Protons become negative.",
+          "tokens": 126,
+          "seconds": 8.6827,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s04-mirror-1.wav",
+          "text": "Scientists predicted it in nineteen twenty eight, and found it just four years later.",
+          "tokens": 93,
+          "seconds": 4.9707,
+          "fromFrame": 264
+        }
+      ]
+    },
+    {
+      "id": "s05-touch",
+      "from": 1756,
+      "durationInFrames": 353,
+      "voiceSeconds": 11.4907,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s05-touch-0.wav",
+          "text": "And when matter and antimatter touch, they don't bump. They annihilate. Both vanish into pure energy.",
+          "tokens": 104,
+          "seconds": 6.1867,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s05-touch-1.wav",
+          "text": "Just one gram of antimatter could release the energy of three Hiroshima bombs.",
+          "tokens": 83,
+          "seconds": 5.184,
+          "fromFrame": 189
+        }
+      ]
+    },
+    {
+      "id": "s06-stakes",
+      "from": 2109,
+      "durationInFrames": 407,
+      "voiceSeconds": 13.304,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s06-stakes-0.wav",
+          "text": "You weigh seventy kilos.",
+          "tokens": 27,
+          "seconds": 1.6427,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s06-stakes-1.wav",
+          "text": "If you touched the world, the explosion would be around sixty times bigger than the largest bomb ever tested. The only thing saving the city is a bubble of magnets and empty space.",
+          "tokens": 189,
+          "seconds": 11.5413,
+          "fromFrame": 52
+        }
+      ]
+    },
+    {
+      "id": "s07-breathe",
+      "from": 2516,
+      "durationInFrames": 547,
+      "voiceSeconds": 17.968,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s07-breathe-0.wav",
+          "text": "Then problem one hits. You can't breathe. Normal air would blow you apart, one molecule at a time.",
+          "tokens": 109,
+          "seconds": 6.4427,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s07-breathe-1.wav",
+          "text": "So the scientists start the hardest job on Earth. Making anti air.",
+          "tokens": 77,
+          "seconds": 4.544,
+          "fromFrame": 196
+        },
+        {
+          "file": "voice/antimatter/s07-breathe-2.wav",
+          "text": "For the first few hours, you hold your breath and wait, while a machine squeezes out one anti atom at a time.",
+          "tokens": 116,
+          "seconds": 6.7413,
+          "fromFrame": 336
+        }
+      ]
+    },
+    {
+      "id": "s08-cost",
+      "from": 3063,
+      "durationInFrames": 403,
+      "voiceSeconds": 13.176,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s08-cost-0.wav",
+          "text": "There's one catch. All the antimatter humans have ever made adds up to a few billionths of a gram.",
+          "tokens": 101,
+          "seconds": 5.76,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s08-cost-1.wav",
+          "text": "NASA once estimated a single gram would cost sixty two trillion dollars. And you need a lot more than a gram.",
+          "tokens": 122,
+          "seconds": 7.296,
+          "fromFrame": 176
+        }
+      ]
+    },
+    {
+      "id": "s09-light",
+      "from": 3466,
+      "durationInFrames": 628,
+      "voiceSeconds": 20.656,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s09-light-0.wav",
+          "text": "But here's the good news. Light is its own antimatter twin.",
+          "tokens": 61,
+          "seconds": 3.7547,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s09-light-1.wav",
+          "text": "It can touch both worlds without exploding. So you can still see. And you can still feel the warmth of a lamp on your face.",
+          "tokens": 132,
+          "seconds": 7.552,
+          "fromFrame": 116
+        },
+        {
+          "file": "voice/antimatter/s09-light-2.wav",
+          "text": "Doctors already use this every day. Hospital PET scans work by catching the light from tiny antimatter flashes inside your body.",
+          "tokens": 147,
+          "seconds": 9.1093,
+          "fromFrame": 346
+        }
+      ]
+    },
+    {
+      "id": "s10-signs",
+      "from": 4094,
+      "durationInFrames": 374,
+      "voiceSeconds": 12.216,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s10-signs-0.wav",
+          "text": "Sound can't cross empty space, so you talk with whiteboards and finger writing.",
+          "tokens": 84,
+          "seconds": 4.544,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s10-signs-1.wav",
+          "text": "And you learn something scientists only proved in twenty twenty three. Antimatter falls down, just like everything else.",
+          "tokens": 128,
+          "seconds": 7.552,
+          "fromFrame": 139
+        }
+      ]
+    },
+    {
+      "id": "s11-dust",
+      "from": 4468,
+      "durationInFrames": 277,
+      "voiceSeconds": 8.9733,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s11-dust-0.wav",
+          "text": "Day five. One tiny speck of dust drifts into the bubble.",
+          "tokens": 63,
+          "seconds": 3.6053,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s11-dust-1.wav",
+          "text": "It touches your arm, and pop. A flash like a firecracker. From one speck of dust.",
+          "tokens": 86,
+          "seconds": 5.248,
+          "fromFrame": 111
+        }
+      ]
+    },
+    {
+      "id": "s12-hunger",
+      "from": 4745,
+      "durationInFrames": 249,
+      "voiceSeconds": 8.0347,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s12-hunger-0.wav",
+          "text": "No one can make anti food. Not yet. Every day you get a little weaker, and a little lonelier.",
+          "tokens": 103,
+          "seconds": 6.1013,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s12-hunger-1.wav",
+          "text": "You'll never touch anyone again.",
+          "tokens": 32,
+          "seconds": 1.8133,
+          "fromFrame": 186
+        }
+      ]
+    },
+    {
+      "id": "s13-low",
+      "from": 4994,
+      "durationInFrames": 534,
+      "voiceSeconds": 17.5413,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s13-low-0.wav",
+          "text": "Day fourteen. Your mum's hand is right there on the glass. You press yours against it from the other side.",
+          "tokens": 103,
+          "seconds": 6.6133,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s13-low-1.wav",
+          "text": "One centimetre of glass and nothing between you. And it might as well be a whole universe.",
+          "tokens": 98,
+          "seconds": 5.44,
+          "fromFrame": 202
+        },
+        {
+          "file": "voice/antimatter/s13-low-2.wav",
+          "text": "Outside the glass, your mum sleeps on the floor of the lab. She hasn't gone home once.",
+          "tokens": 87,
+          "seconds": 5.248,
+          "fromFrame": 368
+        }
+      ]
+    },
+    {
+      "id": "s14-why",
+      "from": 5528,
+      "durationInFrames": 459,
+      "voiceSeconds": 15.032,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s14-why-0.wav",
+          "text": "Then your mum writes a question on the board. Why does anything exist?",
+          "tokens": 73,
+          "seconds": 4.032,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s14-why-1.wav",
+          "text": "The Big Bang should have made equal amounts of matter and antimatter, and they should have wiped each other out. But about one in a billion survived. That's us. And nobody knows why.",
+          "tokens": 184,
+          "seconds": 10.88,
+          "fromFrame": 124
+        }
+      ]
+    },
+    {
+      "id": "s15-test",
+      "from": 5987,
+      "durationInFrames": 259,
+      "voiceSeconds": 8.376,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s15-test-0.wav",
+          "text": "Then it hits you. You're the biggest piece of antimatter anyone has ever seen.",
+          "tokens": 79,
+          "seconds": 4.416,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s15-test-1.wav",
+          "text": "Maybe the answer is inside you. The voice is quieter now.",
+          "tokens": 60,
+          "seconds": 3.84,
+          "fromFrame": 136
+        }
+      ]
+    },
+    {
+      "id": "s16-experiment",
+      "from": 6246,
+      "durationInFrames": 517,
+      "voiceSeconds": 16.9653,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s16-experiment-0.wav",
+          "text": "So you become the experiment. You glow the exact same colours as normal atoms. You fall the same. You spin the same.",
+          "tokens": 126,
+          "seconds": 7.6587,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s16-experiment-1.wav",
+          "text": "Everything matches, except the one thing that would blow us all apart.",
+          "tokens": 71,
+          "seconds": 4.2667,
+          "fromFrame": 233
+        },
+        {
+          "file": "voice/antimatter/s16-experiment-2.wav",
+          "text": "Every test brings the scientists a little closer to the biggest question in physics.",
+          "tokens": 86,
+          "seconds": 4.8,
+          "fromFrame": 364
+        }
+      ]
+    },
+    {
+      "id": "s17-banana",
+      "from": 6763,
+      "durationInFrames": 411,
+      "voiceSeconds": 13.432,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s17-banana-0.wav",
+          "text": "Then, at lunch, your mum notices something about her banana.",
+          "tokens": 63,
+          "seconds": 3.776,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s17-banana-1.wav",
+          "text": "Bananas contain a tiny bit of radioactive potassium. And every so often, a banana spits out a single particle of antimatter. Really.",
+          "tokens": 148,
+          "seconds": 9.536,
+          "fromFrame": 116
+        }
+      ]
+    },
+    {
+      "id": "s18-body",
+      "from": 7174,
+      "durationInFrames": 435,
+      "voiceSeconds": 14.2427,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s18-body-0.wav",
+          "text": "And it's not just bananas. Your mum makes it too. Every human does.",
+          "tokens": 76,
+          "seconds": 4.3733,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s18-body-1.wav",
+          "text": "Your body makes over a hundred particles of antimatter every hour. They vanish instantly and harmlessly. You've been making antimatter your whole life.",
+          "tokens": 159,
+          "seconds": 9.7493,
+          "fromFrame": 134
+        }
+      ]
+    },
+    {
+      "id": "s19-mirror",
+      "from": 7609,
+      "durationInFrames": 176,
+      "voiceSeconds": 5.6027,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s19-mirror-0.wav",
+          "text": "You laugh for the first time in weeks. You were never that different from her.",
+          "tokens": 74,
+          "seconds": 4.1387,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s19-mirror-1.wav",
+          "text": "You were just the mirror.",
+          "tokens": 24,
+          "seconds": 1.344,
+          "fromFrame": 127
+        }
+      ]
+    },
+    {
+      "id": "s20-lamp",
+      "from": 7785,
+      "durationInFrames": 362,
+      "voiceSeconds": 11.8107,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s20-lamp-0.wav",
+          "text": "On day thirty, she turns off every light in the lab except one.",
+          "tokens": 67,
+          "seconds": 4.032,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s20-lamp-1.wav",
+          "text": "She holds it to the glass. And the light travels from her world into yours, the only thing in the universe that can touch you both.",
+          "tokens": 136,
+          "seconds": 7.6587,
+          "fromFrame": 124
+        }
+      ]
+    },
+    {
+      "id": "s21-end",
+      "from": 8147,
+      "durationInFrames": 347,
+      "voiceSeconds": 11.312,
+      "chunks": [
+        {
+          "file": "voice/antimatter/s21-end-0.wav",
+          "text": "It's not a real hug. But it's warm.",
+          "tokens": 40,
+          "seconds": 2.6453,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/antimatter/s21-end-1.wav",
+          "text": "And it's from her.",
+          "tokens": 17,
+          "seconds": 1.28,
+          "fromFrame": 82
+        },
+        {
+          "file": "voice/antimatter/s21-end-2.wav",
+          "text": "And somewhere, in a banana on the counter, the universe makes one more tiny piece of antimatter. And lets it go.",
+          "tokens": 119,
+          "seconds": 7.1467,
+          "fromFrame": 124
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 8494,
+      "durationInFrames": 85,
+      "voiceSeconds": 2.56,
+      "chunks": [
+        {
+          "file": "voice/antimatter/title-0.wav",
+          "text": "He became the mirror image of everything.",
+          "tokens": 42,
+          "seconds": 2.56,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

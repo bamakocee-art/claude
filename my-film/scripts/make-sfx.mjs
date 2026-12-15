@@ -1629,4 +1629,22 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+
+// ======================= ANTIMATTER FILM =======================
+// ---------- ANNIHILATE: a bright sharp zap-pop (matter meets antimatter) ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "annihilate",
+    make(0.6, (t) => {
+      const env = Math.min(1, t * 400) * Math.exp(-t * 9);
+      const pitch = 2400 * Math.exp(-t * 6) + 180;
+      ph += pitch / SR;
+      return (sine(ph) * 0.5 + f(noise(), 3000, 0.4).high * 0.8 + f(noise(), 200, 0.5).low * 0.6) * env;
+    }),
+    0.6,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");
