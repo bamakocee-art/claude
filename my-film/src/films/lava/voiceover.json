@@ -1,0 +1,165 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chunks": [
+        "This boy's blood just turned into lava. Eleven hundred degrees.",
+        "His heart has ten beats left. And on the last one, you'll find out who else has lava blood\u2026 and is still alive."
+      ]
+    },
+    {
+      "id": "s02-observatory",
+      "chunks": [
+        "He's spending the summer with his grandpa, a volcanologist, in a little observatory on the edge of a live volcano.",
+        "On the first night, Grandpa gives him his old red observatory cap. And then asks him a question he'll never forget."
+      ]
+    },
+    {
+      "id": "s03-question",
+      "chunks": [
+        "Grandpa points down at the glowing lava lake. What if that was inside you?",
+        "What if every drop of your blood turned into lava? Right now. To find out what really happens, we'll freeze time between every single heartbeat."
+      ]
+    },
+    {
+      "id": "s04-blood",
+      "chunks": [
+        "Your body holds about five litres of blood, at thirty-seven degrees. Your heart pushes all of it around your body about once every minute.",
+        "It travels through roughly a hundred thousand kilometres of blood vessels. Laid end to end, they'd wrap around the Earth more than twice."
+      ]
+    },
+    {
+      "id": "s05-beat1",
+      "chunks": [
+        "Beat one. Lava is about two and a half times heavier than blood.",
+        "So in a single heartbeat, you're eight kilos heavier. And all of that extra weight is on the inside. Your knees buckle."
+      ]
+    },
+    {
+      "id": "s06-beat2",
+      "chunks": [
+        "Beat two. Lava is thousands of times thicker than blood.",
+        "Your heart squeezes as hard as it possibly can. And it's like trying to push peanut butter through a drinking straw. The lava barely moves."
+      ]
+    },
+    {
+      "id": "s07-beat3",
+      "chunks": [
+        "Beat three. Anything hotter than about five hundred and twenty-five degrees starts to glow. Scientists found that out in eighteen forty-seven.",
+        "So you light up. A deep red glow, shining out through your skin, like a coal in a fireplace."
+      ]
+    },
+    {
+      "id": "s08-beat4",
+      "chunks": [
+        "Beat four. Your body is about sixty percent water. And at a hundred degrees, water boils.",
+        "Steam takes up about seventeen hundred times more space than water. It has to get out somewhere. You start whistling like a kettle."
+      ]
+    },
+    {
+      "id": "s09-beat5",
+      "chunks": [
+        "Beat five. Your brain is the most delicate part of you. Above about forty-two degrees, it starts to fail.",
+        "You are more than a thousand degrees past that.",
+        "It's over."
+      ]
+    },
+    {
+      "id": "s10-low",
+      "chunks": [
+        "Every doctor on Earth would give you zero chance. Your glow is fading. The gauge is deep in the red.",
+        "Four beats left. That's all."
+      ]
+    },
+    {
+      "id": "s11-photo",
+      "chunks": [
+        "But then, frozen between heartbeats, your eyes land on an old photo pinned to Grandpa's wall. A dark tunnel, made of rock.",
+        "A lava tube. And you remember what Grandpa told you about it. Lava has a trick."
+      ]
+    },
+    {
+      "id": "s12-tube",
+      "chunks": [
+        "When lava flows, its outside cools and hardens into a shell of rock. That shell traps the heat inside, and keeps everything outside safer.",
+        "Real lava tubes in Hawaii carry lava for kilometres, and it loses only about one degree per kilometre. Beat seven. Your veins start crusting into tubes of stone."
+      ]
+    },
+    {
+      "id": "s13-glass",
+      "chunks": [
+        "And there's a second trick. When lava touches water, it cools so fast that it doesn't have time to become rock.",
+        "It freezes into black volcanic glass, called obsidian. Wherever your blood touches water, your veins line themselves with glass."
+      ]
+    },
+    {
+      "id": "s14-vent",
+      "chunks": [
+        "Beat eight. Volcanoes explode when gas gets trapped inside them. Your steam is building up the exact same way.",
+        "So you let it out. Steam pours from your ears. The pressure drops. And the voice gets a little quieter."
+      ]
+    },
+    {
+      "id": "s15-beat9",
+      "chunks": [
+        "But stone isn't perfect. The heat still leaks through, into your muscles, into your brain. Beat nine. The gauge climbs again.",
+        "And the truth finally hits you. No human body could survive lava blood. Not for a single heartbeat."
+      ]
+    },
+    {
+      "id": "s16-beat10",
+      "chunks": [
+        "Beat ten.",
+        "And yet, something does. Something with lava running through it, that has been alive for four and a half billion years."
+      ]
+    },
+    {
+      "id": "s17-earth",
+      "chunks": [
+        "It's the Earth. Its heart is a core of iron about as hot as the surface of the Sun.",
+        "Its veins are the mantle, rock so hot that it slowly flows, about as fast as your fingernails grow. And at the surface, it bleeds as lava."
+      ]
+    },
+    {
+      "id": "s18-shield",
+      "chunks": [
+        "The melted iron churning in Earth's core does something amazing. It makes a magnetic field, an invisible shield all the way around the planet.",
+        "That shield bounces away the deadly wind that blows off the Sun. You can even see it working at night. It's the northern lights."
+      ]
+    },
+    {
+      "id": "s19-mars",
+      "chunks": [
+        "Mars had lava blood too, once. Then, around four billion years ago, its heart cooled down.",
+        "Its shield switched off. The wind from the Sun slowly stripped its air away. And Mars died. Red, cold and empty."
+      ]
+    },
+    {
+      "id": "s20-alive",
+      "chunks": [
+        "Earth's lava keeps building brand new land, like Hawaii and Iceland.",
+        "And much of Earth's very first air and water came bubbling out of volcanoes. Lava blood didn't kill this planet. It's the reason it's alive."
+      ]
+    },
+    {
+      "id": "s21-tremor",
+      "chunks": [
+        "Back on the volcano, he unfreezes. His blood is just blood again. He presses his hand flat against the warm ground.",
+        "Grandpa smiles. Volcanoes really do hum, a slow, deep shaking that scientists can measure. Like a heartbeat."
+      ]
+    },
+    {
+      "id": "s22-end",
+      "chunks": [
+        "That night, they sit together and watch the lava lake glow under the stars.",
+        "His blood will never be lava. But he's standing on something whose blood is. And every beat of it keeps him alive."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "Lava blood would stop any heart."
+      ]
+    }
+  ]
+}

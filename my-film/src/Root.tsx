@@ -26,6 +26,8 @@ import { RaisedByLions, LIONS_FRAMES } from "./films/lions/Lions";
 import { AnimalWar, ANIMALWAR_FRAMES } from "./films/animalwar/AnimalWar";
 import { SwallowedBlackHole, BLACKHOLE_FRAMES } from "./films/blackhole/BlackHole";
 import { AntimatterBody, ANTIMATTER_FRAMES } from "./films/antimatter/Antimatter";
+import { LavaBlood, LAVA_FRAMES } from "./films/lava/Lava";
+import { ThumbLavaSingle } from "./films/lava/Thumbnails";
 import { ThumbAntimatterSingle } from "./films/antimatter/Thumbnails";
 import { ThumbBlackHoleSingle } from "./films/blackhole/Thumbnails";
 import { ThumbAnimalWarSingle } from "./films/animalwar/Thumbnails";
@@ -49,9 +51,13 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="NeverFeelPain" component={NeverFeelPain} durationInFrames={PAIN_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Shrinking" component={Shrinking} durationInFrames={SHRINK_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Growing" component={Growing} durationInFrames={GROW_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="LavaBlood" component={LavaBlood} durationInFrames={LAVA_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="AntimatterBody" component={AntimatterBody} durationInFrames={ANTIMATTER_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="SwallowedBlackHole" component={SwallowedBlackHole} durationInFrames={BLACKHOLE_FRAMES} fps={30} width={1920} height={1080} />
-        <Folder name="AntimatterBody-Thumbnails">
+        <Folder name="LavaBlood-Thumbnails">
+        <Composition id="Thumb-LavaSingle" component={ThumbLavaSingle} durationInFrames={1} fps={30} width={1280} height={720} />
+      </Folder>
+      <Folder name="AntimatterBody-Thumbnails">
         <Composition id="Thumb-AntimatterSingle" component={ThumbAntimatterSingle} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
       <Folder name="SwallowedBlackHole-Thumbnails">

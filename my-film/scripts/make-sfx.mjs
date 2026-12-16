@@ -1647,4 +1647,51 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+
+// ======================= LAVA FILM =======================
+// ---------- KETTLE: a rising breathy whistle ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "kettle",
+    make(1.8, (t) => {
+      const env = Math.min(1, t * 2) * Math.min(1, (1.8 - t) * 6);
+      const pitch = 1500 + 700 * Math.min(1, t / 1.2) + 20 * Math.sin(t * 40);
+      ph += pitch / SR;
+      return (sine(ph) * 0.35 + f(noise(), pitch, 0.08).band * 0.5) * env;
+    }),
+    0.5,
+  );
+}
+// ---------- GLOP: a thick lava bubble popping ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "glop",
+    make(0.5, (t) => {
+      const env = Math.min(1, t * 60) * Math.exp(-t * 8);
+      const pitch = 90 + 260 * Math.min(1, t * 5);
+      ph += pitch / SR;
+      return (sine(ph) * 0.7 + f(noise(), 300, 0.5).low * 0.5) * env;
+    }),
+    0.6,
+  );
+}
+// ---------- TREMOR: a deep slow rumble that pulses like a heartbeat ----------
+{
+  const f = svf();
+  const g = svf();
+  writeWav(
+    "tremor",
+    make(4, (t) => {
+      const env = Math.min(1, t * 1.5) * Math.min(1, (4 - t) * 1.5);
+      const pulse = 0.55 + 0.45 * Math.pow(Math.max(0, Math.sin(t * Math.PI * 1.1)), 3);
+      return (g(f(noise(), 90, 0.4).low, 60, 0.6).low * 3.2) * env * pulse;
+    }),
+    0.6,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

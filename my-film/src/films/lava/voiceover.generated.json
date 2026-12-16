@@ -1,0 +1,516 @@
+{
+  "film": "lava",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 9271,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 342,
+      "voiceSeconds": 11.1493,
+      "chunks": [
+        {
+          "file": "voice/lava/s01-hook-0.wav",
+          "text": "This boy's blood just turned into lava. Eleven hundred degrees.",
+          "tokens": 70,
+          "seconds": 4.032,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s01-hook-1.wav",
+          "text": "His heart has ten beats left. And on the last one, you'll find out who else has lava blood\u2026 and is still alive.",
+          "tokens": 120,
+          "seconds": 6.9973,
+          "fromFrame": 124
+        }
+      ]
+    },
+    {
+      "id": "s02-observatory",
+      "from": 342,
+      "durationInFrames": 454,
+      "voiceSeconds": 14.8613,
+      "chunks": [
+        {
+          "file": "voice/lava/s02-observatory-0.wav",
+          "text": "He's spending the summer with his grandpa, a volcanologist, in a little observatory on the edge of a live volcano.",
+          "tokens": 124,
+          "seconds": 7.552,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s02-observatory-1.wav",
+          "text": "On the first night, Grandpa gives him his old red observatory cap. And then asks him a question he'll never forget.",
+          "tokens": 126,
+          "seconds": 7.1893,
+          "fromFrame": 230
+        }
+      ]
+    },
+    {
+      "id": "s03-question",
+      "from": 796,
+      "durationInFrames": 422,
+      "voiceSeconds": 13.7947,
+      "chunks": [
+        {
+          "file": "voice/lava/s03-question-0.wav",
+          "text": "Grandpa points down at the glowing lava lake. What if that was inside you?",
+          "tokens": 80,
+          "seconds": 4.5013,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s03-question-1.wav",
+          "text": "What if every drop of your blood turned into lava? Right now. To find out what really happens, we'll freeze time between every single heartbeat.",
+          "tokens": 154,
+          "seconds": 9.1733,
+          "fromFrame": 138
+        }
+      ]
+    },
+    {
+      "id": "s04-blood",
+      "from": 1218,
+      "durationInFrames": 532,
+      "voiceSeconds": 17.464,
+      "chunks": [
+        {
+          "file": "voice/lava/s04-blood-0.wav",
+          "text": "Your body holds about five litres of blood, at thirty-seven degrees. Your heart pushes all of it around your body about once every minute.",
+          "tokens": 150,
+          "seconds": 8.6827,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s04-blood-1.wav",
+          "text": "It travels through roughly a hundred thousand kilometres of blood vessels. Laid end to end, they'd wrap around the Earth more than twice.",
+          "tokens": 138,
+          "seconds": 8.6613,
+          "fromFrame": 264
+        }
+      ]
+    },
+    {
+      "id": "s05-beat1",
+      "from": 1750,
+      "durationInFrames": 344,
+      "voiceSeconds": 11.192,
+      "chunks": [
+        {
+          "file": "voice/lava/s05-beat1-0.wav",
+          "text": "Beat one. Lava is about two and a half times heavier than blood.",
+          "tokens": 69,
+          "seconds": 3.8827,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s05-beat1-1.wav",
+          "text": "So in a single heartbeat, you're eight kilos heavier. And all of that extra weight is on the inside. Your knees buckle.",
+          "tokens": 120,
+          "seconds": 7.1893,
+          "fromFrame": 120
+        }
+      ]
+    },
+    {
+      "id": "s06-beat2",
+      "from": 2094,
+      "durationInFrames": 371,
+      "voiceSeconds": 12.1093,
+      "chunks": [
+        {
+          "file": "voice/lava/s06-beat2-0.wav",
+          "text": "Beat two. Lava is thousands of times thicker than blood.",
+          "tokens": 58,
+          "seconds": 3.3707,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s06-beat2-1.wav",
+          "text": "Your heart squeezes as hard as it possibly can. And it's like trying to push peanut butter through a drinking straw. The lava barely moves.",
+          "tokens": 145,
+          "seconds": 8.6187,
+          "fromFrame": 104
+        }
+      ]
+    },
+    {
+      "id": "s07-beat3",
+      "from": 2465,
+      "durationInFrames": 455,
+      "voiceSeconds": 14.904,
+      "chunks": [
+        {
+          "file": "voice/lava/s07-beat3-0.wav",
+          "text": "Beat three. Anything hotter than about five hundred and twenty-five degrees starts to glow. Scientists found that out in eighteen forty-seven.",
+          "tokens": 153,
+          "seconds": 9.1307,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s07-beat3-1.wav",
+          "text": "So you light up. A deep red glow, shining out through your skin, like a coal in a fireplace.",
+          "tokens": 99,
+          "seconds": 5.6533,
+          "fromFrame": 277
+        }
+      ]
+    },
+    {
+      "id": "s08-beat4",
+      "from": 2920,
+      "durationInFrames": 428,
+      "voiceSeconds": 14.008,
+      "chunks": [
+        {
+          "file": "voice/lava/s08-beat4-0.wav",
+          "text": "Beat four. Your body is about sixty percent water. And at a hundred degrees, water boils.",
+          "tokens": 99,
+          "seconds": 5.7387,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s08-beat4-1.wav",
+          "text": "Steam takes up about seventeen hundred times more space than water. It has to get out somewhere. You start whistling like a kettle.",
+          "tokens": 142,
+          "seconds": 8.1493,
+          "fromFrame": 175
+        }
+      ]
+    },
+    {
+      "id": "s09-beat5",
+      "from": 3348,
+      "durationInFrames": 323,
+      "voiceSeconds": 10.5013,
+      "chunks": [
+        {
+          "file": "voice/lava/s09-beat5-0.wav",
+          "text": "Beat five. Your brain is the most delicate part of you. Above about forty-two degrees, it starts to fail.",
+          "tokens": 117,
+          "seconds": 6.656,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s09-beat5-1.wav",
+          "text": "You are more than a thousand degrees past that.",
+          "tokens": 49,
+          "seconds": 2.6453,
+          "fromFrame": 203
+        },
+        {
+          "file": "voice/lava/s09-beat5-2.wav",
+          "text": "It's over.",
+          "tokens": 10,
+          "seconds": 0.96,
+          "fromFrame": 286
+        }
+      ]
+    },
+    {
+      "id": "s10-low",
+      "from": 3671,
+      "durationInFrames": 261,
+      "voiceSeconds": 8.44,
+      "chunks": [
+        {
+          "file": "voice/lava/s10-low-0.wav",
+          "text": "Every doctor on Earth would give you zero chance. Your glow is fading. The gauge is deep in the red.",
+          "tokens": 104,
+          "seconds": 6.464,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s10-low-1.wav",
+          "text": "Four beats left. That's all.",
+          "tokens": 30,
+          "seconds": 1.856,
+          "fromFrame": 197
+        }
+      ]
+    },
+    {
+      "id": "s11-photo",
+      "from": 3932,
+      "durationInFrames": 411,
+      "voiceSeconds": 13.432,
+      "chunks": [
+        {
+          "file": "voice/lava/s11-photo-0.wav",
+          "text": "But then, frozen between heartbeats, your eyes land on an old photo pinned to Grandpa's wall. A dark tunnel, made of rock.",
+          "tokens": 137,
+          "seconds": 8.1067,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s11-photo-1.wav",
+          "text": "A lava tube. And you remember what Grandpa told you about it. Lava has a trick.",
+          "tokens": 88,
+          "seconds": 5.2053,
+          "fromFrame": 246
+        }
+      ]
+    },
+    {
+      "id": "s12-tube",
+      "from": 4343,
+      "durationInFrames": 633,
+      "voiceSeconds": 20.8347,
+      "chunks": [
+        {
+          "file": "voice/lava/s12-tube-0.wav",
+          "text": "When lava flows, its outside cools and hardens into a shell of rock. That shell traps the heat inside, and keeps everything outside safer.",
+          "tokens": 148,
+          "seconds": 9.3867,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s12-tube-1.wav",
+          "text": "Real lava tubes in Hawaii carry lava for kilometres, and it loses only about one degree per kilometre. Beat seven. Your veins start crusting into tubes of stone.",
+          "tokens": 189,
+          "seconds": 11.328,
+          "fromFrame": 285
+        }
+      ]
+    },
+    {
+      "id": "s13-glass",
+      "from": 4976,
+      "durationInFrames": 462,
+      "voiceSeconds": 15.1173,
+      "chunks": [
+        {
+          "file": "voice/lava/s13-glass-0.wav",
+          "text": "And there's a second trick. When lava touches water, it cools so fast that it doesn't have time to become rock.",
+          "tokens": 116,
+          "seconds": 6.656,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s13-glass-1.wav",
+          "text": "It freezes into black volcanic glass, called obsidian. Wherever your blood touches water, your veins line themselves with glass.",
+          "tokens": 131,
+          "seconds": 8.3413,
+          "fromFrame": 203
+        }
+      ]
+    },
+    {
+      "id": "s14-vent",
+      "from": 5438,
+      "durationInFrames": 431,
+      "voiceSeconds": 14.0933,
+      "chunks": [
+        {
+          "file": "voice/lava/s14-vent-0.wav",
+          "text": "Beat eight. Volcanoes explode when gas gets trapped inside them. Your steam is building up the exact same way.",
+          "tokens": 119,
+          "seconds": 7.5093,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s14-vent-1.wav",
+          "text": "So you let it out. Steam pours from your ears. The pressure drops. And the voice gets a little quieter.",
+          "tokens": 108,
+          "seconds": 6.464,
+          "fromFrame": 228
+        }
+      ]
+    },
+    {
+      "id": "s15-beat9",
+      "from": 5869,
+      "durationInFrames": 447,
+      "voiceSeconds": 14.6267,
+      "chunks": [
+        {
+          "file": "voice/lava/s15-beat9-0.wav",
+          "text": "But stone isn't perfect. The heat still leaks through, into your muscles, into your brain. Beat nine. The gauge climbs again.",
+          "tokens": 132,
+          "seconds": 7.9573,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s15-beat9-1.wav",
+          "text": "And the truth finally hits you. No human body could survive lava blood. Not for a single heartbeat.",
+          "tokens": 111,
+          "seconds": 6.5493,
+          "fromFrame": 242
+        }
+      ]
+    },
+    {
+      "id": "s16-beat10",
+      "from": 6316,
+      "durationInFrames": 245,
+      "voiceSeconds": 7.9067,
+      "chunks": [
+        {
+          "file": "voice/lava/s16-beat10-0.wav",
+          "text": "Beat ten.",
+          "tokens": 11,
+          "seconds": 1.024,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s16-beat10-1.wav",
+          "text": "And yet, something does. Something with lava running through it, that has been alive for four and a half billion years.",
+          "tokens": 114,
+          "seconds": 6.7627,
+          "fromFrame": 34
+        }
+      ]
+    },
+    {
+      "id": "s17-earth",
+      "from": 6561,
+      "durationInFrames": 461,
+      "voiceSeconds": 15.096,
+      "chunks": [
+        {
+          "file": "voice/lava/s17-earth-0.wav",
+          "text": "It's the Earth. Its heart is a core of iron about as hot as the surface of the Sun.",
+          "tokens": 84,
+          "seconds": 5.0987,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s17-earth-1.wav",
+          "text": "Its veins are the mantle, rock so hot that it slowly flows, about as fast as your fingernails grow. And at the surface, it bleeds as lava.",
+          "tokens": 150,
+          "seconds": 9.8773,
+          "fromFrame": 156
+        }
+      ]
+    },
+    {
+      "id": "s18-shield",
+      "from": 7022,
+      "durationInFrames": 531,
+      "voiceSeconds": 17.4213,
+      "chunks": [
+        {
+          "file": "voice/lava/s18-shield-0.wav",
+          "text": "The melted iron churning in Earth's core does something amazing. It makes a magnetic field, an invisible shield all the way around the planet.",
+          "tokens": 147,
+          "seconds": 9.1307,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s18-shield-1.wav",
+          "text": "That shield bounces away the deadly wind that blows off the Sun. You can even see it working at night. It's the northern lights.",
+          "tokens": 130,
+          "seconds": 8.1707,
+          "fromFrame": 277
+        }
+      ]
+    },
+    {
+      "id": "s19-mars",
+      "from": 7553,
+      "durationInFrames": 421,
+      "voiceSeconds": 13.7733,
+      "chunks": [
+        {
+          "file": "voice/lava/s19-mars-0.wav",
+          "text": "Mars had lava blood too, once. Then, around four billion years ago, its heart cooled down.",
+          "tokens": 102,
+          "seconds": 6.144,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s19-mars-1.wav",
+          "text": "Its shield switched off. The wind from the Sun slowly stripped its air away. And Mars died. Red, cold and empty.",
+          "tokens": 118,
+          "seconds": 7.5093,
+          "fromFrame": 187
+        }
+      ]
+    },
+    {
+      "id": "s20-alive",
+      "from": 7974,
+      "durationInFrames": 421,
+      "voiceSeconds": 13.752,
+      "chunks": [
+        {
+          "file": "voice/lava/s20-alive-0.wav",
+          "text": "Earth's lava keeps building brand new land, like Hawaii and Iceland.",
+          "tokens": 75,
+          "seconds": 4.4587,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s20-alive-1.wav",
+          "text": "And much of Earth's very first air and water came bubbling out of volcanoes. Lava blood didn't kill this planet. It's the reason it's alive.",
+          "tokens": 146,
+          "seconds": 9.1733,
+          "fromFrame": 137
+        }
+      ]
+    },
+    {
+      "id": "s21-tremor",
+      "from": 8395,
+      "durationInFrames": 466,
+      "voiceSeconds": 15.2667,
+      "chunks": [
+        {
+          "file": "voice/lava/s21-tremor-0.wav",
+          "text": "Back on the volcano, he unfreezes. His blood is just blood again. He presses his hand flat against the warm ground.",
+          "tokens": 126,
+          "seconds": 7.5733,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s21-tremor-1.wav",
+          "text": "Grandpa smiles. Volcanoes really do hum, a slow, deep shaking that scientists can measure. Like a heartbeat.",
+          "tokens": 119,
+          "seconds": 7.5733,
+          "fromFrame": 230
+        }
+      ]
+    },
+    {
+      "id": "s22-end",
+      "from": 8861,
+      "durationInFrames": 344,
+      "voiceSeconds": 11.192,
+      "chunks": [
+        {
+          "file": "voice/lava/s22-end-0.wav",
+          "text": "That night, they sit together and watch the lava lake glow under the stars.",
+          "tokens": 78,
+          "seconds": 4.2027,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/lava/s22-end-1.wav",
+          "text": "His blood will never be lava. But he's standing on something whose blood is. And every beat of it keeps him alive.",
+          "tokens": 120,
+          "seconds": 6.8693,
+          "fromFrame": 129
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 9205,
+      "durationInFrames": 66,
+      "voiceSeconds": 1.92,
+      "chunks": [
+        {
+          "file": "voice/lava/title-0.wav",
+          "text": "Lava blood would stop any heart.",
+          "tokens": 36,
+          "seconds": 1.92,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}
