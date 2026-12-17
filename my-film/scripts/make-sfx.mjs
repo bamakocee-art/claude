@@ -1694,4 +1694,41 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+
+// ======================= LIES FILM =======================
+// ---------- SHIMMER: reality rewriting itself, a rising glittery sweep ----------
+{
+  const f = svf();
+  const ph = [0, 0, 0, 0, 0];
+  writeWav(
+    "shimmer",
+    make(1.4, (t) => {
+      const env = Math.min(1, t * 8) * Math.exp(-t * 2.2);
+      let v = 0;
+      for (let k = 0; k < 5; k++) {
+        const pitch = (700 + k * 330) * (1 + t * 0.8);
+        ph[k] += pitch / SR;
+        v += sine(ph[k]) * (0.5 + 0.5 * Math.sin(t * (30 + k * 7))) * 0.16;
+      }
+      return (v + f(noise(), 6000, 0.3).high * 0.15) * env;
+    }),
+    0.5,
+  );
+}
+// ---------- CHEER: a crowd roar (many filtered noise voices with a swelling envelope) ----------
+{
+  const f = svf();
+  const g = svf();
+  writeWav(
+    "cheer",
+    make(2.5, (t) => {
+      const env = Math.min(1, t * 3) * Math.min(1, (2.5 - t) * 1.5);
+      const wob = 0.75 + 0.25 * Math.sin(t * 9) * Math.sin(t * 13.3);
+      const n = noise();
+      return (f(n, 900, 0.6).band * 1.2 + g(n, 2200, 0.8).band * 0.5) * env * wob;
+    }),
+    0.55,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");
