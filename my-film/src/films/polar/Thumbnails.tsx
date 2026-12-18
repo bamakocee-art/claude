@@ -4,7 +4,7 @@
 import React from "react";
 import { useT } from "../../styles/StyleContext";
 import { Character } from "../../components/Character";
-import { Defs, PolarBear, Stars } from "../../components/Scenery";
+import { Defs, Glow, PolarBear, Stars } from "../../components/Scenery";
 import { FrontFace, HookText, Thumb } from "../../components/Thumb";
 
 const INK = "#2A2A2A";
@@ -28,8 +28,9 @@ export const ThumbPolarSingle: React.FC = () => {
         <path d="M -40 960 L 1960 960 L 1960 1080 L -40 1080 Z" fill="#FBFAF6" stroke={INK} strokeWidth={6} />
         <path d="M 1040 960 l -40 40 l 50 30 l -40 60" stroke={INK} strokeWidth={10} fill="none" />
         <path d="M 300 960 l 30 50 l -40 30" stroke={INK} strokeWidth={8} fill="none" />
+        <Glow id="th-bear" cx={1450} cy={560} r={520} color="#E0453A" intensity={0.55} />
         <g filter="url(#sticker)">
-          <PolarBear x={1980} floor={1180} t={t} s={3.3} facing={-1} roar={1} eyesGlow collar />
+          <PolarBear x={1980} floor={1180} t={t} s={3.3} facing={-1} roar={0.6} fierce collar />
         </g>
         <g filter="url(#sticker)">
           <Character x={cx} y={footY} t={t} scale={s} facing={1} item="goggles" hands={[[cx - 330, cy - 40], [cx + 330, cy - 40]]} />

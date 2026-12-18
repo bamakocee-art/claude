@@ -5078,7 +5078,7 @@ export const Whiteboard: React.FC<{ x: number; y: number; w?: number; h?: number
 
 // ======================= POLAR PROPS =======================
 // a polar bear, side-on. poses: walk (walk>0), stand still, lie (curled on the ice), swim (low in the water), sniff (head down)
-export const PolarBear: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; walk?: number; phase?: number; roar?: number; lie?: boolean; swim?: boolean; sniff?: number; collar?: boolean; eyesGlow?: boolean; eyesClosed?: boolean }> = ({ x, floor, t, s = 1, facing = 1, walk = 0, phase = 0, roar = 0, lie = false, swim = false, sniff = 0, collar = false, eyesGlow = false, eyesClosed = false }) => {
+export const PolarBear: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; walk?: number; phase?: number; roar?: number; lie?: boolean; swim?: boolean; sniff?: number; collar?: boolean; eyesGlow?: boolean; eyesClosed?: boolean; fierce?: boolean }> = ({ x, floor, t, s = 1, facing = 1, walk = 0, phase = 0, roar = 0, lie = false, swim = false, sniff = 0, collar = false, eyesGlow = false, eyesClosed = false, fierce = false }) => {
   const st = useArtStyle();
   const ink = st.outline;
   const fill = "#F6F2E8";
@@ -5128,7 +5128,53 @@ export const PolarBear: React.FC<{ x: number; floor: number; t: number; s?: numb
           <rect x={hx - 74} y={(bodyY + hy) / 2 + 26} width={30} height={24} rx={4} fill="#F2C14E" stroke={ink} strokeWidth={3} />
         </g>
       ) : null}
+      {fierce ? (
+        <g>
+          {/* hackles: bristling fur along the neck and back */}
+          {Array.from({ length: 16 }, (_, i) => {
+            const k = i / 15;
+            const bx = -rx * 0.5 + k * (hx - 30 + rx * 0.5);
+            const by = bodyY - ry * (1 - Math.pow(k - 0.3, 2) * 0.6) + k * (hy - bodyY) * 0.6;
+            const len = 14 + ((i * 7) % 3) * 7;
+            const lean = -10 - ((i * 5) % 4) * 3;
+            return <path key={i} d={`M ${bx - 10} ${by + 10} Q ${bx - 6} ${by - len * 0.5} ${bx + lean + Math.sin(t * 0.3 + i) * 2} ${by - len} Q ${bx + 2} ${by - len * 0.3} ${bx + 9} ${by + 10} Z`} fill={fill} stroke={ink} strokeWidth={2.5} strokeLinejoin="round" />;
+          })}
+        </g>
+      ) : null}
       {/* head */}
+      {fierce ? (
+        <g transform={`rotate(${-roar * 14} ${hx} ${hy})`}>
+          {/* pinned-back ear */}
+          <path d={`M ${hx - 30} ${hy - 30} L ${hx - 58} ${hy - 44} L ${hx - 36} ${hy - 14} Z`} fill={fill} stroke={ink} strokeWidth={3.5} />
+          <ellipse cx={hx + 2} cy={hy - 4} rx={54} ry={42} fill={fill} stroke={ink} strokeWidth={3.5} />
+          {/* wide-open jaws */}
+          <path d={`M ${hx + 20} ${hy + 4} L ${hx + 112} ${hy - 10} L ${hx + 112} ${hy + 4} Q ${hx + 70} ${hy + 30} ${hx + 26} ${hy + 22} Z`} fill={fill} stroke={ink} strokeWidth={3.5} />
+          <path d={`M ${hx + 24} ${hy + 26} Q ${hx + 60} ${hy + 50} ${hx + 104} ${hy + 76} L ${hx + 98} ${hy + 90} Q ${hx + 50} ${hy + 84} ${hx + 14} ${hy + 40} Z`} fill={fill} stroke={ink} strokeWidth={3.5} />
+          <path d={`M ${hx + 26} ${hy + 22} Q ${hx + 70} ${hy + 30} ${hx + 112} ${hy + 4} L ${hx + 104} ${hy + 76} Q ${hx + 60} ${hy + 50} ${hx + 24} ${hy + 26} Z`} fill="#5A0E16" stroke={ink} strokeWidth={3} />
+          <path d={`M ${hx + 40} ${hy + 34} Q ${hx + 70} ${hy + 44} ${hx + 96} ${hy + 50}`} stroke="#C2445A" strokeWidth={9} strokeLinecap="round" fill="none" />
+          {/* fangs */}
+          {[
+            [36, 22, 1, 26],
+            [62, 22, 1, 18],
+            [88, 12, 1, 16],
+            [104, 4, 1, 30],
+            [44, 36, -1, 20],
+            [72, 50, -1, 16],
+            [96, 66, -1, 26],
+          ].map(([fx, fy, dir, len], i) => (
+            <path key={i} d={`M ${hx + fx - 7} ${hy + fy} L ${hx + fx} ${hy + fy + dir * len} L ${hx + fx + 7} ${hy + fy} Z`} fill="#FBFAF6" stroke={ink} strokeWidth={2.5} strokeLinejoin="round" />
+          ))}
+          <ellipse cx={hx + 112} cy={hy - 12} rx={12} ry={10} fill={ink} />
+          {/* snarl wrinkles on the snout */}
+          <path d={`M ${hx + 56} ${hy - 14} q 6 -8 12 0 M ${hx + 72} ${hy - 16} q 6 -8 12 0 M ${hx + 88} ${hy - 18} q 5 -7 10 0`} stroke={ink} strokeWidth={3} fill="none" />
+          {/* drool */}
+          <path d={`M ${hx + 82} ${hy + 30} q 4 ${26 + Math.sin(t * 0.2) * 4} 0 ${40 + Math.sin(t * 0.2) * 6}`} stroke="#DDEFF8" strokeWidth={5} strokeLinecap="round" fill="none" />
+          {/* furious glowing eye under a heavy brow */}
+          <path d={`M ${hx + 8} ${hy - 16} Q ${hx + 26} ${hy - 6} ${hx + 40} ${hy - 12} Q ${hx + 26} ${hy - 22} ${hx + 8} ${hy - 16} Z`} fill="#FFB020" stroke={ink} strokeWidth={2.5} />
+          <ellipse cx={hx + 26} cy={hy - 14} rx={2.5} ry={5} fill={ink} />
+          <path d={`M ${hx - 2} ${hy - 34} L ${hx + 46} ${hy - 16}`} stroke={ink} strokeWidth={7} strokeLinecap="round" />
+        </g>
+      ) : (
       <g transform={`rotate(${-roar * 18} ${hx} ${hy})`}>
         <circle cx={hx - 20} cy={hy - 38} r={13} fill={fill} stroke={ink} strokeWidth={3.5} />
         <ellipse cx={hx + 6} cy={hy} rx={50} ry={40} fill={fill} stroke={ink} strokeWidth={3.5} />
@@ -5151,6 +5197,7 @@ export const PolarBear: React.FC<{ x: number; floor: number; t: number; s?: numb
         )}
         <path d={`M ${hx + 8} ${hy - 26} l 26 ${roar > 0.1 || eyesGlow ? 10 : 3}`} stroke={ink} strokeWidth={4} strokeLinecap="round" />
       </g>
+      )}
     </g>
   );
 };
