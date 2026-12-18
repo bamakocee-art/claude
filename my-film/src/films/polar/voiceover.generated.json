@@ -1,0 +1,494 @@
+{
+  "film": "polar",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 9301,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 467,
+      "voiceSeconds": 15.3093,
+      "chunks": [
+        {
+          "file": "voice/polar/s01-hook-0.wav",
+          "text": "This boy has spent a thousand days floating on the Arctic Ocean. He hasn't touched land in almost three years.",
+          "tokens": 118,
+          "seconds": 6.848,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s01-hook-1.wav",
+          "text": "His only family is a four-hundred-kilo polar bear. And in the last minute, you'll find out where the ice was taking him all along.",
+          "tokens": 139,
+          "seconds": 8.3413,
+          "fromFrame": 209
+        }
+      ]
+    },
+    {
+      "id": "s02-ship",
+      "from": 467,
+      "durationInFrames": 489,
+      "voiceSeconds": 16.0347,
+      "chunks": [
+        {
+          "file": "voice/polar/s02-ship-0.wav",
+          "text": "It starts on his mum's research ship, frozen into the Arctic ice. She studies polar bears, and her screen shows one nearby. A mother she's been tracking for years. Bear twenty-two.",
+          "tokens": 191,
+          "seconds": 11.6267,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s02-ship-1.wav",
+          "text": "He just wants a closer look at a seal. So he climbs down onto the ice.",
+          "tokens": 82,
+          "seconds": 4.288,
+          "fromFrame": 352
+        }
+      ]
+    },
+    {
+      "id": "s03-crack",
+      "from": 956,
+      "durationInFrames": 328,
+      "voiceSeconds": 10.68,
+      "chunks": [
+        {
+          "file": "voice/polar/s03-crack-0.wav",
+          "text": "Then the wind changes. The ice cracks. A gap opens up, wider and wider.",
+          "tokens": 81,
+          "seconds": 5.0133,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s03-crack-1.wav",
+          "text": "In minutes, the fog swallows the ship. And the piece of ice he's standing on starts to drift.",
+          "tokens": 97,
+          "seconds": 5.5467,
+          "fromFrame": 154
+        }
+      ]
+    },
+    {
+      "id": "s04-bears",
+      "from": 1284,
+      "durationInFrames": 360,
+      "voiceSeconds": 11.7253,
+      "chunks": [
+        {
+          "file": "voice/polar/s04-bears-0.wav",
+          "text": "That night, it's thirty degrees below zero. Polar bears can smell a seal from more than a kilometre away.",
+          "tokens": 114,
+          "seconds": 6.5707,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s04-bears-1.wav",
+          "text": "So they find him easily. Two of them, walking out of the fog. A mother. And her cub.",
+          "tokens": 91,
+          "seconds": 5.0347,
+          "fromFrame": 200
+        }
+      ]
+    },
+    {
+      "id": "s05-stay",
+      "from": 1644,
+      "durationInFrames": 577,
+      "voiceSeconds": 18.9787,
+      "chunks": [
+        {
+          "file": "voice/polar/s05-stay-0.wav",
+          "text": "Every instinct says he's food. But the cub has already decided something. It tugs at his goggles, and tumbles over him like he's a brother.",
+          "tokens": 148,
+          "seconds": 8.6827,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s05-stay-1.wav",
+          "text": "And the mother, for reasons no scientist could ever explain, sniffs him for a very long time\u2026 and lies down. He crawls into the warm gap between them.",
+          "tokens": 164,
+          "seconds": 10.176,
+          "fromFrame": 264
+        }
+      ]
+    },
+    {
+      "id": "s06-fur",
+      "from": 2221,
+      "durationInFrames": 476,
+      "voiceSeconds": 15.5867,
+      "chunks": [
+        {
+          "file": "voice/polar/s06-fur-0.wav",
+          "text": "Polar bear fur isn't actually white. Each hair is clear and hollow, and the skin underneath is black, to soak up heat. Under that, ten centimetres of fat.",
+          "tokens": 169,
+          "seconds": 10.2613,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s06-fur-1.wav",
+          "text": "He has none of that. Without the two bears beside him, he wouldn't survive a single night.",
+          "tokens": 94,
+          "seconds": 5.2053,
+          "fromFrame": 311
+        }
+      ]
+    },
+    {
+      "id": "s07-hunt",
+      "from": 2697,
+      "durationInFrames": 518,
+      "voiceSeconds": 17.016,
+      "chunks": [
+        {
+          "file": "voice/polar/s07-hunt-0.wav",
+          "text": "He learns how polar bears hunt. Find a seal's breathing hole in the ice, and wait. Not for minutes. For hours. Perfectly still.",
+          "tokens": 138,
+          "seconds": 8.4267,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s07-hunt-1.wav",
+          "text": "He copies her, lying flat on the ice beside her. And when the seal finally comes up for air\u2026 she's ready. Patience is the whole trick.",
+          "tokens": 138,
+          "seconds": 8.4693,
+          "fromFrame": 256
+        }
+      ]
+    },
+    {
+      "id": "s08-food",
+      "from": 3215,
+      "durationInFrames": 603,
+      "voiceSeconds": 19.832,
+      "chunks": [
+        {
+          "file": "voice/polar/s08-food-0.wav",
+          "text": "He eats what they eat. Raw seal skin contains vitamin C, which is one reason Arctic peoples didn't get scurvy.",
+          "tokens": 126,
+          "seconds": 7.5307,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s08-food-1.wav",
+          "text": "But he learns one rule just from watching the cub. Never eat the liver. A polar bear's liver holds so much vitamin A it can poison a human. Real explorers found that out the hard way.",
+          "tokens": 208,
+          "seconds": 12.1813,
+          "fromFrame": 229
+        }
+      ]
+    },
+    {
+      "id": "s09-drift",
+      "from": 3818,
+      "durationInFrames": 370,
+      "voiceSeconds": 12.0667,
+      "chunks": [
+        {
+          "file": "voice/polar/s09-drift-0.wav",
+          "text": "And the whole time, the ice is moving. A few kilometres every day, pushed by the wind and the ocean currents.",
+          "tokens": 116,
+          "seconds": 6.72,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s09-drift-1.wav",
+          "text": "Day after day, the numbers keep climbing. He doesn't know where he's going. Nobody does.",
+          "tokens": 94,
+          "seconds": 5.2267,
+          "fromFrame": 205
+        }
+      ]
+    },
+    {
+      "id": "s10-night",
+      "from": 4188,
+      "durationInFrames": 263,
+      "voiceSeconds": 8.504,
+      "chunks": [
+        {
+          "file": "voice/polar/s10-night-0.wav",
+          "text": "Then the sun disappears. In the high Arctic, the winter night lasts for months. Just wind, snow and darkness.",
+          "tokens": 116,
+          "seconds": 7.168,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s10-night-1.wav",
+          "text": "You're not a bear.",
+          "tokens": 16,
+          "seconds": 1.216,
+          "fromFrame": 218
+        }
+      ]
+    },
+    {
+      "id": "s11-swim",
+      "from": 4451,
+      "durationInFrames": 551,
+      "voiceSeconds": 18.104,
+      "chunks": [
+        {
+          "file": "voice/polar/s11-swim-0.wav",
+          "text": "The cub, Pip, grows fast. And Pip swims like a fish, crossing between floes while the boy can only watch from the edge.",
+          "tokens": 127,
+          "seconds": 7.7653,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s11-swim-1.wav",
+          "text": "One real polar bear swam six hundred and eighty-seven kilometres without stopping, for nine days. In water that cold, a human would last a few minutes.",
+          "tokens": 169,
+          "seconds": 10.2187,
+          "fromFrame": 236
+        }
+      ]
+    },
+    {
+      "id": "s12-pip",
+      "from": 5002,
+      "durationInFrames": 437,
+      "voiceSeconds": 14.3067,
+      "chunks": [
+        {
+          "file": "voice/polar/s12-pip-0.wav",
+          "text": "Then comes a day every cub faces. At about two and a half years old, a polar bear mother sends her cub away to live alone. A growl. A swipe. And Pip goes.",
+          "tokens": 170,
+          "seconds": 10.752,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s12-pip-1.wav",
+          "text": "And the boy lies awake that night, wondering if he's next.",
+          "tokens": 61,
+          "seconds": 3.4347,
+          "fromFrame": 326
+        }
+      ]
+    },
+    {
+      "id": "s13-melt",
+      "from": 5439,
+      "durationInFrames": 370,
+      "voiceSeconds": 12.08,
+      "chunks": [
+        {
+          "file": "voice/polar/s13-melt-0.wav",
+          "text": "In summer, the ice melts and breaks apart. One morning, his floe cracks right down the middle.",
+          "tokens": 100,
+          "seconds": 5.504,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s13-melt-1.wav",
+          "text": "The mother is on the other side. And she slides into the water\u2026 and swims away.",
+          "tokens": 80,
+          "seconds": 4.5227,
+          "fromFrame": 168
+        },
+        {
+          "file": "voice/polar/s13-melt-2.wav",
+          "text": "She left you. Like she left Pip.",
+          "tokens": 36,
+          "seconds": 1.8133,
+          "fromFrame": 308
+        }
+      ]
+    },
+    {
+      "id": "s14-kayak",
+      "from": 5809,
+      "durationInFrames": 451,
+      "voiceSeconds": 14.776,
+      "chunks": [
+        {
+          "file": "voice/polar/s14-kayak-0.wav",
+          "text": "But he has something no bear has ever had. Hands that build. He ties driftwood and bones together into a frame.",
+          "tokens": 119,
+          "seconds": 7.104,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s14-kayak-1.wav",
+          "text": "Then he stretches old sealskin over it, the same way Arctic peoples built kayaks for thousands of years. It floats.",
+          "tokens": 128,
+          "seconds": 7.552,
+          "fromFrame": 216
+        }
+      ]
+    },
+    {
+      "id": "s15-paddle",
+      "from": 6260,
+      "durationInFrames": 413,
+      "voiceSeconds": 13.496,
+      "chunks": [
+        {
+          "file": "voice/polar/s15-paddle-0.wav",
+          "text": "He paddles out across the black water, one stroke at a time. And there she is, at the edge of a bigger floe. Waiting.",
+          "tokens": 119,
+          "seconds": 7.36,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s15-paddle-1.wav",
+          "text": "She never left him. She was finding ice strong enough to hold them both. And the voice goes quiet.",
+          "tokens": 105,
+          "seconds": 6.016,
+          "fromFrame": 224
+        }
+      ]
+    },
+    {
+      "id": "s16-shrink",
+      "from": 6673,
+      "durationInFrames": 390,
+      "voiceSeconds": 12.728,
+      "chunks": [
+        {
+          "file": "voice/polar/s16-shrink-0.wav",
+          "text": "But every summer, the ice gets smaller. Satellites show the Arctic's summer sea ice now covers far less of the ocean than it did in nineteen seventy-nine.",
+          "tokens": 161,
+          "seconds": 10.048,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s16-shrink-1.wav",
+          "text": "Bears like her are running out of floor.",
+          "tokens": 42,
+          "seconds": 2.56,
+          "fromFrame": 305
+        }
+      ]
+    },
+    {
+      "id": "s17-lights",
+      "from": 7063,
+      "durationInFrames": 184,
+      "voiceSeconds": 5.88,
+      "chunks": [
+        {
+          "file": "voice/polar/s17-lights-0.wav",
+          "text": "Then, on day one thousand, he sees something he'd almost forgotten.",
+          "tokens": 72,
+          "seconds": 4.032,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s17-lights-1.wav",
+          "text": "Lights. A coastline. Land.",
+          "tokens": 28,
+          "seconds": 1.728,
+          "fromFrame": 124
+        }
+      ]
+    },
+    {
+      "id": "s18-gyre",
+      "from": 7247,
+      "durationInFrames": 518,
+      "voiceSeconds": 17.016,
+      "chunks": [
+        {
+          "file": "voice/polar/s18-gyre-0.wav",
+          "text": "Because the Arctic Ocean has a secret. A giant, slow wheel of ice called the Beaufort Gyre. Ice caught inside it can go round and round for years.",
+          "tokens": 162,
+          "seconds": 10.0907,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s18-gyre-1.wav",
+          "text": "For three years, he was never lost. He was going in a circle. And the circle just closed, right where it began.",
+          "tokens": 120,
+          "seconds": 6.8053,
+          "fromFrame": 306
+        }
+      ]
+    },
+    {
+      "id": "s19-collar",
+      "from": 7765,
+      "durationInFrames": 578,
+      "voiceSeconds": 19.0,
+      "chunks": [
+        {
+          "file": "voice/polar/s19-collar-0.wav",
+          "text": "And someone knew. His mum had been watching Bear twenty-two's collar every single day. Scientists only put collars on mother bears, because a male's neck is wider than his head.",
+          "tokens": 182,
+          "seconds": 11.52,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s19-collar-1.wav",
+          "text": "And this mother did something strange. In three years, she never once left the drifting ice. As if she was guarding something.",
+          "tokens": 125,
+          "seconds": 7.36,
+          "fromFrame": 349
+        }
+      ]
+    },
+    {
+      "id": "s20-shore",
+      "from": 8343,
+      "durationInFrames": 402,
+      "voiceSeconds": 13.1333,
+      "chunks": [
+        {
+          "file": "voice/polar/s20-shore-0.wav",
+          "text": "His mum didn't search the whole Arctic. She just waited, every summer, at the spot where the circle would close.",
+          "tokens": 115,
+          "seconds": 6.6773,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s20-shore-1.wav",
+          "text": "And today, through her binoculars, she sees two shapes on the ice. A bear. And a boy, in red goggles.",
+          "tokens": 105,
+          "seconds": 6.336,
+          "fromFrame": 203
+        }
+      ]
+    },
+    {
+      "id": "s21-end",
+      "from": 8745,
+      "durationInFrames": 496,
+      "voiceSeconds": 16.2693,
+      "chunks": [
+        {
+          "file": "voice/polar/s21-end-0.wav",
+          "text": "He steps onto land for the first time in a thousand days, and runs. And as Mum holds him, Bear twenty-two watches from the ice.",
+          "tokens": 138,
+          "seconds": 8.256,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/polar/s21-end-1.wav",
+          "text": "Then she turns, and walks back out across the floes. Her dot keeps moving on Mum's screen. And Mum checks it every single day.",
+          "tokens": 139,
+          "seconds": 7.8933,
+          "fromFrame": 251
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 9241,
+      "durationInFrames": 60,
+      "voiceSeconds": 1.7493,
+      "chunks": [
+        {
+          "file": "voice/polar/title-0.wav",
+          "text": "The ice went in a circle.",
+          "tokens": 26,
+          "seconds": 1.7493,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

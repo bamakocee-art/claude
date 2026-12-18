@@ -28,7 +28,9 @@ import { SwallowedBlackHole, BLACKHOLE_FRAMES } from "./films/blackhole/BlackHol
 import { AntimatterBody, ANTIMATTER_FRAMES } from "./films/antimatter/Antimatter";
 import { LavaBlood, LAVA_FRAMES } from "./films/lava/Lava";
 import { EveryLieTrue, LIES_FRAMES } from "./films/lies/Lies";
+import { RaisedByPolarBears, POLAR_FRAMES } from "./films/polar/Polar";
 import { ThumbLiesSingle } from "./films/lies/Thumbnails";
+import { ThumbPolarSingle } from "./films/polar/Thumbnails";
 import { ThumbLavaSingle } from "./films/lava/Thumbnails";
 import { ThumbAntimatterSingle } from "./films/antimatter/Thumbnails";
 import { ThumbBlackHoleSingle } from "./films/blackhole/Thumbnails";
@@ -53,10 +55,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="NeverFeelPain" component={NeverFeelPain} durationInFrames={PAIN_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Shrinking" component={Shrinking} durationInFrames={SHRINK_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Growing" component={Growing} durationInFrames={GROW_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="RaisedByPolarBears" component={RaisedByPolarBears} durationInFrames={POLAR_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="EveryLieTrue" component={EveryLieTrue} durationInFrames={LIES_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="LavaBlood" component={LavaBlood} durationInFrames={LAVA_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="AntimatterBody" component={AntimatterBody} durationInFrames={ANTIMATTER_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="SwallowedBlackHole" component={SwallowedBlackHole} durationInFrames={BLACKHOLE_FRAMES} fps={30} width={1920} height={1080} />
+        <Folder name="RaisedByPolarBears-Thumbnails">
+        <Composition id="Thumb-PolarSingle" component={ThumbPolarSingle} durationInFrames={1} fps={30} width={1280} height={720} />
+      </Folder>
         <Folder name="EveryLieTrue-Thumbnails">
         <Composition id="Thumb-LiesSingle" component={ThumbLiesSingle} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>

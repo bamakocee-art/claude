@@ -5075,3 +5075,82 @@ export const Whiteboard: React.FC<{ x: number; y: number; w?: number; h?: number
     </g>
   );
 };
+
+// ======================= POLAR PROPS =======================
+// a polar bear, side-on. poses: walk (walk>0), stand still, lie (curled on the ice), swim (low in the water), sniff (head down)
+export const PolarBear: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; walk?: number; phase?: number; roar?: number; lie?: boolean; swim?: boolean; sniff?: number; collar?: boolean; eyesGlow?: boolean; eyesClosed?: boolean }> = ({ x, floor, t, s = 1, facing = 1, walk = 0, phase = 0, roar = 0, lie = false, swim = false, sniff = 0, collar = false, eyesGlow = false, eyesClosed = false }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const fill = "#F6F2E8";
+  const g = t * 0.22 * walk + phase;
+  const sw = 18 * walk;
+  const breathe = Math.sin(t * 0.1 + phase) * 1.5;
+  const bodyY = lie ? -62 : swim ? -20 : -150;
+  const rx = lie ? 170 : 150;
+  const ry = lie ? 62 : swim ? 55 : 82;
+  const hx = lie ? 200 : swim ? 190 : 205;
+  const hy = (lie ? -60 : swim ? -60 : bodyY - 55) + sniff * (lie ? 0 : 75);
+  const leg = (lx: number, a: number, w = 44) => (
+    <g>
+      <path d={`M ${lx} ${bodyY + 30} L ${lx + Math.sin(a) * 26} -6`} stroke={ink} strokeWidth={w + 7} strokeLinecap="round" />
+      <path d={`M ${lx} ${bodyY + 30} L ${lx + Math.sin(a) * 26} -6`} stroke={fill} strokeWidth={w} strokeLinecap="round" />
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      {!lie && !swim ? (
+        <g opacity={0.9}>
+          {leg(-90, -Math.sin(g + 1.3) * (sw / 18))}
+          {leg(70, Math.sin(g + 1.6) * (sw / 18))}
+        </g>
+      ) : null}
+      <ellipse cx={0} cy={bodyY + breathe} rx={rx} ry={ry + breathe} fill={fill} stroke={ink} strokeWidth={3.5} />
+      <ellipse cx={0} cy={bodyY + breathe} rx={rx} ry={ry + breathe} fill="url(#hatchLight)" opacity={0.25} />
+      <path d={`M ${-rx + 10} ${bodyY - 10} q -24 6 -30 22`} stroke={ink} strokeWidth={3} fill="none" />
+      {!lie && !swim ? (
+        <>
+          {leg(-60, Math.sin(g) * (sw / 18), 48)}
+          {leg(100, -Math.sin(g + 0.3) * (sw / 18), 48)}
+        </>
+      ) : null}
+      {lie ? (
+        <>
+          <ellipse cx={120} cy={-16} rx={70} ry={20} fill={fill} stroke={ink} strokeWidth={3.5} />
+          <ellipse cx={-110} cy={-14} rx={60} ry={18} fill={fill} stroke={ink} strokeWidth={3.5} />
+        </>
+      ) : null}
+      {/* long neck */}
+      <path d={`M ${rx * 0.6} ${bodyY - 10} Q ${hx - 40} ${(bodyY + hy) / 2 - 20} ${hx - 10} ${hy}`} stroke={ink} strokeWidth={86} strokeLinecap="round" fill="none" />
+      <path d={`M ${rx * 0.6} ${bodyY - 10} Q ${hx - 40} ${(bodyY + hy) / 2 - 20} ${hx - 10} ${hy}`} stroke={fill} strokeWidth={78} strokeLinecap="round" fill="none" />
+      {collar ? (
+        <g>
+          <ellipse cx={hx - 58} cy={(bodyY + hy) / 2 - 4} rx={14} ry={44} fill="#3B3B44" stroke={ink} strokeWidth={3} transform={`rotate(-30 ${hx - 58} ${(bodyY + hy) / 2 - 4})`} />
+          <rect x={hx - 74} y={(bodyY + hy) / 2 + 26} width={30} height={24} rx={4} fill="#F2C14E" stroke={ink} strokeWidth={3} />
+        </g>
+      ) : null}
+      {/* head */}
+      <g transform={`rotate(${-roar * 18} ${hx} ${hy})`}>
+        <circle cx={hx - 20} cy={hy - 38} r={13} fill={fill} stroke={ink} strokeWidth={3.5} />
+        <ellipse cx={hx + 6} cy={hy} rx={50} ry={40} fill={fill} stroke={ink} strokeWidth={3.5} />
+        <ellipse cx={hx + 54} cy={hy + 10} rx={30} ry={20} fill="#ECE5D6" stroke={ink} strokeWidth={3.5} />
+        <ellipse cx={hx + 80} cy={hy + 4} rx={10} ry={8} fill={ink} />
+        {roar > 0.1 ? (
+          <g>
+            <path d={`M ${hx + 30} ${hy + 22} Q ${hx + 56} ${hy + 30 + 44 * roar} ${hx + 82} ${hy + 18} Z`} fill="#3A1418" stroke={ink} strokeWidth={3} />
+            <path d={`M ${hx + 38} ${hy + 24} l 5 13 l 5 -13 M ${hx + 66} ${hy + 22} l 5 13 l 5 -13`} fill="#FBFAF6" stroke={ink} strokeWidth={2} />
+          </g>
+        ) : (
+          <path d={`M ${hx + 40} ${hy + 26} q 16 6 30 -2`} stroke={ink} strokeWidth={3} fill="none" />
+        )}
+        {eyesClosed ? (
+          <path d={`M ${hx + 14} ${hy - 10} q 8 6 16 0`} stroke={ink} strokeWidth={3.5} fill="none" />
+        ) : eyesGlow ? (
+          <circle cx={hx + 22} cy={hy - 10} r={7} fill="#F2C14E" stroke={ink} strokeWidth={2} />
+        ) : (
+          <circle cx={hx + 22} cy={hy - 10} r={5.5} fill={ink} />
+        )}
+        <path d={`M ${hx + 8} ${hy - 26} l 26 ${roar > 0.1 || eyesGlow ? 10 : 3}`} stroke={ink} strokeWidth={4} strokeLinecap="round" />
+      </g>
+    </g>
+  );
+};

@@ -1,0 +1,158 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chunks": [
+        "This boy has spent a thousand days floating on the Arctic Ocean. He hasn't touched land in almost three years.",
+        "His only family is a four-hundred-kilo polar bear. And in the last minute, you'll find out where the ice was taking him all along."
+      ]
+    },
+    {
+      "id": "s02-ship",
+      "chunks": [
+        "It starts on his mum's research ship, frozen into the Arctic ice. She studies polar bears, and her screen shows one nearby. A mother she's been tracking for years. Bear twenty-two.",
+        "He just wants a closer look at a seal. So he climbs down onto the ice."
+      ]
+    },
+    {
+      "id": "s03-crack",
+      "chunks": [
+        "Then the wind changes. The ice cracks. A gap opens up, wider and wider.",
+        "In minutes, the fog swallows the ship. And the piece of ice he's standing on starts to drift."
+      ]
+    },
+    {
+      "id": "s04-bears",
+      "chunks": [
+        "That night, it's thirty degrees below zero. Polar bears can smell a seal from more than a kilometre away.",
+        "So they find him easily. Two of them, walking out of the fog. A mother. And her cub."
+      ]
+    },
+    {
+      "id": "s05-stay",
+      "chunks": [
+        "Every instinct says he's food. But the cub has already decided something. It tugs at his goggles, and tumbles over him like he's a brother.",
+        "And the mother, for reasons no scientist could ever explain, sniffs him for a very long time\u2026 and lies down. He crawls into the warm gap between them."
+      ]
+    },
+    {
+      "id": "s06-fur",
+      "chunks": [
+        "Polar bear fur isn't actually white. Each hair is clear and hollow, and the skin underneath is black, to soak up heat. Under that, ten centimetres of fat.",
+        "He has none of that. Without the two bears beside him, he wouldn't survive a single night."
+      ]
+    },
+    {
+      "id": "s07-hunt",
+      "chunks": [
+        "He learns how polar bears hunt. Find a seal's breathing hole in the ice, and wait. Not for minutes. For hours. Perfectly still.",
+        "He copies her, lying flat on the ice beside her. And when the seal finally comes up for air\u2026 she's ready. Patience is the whole trick."
+      ]
+    },
+    {
+      "id": "s08-food",
+      "chunks": [
+        "He eats what they eat. Raw seal skin contains vitamin C, which is one reason Arctic peoples didn't get scurvy.",
+        "But he learns one rule just from watching the cub. Never eat the liver. A polar bear's liver holds so much vitamin A it can poison a human. Real explorers found that out the hard way."
+      ]
+    },
+    {
+      "id": "s09-drift",
+      "chunks": [
+        "And the whole time, the ice is moving. A few kilometres every day, pushed by the wind and the ocean currents.",
+        "Day after day, the numbers keep climbing. He doesn't know where he's going. Nobody does."
+      ]
+    },
+    {
+      "id": "s10-night",
+      "chunks": [
+        "Then the sun disappears. In the high Arctic, the winter night lasts for months. Just wind, snow and darkness.",
+        "You're not a bear."
+      ]
+    },
+    {
+      "id": "s11-swim",
+      "chunks": [
+        "The cub, Pip, grows fast. And Pip swims like a fish, crossing between floes while the boy can only watch from the edge.",
+        "One real polar bear swam six hundred and eighty-seven kilometres without stopping, for nine days. In water that cold, a human would last a few minutes."
+      ]
+    },
+    {
+      "id": "s12-pip",
+      "chunks": [
+        "Then comes a day every cub faces. At about two and a half years old, a polar bear mother sends her cub away to live alone. A growl. A swipe. And Pip goes.",
+        "And the boy lies awake that night, wondering if he's next."
+      ]
+    },
+    {
+      "id": "s13-melt",
+      "chunks": [
+        "In summer, the ice melts and breaks apart. One morning, his floe cracks right down the middle.",
+        "The mother is on the other side. And she slides into the water\u2026 and swims away.",
+        "She left you. Like she left Pip."
+      ]
+    },
+    {
+      "id": "s14-kayak",
+      "chunks": [
+        "But he has something no bear has ever had. Hands that build. He ties driftwood and bones together into a frame.",
+        "Then he stretches old sealskin over it, the same way Arctic peoples built kayaks for thousands of years. It floats."
+      ]
+    },
+    {
+      "id": "s15-paddle",
+      "chunks": [
+        "He paddles out across the black water, one stroke at a time. And there she is, at the edge of a bigger floe. Waiting.",
+        "She never left him. She was finding ice strong enough to hold them both. And the voice goes quiet."
+      ]
+    },
+    {
+      "id": "s16-shrink",
+      "chunks": [
+        "But every summer, the ice gets smaller. Satellites show the Arctic's summer sea ice now covers far less of the ocean than it did in nineteen seventy-nine.",
+        "Bears like her are running out of floor."
+      ]
+    },
+    {
+      "id": "s17-lights",
+      "chunks": [
+        "Then, on day one thousand, he sees something he'd almost forgotten.",
+        "Lights. A coastline. Land."
+      ]
+    },
+    {
+      "id": "s18-gyre",
+      "chunks": [
+        "Because the Arctic Ocean has a secret. A giant, slow wheel of ice called the Beaufort Gyre. Ice caught inside it can go round and round for years.",
+        "For three years, he was never lost. He was going in a circle. And the circle just closed, right where it began."
+      ]
+    },
+    {
+      "id": "s19-collar",
+      "chunks": [
+        "And someone knew. His mum had been watching Bear twenty-two's collar every single day. Scientists only put collars on mother bears, because a male's neck is wider than his head.",
+        "And this mother did something strange. In three years, she never once left the drifting ice. As if she was guarding something."
+      ]
+    },
+    {
+      "id": "s20-shore",
+      "chunks": [
+        "His mum didn't search the whole Arctic. She just waited, every summer, at the spot where the circle would close.",
+        "And today, through her binoculars, she sees two shapes on the ice. A bear. And a boy, in red goggles."
+      ]
+    },
+    {
+      "id": "s21-end",
+      "chunks": [
+        "He steps onto land for the first time in a thousand days, and runs. And as Mum holds him, Bear twenty-two watches from the ice.",
+        "Then she turns, and walks back out across the floes. Her dot keeps moving on Mum's screen. And Mum checks it every single day."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "The ice went in a circle."
+      ]
+    }
+  ]
+}

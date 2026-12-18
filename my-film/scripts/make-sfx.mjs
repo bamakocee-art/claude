@@ -1731,4 +1731,37 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+
+// ======================= POLAR FILM =======================
+// ---------- ICECRACK: a sharp splintering snap with a deep groan under it ----------
+{
+  const f = svf();
+  const g = svf();
+  let ph = 0;
+  writeWav(
+    "icecrack",
+    make(1.2, (t) => {
+      const snap = Math.exp(-t * 30) * f(noise(), 3500, 0.4).high * 1.2;
+      const crackles = (rand() < 0.02 * Math.exp(-t * 4) ? noise() * 1.5 : 0) * Math.exp(-t * 3);
+      ph += (70 - 30 * t) / SR;
+      const groan = sine(ph) * 0.5 * Math.min(1, t * 10) * Math.exp(-t * 3);
+      return snap + crackles + groan + g(noise(), 180, 0.5).low * 0.4 * Math.exp(-t * 4);
+    }),
+    0.6,
+  );
+}
+// ---------- PADDLE: a soft dip-and-pull through water ----------
+{
+  const f = svf();
+  writeWav(
+    "paddle",
+    make(0.7, (t) => {
+      const env = Math.min(1, t * 30) * Math.exp(-t * 5);
+      const pull = Math.sin(Math.PI * Math.min(1, t / 0.7));
+      return f(noise(), 700 + 400 * pull, 0.5).band * (env * 1.3 + 0.3 * pull * Math.exp(-t * 2));
+    }),
+    0.5,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");
