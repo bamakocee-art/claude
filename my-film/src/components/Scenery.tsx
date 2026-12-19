@@ -5201,3 +5201,271 @@ export const PolarBear: React.FC<{ x: number; floor: number; t: number; s?: numb
     </g>
   );
 };
+
+// ======================= DINOSAUR PROPS =======================
+// all side-on, facing right at facing=1, origin = between the feet on the floor.
+const limb = (pts: [number, number][], w: number, ink: string, fill: string, key?: string) => {
+  const d = pts.map(([px, py], i) => `${i === 0 ? "M" : "L"} ${px} ${py}`).join(" ");
+  return (
+    <g key={key}>
+      <path d={d} stroke={ink} strokeWidth={w + 7} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d={d} stroke={fill} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </g>
+  );
+};
+// Anzu: a big feathered, beaked, crested oviraptorosaur ("the chicken from hell")
+export const Anzu: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; pose?: "stand" | "walk" | "run" | "brood"; phase?: number; beak?: number; flap?: number; look?: number; eyesClosed?: boolean; fierce?: boolean; fill?: string }> = ({ x, floor, t, s = 1, facing = 1, pose = "stand", phase = 0, beak = 0, flap = 0, look = 0, eyesClosed = false, fierce = false, fill: fillIn }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const fill = fillIn ?? "#E9E1D0";
+  const dark = "#B9AE98";
+  const brood = pose === "brood";
+  const sp = pose === "run" ? 0.45 : 0.25;
+  const g = (pose === "walk" || pose === "run" ? t * sp : 0) + phase;
+  const amp = pose === "run" ? 1.3 : pose === "walk" ? 0.8 : 0;
+  const bob = Math.sin(t * 0.1 + phase) * 2 + (amp ? Math.abs(Math.sin(g)) * -8 * amp : 0);
+  const hipY = brood ? -90 : -200 + bob;
+  const leg = (a: number, key: string) => {
+    if (brood) return limb([[0, hipY], [50, -20], [-10, -10]], 30, ink, dark, key);
+    const sw = Math.sin(a) * 40 * amp;
+    const lift = Math.max(0, Math.cos(a)) * 30 * amp;
+    return (
+      <g key={key}>
+        {limb([[0, hipY], [26 + sw * 0.4, -112 - lift * 0.5], [-8 + sw, -30 - lift], [24 + sw, -lift]], 30, ink, dark)}
+        <path d={`M ${8 + sw} ${-lift} l 40 0`} stroke={ink} strokeWidth={6} strokeLinecap="round" />
+      </g>
+    );
+  };
+  const nx = 90;
+  const ny = hipY - 50;
+  const hx = 150 + look * 10;
+  const hy = (brood ? -280 : -400) + bob;
+  const arm = brood ? 1 : flap;
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      {leg(g + Math.PI, "l2")}
+      {/* tail fan */}
+      <path d={`M -90 ${hipY - 30} Q -190 ${hipY - 60} -250 ${hipY - 110 + Math.sin(t * 0.12) * 6} L -230 ${hipY - 40} L -250 ${hipY - 10} Q -170 ${hipY + 10} -90 ${hipY + 10} Z`} fill={fill} stroke={ink} strokeWidth={3.5} />
+      {[-200, -225, -245].map((fx, i) => (
+        <path key={i} d={`M ${fx + 40} ${hipY - 30} L ${fx} ${hipY - 90 + i * 30}`} stroke={ink} strokeWidth={2.5} />
+      ))}
+      {/* far wing when spread */}
+      {arm > 0.05 ? (
+        <path d={`M 40 ${hipY - 40} Q ${-40 - 80 * arm} ${hipY - 120 - 60 * arm} ${-160 * arm} ${hipY - 40 - 40 * arm} L ${-140 * arm} ${hipY} Z`} fill={dark} stroke={ink} strokeWidth={3.5} />
+      ) : null}
+      {/* body */}
+      <ellipse cx={-10} cy={hipY - 20} rx={115} ry={68} fill={fill} stroke={ink} strokeWidth={3.5} />
+      <ellipse cx={-10} cy={hipY - 20} rx={115} ry={68} fill="url(#hatchLight)" opacity={0.35} />
+      {/* neck */}
+      <path d={`M ${nx - 10} ${ny} Q ${nx + 50} ${(ny + hy) / 2} ${hx - 10} ${hy + 30}`} stroke={ink} strokeWidth={68} strokeLinecap="round" fill="none" />
+      <path d={`M ${nx - 10} ${ny} Q ${nx + 50} ${(ny + hy) / 2} ${hx - 10} ${hy + 30}`} stroke={fill} strokeWidth={60} strokeLinecap="round" fill="none" />
+      {leg(g, "l1")}
+      {/* near wing: folded, or spread wide */}
+      {arm > 0.05 ? (
+        <g>
+          <path d={`M 60 ${hipY - 40} Q ${120 + 60 * arm} ${hipY - 120 - 60 * arm} ${170 + 120 * arm} ${hipY - 30 - 50 * arm} L ${150 + 110 * arm} ${hipY + 10} Q 100 ${hipY} 40 ${hipY - 10} Z`} fill={dark} stroke={ink} strokeWidth={3.5} />
+          {[0, 1, 2, 3].map((i) => (
+            <path key={i} d={`M ${70 + i * 10} ${hipY - 30} L ${140 + 120 * arm - i * 18} ${hipY - 30 - 40 * arm + i * 14}`} stroke={ink} strokeWidth={2.5} />
+          ))}
+        </g>
+      ) : (
+        <g>
+          <path d={`M 50 ${hipY - 50} Q 10 ${hipY - 10} -70 ${hipY + 10} Q 0 ${hipY + 20} 60 ${hipY - 10} Z`} fill={dark} stroke={ink} strokeWidth={3.5} />
+          <path d={`M 40 ${hipY - 34} L -40 ${hipY + 8} M 30 ${hipY - 22} L -20 ${hipY + 12}`} stroke={ink} strokeWidth={2.5} />
+        </g>
+      )}
+      {/* head with a tall crest and a deep toothless beak */}
+      <g transform={`rotate(${-beak * 12} ${hx} ${hy})`}>
+        <path d={`M ${hx - 30} ${hy - 6} Q ${hx - 6} ${hy - 110} ${hx + 36} ${hy - 30} Z`} fill="#C9A27A" stroke={ink} strokeWidth={3.5} />
+        <circle cx={hx} cy={hy} r={34} fill={fill} stroke={ink} strokeWidth={3.5} />
+        {/* upper beak */}
+        <path d={`M ${hx + 22} ${hy - 18} Q ${hx + 74} ${hy - 6} ${hx + 70} ${hy + 18} L ${hx + 26} ${hy + 10} Z`} fill="#8C7F68" stroke={ink} strokeWidth={3.5} />
+        {/* lower beak */}
+        <path d={`M ${hx + 26} ${hy + 12} L ${hx + 62} ${hy + 20 + beak * 34} Q ${hx + 40} ${hy + 36 + beak * 30} ${hx + 14} ${hy + 26} Z`} fill="#8C7F68" stroke={ink} strokeWidth={3.5} />
+        {beak > 0.2 ? <path d={`M ${hx + 28} ${hy + 14} L ${hx + 62} ${hy + 20} L ${hx + 58} ${hy + 18 + beak * 30} Z`} fill="#5A0E16" /> : null}
+        {eyesClosed ? (
+          <path d={`M ${hx + 2} ${hy - 6} q 8 6 16 0`} stroke={ink} strokeWidth={3.5} fill="none" />
+        ) : fierce ? (
+          <g>
+            <path d={`M ${hx - 2} ${hy - 8} Q ${hx + 10} ${hy + 2} ${hx + 22} ${hy - 6} Q ${hx + 10} ${hy - 16} ${hx - 2} ${hy - 8} Z`} fill="#FFB020" stroke={ink} strokeWidth={2.5} />
+            <path d={`M ${hx - 8} ${hy - 22} L ${hx + 26} ${hy - 10}`} stroke={ink} strokeWidth={6} strokeLinecap="round" />
+          </g>
+        ) : (
+          <circle cx={hx + 10} cy={hy - 6} r={5.5} fill={ink} />
+        )}
+      </g>
+    </g>
+  );
+};
+// a fluffy Anzu chick; grow from ~0.3 (hatchling) to ~1 (teen)
+export const DinoChick: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; phase?: number; hop?: number; beak?: number }> = ({ x, floor, t, s = 1, facing = 1, phase = 0, hop = 0, beak = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const fill = "#EFE6D2";
+  const y = -Math.abs(Math.sin(t * 0.3 + phase)) * 30 * hop;
+  const step = Math.sin(t * 0.3 + phase) * 14 * hop;
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      <g transform={`translate(0 ${y})`}>
+        {limb([[-14, -70], [-10 - step, -30], [-18 - step, 0]], 10, ink, "#B9AE98")}
+        {limb([[14, -70], [18 + step, -30], [10 + step, 0]], 10, ink, "#B9AE98")}
+        <ellipse cx={0} cy={-100} rx={56} ry={44} fill={fill} stroke={ink} strokeWidth={3.5} />
+        {[-40, -20, 0, 20].map((fx) => (
+          <path key={fx} d={`M ${fx} ${-140} l 6 -10 l 6 10`} stroke={ink} strokeWidth={2} fill="none" />
+        ))}
+        <path d={`M -54 -100 l -22 -10 l 6 14 l -8 8 Z`} fill={fill} stroke={ink} strokeWidth={3} />
+        <circle cx={40} cy={-150} r={30} fill={fill} stroke={ink} strokeWidth={3.5} />
+        <path d={`M 62 -160 Q 90 -152 84 -140 L 64 -142 Z`} fill="#8C7F68" stroke={ink} strokeWidth={3} />
+        <path d={`M 64 -140 L 82 ${-138 + beak * 14} L 60 -132 Z`} fill="#8C7F68" stroke={ink} strokeWidth={3} />
+        <circle cx={48} cy={-156} r={5} fill={ink} />
+      </g>
+    </g>
+  );
+};
+// Tyrannosaurus rex
+export const TRex: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; walk?: number; phase?: number; roar?: number; lean?: number; eyesGlow?: boolean }> = ({ x, floor, t, s = 1, facing = 1, walk = 0, phase = 0, roar = 0, lean = 0, eyesGlow = false }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const fill = "#9A968C";
+  const dark = "#7E7A70";
+  const g = t * 0.12 * walk + phase;
+  const leg = (a: number, key: string, near: boolean) => {
+    const o = near ? 40 : -50;
+    const sw = Math.sin(a) * 70 * walk;
+    const lift = Math.max(0, Math.cos(a)) * 40 * walk;
+    return (
+      <g key={key}>
+        <ellipse cx={20 + o} cy={-330} rx={95} ry={120} fill={near ? fill : dark} stroke={ink} strokeWidth={4} />
+        {limb([[40 + o, -260], [10 + o + sw * 0.5, -140 - lift * 0.4], [40 + o + sw, -40 - lift], [80 + o + sw, -lift]], 72, ink, near ? fill : dark)}
+        <path d={`M ${60 + o + sw} ${-lift} l 80 0`} stroke={ink} strokeWidth={14} strokeLinecap="round" />
+      </g>
+    );
+  };
+  const hx = 360;
+  const hy = -500 + lean * 60;
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      {leg(g + Math.PI, "b", false)}
+      {/* tail */}
+      <path d={`M -120 -430 Q -380 -${430 + Math.sin(t * 0.08 + phase) * 20} -620 ${-380 + Math.sin(t * 0.08 + phase) * 30} Q -380 -300 -100 -300 Z`} fill={fill} stroke={ink} strokeWidth={4} />
+      {/* body */}
+      <ellipse cx={60} cy={-400} rx={230} ry={140} fill={fill} stroke={ink} strokeWidth={4} />
+      <ellipse cx={60} cy={-400} rx={230} ry={140} fill="url(#hatch)" opacity={0.25} />
+      {/* neck */}
+      <path d={`M 200 -450 Q 290 ${(-450 + hy) / 2 - 30} ${hx - 40} ${hy + 20}`} stroke={ink} strokeWidth={130} strokeLinecap="round" fill="none" />
+      <path d={`M 200 -450 Q 290 ${(-450 + hy) / 2 - 30} ${hx - 40} ${hy + 20}`} stroke={fill} strokeWidth={122} strokeLinecap="round" fill="none" />
+      {/* tiny arm */}
+      {limb([[230, -380], [270, -340], [300, -350]], 16, ink, fill)}
+      {leg(g, "f", true)}
+      {/* huge head */}
+      <g transform={`rotate(${-roar * 14} ${hx - 40} ${hy})`}>
+        <path d={`M ${hx - 90} ${hy - 60} Q ${hx + 40} ${hy - 110} ${hx + 230} ${hy - 50} L ${hx + 240} ${hy + 10} L ${hx - 80} ${hy + 30} Z`} fill={fill} stroke={ink} strokeWidth={4} />
+        <path d={`M ${hx - 70} ${hy + 30} L ${hx + 220} ${hy + 10 + roar * 70} Q ${hx + 100} ${hy + 90 + roar * 70} ${hx - 60} ${hy + 80} Z`} fill={fill} stroke={ink} strokeWidth={4} />
+        {roar > 0.15 ? <path d={`M ${hx - 60} ${hy + 28} L ${hx + 236} ${hy + 10} L ${hx + 218} ${hy + 10 + roar * 66} Z`} fill="#5A0E16" /> : null}
+        {Array.from({ length: 8 }, (_, i) => (
+          <path key={`u${i}`} d={`M ${hx - 30 + i * 32} ${hy + 18} l 9 ${16 + (i % 2) * 6} l 9 ${-16 - (i % 2) * 6}`} fill="#FBFAF6" stroke={ink} strokeWidth={2} />
+        ))}
+        {Array.from({ length: 7 }, (_, i) => (
+          <path key={`l${i}`} d={`M ${hx - 20 + i * 34} ${hy + 30 + roar * 64 * (i / 7)} l 9 ${-16} l 9 16`} fill="#FBFAF6" stroke={ink} strokeWidth={2} />
+        ))}
+        <circle cx={hx + 210} cy={hy - 40} r={6} fill={ink} />
+        {eyesGlow ? <path d={`M ${hx + 20} ${hy - 50} Q ${hx + 40} ${hy - 38} ${hx + 60} ${hy - 48} Q ${hx + 40} ${hy - 60} ${hx + 20} ${hy - 50} Z`} fill="#FFB020" stroke={ink} strokeWidth={3} /> : <circle cx={hx + 40} cy={hy - 48} r={9} fill={ink} />}
+        <path d={`M ${hx + 6} ${hy - 72} L ${hx + 74} ${hy - 52}`} stroke={ink} strokeWidth={8} strokeLinecap="round" />
+      </g>
+    </g>
+  );
+};
+// Triceratops
+export const Triceratops: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; walk?: number; phase?: number }> = ({ x, floor, t, s = 1, facing = 1, walk = 0, phase = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const fill = "#B4AC9C";
+  const g = t * 0.12 * walk + phase;
+  const leg = (lx: number, a: number) => limb([[lx, -150], [lx + Math.sin(a) * 26 * walk, -6]], 46, ink, fill, `${lx}`);
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      {leg(-120, g + 1)}
+      {leg(130, g + 2.6)}
+      <path d="M -180 -210 Q -300 -200 -360 -120 Q -280 -150 -170 -140 Z" fill={fill} stroke={ink} strokeWidth={4} />
+      <ellipse cx={0} cy={-200} rx={210} ry={110} fill={fill} stroke={ink} strokeWidth={4} />
+      <ellipse cx={0} cy={-200} rx={210} ry={110} fill="url(#hatchLight)" opacity={0.35} />
+      {leg(-80, g)}
+      {leg(170, g + Math.PI)}
+      {/* frill + head */}
+      <path d="M 170 -330 Q 260 -380 300 -270 Q 290 -200 230 -170 Z" fill="#CFC6B2" stroke={ink} strokeWidth={4} />
+      {[0, 1, 2, 3].map((i) => (
+        <circle key={i} cx={200 + i * 26} cy={-330 + i * 26} r={9} fill={ink} opacity={0.5} />
+      ))}
+      <path d="M 230 -250 Q 330 -260 380 -190 L 350 -150 Q 270 -140 220 -170 Z" fill={fill} stroke={ink} strokeWidth={4} />
+      <path d="M 260 -255 L 340 -340 L 290 -250 Z M 300 -250 L 400 -310 L 330 -240 Z" fill="#F3EEE3" stroke={ink} strokeWidth={3} />
+      <path d="M 365 -205 L 400 -240 L 380 -195 Z" fill="#F3EEE3" stroke={ink} strokeWidth={3} />
+      <circle cx={300} cy={-225} r={6} fill={ink} />
+    </g>
+  );
+};
+// Edmontosaurus (duck-billed), on all fours
+export const DuckBill: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; walk?: number; phase?: number }> = ({ x, floor, t, s = 1, facing = 1, walk = 0, phase = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const fill = "#C2BAA8";
+  const g = t * 0.15 * walk + phase;
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      {limb([[-40, -200], [-40 + Math.sin(g + Math.PI) * 40 * walk, -4]], 38, ink, fill)}
+      {limb([[120, -180], [120 + Math.sin(g) * 30 * walk, -4]], 26, ink, fill)}
+      <path d="M -120 -250 Q -330 -270 -420 -200 Q -300 -190 -120 -190 Z" fill={fill} stroke={ink} strokeWidth={4} />
+      <ellipse cx={20} cy={-240} rx={170} ry={90} fill={fill} stroke={ink} strokeWidth={4} />
+      <path d={`M 150 -270 Q 220 -330 260 -330`} stroke={ink} strokeWidth={62} strokeLinecap="round" fill="none" />
+      <path d={`M 150 -270 Q 220 -330 260 -330`} stroke={fill} strokeWidth={55} strokeLinecap="round" fill="none" />
+      <path d="M 240 -360 Q 300 -370 350 -330 Q 360 -300 320 -300 L 250 -305 Z" fill={fill} stroke={ink} strokeWidth={4} />
+      <circle cx={275} cy={-342} r={5} fill={ink} />
+      {limb([[-10, -190], [-10 + Math.sin(g) * 40 * walk, -4]], 40, ink, fill)}
+      {limb([[100, -170], [100 + Math.sin(g + Math.PI) * 30 * walk, -4]], 26, ink, fill)}
+    </g>
+  );
+};
+// Ankylosaurus: low, armoured, with a tail club
+export const Ankylo: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; swing?: number }> = ({ x, floor, t, s = 1, facing = 1, swing = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const fill = "#A8A090";
+  const a = swing * 30 + Math.sin(t * 0.06) * 4;
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      <g transform={`rotate(${a} -160 -100)`}>
+        <path d="M -160 -110 L -380 -80" stroke={ink} strokeWidth={34} strokeLinecap="round" />
+        <path d="M -160 -110 L -380 -80" stroke={fill} strokeWidth={27} strokeLinecap="round" />
+        <ellipse cx={-400} cy={-78} rx={46} ry={32} fill={fill} stroke={ink} strokeWidth={4} />
+      </g>
+      {[-120, -40, 60, 130].map((lx) => limb([[lx, -80], [lx, -4]], 34, ink, fill, `${lx}`))}
+      <path d="M -190 -80 Q -170 -220 20 -230 Q 190 -220 210 -80 Z" fill={fill} stroke={ink} strokeWidth={4} />
+      {Array.from({ length: 9 }, (_, i) => (
+        <path key={i} d={`M ${-150 + i * 40} ${-200 + Math.abs(i - 4) * 12} l 14 -26 l 14 26 Z`} fill="#D8D0BE" stroke={ink} strokeWidth={2.5} />
+      ))}
+      <path d="M 200 -150 Q 280 -160 280 -100 L 200 -80 Z" fill={fill} stroke={ink} strokeWidth={4} />
+      <circle cx={245} cy={-128} r={5} fill={ink} />
+    </g>
+  );
+};
+// a mother hen, wings optionally spread over chicks
+export const Hen: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; spread?: number }> = ({ x, floor, s = 1, facing = 1, spread = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const fill = "#C98B5A";
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      {limb([[-10, -40], [-14, 0]], 8, ink, "#E0A23A")}
+      {limb([[14, -40], [18, 0]], 8, ink, "#E0A23A")}
+      <path d="M -90 -90 L -120 -150 L -70 -110 Z" fill={fill} stroke={ink} strokeWidth={3} />
+      <ellipse cx={0} cy={-80} rx={80} ry={50} fill={fill} stroke={ink} strokeWidth={3.5} />
+      {spread > 0 ? (
+        <path d={`M 20 -100 Q ${-40 - 70 * spread} ${-150} ${-110 - 40 * spread} ${-40} L ${-60 - 50 * spread} -20 Z`} fill="#A8693E" stroke={ink} strokeWidth={3} />
+      ) : null}
+      <path d={`M 40 -110 Q ${60 + 80 * spread} ${-150 - 10 * spread} ${100 + 50 * spread} ${-40 + 10 * spread} L ${40 + 30 * spread} -40 Z`} fill="#A8693E" stroke={ink} strokeWidth={3} />
+      <circle cx={70} cy={-140} r={26} fill={fill} stroke={ink} strokeWidth={3.5} />
+      <path d="M 60 -166 q 6 -16 12 0 q 6 -16 12 0" fill="#D6455D" stroke={ink} strokeWidth={2.5} />
+      <path d="M 94 -144 L 110 -138 L 94 -132 Z" fill="#E0A23A" stroke={ink} strokeWidth={2.5} />
+      <circle cx={80} cy={-146} r={4} fill={ink} />
+    </g>
+  );
+};

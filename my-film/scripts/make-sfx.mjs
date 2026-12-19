@@ -1764,4 +1764,50 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+// ======================= DINOSAUR FILM =======================
+// ---------- STOMP: a giant footstep, deep thump plus a ground rattle ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "stomp",
+    make(1.0, (t) => {
+      ph += (48 - 20 * t) / SR;
+      const thump = sine(ph) * Math.min(1, t * 200) * Math.exp(-t * 6);
+      const dirt = f(noise(), 400, 0.6).low * Math.exp(-t * 9) * 0.7;
+      return thump * 1.2 + dirt;
+    }),
+    0.75,
+  );
+}
+// ---------- SCREECH: a bird-like dinosaur shriek, falling and rasping ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav(
+    "screech",
+    make(0.9, (t) => {
+      const fr = 1700 - 900 * t + 120 * Math.sin(t * 70);
+      ph += fr / SR;
+      const env = Math.min(1, t * 40) * Math.exp(-t * 2.5) * (t < 0.8 ? 1 : (0.9 - t) * 10);
+      const tone = (sine(ph) * 0.6 + sine(ph * 2.01) * 0.25 + sine(ph * 3) * 0.12) * (0.7 + 0.3 * Math.sin(t * 190));
+      return (tone + f(noise(), fr, 0.3).band * 0.5) * env;
+    }),
+    0.55,
+  );
+}
+// ---------- HATCH: little eggshell cracks and a peep ----------
+{
+  let ph = 0;
+  writeWav(
+    "hatch",
+    make(1.0, (t) => {
+      const cracks = [0.05, 0.22, 0.38, 0.47].reduce((a, c) => a + (t > c ? noise() * Math.exp(-(t - c) * 120) : 0), 0);
+      const peep = t > 0.65 ? (ph += (2600 + 400 * Math.sin((t - 0.65) * 30)) / SR, sine(ph) * Math.sin(Math.PI * Math.min(1, (t - 0.65) / 0.25)) * 0.4) : 0;
+      return cracks * 0.8 + peep;
+    }),
+    0.55,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

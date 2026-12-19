@@ -1,0 +1,487 @@
+{
+  "film": "dinos",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 8384,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 387,
+      "voiceSeconds": 12.6427,
+      "chunks": [
+        {
+          "file": "voice/dinos/s01-hook-0.wav",
+          "text": "This boy is sixty-six million years in the past. In two days, an asteroid ten kilometres wide will hit the Earth.",
+          "tokens": 121,
+          "seconds": 7.7013,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s01-hook-1.wav",
+          "text": "And the dinosaur keeping him warm has living relatives\u2026 in your back garden.",
+          "tokens": 83,
+          "seconds": 4.8213,
+          "fromFrame": 234
+        }
+      ]
+    },
+    {
+      "id": "s02-dig",
+      "from": 387,
+      "durationInFrames": 385,
+      "voiceSeconds": 12.5573,
+      "chunks": [
+        {
+          "file": "voice/dinos/s02-dig-0.wav",
+          "text": "It starts at his dad's fossil dig in Montana. Dad is testing a machine that's meant to send a camera back in time. Just a camera.",
+          "tokens": 138,
+          "seconds": 8.5333,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s02-dig-1.wav",
+          "text": "But the door is open, the seat looks comfy\u2026 and then there's a flash.",
+          "tokens": 70,
+          "seconds": 3.904,
+          "fromFrame": 259
+        }
+      ]
+    },
+    {
+      "id": "s03-arrive",
+      "from": 772,
+      "durationInFrames": 459,
+      "voiceSeconds": 15.032,
+      "chunks": [
+        {
+          "file": "voice/dinos/s03-arrive-0.wav",
+          "text": "Same spot. Sixty-six million years earlier. It's hot and steamy, and there's almost no grass. It had barely evolved yet.",
+          "tokens": 131,
+          "seconds": 8.0853,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s03-arrive-1.wav",
+          "text": "Even the days are shorter. Earth spun faster back then, so a day lasted about twenty-three and a half hours.",
+          "tokens": 115,
+          "seconds": 6.8267,
+          "fromFrame": 246
+        }
+      ]
+    },
+    {
+      "id": "s04-trex",
+      "from": 1231,
+      "durationInFrames": 470,
+      "voiceSeconds": 15.416,
+      "chunks": [
+        {
+          "file": "voice/dinos/s04-trex-0.wav",
+          "text": "Then the ground starts to shake. Tyrannosaurus rex had the strongest bite of any land animal ever found.",
+          "tokens": 114,
+          "seconds": 6.656,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s04-trex-1.wav",
+          "text": "The good news? Scientists think it couldn't run much faster than about twenty kilometres an hour. You can outrun it. For about ten seconds.",
+          "tokens": 149,
+          "seconds": 8.64,
+          "fromFrame": 203
+        }
+      ]
+    },
+    {
+      "id": "s05-rescue",
+      "from": 1701,
+      "durationInFrames": 354,
+      "voiceSeconds": 11.5333,
+      "chunks": [
+        {
+          "file": "voice/dinos/s05-rescue-0.wav",
+          "text": "He dives into a hollow log. And then something else screams.",
+          "tokens": 64,
+          "seconds": 3.7333,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s05-rescue-1.wav",
+          "text": "A strange feathered dinosaur flaps and shrieks, and leads the T. rex away. Away from its nest. Away from him.",
+          "tokens": 122,
+          "seconds": 7.68,
+          "fromFrame": 115
+        }
+      ]
+    },
+    {
+      "id": "s06-nest",
+      "from": 2055,
+      "durationInFrames": 601,
+      "voiceSeconds": 19.768,
+      "chunks": [
+        {
+          "file": "voice/dinos/s06-nest-0.wav",
+          "text": "Its real name is Anzu. Scientists nicknamed it the chicken from hell. Three and a half metres long, with a beak, a crest and feathered arms.",
+          "tokens": 146,
+          "seconds": 9.1093,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s06-nest-1.wav",
+          "text": "Fossils of its relatives have been found sitting on their nests, arms spread over the eggs. That night, shivering, he creeps closer. And she spreads one arm over him too.",
+          "tokens": 178,
+          "seconds": 10.5387,
+          "fromFrame": 276
+        }
+      ]
+    },
+    {
+      "id": "s07-hatch",
+      "from": 2656,
+      "durationInFrames": 527,
+      "voiceSeconds": 17.2933,
+      "chunks": [
+        {
+          "file": "voice/dinos/s07-hatch-0.wav",
+          "text": "The eggs hatch. Five chicks\u2026 and him. Anzu had no teeth, just a strong beak, and probably ate almost anything. Plants, eggs, small animals.",
+          "tokens": 156,
+          "seconds": 9.472,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s07-hatch-1.wav",
+          "text": "He learns fast. Ferns taste terrible. Fruit doesn't. And from the broken machine, he keeps one thing. His dad's red cap.",
+          "tokens": 129,
+          "seconds": 7.7013,
+          "fromFrame": 287
+        }
+      ]
+    },
+    {
+      "id": "s08-life",
+      "from": 3183,
+      "durationInFrames": 410,
+      "voiceSeconds": 13.3893,
+      "chunks": [
+        {
+          "file": "voice/dinos/s08-life-0.wav",
+          "text": "Hell Creek is crowded. Herds of duck-billed dinosaurs. Triceratops, with a skull as long as a car.",
+          "tokens": 107,
+          "seconds": 6.8053,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s08-life-1.wav",
+          "text": "Ankylosaurus, with a tail club that could break bone. Every day is a lesson in where not to stand.",
+          "tokens": 103,
+          "seconds": 6.464,
+          "fromFrame": 207
+        }
+      ]
+    },
+    {
+      "id": "s09-grow",
+      "from": 3593,
+      "durationInFrames": 222,
+      "voiceSeconds": 7.1173,
+      "chunks": [
+        {
+          "file": "voice/dinos/s09-grow-0.wav",
+          "text": "His brothers and sisters grow fast. In four years, they're twice his height and twice his speed.",
+          "tokens": 97,
+          "seconds": 5.7173,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s09-grow-1.wav",
+          "text": "You don't belong here.",
+          "tokens": 23,
+          "seconds": 1.28,
+          "fromFrame": 175
+        }
+      ]
+    },
+    {
+      "id": "s10-low",
+      "from": 3815,
+      "durationInFrames": 296,
+      "voiceSeconds": 9.6133,
+      "chunks": [
+        {
+          "file": "voice/dinos/s10-low-0.wav",
+          "text": "He tries to fix the machine every single day. It never even blinks. He scratches a mark in the rock for every day he's been gone.",
+          "tokens": 142,
+          "seconds": 8.32,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s10-low-1.wav",
+          "text": "No one's coming.",
+          "tokens": 18,
+          "seconds": 1.1733,
+          "fromFrame": 253
+        }
+      ]
+    },
+    {
+      "id": "s11-message",
+      "from": 4111,
+      "durationInFrames": 593,
+      "voiceSeconds": 19.512,
+      "chunks": [
+        {
+          "file": "voice/dinos/s11-message-0.wav",
+          "text": "Then he remembers something his dad always said. Fossils are messages from the past. Things buried fast in river mud can last for millions of years.",
+          "tokens": 154,
+          "seconds": 9.6213,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s11-message-1.wav",
+          "text": "So he writes one. Three words on a flat stone, and his handprint in the mud beside it. A message to his dad. Sixty-six million years in the future.",
+          "tokens": 160,
+          "seconds": 9.7707,
+          "fromFrame": 292
+        }
+      ]
+    },
+    {
+      "id": "s12-useful",
+      "from": 4704,
+      "durationInFrames": 431,
+      "voiceSeconds": 14.0933,
+      "chunks": [
+        {
+          "file": "voice/dinos/s12-useful-0.wav",
+          "text": "And something changes. He can't run like them. But his hands can throw, and they can climb. From the treetops, he sees danger coming first.",
+          "tokens": 150,
+          "seconds": 9.0027,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s12-useful-1.wav",
+          "text": "He's not the fastest in the family. He's the lookout. And the voice gets quieter.",
+          "tokens": 82,
+          "seconds": 4.9707,
+          "fromFrame": 273
+        }
+      ]
+    },
+    {
+      "id": "s13-star",
+      "from": 5135,
+      "durationInFrames": 287,
+      "voiceSeconds": 9.3147,
+      "chunks": [
+        {
+          "file": "voice/dinos/s13-star-0.wav",
+          "text": "In year nine, a new star appears. It gets a little brighter every night.",
+          "tokens": 76,
+          "seconds": 4.416,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s13-star-1.wav",
+          "text": "He knows exactly what it is. And he knows what it means, for everyone he loves.",
+          "tokens": 86,
+          "seconds": 4.7787,
+          "fromFrame": 136
+        }
+      ]
+    },
+    {
+      "id": "s14-impact",
+      "from": 5422,
+      "durationInFrames": 472,
+      "voiceSeconds": 15.4587,
+      "chunks": [
+        {
+          "file": "voice/dinos/s14-impact-0.wav",
+          "text": "The asteroid will hit Mexico, three thousand kilometres away. First comes the flash. Then debris falls back from space and heats the sky like an oven.",
+          "tokens": 165,
+          "seconds": 10.1333,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s14-impact-1.wav",
+          "text": "Then years of darkness. About three quarters of all species on Earth will vanish.",
+          "tokens": 86,
+          "seconds": 5.2053,
+          "fromFrame": 307
+        }
+      ]
+    },
+    {
+      "id": "s15-last",
+      "from": 5894,
+      "durationInFrames": 275,
+      "voiceSeconds": 8.888,
+      "chunks": [
+        {
+          "file": "voice/dinos/s15-last-0.wav",
+          "text": "On the last day, the sky turns orange. And Anzu does the only thing she knows.",
+          "tokens": 83,
+          "seconds": 5.0347,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s15-last-1.wav",
+          "text": "She sits down on her nest, spreads her arms\u2026 and pulls him in.",
+          "tokens": 71,
+          "seconds": 3.7333,
+          "fromFrame": 154
+        }
+      ]
+    },
+    {
+      "id": "s16-found",
+      "from": 6169,
+      "durationInFrames": 531,
+      "voiceSeconds": 17.4427,
+      "chunks": [
+        {
+          "file": "voice/dinos/s16-found-0.wav",
+          "text": "Sixty-six million years later, at the same dig, his dad finds a stone. A small handprint. Three words.",
+          "tokens": 114,
+          "seconds": 7.04,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s16-found-1.wav",
+          "text": "And it's lying just below a thin grey line that runs through rock all over the world. Dust from the asteroid itself, full of a rare metal called iridium.",
+          "tokens": 161,
+          "seconds": 10.2827,
+          "fromFrame": 214
+        }
+      ]
+    },
+    {
+      "id": "s17-dial",
+      "from": 6700,
+      "durationInFrames": 188,
+      "voiceSeconds": 6.008,
+      "chunks": [
+        {
+          "file": "voice/dinos/s17-dial-0.wav",
+          "text": "Now Dad knows exactly when his son is. The very last day.",
+          "tokens": 63,
+          "seconds": 3.8187,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s17-dial-1.wav",
+          "text": "He has one chance to pull him back.",
+          "tokens": 38,
+          "seconds": 2.0693,
+          "fromFrame": 118
+        }
+      ]
+    },
+    {
+      "id": "s18-pull",
+      "from": 6888,
+      "durationInFrames": 329,
+      "voiceSeconds": 10.7013,
+      "chunks": [
+        {
+          "file": "voice/dinos/s18-pull-0.wav",
+          "text": "Beside the nest, the dead machine lights up. Burning rocks streak across the sky. He doesn't want to leave her.",
+          "tokens": 118,
+          "seconds": 6.6133,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s18-pull-1.wav",
+          "text": "But Anzu pushes him toward the light with her beak. One last time.",
+          "tokens": 74,
+          "seconds": 3.968,
+          "fromFrame": 202
+        }
+      ]
+    },
+    {
+      "id": "s19-home",
+      "from": 7217,
+      "durationInFrames": 226,
+      "voiceSeconds": 7.2667,
+      "chunks": [
+        {
+          "file": "voice/dinos/s19-home-0.wav",
+          "text": "He tumbles out of the machine, into his dad's arms.",
+          "tokens": 55,
+          "seconds": 3.264,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s19-home-1.wav",
+          "text": "For Dad, he's been gone one week. For him, it's been ten years.",
+          "tokens": 68,
+          "seconds": 3.8827,
+          "fromFrame": 101
+        }
+      ]
+    },
+    {
+      "id": "s20-birds",
+      "from": 7443,
+      "durationInFrames": 563,
+      "voiceSeconds": 18.5093,
+      "chunks": [
+        {
+          "file": "voice/dinos/s20-birds-0.wav",
+          "text": "Here's what the asteroid didn't kill. Small feathered dinosaurs that could eat seeds and hide survived. We call them birds. There are about eleven thousand species alive today.",
+          "tokens": 183,
+          "seconds": 11.584,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s20-birds-1.wav",
+          "text": "And when scientists studied proteins from a T. rex bone, the closest match they found was the chicken.",
+          "tokens": 109,
+          "seconds": 6.8053,
+          "fromFrame": 351
+        }
+      ]
+    },
+    {
+      "id": "s21-end",
+      "from": 8006,
+      "durationInFrames": 298,
+      "voiceSeconds": 9.656,
+      "chunks": [
+        {
+          "file": "voice/dinos/s21-end-0.wav",
+          "text": "So when he sees a mother hen spread her wings over her chicks, exactly like Anzu did, he smiles.",
+          "tokens": 108,
+          "seconds": 6.2507,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dinos/s21-end-1.wav",
+          "text": "Her family didn't die that day. It learned to fly.",
+          "tokens": 53,
+          "seconds": 3.2853,
+          "fromFrame": 191
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 8304,
+      "durationInFrames": 80,
+      "voiceSeconds": 2.3893,
+      "chunks": [
+        {
+          "file": "voice/dinos/title-0.wav",
+          "text": "Dinosaurs never really disappeared.",
+          "tokens": 37,
+          "seconds": 2.3893,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}
