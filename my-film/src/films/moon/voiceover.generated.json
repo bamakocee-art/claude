@@ -1,0 +1,480 @@
+{
+  "film": "moon",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 7237,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 388,
+      "voiceSeconds": 12.664,
+      "chunks": [
+        {
+          "file": "voice/moon/s01-hook-0.wav",
+          "text": "This is the Moon. It's twenty times closer than it should be, and tomorrow, it reaches the line where everything changes.",
+          "tokens": 124,
+          "seconds": 7.3813,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s01-hook-1.wav",
+          "text": "By the end of this video, you'll know what really happens. And it's not what anyone expected.",
+          "tokens": 96,
+          "seconds": 5.1627,
+          "fromFrame": 225
+        }
+      ]
+    },
+    {
+      "id": "s02-scope",
+      "from": 388,
+      "durationInFrames": 344,
+      "voiceSeconds": 11.2133,
+      "chunks": [
+        {
+          "file": "voice/moon/s02-scope-0.wav",
+          "text": "It starts with a boy and a telescope. He measures the Moon every single night.",
+          "tokens": 82,
+          "seconds": 4.7787,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s02-scope-1.wav",
+          "text": "And one night, the number is wrong. The Moon is closer. Not by much. But the Moon is never closer.",
+          "tokens": 105,
+          "seconds": 6.3147,
+          "fromFrame": 146
+        }
+      ]
+    },
+    {
+      "id": "s03-drift",
+      "from": 732,
+      "durationInFrames": 355,
+      "voiceSeconds": 11.5547,
+      "chunks": [
+        {
+          "file": "voice/moon/s03-drift-0.wav",
+          "text": "Here's the strange part. The real Moon is drifting away from us, about four centimetres every year. Roughly as fast as your fingernails grow.",
+          "tokens": 152,
+          "seconds": 9.3013,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s03-drift-1.wav",
+          "text": "But this Moon has started to fall.",
+          "tokens": 38,
+          "seconds": 2.1333,
+          "fromFrame": 282
+        }
+      ]
+    },
+    {
+      "id": "s04-gran",
+      "from": 1087,
+      "durationInFrames": 477,
+      "voiceSeconds": 15.6293,
+      "chunks": [
+        {
+          "file": "voice/moon/s04-gran-0.wav",
+          "text": "Nobody believes him. Except Grandma. Sixty years on fishing boats, and she's never seen the tide come in this high.",
+          "tokens": 124,
+          "seconds": 7.4453,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s04-gran-1.wav",
+          "text": "'The sea always knows first,' she says. And she pulls something out of her knitting basket. A red hat, for long nights at the telescope.",
+          "tokens": 137,
+          "seconds": 8.064,
+          "fromFrame": 226
+        }
+      ]
+    },
+    {
+      "id": "s05-tides",
+      "from": 1564,
+      "durationInFrames": 424,
+      "voiceSeconds": 13.88,
+      "chunks": [
+        {
+          "file": "voice/moon/s05-tides-0.wav",
+          "text": "The Moon's pull is what makes the tides. It drags the ocean into a bulge that follows it around the planet.",
+          "tokens": 110,
+          "seconds": 6.784,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s05-tides-1.wav",
+          "text": "And here's the scary maths. Bring the Moon twice as close, and the tides don't double. They get eight times stronger.",
+          "tokens": 118,
+          "seconds": 6.976,
+          "fromFrame": 207
+        }
+      ]
+    },
+    {
+      "id": "s06-flood",
+      "from": 1988,
+      "durationInFrames": 298,
+      "voiceSeconds": 9.656,
+      "chunks": [
+        {
+          "file": "voice/moon/s06-flood-0.wav",
+          "text": "By day fifteen, the whole world notices. Every high tide floods a city. Boats end up on rooftops.",
+          "tokens": 110,
+          "seconds": 6.72,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s06-flood-1.wav",
+          "text": "And every night, the Moon rises a little bigger.",
+          "tokens": 49,
+          "seconds": 2.816,
+          "fromFrame": 205
+        }
+      ]
+    },
+    {
+      "id": "s07-quakes",
+      "from": 2286,
+      "durationInFrames": 419,
+      "voiceSeconds": 13.688,
+      "chunks": [
+        {
+          "file": "voice/moon/s07-quakes-0.wav",
+          "text": "Then the ground starts moving. The Moon isn't just pulling the oceans now. It's stretching the rock itself.",
+          "tokens": 112,
+          "seconds": 6.2507,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s07-quakes-1.wav",
+          "text": "Jupiter's moon Io gets squeezed like this by Jupiter, and it's the most volcanic place in the whole solar system.",
+          "tokens": 125,
+          "seconds": 7.3173,
+          "fromFrame": 191
+        }
+      ]
+    },
+    {
+      "id": "s08-day",
+      "from": 2705,
+      "durationInFrames": 330,
+      "voiceSeconds": 10.744,
+      "chunks": [
+        {
+          "file": "voice/moon/s08-day-0.wav",
+          "text": "Even time starts to bend. The Moon's pull acts like a brake on Earth's spin, so the length of a day starts changing.",
+          "tokens": 128,
+          "seconds": 7.68,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s08-day-1.wav",
+          "text": "Every clock in the world is slowly going wrong.",
+          "tokens": 48,
+          "seconds": 2.944,
+          "fromFrame": 234
+        }
+      ]
+    },
+    {
+      "id": "s09-bright",
+      "from": 3035,
+      "durationInFrames": 308,
+      "voiceSeconds": 9.9973,
+      "chunks": [
+        {
+          "file": "voice/moon/s09-bright-0.wav",
+          "text": "On day thirty, the Moon is so close that midnight looks like a cloudy afternoon.",
+          "tokens": 87,
+          "seconds": 5.0347,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s09-bright-1.wav",
+          "text": "Birds sing at two in the morning. Nothing on Earth knows what time it is anymore.",
+          "tokens": 83,
+          "seconds": 4.8427,
+          "fromFrame": 154
+        }
+      ]
+    },
+    {
+      "id": "s10-panic",
+      "from": 3343,
+      "durationInFrames": 206,
+      "voiceSeconds": 6.584,
+      "chunks": [
+        {
+          "file": "voice/moon/s10-panic-0.wav",
+          "text": "Everyone is saying the same thing. In a few weeks, it hits. And everything ends.",
+          "tokens": 84,
+          "seconds": 4.9067,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s10-panic-1.wav",
+          "text": "You can't stop the Moon.",
+          "tokens": 26,
+          "seconds": 1.5573,
+          "fromFrame": 150
+        }
+      ]
+    },
+    {
+      "id": "s11-doom",
+      "from": 3549,
+      "durationInFrames": 334,
+      "voiceSeconds": 10.8507,
+      "chunks": [
+        {
+          "file": "voice/moon/s11-doom-0.wav",
+          "text": "If the Moon hit at full speed, it would melt the surface of the whole planet. Millions of times worse than the asteroid that ended the dinosaurs.",
+          "tokens": 147,
+          "seconds": 9.1093,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s11-doom-1.wav",
+          "text": "There's nothing to calculate.",
+          "tokens": 28,
+          "seconds": 1.6213,
+          "fromFrame": 276
+        }
+      ]
+    },
+    {
+      "id": "s12-low",
+      "from": 3883,
+      "durationInFrames": 208,
+      "voiceSeconds": 6.6693,
+      "chunks": [
+        {
+          "file": "voice/moon/s12-low-0.wav",
+          "text": "Grandma's boat is gone. The harbour is gone.",
+          "tokens": 46,
+          "seconds": 3.0293,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s12-low-1.wav",
+          "text": "And for the first time in his life, the boy stops measuring.",
+          "tokens": 61,
+          "seconds": 3.52,
+          "fromFrame": 94
+        }
+      ]
+    },
+    {
+      "id": "s13-net",
+      "from": 4091,
+      "durationInFrames": 454,
+      "voiceSeconds": 14.8613,
+      "chunks": [
+        {
+          "file": "voice/moon/s13-net-0.wav",
+          "text": "Then Grandma sits down beside him. 'You know why big fish rip nets? The fish pulls one way, the boat pulls the other. Nothing holds together when it's pulled two ways at once.'",
+          "tokens": 182,
+          "seconds": 11.136,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s13-net-1.wav",
+          "text": "And he stops. Because the Moon is being pulled two ways too.",
+          "tokens": 65,
+          "seconds": 3.6053,
+          "fromFrame": 337
+        }
+      ]
+    },
+    {
+      "id": "s14-roche",
+      "from": 4545,
+      "durationInFrames": 476,
+      "voiceSeconds": 15.5867,
+      "chunks": [
+        {
+          "file": "voice/moon/s14-roche-0.wav",
+          "text": "Earth pulls harder on the near side of the Moon than on the far side. The closer it gets, the bigger that difference becomes.",
+          "tokens": 121,
+          "seconds": 7.4667,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s14-roche-1.wav",
+          "text": "And at about eighteen thousand kilometres, the difference wins. Scientists call it the Roche limit. The Moon gets torn apart.",
+          "tokens": 133,
+          "seconds": 8.0,
+          "fromFrame": 227
+        }
+      ]
+    },
+    {
+      "id": "s15-proof",
+      "from": 5021,
+      "durationInFrames": 298,
+      "voiceSeconds": 9.656,
+      "chunks": [
+        {
+          "file": "voice/moon/s15-proof-0.wav",
+          "text": "He runs to the observatory with his notebook. The scientists check his numbers. And slowly, one by one, they nod.",
+          "tokens": 121,
+          "seconds": 7.2107,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s15-proof-1.wav",
+          "text": "The Moon won't hit Earth. It can't.",
+          "tokens": 35,
+          "seconds": 2.3253,
+          "fromFrame": 219
+        }
+      ]
+    },
+    {
+      "id": "s16-phobos",
+      "from": 5319,
+      "durationInFrames": 416,
+      "voiceSeconds": 13.6027,
+      "chunks": [
+        {
+          "file": "voice/moon/s16-phobos-0.wav",
+          "text": "And we know this is real, because it's happening right now, on Mars. Its moon Phobos creeps a little closer every year.",
+          "tokens": 128,
+          "seconds": 7.5733,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s16-phobos-1.wav",
+          "text": "In about thirty to fifty million years, Phobos will be torn apart into a ring around Mars.",
+          "tokens": 102,
+          "seconds": 5.9093,
+          "fromFrame": 230
+        }
+      ]
+    },
+    {
+      "id": "s17-line",
+      "from": 5735,
+      "durationInFrames": 166,
+      "voiceSeconds": 5.2613,
+      "chunks": [
+        {
+          "file": "voice/moon/s17-line-0.wav",
+          "text": "Which brings us back to day fifty-nine. Eighteen thousand kilometres.",
+          "tokens": 73,
+          "seconds": 4.224,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s17-line-1.wav",
+          "text": "The line.",
+          "tokens": 9,
+          "seconds": 0.9173,
+          "fromFrame": 130
+        }
+      ]
+    },
+    {
+      "id": "s18-break",
+      "from": 5901,
+      "durationInFrames": 260,
+      "voiceSeconds": 8.384,
+      "chunks": [
+        {
+          "file": "voice/moon/s18-break-0.wav",
+          "text": "On day sixty, the Moon breaks. Not into one giant rock falling at us. Into millions of pieces, spreading out along its orbit.",
+          "tokens": 143,
+          "seconds": 8.384,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s19-rings",
+      "from": 6161,
+      "durationInFrames": 341,
+      "voiceSeconds": 11.1067,
+      "chunks": [
+        {
+          "file": "voice/moon/s19-rings-0.wav",
+          "text": "And when the sun rises, the whole world looks up. Earth has rings. A glowing arch from one horizon to the other.",
+          "tokens": 116,
+          "seconds": 7.2533,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s19-rings-1.wav",
+          "text": "And every night, a few small pieces fall as shooting stars.",
+          "tokens": 65,
+          "seconds": 3.7333,
+          "fromFrame": 221
+        }
+      ]
+    },
+    {
+      "id": "s20-cost",
+      "from": 6502,
+      "durationInFrames": 337,
+      "voiceSeconds": 10.9787,
+      "chunks": [
+        {
+          "file": "voice/moon/s20-cost-0.wav",
+          "text": "It's not all good news. Without the Moon, the tides would shrink and change forever, and the nights would be much darker.",
+          "tokens": 124,
+          "seconds": 7.104,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s20-cost-1.wav",
+          "text": "But Grandma just smiles at the calm water. 'The sea will learn.'",
+          "tokens": 68,
+          "seconds": 3.7547,
+          "fromFrame": 216
+        }
+      ]
+    },
+    {
+      "id": "s21-end",
+      "from": 6839,
+      "durationInFrames": 327,
+      "voiceSeconds": 10.6373,
+      "chunks": [
+        {
+          "file": "voice/moon/s21-end-0.wav",
+          "text": "Luckily, our real Moon is going the other way. A few centimetres further every year.",
+          "tokens": 92,
+          "seconds": 5.2693,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/moon/s21-end-1.wav",
+          "text": "So tonight, look up and say goodbye slowly. It's leaving us. Very, very gently.",
+          "tokens": 88,
+          "seconds": 5.248,
+          "fromFrame": 161
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 7166,
+      "durationInFrames": 71,
+      "voiceSeconds": 2.0907,
+      "chunks": [
+        {
+          "file": "voice/moon/title-0.wav",
+          "text": "The Moon was never going to hit us.",
+          "tokens": 38,
+          "seconds": 2.0907,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

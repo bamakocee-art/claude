@@ -1810,4 +1810,50 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+// ======================= MOON FILM =======================
+// ---------- TIDE: a big wave rushing in and hissing back ----------
+{
+  const f = svf();
+  writeWav(
+    "tide",
+    make(3.0, (t) => {
+      const swell = Math.sin(Math.PI * Math.min(1, t / 3)) ** 1.5;
+      const cut = 300 + 1800 * swell;
+      return f(noise(), cut, 0.4).low * swell * 0.9 + f(noise(), 3000, 0.6).high * swell * 0.15;
+    }),
+    0.6,
+  );
+}
+// ---------- ALERT: an emergency broadcast two-tone ----------
+{
+  let ph = 0;
+  writeWav(
+    "alert",
+    make(1.6, (t) => {
+      const fr = Math.floor(t * 4) % 2 ? 853 : 960;
+      ph += fr / SR;
+      const env = Math.min(1, t * 40) * Math.min(1, (1.6 - t) * 20);
+      return (sine(ph) * 0.6 + sine(ph * 2) * 0.15) * env;
+    }),
+    0.45,
+  );
+}
+// ---------- SHATTER: a huge rock splitting, crack then rumbling crumble ----------
+{
+  const f = svf();
+  const g = svf();
+  let ph = 0;
+  writeWav(
+    "shatter",
+    make(3.0, (t) => {
+      const crack = Math.exp(-t * 18) * f(noise(), 2500, 0.5).high * 1.4;
+      const crumble = (rand() < 0.05 * Math.exp(-t * 1.2) ? noise() * 1.2 : 0) * Math.exp(-t * 0.8);
+      ph += (40 + 20 * Math.exp(-t)) / SR;
+      const boom = sine(ph) * Math.min(1, t * 30) * Math.exp(-t * 1.1);
+      return crack + crumble * 0.6 + boom * 0.9 + g(noise(), 200, 0.6).low * Math.exp(-t * 1.5) * 0.6;
+    }),
+    0.75,
+  );
+}
+
 console.log("All sound effects generated in public/sfx/");

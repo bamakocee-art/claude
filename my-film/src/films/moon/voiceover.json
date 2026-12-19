@@ -1,0 +1,156 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chunks": [
+        "This is the Moon. It's twenty times closer than it should be, and tomorrow, it reaches the line where everything changes.",
+        "By the end of this video, you'll know what really happens. And it's not what anyone expected."
+      ]
+    },
+    {
+      "id": "s02-scope",
+      "chunks": [
+        "It starts with a boy and a telescope. He measures the Moon every single night.",
+        "And one night, the number is wrong. The Moon is closer. Not by much. But the Moon is never closer."
+      ]
+    },
+    {
+      "id": "s03-drift",
+      "chunks": [
+        "Here's the strange part. The real Moon is drifting away from us, about four centimetres every year. Roughly as fast as your fingernails grow.",
+        "But this Moon has started to fall."
+      ]
+    },
+    {
+      "id": "s04-gran",
+      "chunks": [
+        "Nobody believes him. Except Grandma. Sixty years on fishing boats, and she's never seen the tide come in this high.",
+        "'The sea always knows first,' she says. And she pulls something out of her knitting basket. A red hat, for long nights at the telescope."
+      ]
+    },
+    {
+      "id": "s05-tides",
+      "chunks": [
+        "The Moon's pull is what makes the tides. It drags the ocean into a bulge that follows it around the planet.",
+        "And here's the scary maths. Bring the Moon twice as close, and the tides don't double. They get eight times stronger."
+      ]
+    },
+    {
+      "id": "s06-flood",
+      "chunks": [
+        "By day fifteen, the whole world notices. Every high tide floods a city. Boats end up on rooftops.",
+        "And every night, the Moon rises a little bigger."
+      ]
+    },
+    {
+      "id": "s07-quakes",
+      "chunks": [
+        "Then the ground starts moving. The Moon isn't just pulling the oceans now. It's stretching the rock itself.",
+        "Jupiter's moon Io gets squeezed like this by Jupiter, and it's the most volcanic place in the whole solar system."
+      ]
+    },
+    {
+      "id": "s08-day",
+      "chunks": [
+        "Even time starts to bend. The Moon's pull acts like a brake on Earth's spin, so the length of a day starts changing.",
+        "Every clock in the world is slowly going wrong."
+      ]
+    },
+    {
+      "id": "s09-bright",
+      "chunks": [
+        "On day thirty, the Moon is so close that midnight looks like a cloudy afternoon.",
+        "Birds sing at two in the morning. Nothing on Earth knows what time it is anymore."
+      ]
+    },
+    {
+      "id": "s10-panic",
+      "chunks": [
+        "Everyone is saying the same thing. In a few weeks, it hits. And everything ends.",
+        "You can't stop the Moon."
+      ]
+    },
+    {
+      "id": "s11-doom",
+      "chunks": [
+        "If the Moon hit at full speed, it would melt the surface of the whole planet. Millions of times worse than the asteroid that ended the dinosaurs.",
+        "There's nothing to calculate."
+      ]
+    },
+    {
+      "id": "s12-low",
+      "chunks": [
+        "Grandma's boat is gone. The harbour is gone.",
+        "And for the first time in his life, the boy stops measuring."
+      ]
+    },
+    {
+      "id": "s13-net",
+      "chunks": [
+        "Then Grandma sits down beside him. 'You know why big fish rip nets? The fish pulls one way, the boat pulls the other. Nothing holds together when it's pulled two ways at once.'",
+        "And he stops. Because the Moon is being pulled two ways too."
+      ]
+    },
+    {
+      "id": "s14-roche",
+      "chunks": [
+        "Earth pulls harder on the near side of the Moon than on the far side. The closer it gets, the bigger that difference becomes.",
+        "And at about eighteen thousand kilometres, the difference wins. Scientists call it the Roche limit. The Moon gets torn apart."
+      ]
+    },
+    {
+      "id": "s15-proof",
+      "chunks": [
+        "He runs to the observatory with his notebook. The scientists check his numbers. And slowly, one by one, they nod.",
+        "The Moon won't hit Earth. It can't."
+      ]
+    },
+    {
+      "id": "s16-phobos",
+      "chunks": [
+        "And we know this is real, because it's happening right now, on Mars. Its moon Phobos creeps a little closer every year.",
+        "In about thirty to fifty million years, Phobos will be torn apart into a ring around Mars."
+      ]
+    },
+    {
+      "id": "s17-line",
+      "chunks": [
+        "Which brings us back to day fifty-nine. Eighteen thousand kilometres.",
+        "The line."
+      ]
+    },
+    {
+      "id": "s18-break",
+      "chunks": [
+        "On day sixty, the Moon breaks. Not into one giant rock falling at us. Into millions of pieces, spreading out along its orbit."
+      ]
+    },
+    {
+      "id": "s19-rings",
+      "chunks": [
+        "And when the sun rises, the whole world looks up. Earth has rings. A glowing arch from one horizon to the other.",
+        "And every night, a few small pieces fall as shooting stars."
+      ]
+    },
+    {
+      "id": "s20-cost",
+      "chunks": [
+        "It's not all good news. Without the Moon, the tides would shrink and change forever, and the nights would be much darker.",
+        "But Grandma just smiles at the calm water. 'The sea will learn.'"
+      ]
+    },
+    {
+      "id": "s21-end",
+      "chunks": [
+        "Luckily, our real Moon is going the other way. A few centimetres further every year.",
+        "So tonight, look up and say goodbye slowly. It's leaving us. Very, very gently."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "The Moon was never going to hit us."
+      ]
+    }
+  ]
+}

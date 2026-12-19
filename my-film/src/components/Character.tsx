@@ -32,7 +32,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | "goggles" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | "goggles" | "beanie" | null;
   tint?: string; // body colour override (other people: friends, passers-by)
   hair?: boolean; // a ponytail (his friend)
   capSmall?: number; // "cap": 0 = fits, 1 = far too small, perched on top of a big head
@@ -607,6 +607,16 @@ export const Character: React.FC<Props> = ({
                   );
                 })()
               : null}
+            {item === "beanie" && !shadow ? (
+              <g>
+                <path d={`M -74 ${headY - 10} Q -76 ${headY - 92} 0 ${headY - 94} Q 76 ${headY - 92} 74 ${headY - 10} Z`} fill={st.scarf} stroke={ink} strokeWidth={lineW} strokeLinejoin="round" />
+                <path d={`M -78 ${headY - 34} Q 0 ${headY - 46} 78 ${headY - 34} L 78 ${headY - 6} Q 0 ${headY - 18} -78 ${headY - 6} Z`} fill={st.scarf} stroke={ink} strokeWidth={lineW} strokeLinejoin="round" />
+                {[-56, -36, -16, 4, 24, 44, 64].map((rx) => (
+                  <path key={rx} d={`M ${rx} ${headY - 36} L ${rx} ${headY - 12}`} stroke={ink} strokeWidth={2} opacity={0.45} />
+                ))}
+                <circle cx={0} cy={headY - 100} r={16} fill="#F3EEE3" stroke={ink} strokeWidth={lineW} />
+              </g>
+            ) : null}
             {item === "nightcap" && !shadow ? (
               <g transform={`translate(0 ${-capDrop})`}>
                 <path
