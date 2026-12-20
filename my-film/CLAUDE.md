@@ -89,16 +89,41 @@ The narrator may read the grey line over the title card; otherwise it stays sile
 3. Then **one short violet line** appears.
 4. Fade out.
 
-## Thumbnails (the channel's standard style)
-Every film's thumbnail uses this style unless the user asks for something else. The reference is `Thumb-PainSplit` (`src/films/never-feel-pain/Thumbnails.tsx`).
-- **1280x720 PNG**, made as a one-frame Remotion still inside `<Thumb>` (drawn on a 1920x1080 artboard and scaled down), using the film's own `Character` and scenery code, never redrawn or AI art.
-- **Split screen, "before" vs "after"**: `<SplitBackgrounds />` gives a bright warm yellow/orange left half and a dark purple/black right half, with `<JaggedDivider />` (glowing red/yellow zigzag) down the centre.
-- **Left half, the start**: the orange hero, big, with a sticker outline (`filter="url(#sticker)"`), grinning or confident, doing the film's signature action. A light source in the scene glows.
-- **Right half, the consequence**: the Shadow (or the wrecked hero) on the dark side, made dramatic: glowing white eyes (`glowWhite`), glowing red cracks or damage (`glowRed`), casts, bandages, whatever fits the story. This is the one place where glows don't need a light source.
-- **Text**: `<ThumbTitle>` for the huge time labels at the top of each half (e.g. "DAY 1" in white, "YEAR 1" in red with a white glow), plus one `<ThumbBadge>` under each title (e.g. a green "0% PAIN", a red "⚠ DANGER" with `icon`). **3 words max per side**, all big enough to read on a phone, all in the top third.
-- **Keep the bottom-right corner empty** (YouTube's duration badge sits there).
-- Check the render before sending: no text overlapping text or faces, and the subject's face clearly visible. Fix and re-render if needed.
-- Thumbnails live in `src/films/<film>/Thumbnails.tsx`, are registered in a `<Folder name="<Film>-Thumbnails">` in `src/Root.tsx`, and are exported to `out/<film>-thumbnails/`.
+## Growth rules (apply to EVERY new film — the channel was stuck at 0–21 views)
+These fix what the channel review found. Check each one before calling a film done.
+
+**Packaging (title + thumbnail) is decided before the story.**
+- Write the **title as a hook, not just the premise**: a number, a stake or a twist teaser ("A Dinosaur Raised Me for 10 Years Before the Asteroid", "The Moon Is Falling. Here's What Actually Happens"). Give the user 3 title options and say which is best.
+- Search-friendly premise words stay in the title ("Raised by…", "What If…"), but the thumbnail must **not repeat the title**.
+
+**Thumbnails (single-scene style, 3 variants per film for YouTube Test & Compare).**
+- 1280x720 one-frame Remotion stills in `src/films/<film>/Thumbnails.tsx`, built with the film's own `Character`, scenery and `Thumb.tsx` pieces (`FrontFace`, `HookText`, glows, sticker filter). Never AI art.
+- **The threat/subject is HUGE** (about 60% of the frame). The hero is smaller, in danger or reacting.
+- **Never the same hero pose twice in a row.** Rotate: running away, hiding, crying, grinning, pointing, tiny-in-the-distance, close-up face. No more "centred, arms up, screaming" every time.
+- **Text: 2–4 words that are NOT in the title** (a number, a stake or a question: "-50°C", "1,000 DAYS", "HE WASN'T LOST"). Top area, white + yellow, readable on a phone.
+- **Rotate the colour scheme** between films (night blue, toxic green, fire orange, ice white, jungle green…) so the channel page doesn't look like one video repeated.
+- One curiosity element is allowed (a circle or glow on something strange). **No red arrows** (the user removed them).
+- Keep the bottom-right corner clear for the duration badge. Check: no text over faces or text.
+- Make **3 variants** (different pose / text / colour): `Thumb-<X>A`, `Thumb-<X>B`, `Thumb-<X>C`, and tell the user to upload all 3 with **Test & Compare** in YouTube Studio.
+
+**The first 30 seconds.**
+- Frame 1 is the most intense image of the film (mid-action, not a calm intro), with camera motion and sound.
+- The first narration line states the stake in under 3 seconds; by 0:10 promise the payoff ("By the end of this video…").
+- In the first 30 s: no shot holds longer than ~3 s. Use camera pushes/pans, cuts and moving characters. Calm 4–8 s holds are only for later emotional beats.
+- A pattern break every ~20–30 s for the rest of the film (new location, reveal, counter jump, Shadow).
+
+**Make it feel made by a person, not a template** (YouTube's "inauthentic content" rule, July 2025).
+- Every film gets **new props, new locations and at least one new pose or animation**, not just re-coloured old scenes.
+- Vary the structure (not every film opens on "This boy is…", not every twist is "the mum/dad was there all along").
+- Remind the user (once per film, in the hand-off) to set the **Audience** setting honestly in YouTube Studio, and that a human voice is an option if they want to stand out.
+
+**Shorts for every film (the biggest lever for a new channel).**
+- After the long film, make **2–3 vertical Shorts** (1080x1920) with `ShortFromFilm` in `src/components/Short.tsx`: `src/films/<film>/Shorts.tsx` with a `ShortSpec` per Short (`from`/`to` film frames on scene boundaries, a 2-line hook, an end line), registered in a `<Folder name="<Film>-Shorts">`.
+- Each Short: 30–55 s, starts on the strongest moment (never the calm setup), big 2-line hook on top, word-by-word captions, progress bar, end card "Full video on the channel".
+- Pick: (1) the scariest/most action-packed moment, (2) the cliffhanger before the twist (end there!), (3) the wildest real-science fact.
+- Render to `out/shorts/<film>-short-<name>.mp4`, send them, and give each a title (with #shorts), a 1-line description linking the full video, and tags. Tell the user to post one Short per day and link the full video under each (YouTube Studio "Related video").
+
+**Uploads:** 2–3 long films a week plus daily Shorts beats a long film every day. Hand-off for every film = video + 3 thumbnails + 3 titles + description with chapters + tags (under 500 characters) + 2–3 Shorts.
 
 ## How the code is organised
 - **The house style** is `SKETCH` in `src/styles/styles.tsx`, exported as `HOUSE_STYLE`. Wrap every film in `<HouseStyle>`. All shared components read their colours, font, textures and filters from it, so the look comes for free.
@@ -107,7 +132,8 @@ Every film's thumbnail uses this style unless the user asks for something else. 
   - `Scenery.tsx`: `Defs` (put one in every scene's `<svg>`), `Glow`, `WobblyRect`, `Floor`, `Stars`, `Moon`, `StreetLamp` and `CityScroll`. Add new props here, built from the same pieces, so they get the pencil look.
   - `Overlays.tsx`: `Letterbox`, `DayCounter` (pass any label), `NarratorText`, `ShadowText`, `RepCounter`, `Flash`, `SpeedLines` and `TitleCard`.
   - `Voiceover.tsx`: `voiceScenes()` (locked scene timings from the voiceover manifest) and `VoiceTrack` (plays the narration).
-  - `Thumb.tsx`: thumbnail building blocks. The channel style: `SplitBackgrounds`, `JaggedDivider`, `ThumbTitle`, `ThumbBadge`, the `THUMB_*` colours and the `sticker`, `glowRed` and `glowWhite` filters. Older extras: `Panel`, `BigText`, `Burst`, `Arrow`.
+  - `Thumb.tsx`: thumbnail building blocks (`Thumb`, `FrontFace`, `HookText`, `ThumbBolt`, the `THUMB_*` colours and the `sticker`, `glowRed` and `glowWhite` filters; older split-screen pieces too).
+  - `Short.tsx`: `ShortFromFilm` turns a finished film into vertical Shorts (see Growth rules).
 - Each film gets its own folder, `src/films/<film-name>/`, and its own `<Composition>` in `src/Root.tsx`.
 - `src/films/test/TestFilm.tsx` is a 10-second example showing every piece working together. Copy its structure: scenes as `<Sequence>`s, then a `SoundTrack` component.
 - Use `useCurrentFrame()` (or `useT()`), `interpolate()` and `spring()` for all motion. Never use CSS transitions or animations.

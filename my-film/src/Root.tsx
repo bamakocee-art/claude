@@ -34,6 +34,7 @@ import { MoonCrash, MOON_FRAMES } from "./films/moon/Moon";
 import { ThumbLiesSingle } from "./films/lies/Thumbnails";
 import { ThumbPolarSingle } from "./films/polar/Thumbnails";
 import { ThumbDinosSingle } from "./films/dinos/Thumbnails";
+import { ShortDinosTRex, ShortDinosAsteroid, ShortDinosBirds, dinoShortFrames } from "./films/dinos/Shorts";
 import { ThumbMoonSingle } from "./films/moon/Thumbnails";
 import { ThumbLavaSingle } from "./films/lava/Thumbnails";
 import { ThumbAntimatterSingle } from "./films/antimatter/Thumbnails";
@@ -69,6 +70,11 @@ export const RemotionRoot: React.FC = () => {
         <Folder name="MoonCrash-Thumbnails">
         <Composition id="Thumb-MoonSingle" component={ThumbMoonSingle} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
+        <Folder name="RaisedByDinosaurs-Shorts">
+          <Composition id="Short-Dinos-TRex" component={ShortDinosTRex} durationInFrames={dinoShortFrames("trex")} fps={30} width={1080} height={1920} />
+          <Composition id="Short-Dinos-Asteroid" component={ShortDinosAsteroid} durationInFrames={dinoShortFrames("asteroid")} fps={30} width={1080} height={1920} />
+          <Composition id="Short-Dinos-Birds" component={ShortDinosBirds} durationInFrames={dinoShortFrames("birds")} fps={30} width={1080} height={1920} />
+        </Folder>
         <Folder name="RaisedByDinosaurs-Thumbnails">
         <Composition id="Thumb-DinosSingle" component={ThumbDinosSingle} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
