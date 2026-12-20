@@ -121,6 +121,7 @@ These fix what the channel review found. Check each one before calling a film do
 - After the long film, make **2–3 vertical Shorts** (1080x1920) with `ShortFromFilm` in `src/components/Short.tsx`: `src/films/<film>/Shorts.tsx` with a `ShortSpec` per Short (`from`/`to` film frames on scene boundaries, a 2-line hook, an end line), registered in a `<Folder name="<Film>-Shorts">`.
 - Each Short: 30–55 s, starts on the strongest moment (never the calm setup), big 2-line hook on top, word-by-word captions, progress bar, end card "Full video on the channel".
 - Pick: (1) the scariest/most action-packed moment, (2) the cliffhanger before the twist (end there!), (3) the wildest real-science fact.
+- **Sound:** the film's audio does not survive inside the Short reliably, so after rendering, mux it from the finished film MP4 with ffmpeg: `-ss from/30 -t (to-from)/30` on the film, `afade` in/out, `apad`, `-shortest`, video copied.
 - Render to `out/shorts/<film>-short-<name>.mp4`, send them, and give each a title (with #shorts), a 1-line description linking the full video, and tags. Tell the user to post one Short per day and link the full video under each (YouTube Studio "Related video").
 
 **Uploads:** 2–3 long films a week plus daily Shorts beats a long film every day. Hand-off for every film = video + 3 thumbnails + 3 titles + description with chapters + tags (under 500 characters) + 2–3 Shorts.
