@@ -1854,6 +1854,70 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
     }),
     0.75,
   );
+// ======================= ORCA FILM =======================
+// ---------- ORCACALL: a rising-falling squealing whale call with harmonics ----------
+{
+  let ph = 0;
+  const f = svf();
+  writeWav(
+    "orcacall",
+    make(1.8, (t) => {
+      const u = t / 1.8;
+      const fr = 900 + 1400 * Math.sin(Math.PI * u) - 500 * u + 60 * Math.sin(2 * Math.PI * 7 * t);
+      ph += fr / SR;
+      const env = Math.min(1, t * 12) * Math.min(1, (1.8 - t) * 6);
+      const tone = sine(ph) * 0.6 + sine(ph * 2) * 0.25 + sine(ph * 3) * 0.12;
+      return (tone + f(noise(), 2500, 0.5).band * 0.05) * env;
+    }),
+    0.5,
+  );
+}
+// ---------- CLICKS: echolocation click train speeding up ----------
+{
+  const f = svf();
+  let next = 0;
+  let last = -1;
+  writeWav(
+    "clicks",
+    make(1.6, (t) => {
+      if (t >= next) {
+        last = t;
+        next = t + 0.09 * Math.exp(-t * 1.4) + 0.008;
+      }
+      const d = t - last;
+      return f(noise(), 4500, 0.4).band * Math.exp(-d * 900) * 2;
+    }),
+    0.5,
+  );
+}
+// ---------- WHISTLEBLAST: a pea whistle blown hard ----------
+{
+  let ph = 0;
+  writeWav(
+    "whistleblast",
+    make(0.9, (t) => {
+      const trill = 1 + 0.04 * Math.sign(Math.sin(2 * Math.PI * 38 * t));
+      ph += 2900 * trill / SR;
+      const env = Math.min(1, t * 40) * Math.min(1, (0.9 - t) * 10);
+      return (sine(ph) * 0.8 + noise() * 0.06) * env;
+    }),
+    0.45,
+  );
+}
+// ---------- UNDERWATER: a muffled deep rumble with soft bubbles ----------
+{
+  const f = svf();
+  writeWav(
+    "underwater",
+    make(4.0, (t) => {
+      const env = Math.min(1, t * 2) * Math.min(1, (4 - t) * 2);
+      const bub = rand() < 0.0015 ? 1 : 0;
+      return (f(noise(), 160, 0.5).low * 1.2 + bub * 0.3) * env;
+    }),
+    0.5,
+  );
+}
+
 }
 
 console.log("All sound effects generated in public/sfx/");

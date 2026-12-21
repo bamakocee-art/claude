@@ -1,0 +1,368 @@
+{
+  "film": "orcas",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 7173,
+  "scenes": [
+    {
+      "id": "s01-charge",
+      "from": 0,
+      "durationInFrames": 203,
+      "voiceSeconds": 6.4853,
+      "chunks": [
+        {
+          "file": "voice/orcas/s01-charge-0.wav",
+          "text": "A seven-ton killer whale is charging at this kid. And in three seconds, it's going to save his life.",
+          "tokens": 105,
+          "seconds": 6.4853,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s02-lift",
+      "from": 203,
+      "durationInFrames": 334,
+      "voiceSeconds": 10.8587,
+      "chunks": [
+        {
+          "file": "voice/orcas/s02-lift-0.wav",
+          "text": "No one has ever been killed by a wild orca. But no one has ever been carried by one either. It lifts him out of the freezing water, and drops him on the only rock for miles.",
+          "tokens": 190,
+          "seconds": 10.8587,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s03-fish",
+      "from": 537,
+      "durationInFrames": 318,
+      "voiceSeconds": 10.3253,
+      "chunks": [
+        {
+          "file": "voice/orcas/s03-fish-0.wav",
+          "text": "And then it brings him a fish. And another. And another. For seven years, they'll feed him every single day. By the end of this video, you'll know why. And it isn't kindness.",
+          "tokens": 179,
+          "seconds": 10.3253,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s04-storm",
+      "from": 855,
+      "durationInFrames": 311,
+      "voiceSeconds": 10.112,
+      "chunks": [
+        {
+          "file": "voice/orcas/s04-storm-0.wav",
+          "text": "It starts with a storm. A family sailing trip, one giant wave, and the boat goes over. His parents grab the hull. But the current takes him, and only him.",
+          "tokens": 172,
+          "seconds": 10.112,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s05-notch",
+      "from": 1166,
+      "durationInFrames": 590,
+      "voiceSeconds": 19.4053,
+      "chunks": [
+        {
+          "file": "voice/orcas/s05-notch-0.wav",
+          "text": "Under the rock, a whole family is circling. Orca families are led by their oldest female, the grandmother. This one has a notch in her fin, so he calls her Notch.",
+          "tokens": 174,
+          "seconds": 10.5813,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/orcas/s05-notch-1.wav",
+          "text": "Real orca grandmothers go through menopause, just like humans. They stop having babies, and spend decades leading the family instead.",
+          "tokens": 146,
+          "seconds": 8.704,
+          "fromFrame": 321
+        }
+      ]
+    },
+    {
+      "id": "s06-cold",
+      "from": 1756,
+      "durationInFrames": 366,
+      "voiceSeconds": 11.9253,
+      "chunks": [
+        {
+          "file": "voice/orcas/s06-cold-0.wav",
+          "text": "The water here is nine degrees. In water that cold, a human has about an hour before passing out. So the rock is everything. He drags himself onto it, shaking, and doesn't let go.",
+          "tokens": 197,
+          "seconds": 11.9253,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s07-offer",
+      "from": 2122,
+      "durationInFrames": 531,
+      "voiceSeconds": 17.4427,
+      "chunks": [
+        {
+          "file": "voice/orcas/s07-offer-0.wav",
+          "text": "Then Notch does something strange. She drops a salmon at his feet. Watches him. Takes it back. And drops it again.",
+          "tokens": 123,
+          "seconds": 7.2747,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/orcas/s07-offer-1.wav",
+          "text": "And this is real. Scientists have recorded wild orcas offering food to humans more than thirty times, and then waiting, to see what the human would do.",
+          "tokens": 164,
+          "seconds": 10.048,
+          "fromFrame": 221
+        }
+      ]
+    },
+    {
+      "id": "s08-whistle",
+      "from": 2653,
+      "durationInFrames": 302,
+      "voiceSeconds": 9.8133,
+      "chunks": [
+        {
+          "file": "voice/orcas/s08-whistle-0.wav",
+          "text": "Inside the rock's dead navigation beacon, there's an old emergency box. Inside it, a red whistle. He blows it once, and the whole pod answers.",
+          "tokens": 153,
+          "seconds": 9.8133,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s09-dialect",
+      "from": 2955,
+      "durationInFrames": 361,
+      "voiceSeconds": 11.7547,
+      "chunks": [
+        {
+          "file": "voice/orcas/s09-dialect-0.wav",
+          "text": "Every orca family has its own dialect. Calls that no other family uses. So he starts copying theirs, note by note, every day, until the pod answers him like he's one of them.",
+          "tokens": 198,
+          "seconds": 11.7547,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s10-life",
+      "from": 3316,
+      "durationInFrames": 345,
+      "voiceSeconds": 11.2213,
+      "chunks": [
+        {
+          "file": "voice/orcas/s10-life-0.wav",
+          "text": "He survives on rainwater, driftwood, and raw fish. He builds a shelter against the beacon. And the pod's newest calf, Kiko, decides that he is the best toy in the ocean.",
+          "tokens": 179,
+          "seconds": 11.2213,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s11-marks",
+      "from": 3661,
+      "durationInFrames": 329,
+      "voiceSeconds": 10.7093,
+      "chunks": [
+        {
+          "file": "voice/orcas/s11-marks-0.wav",
+          "text": "He's bored, so he starts keeping a record. Scratches on the beacon wall. Every year, the salmon come back to the same places, at the same time. He writes all of it down.",
+          "tokens": 180,
+          "seconds": 10.7093,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s12-shadow",
+      "from": 3990,
+      "durationInFrames": 230,
+      "voiceSeconds": 7.3947,
+      "chunks": [
+        {
+          "file": "voice/orcas/s12-shadow-0.wav",
+          "text": "Kiko dives two hundred metres deep. He can't even hold his breath for one minute.",
+          "tokens": 95,
+          "seconds": 4.992,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/orcas/s12-shadow-1.wav",
+          "text": "You're not one of them. You never will be.",
+          "tokens": 43,
+          "seconds": 2.2827,
+          "fromFrame": 153
+        }
+      ]
+    },
+    {
+      "id": "s13-ship",
+      "from": 4220,
+      "durationInFrames": 336,
+      "voiceSeconds": 10.944,
+      "chunks": [
+        {
+          "file": "voice/orcas/s13-ship-0.wav",
+          "text": "Every year, the ships get bigger, and louder. Underwater, their noise drowns out the clicks orcas use to find fish in the dark. The pod has to work harder for every meal.",
+          "tokens": 179,
+          "seconds": 10.944,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s14-gone",
+      "from": 4556,
+      "durationInFrames": 261,
+      "voiceSeconds": 8.448,
+      "chunks": [
+        {
+          "file": "voice/orcas/s14-gone-0.wav",
+          "text": "Then, in year six, the grandmother gets slow. One morning, she dives, and she doesn't come back up. The family has lost the one who remembered.",
+          "tokens": 150,
+          "seconds": 8.448,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s15-hunger",
+      "from": 4817,
+      "durationInFrames": 497,
+      "voiceSeconds": 16.312,
+      "chunks": [
+        {
+          "file": "voice/orcas/s15-hunger-0.wav",
+          "text": "And it's the worst salmon year he has ever seen. Without their grandmother, the pod circles, lost. Scientists have found this really happens. Orca families struggle most in hard years, after the grandmother is gone.",
+          "tokens": 221,
+          "seconds": 14.0373,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/orcas/s15-hunger-1.wav",
+          "text": "They'll leave you. And then you'll starve.",
+          "tokens": 38,
+          "seconds": 2.1547,
+          "fromFrame": 424
+        }
+      ]
+    },
+    {
+      "id": "s16-wall",
+      "from": 5314,
+      "durationInFrames": 257,
+      "voiceSeconds": 8.2987,
+      "chunks": [
+        {
+          "file": "voice/orcas/s16-wall-0.wav",
+          "text": "And then he looks at the wall. Six years of marks. Where the salmon go when nothing else is working. He was never their pet. He's their memory.",
+          "tokens": 145,
+          "seconds": 8.2987,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s17-lead",
+      "from": 5571,
+      "durationInFrames": 258,
+      "voiceSeconds": 8.3413,
+      "chunks": [
+        {
+          "file": "voice/orcas/s17-lead-0.wav",
+          "text": "He lashes driftwood into a raft. He blows their call, in their own dialect. And for the first time in his life, the orcas follow him.",
+          "tokens": 141,
+          "seconds": 8.3413,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s18-salmon",
+      "from": 5829,
+      "durationInFrames": 272,
+      "voiceSeconds": 8.8107,
+      "chunks": [
+        {
+          "file": "voice/orcas/s18-salmon-0.wav",
+          "text": "Past the cape, at the mouth of a river, the water turns silver. The salmon are exactly where his marks said they'd be. The whole family eats.",
+          "tokens": 144,
+          "seconds": 8.8107,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s19-truth",
+      "from": 6101,
+      "durationInFrames": 307,
+      "voiceSeconds": 9.9627,
+      "chunks": [
+        {
+          "file": "voice/orcas/s19-truth-0.wav",
+          "text": "And now he finally understands the fish. Orca grandmothers teach their young by sharing food. Notch wasn't feeding a stray. She was training her replacement.",
+          "tokens": 163,
+          "seconds": 9.9627,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s20-boat",
+      "from": 6408,
+      "durationInFrames": 319,
+      "voiceSeconds": 10.368,
+      "chunks": [
+        {
+          "file": "voice/orcas/s20-boat-0.wav",
+          "text": "In year seven, a research boat drops an underwater microphone near the pod, and hears something impossible. A brand new call. One no orca makes. A whistle.",
+          "tokens": 170,
+          "seconds": 10.368,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s21-end",
+      "from": 6727,
+      "durationInFrames": 374,
+      "voiceSeconds": 12.2027,
+      "chunks": [
+        {
+          "file": "voice/orcas/s21-end-0.wav",
+          "text": "As the boat carries him home, the whole pod swims beside it. And Kiko makes one last sound. His whistle, copied perfectly. In orca, that might be the closest thing he has to a name.",
+          "tokens": 197,
+          "seconds": 12.2027,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 7101,
+      "durationInFrames": 72,
+      "voiceSeconds": 2.1333,
+      "chunks": [
+        {
+          "file": "voice/orcas/title-0.wav",
+          "text": "They didn't raise him to be one of them.",
+          "tokens": 40,
+          "seconds": 2.1333,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

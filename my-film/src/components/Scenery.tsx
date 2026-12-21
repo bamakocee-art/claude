@@ -5469,3 +5469,81 @@ export const Hen: React.FC<{ x: number; floor: number; t: number; s?: number; fa
     </g>
   );
 };
+
+// ======================= ORCA PROPS =======================
+// a killer whale, side-on, facing right at facing=1. (x, y) is the body centre.
+// rot tilts the whole whale (negative = nose up: breaching / spyhopping).
+// tail 0..1 = fluke beat strength. mouth 0..1 opens the jaw. fin = dorsal fin height
+// (adult female ~110, big male ~200, calf ~50). notch cuts a nick in the fin (the grandmother).
+export const KillerWhale: React.FC<{ x: number; y: number; t: number; s?: number; facing?: 1 | -1; rot?: number; tail?: number; mouth?: number; fin?: number; notch?: boolean; eyeGlow?: boolean; phase?: number; fierce?: boolean }> = ({ x, y, t, s = 1, facing = 1, rot = 0, tail = 0.6, mouth = 0, fin = 110, notch = false, eyeGlow = false, phase = 0, fierce = false }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const black = "#1C1C24";
+  const white = "#F6F2E8";
+  const beat = Math.sin(t * 0.16 + phase) * tail;
+  const flex = beat * 6;
+  const jaw = mouth * 26;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * facing} ${s}) rotate(${rot})`} filter={st.propFilter}>
+      {/* far pectoral fin */}
+      <path d="M 70 34 Q 40 70 30 96 Q 60 84 96 40 Z" fill="#2A2A33" stroke={ink} strokeWidth={3} />
+      {/* tail stock + flukes, beating */}
+      <g transform={`rotate(${flex} -170 0)`}>
+        <path d="M -130 -36 Q -190 -16 -222 -6 L -222 8 Q -190 18 -130 40 Z" fill={black} stroke={ink} strokeWidth={4} />
+        <g transform={`rotate(${beat * 18} -222 0)`}>
+          <path d="M -218 -4 Q -250 -40 -300 -58 Q -290 -22 -262 0 Q -290 22 -300 58 Q -250 40 -218 4 Z" fill={black} stroke={ink} strokeWidth={4} strokeLinejoin="round" />
+        </g>
+      </g>
+      {/* dorsal fin */}
+      <path
+        d={notch
+          ? `M 40 -66 Q 10 ${-66 - fin * 0.6} ${-18} ${-64 - fin} Q ${-22} ${-64 - fin * 0.7} ${-30} ${-64 - fin * 0.55} L ${-46} ${-64 - fin * 0.5} L ${-36} ${-64 - fin * 0.42} Q ${-44} ${-64 - fin * 0.2} -70 -56 Z`
+          : `M 40 -66 Q 10 ${-66 - fin * 0.6} ${-18} ${-64 - fin} Q ${-30} ${-64 - fin * 0.5} -70 -56 Z`}
+        fill={black}
+        stroke={ink}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      {/* body */}
+      <path d="M 238 8 Q 232 -40 160 -60 Q 40 -84 -80 -58 Q -160 -38 -200 -12 L -200 14 Q -150 34 -40 54 Q 100 64 176 40 Q 230 28 238 8 Z" fill={black} stroke={ink} strokeWidth={4.5} strokeLinejoin="round" />
+      {/* white belly + flank patch */}
+      <path d="M 210 26 Q 150 50 60 50 Q 0 48 -40 40 Q 20 32 80 30 Q 160 26 210 26 Z" fill={white} stroke={ink} strokeWidth={2.5} />
+      <path d="M -30 44 Q -80 6 -140 16 Q -110 34 -40 52 Z" fill={white} stroke={ink} strokeWidth={2.5} />
+      {mouth > 0.1 ? <path d={`M 132 18 L 238 8 Q 200 ${26 + jaw * 1.4} 132 ${24 + jaw * 0.3} Z`} fill="#8E3B4A" stroke={ink} strokeWidth={3} /> : null}
+      {/* lower jaw (opens) */}
+      <g transform={`rotate(${jaw} 140 18)`}>
+        <path d="M 236 10 Q 230 34 180 40 Q 150 42 130 30 L 140 16 Z" fill={black} stroke={ink} strokeWidth={4} />
+        {mouth > 0.1 ? [150, 170, 190, 210].map((tx) => <path key={tx} d={`M ${tx} 18 l 5 -10 l 5 10 Z`} fill={white} stroke={ink} strokeWidth={1.5} />) : null}
+      </g>
+      {/* grey saddle patch behind the fin */}
+      <path d="M 20 -70 Q -40 -48 -110 -50 Q -60 -78 20 -70 Z" fill="#7C7C88" opacity={0.85} />
+      {/* white eye patch */}
+      <ellipse cx={128} cy={-26} rx={34} ry={13} transform="rotate(-12 128 -26)" fill={white} stroke={ink} strokeWidth={2.5} />
+      {/* eye (just in front of / below the patch, like a real orca) */}
+      {eyeGlow ? <circle cx={158} cy={-12} r={9} fill="#FFE14D" opacity={0.6} /> : null}
+      <circle cx={158} cy={-12} r={4.5} fill={eyeGlow ? "#FFE14D" : white} stroke={ink} strokeWidth={1.5} />
+      {fierce ? <path d="M 140 -24 L 176 -16" stroke={ink} strokeWidth={5} strokeLinecap="round" /> : null}
+      {/* near pectoral fin (paddle) */}
+      <path d={`M 110 36 Q ${80 + beat * 6} 90 ${60 + beat * 8} 116 Q 104 100 140 42 Z`} fill={black} stroke={ink} strokeWidth={4} strokeLinejoin="round" />
+      {/* blowhole */}
+      <path d="M 110 -60 q 8 -4 16 0" stroke="#7C7C88" strokeWidth={3} fill="none" />
+    </g>
+  );
+};
+
+// a silver salmon, side-on, facing right
+export const Salmon: React.FC<{ x: number; y: number; t: number; s?: number; facing?: 1 | -1; rot?: number; phase?: number }> = ({ x, y, t, s = 1, facing = 1, rot = 0, phase = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const w = Math.sin(t * 0.5 + phase) * 10;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * facing} ${s}) rotate(${rot})`}>
+      <g transform={`rotate(${w} -36 0)`}>
+        <path d="M -34 0 L -60 -18 L -54 0 L -60 18 Z" fill="#9FB0B8" stroke={ink} strokeWidth={2.5} strokeLinejoin="round" />
+      </g>
+      <path d="M 50 0 Q 30 -22 -10 -18 Q -30 -12 -38 0 Q -30 12 -10 16 Q 30 20 50 0 Z" fill="#C9D3D6" stroke={ink} strokeWidth={3} />
+      <path d="M 40 4 Q 0 12 -30 2" stroke="#D6455D" strokeWidth={3} fill="none" opacity={0.7} />
+      <circle cx={34} cy={-4} r={3} fill={ink} />
+    </g>
+  );
+};
