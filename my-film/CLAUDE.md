@@ -120,8 +120,13 @@ These fix what the channel review found. Check each one before calling a film do
 **Shorts for every film (the biggest lever for a new channel).**
 - After the long film, make **2–3 vertical Shorts** (1080x1920) with `ShortFromFilm` in `src/components/Short.tsx`: `src/films/<film>/Shorts.tsx` with a `ShortSpec` per Short (`from`/`to` film frames on scene boundaries, a 2-line hook, an end line), registered in a `<Folder name="<Film>-Shorts">`.
 - Each Short: 30–55 s, starts on the strongest moment (never the calm setup), big 2-line hook on top, word-by-word captions, progress bar, end card "Full video on the channel".
+- **Make every Short understandable to a stranger** (the user asked for this): a viewer swiping by knows nothing about the film.
+  - `intro`: a narrated one-sentence setup (~5 s) over a frozen teaser frame with a "WHAT IF…?" tag, e.g. "This kid found a machine that grants any wish. Then things around town started to disappear."
+  - `context`: the premise in a few words, on screen the whole time (purple pill under the captions).
+  - `outro`: a narrated cliffhanger over the end card that makes people tap through ("Does he pull the lever? Find out in the full video.").
+  - Write the intro/outro lines in `src/films/<film>-shorts/voiceover.json` and run `npm run voice -- <film>-shorts`; feed their text and `durationInFrames` into the `ShortSpec`.
 - Pick: (1) the scariest/most action-packed moment, (2) the cliffhanger before the twist (end there!), (3) the wildest real-science fact.
-- **Sound:** the film's audio does not survive inside the Short reliably, so after rendering, mux it from the finished film MP4 with ffmpeg: `-ss from/30 -t (to-from)/30` on the film, `afade` in/out, `apad`, `-shortest`, video copied.
+- **Sound:** the film's audio does not survive inside the Short reliably, so render with `--muted` and add the sound with `python3 scripts/mux-short.py <film> <key> raw.mp4 out/<film-mp4> out/shorts/<film>-short-<key>.mp4`. It reads `src/films/<film>/shorts.audio.json` (`{key: {from, to, introFrames, endFrames, introWav, outroWav}}`) and joins intro voice + film audio + outro voice.
 - Render to `out/shorts/<film>-short-<name>.mp4`, send them, and give each a title (with #shorts), a 1-line description linking the full video, and tags. Tell the user to post one Short per day and link the full video under each (YouTube Studio "Related video").
 
 **Uploads:** 2–3 long films a week plus daily Shorts beats a long film every day. Hand-off for every film = video + 3 thumbnails + 3 titles + description with chapters + tags (under 500 characters) + 2–3 Shorts.

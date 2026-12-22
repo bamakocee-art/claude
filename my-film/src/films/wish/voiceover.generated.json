@@ -1,0 +1,354 @@
+{
+  "film": "wish",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 6144,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 183,
+      "voiceSeconds": 5.8453,
+      "chunks": [
+        {
+          "file": "voice/wish/s01-hook-0.wav",
+          "text": "Forty-seven wishes. Every single one came true. And every single one came from somewhere.",
+          "tokens": 96,
+          "seconds": 5.8453,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s02-ivy",
+      "from": 183,
+      "durationInFrames": 297,
+      "voiceSeconds": 9.6213,
+      "chunks": [
+        {
+          "file": "voice/wish/s02-ivy-0.wav",
+          "text": "Next door, a girl is crying, holding an empty dog lead. By the end of this video, you'll know why. And why his very last wish cost nobody anything.",
+          "tokens": 165,
+          "seconds": 9.6213,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s03-crate",
+      "from": 480,
+      "durationInFrames": 247,
+      "voiceSeconds": 7.9787,
+      "chunks": [
+        {
+          "file": "voice/wish/s03-crate-0.wav",
+          "text": "It starts on a normal Monday. There's a big wooden crate in his room. It wasn't there last night, and nobody knows where it came from.",
+          "tokens": 142,
+          "seconds": 7.9787,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s04-machine",
+      "from": 727,
+      "durationInFrames": 287,
+      "voiceSeconds": 9.3013,
+      "chunks": [
+        {
+          "file": "voice/wish/s04-machine-0.wav",
+          "text": "Inside, there's a machine. One lever. One screen. The screen says: wish. And on the side, a tiny printed label he doesn't bother to read.",
+          "tokens": 144,
+          "seconds": 9.3013,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s05-pizza",
+      "from": 1014,
+      "durationInFrames": 203,
+      "voiceSeconds": 6.5067,
+      "chunks": [
+        {
+          "file": "voice/wish/s05-pizza-0.wav",
+          "text": "His first wish is easy. A pizza. He pulls the lever. Flash. And there it is. Hot, perfect, and real.",
+          "tokens": 108,
+          "seconds": 6.5067,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s06-emc2",
+      "from": 1217,
+      "durationInFrames": 506,
+      "voiceSeconds": 16.5973,
+      "chunks": [
+        {
+          "file": "voice/wish/s06-emc2-0.wav",
+          "text": "But here's the thing. To make a pizza out of nothing, you'd need energy, a lot of it. Einstein's famous equation says one pizza's worth of mass equals about eight megatons. That's the energy of a giant nuclear bomb. So this machine isn't making anything.",
+          "tokens": 269,
+          "seconds": 16.5973,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s07-driver",
+      "from": 1723,
+      "durationInFrames": 219,
+      "voiceSeconds": 7.0187,
+      "chunks": [
+        {
+          "file": "voice/wish/s07-driver-0.wav",
+          "text": "Outside, a delivery driver opens his box, and stares at nothing. He doesn't notice. He's too busy eating.",
+          "tokens": 117,
+          "seconds": 7.0187,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s08-montage",
+      "from": 1942,
+      "durationInFrames": 324,
+      "voiceSeconds": 10.5387,
+      "chunks": [
+        {
+          "file": "voice/wish/s08-montage-0.wav",
+          "text": "So he keeps going. New trainers. A games console. A perfect score on his maths test. And a crown, because if you have a wish machine, you're basically a king.",
+          "tokens": 167,
+          "seconds": 10.5387,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s09-dopamine",
+      "from": 2266,
+      "durationInFrames": 441,
+      "voiceSeconds": 14.4427,
+      "chunks": [
+        {
+          "file": "voice/wish/s09-dopamine-0.wav",
+          "text": "Every wish gives his brain a rush of dopamine, the chemical of wanting. But that rush gets smaller every time. Scientists have found that a while after winning the lottery, winners usually aren't much happier than anyone else.",
+          "tokens": 234,
+          "seconds": 14.4427,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s10-shadow",
+      "from": 2707,
+      "durationInFrames": 154,
+      "voiceSeconds": 4.856,
+      "chunks": [
+        {
+          "file": "voice/wish/s10-shadow-0.wav",
+          "text": "By wish twenty, his room is full, and he still feels empty.",
+          "tokens": 65,
+          "seconds": 3.52,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wish/s10-shadow-1.wav",
+          "text": "Just one more.",
+          "tokens": 18,
+          "seconds": 1.216,
+          "fromFrame": 109
+        }
+      ]
+    },
+    {
+      "id": "s11-missing",
+      "from": 2861,
+      "durationInFrames": 260,
+      "voiceSeconds": 8.4053,
+      "chunks": [
+        {
+          "file": "voice/wish/s11-missing-0.wav",
+          "text": "And around town, things start to go missing. A neighbour's bike. A shop's whole shelf of trainers. The school's trophy, gone from its case.",
+          "tokens": 139,
+          "seconds": 8.4053,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s12-label",
+      "from": 3121,
+      "durationInFrames": 423,
+      "voiceSeconds": 13.824,
+      "chunks": [
+        {
+          "file": "voice/wish/s12-label-0.wav",
+          "text": "On wish thirty, he finally reads the label. Every wish must come from somewhere. And it's not a joke. It's physics. Matter can't be made from nothing. The machine doesn't create. It moves things, from someone else, to him.",
+          "tokens": 229,
+          "seconds": 13.824,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s13-fix",
+      "from": 3544,
+      "durationInFrames": 281,
+      "voiceSeconds": 9.1093,
+      "chunks": [
+        {
+          "file": "voice/wish/s13-fix-0.wav",
+          "text": "So he tries to fix it. He wishes the bike back. The bike comes home, and a caf\u00e9's lamp disappears instead. Every fix steals something new.",
+          "tokens": 150,
+          "seconds": 9.1093,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s14-dog",
+      "from": 3825,
+      "durationInFrames": 264,
+      "voiceSeconds": 8.5333,
+      "chunks": [
+        {
+          "file": "voice/wish/s14-dog-0.wav",
+          "text": "Wish forty-six. He's lonely. So he wishes for a dog. A little dog appears, wagging its tail. And on its collar, there's a name tag.",
+          "tokens": 140,
+          "seconds": 8.5333,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s15-knock",
+      "from": 4089,
+      "durationInFrames": 210,
+      "voiceSeconds": 6.7333,
+      "chunks": [
+        {
+          "file": "voice/wish/s15-knock-0.wav",
+          "text": "Next door, Ivy is calling for Pepper. There's a knock at his door. It's the police.",
+          "tokens": 85,
+          "seconds": 5.056,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wish/s15-knock-1.wav",
+          "text": "Wish them all away.",
+          "tokens": 21,
+          "seconds": 1.5573,
+          "fromFrame": 155
+        }
+      ]
+    },
+    {
+      "id": "s16-door",
+      "from": 4299,
+      "durationInFrames": 290,
+      "voiceSeconds": 9.408,
+      "chunks": [
+        {
+          "file": "voice/wish/s16-door-0.wav",
+          "text": "His hand is on the lever. And for one second, he almost does it. Instead, he lets go. He opens the door, and he puts Pepper into Ivy's arms.",
+          "tokens": 159,
+          "seconds": 9.408,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s17-return",
+      "from": 4589,
+      "durationInFrames": 244,
+      "voiceSeconds": 7.8507,
+      "chunks": [
+        {
+          "file": "voice/wish/s17-return-0.wav",
+          "text": "Then he makes the biggest wish yet. Send everything back where it came from. Every bike. Every trophy. Every pizza. Home.",
+          "tokens": 128,
+          "seconds": 7.8507,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s18-idea",
+      "from": 4833,
+      "durationInFrames": 382,
+      "voiceSeconds": 12.48,
+      "chunks": [
+        {
+          "file": "voice/wish/s18-idea-0.wav",
+          "text": "So is there anything you can wish for that takes from nobody? Give someone your sandwich, and you don't have it anymore. But teach someone an idea, and now you both have it. Knowledge isn't moved. It's copied.",
+          "tokens": 222,
+          "seconds": 12.48,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s19-last",
+      "from": 5215,
+      "durationInFrames": 247,
+      "voiceSeconds": 7.9787,
+      "chunks": [
+        {
+          "file": "voice/wish/s19-last-0.wav",
+          "text": "So his last wish takes nothing from anyone. I wish I knew how to fix things. The machine whirs, and prints one very thick book.",
+          "tokens": 137,
+          "seconds": 7.9787,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s20-fixing",
+      "from": 5462,
+      "durationInFrames": 290,
+      "voiceSeconds": 9.3867,
+      "chunks": [
+        {
+          "file": "voice/wish/s20-fixing-0.wav",
+          "text": "And then he uses it. He fixes the driver's scooter. The caf\u00e9's lamp. Ivy's broken fence. And then he teaches Ivy how to fix her own bike.",
+          "tokens": 157,
+          "seconds": 9.3867,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s21-end",
+      "from": 5752,
+      "durationInFrames": 322,
+      "voiceSeconds": 10.4533,
+      "chunks": [
+        {
+          "file": "voice/wish/s21-end-0.wav",
+          "text": "The machine still sits in the corner, its screen still blinking: wish. He never pulls the lever again. Turns out the only wishes worth making are the ones you can share.",
+          "tokens": 173,
+          "seconds": 10.4533,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 6074,
+      "durationInFrames": 70,
+      "voiceSeconds": 2.0693,
+      "chunks": [
+        {
+          "file": "voice/wish/title-0.wav",
+          "text": "Every wish he made took something.",
+          "tokens": 34,
+          "seconds": 2.0693,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

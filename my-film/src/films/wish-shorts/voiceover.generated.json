@@ -1,0 +1,100 @@
+{
+  "film": "wish-shorts",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 934,
+  "scenes": [
+    {
+      "id": "pizza-intro",
+      "from": 0,
+      "durationInFrames": 220,
+      "voiceSeconds": 7.0613,
+      "chunks": [
+        {
+          "file": "voice/wish-shorts/pizza-intro-0.wav",
+          "text": "This kid found a machine that grants any wish. His first wish? A pizza. But physics says that's impossible.",
+          "tokens": 112,
+          "seconds": 7.0613,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "pizza-outro",
+      "from": 220,
+      "durationInFrames": 112,
+      "voiceSeconds": 3.456,
+      "chunks": [
+        {
+          "file": "voice/wish-shorts/pizza-outro-0.wav",
+          "text": "So where did the pizza really come from? Watch the full video.",
+          "tokens": 67,
+          "seconds": 3.456,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "missing-intro",
+      "from": 332,
+      "durationInFrames": 177,
+      "voiceSeconds": 5.632,
+      "chunks": [
+        {
+          "file": "voice/wish-shorts/missing-intro-0.wav",
+          "text": "This kid found a machine that grants any wish. Then things around town started to disappear.",
+          "tokens": 97,
+          "seconds": 5.632,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "missing-outro",
+      "from": 509,
+      "durationInFrames": 154,
+      "voiceSeconds": 4.864,
+      "chunks": [
+        {
+          "file": "voice/wish-shorts/missing-outro-0.wav",
+          "text": "And his next wish? A dog. You won't believe whose dog. Full video on the channel.",
+          "tokens": 87,
+          "seconds": 4.864,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "pepper-intro",
+      "from": 663,
+      "durationInFrames": 175,
+      "voiceSeconds": 5.568,
+      "chunks": [
+        {
+          "file": "voice/wish-shorts/pepper-intro-0.wav",
+          "text": "Every wish this kid makes is stolen from someone. Then he got lonely, and wished for a dog.",
+          "tokens": 97,
+          "seconds": 5.568,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "pepper-outro",
+      "from": 838,
+      "durationInFrames": 96,
+      "voiceSeconds": 2.944,
+      "chunks": [
+        {
+          "file": "voice/wish-shorts/pepper-outro-0.wav",
+          "text": "Does he pull the lever? Find out in the full video.",
+          "tokens": 54,
+          "seconds": 2.944,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

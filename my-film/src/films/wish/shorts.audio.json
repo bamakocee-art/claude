@@ -1,0 +1,26 @@
+{
+  "pizza": {
+    "from": 1014,
+    "to": 1942,
+    "introFrames": 220,
+    "endFrames": 112,
+    "introWav": "public/voice/wish-shorts/pizza-intro-0.wav",
+    "outroWav": "public/voice/wish-shorts/pizza-outro-0.wav"
+  },
+  "missing": {
+    "from": 2861,
+    "to": 3544,
+    "introFrames": 177,
+    "endFrames": 154,
+    "introWav": "public/voice/wish-shorts/missing-intro-0.wav",
+    "outroWav": "public/voice/wish-shorts/missing-outro-0.wav"
+  },
+  "pepper": {
+    "from": 3544,
+    "to": 4299,
+    "introFrames": 175,
+    "endFrames": 96,
+    "introWav": "public/voice/wish-shorts/pepper-intro-0.wav",
+    "outroWav": "public/voice/wish-shorts/pepper-outro-0.wav"
+  }
+}

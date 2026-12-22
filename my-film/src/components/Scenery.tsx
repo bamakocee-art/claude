@@ -5547,3 +5547,94 @@ export const Salmon: React.FC<{ x: number; y: number; t: number; s?: number; fac
     </g>
   );
 };
+
+// ======================= WISH FILM PROPS =======================
+// the wish machine: a wooden cabinet with brass trim, a round screen, a coin slot and a big lever.
+// pull 0..1 swings the lever down; glow 0..1 lights it up; screen = text on the screen; sparks = crackles
+export const WishMachine: React.FC<{ x: number; floor: number; t: number; s?: number; pull?: number; glow?: number; screen?: string; sparks?: number; label?: boolean; off?: boolean }> = ({ x, floor, t, s = 1, pull = 0, glow = 0, screen = "WISH?", sparks = 0, label = true, off = false }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const brass = "#C9A24A";
+  const wood = "#8C5E3C";
+  const blink = off ? 0 : 0.75 + 0.25 * Math.sin(t * 0.25);
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s})`} filter={st.propFilter}>
+      {glow > 0 ? <Glow id={`wm-${Math.round(x)}`} cx={0} cy={-260} r={420} color="#A5F27A" intensity={0.8 * glow} /> : null}
+      {/* legs + cabinet */}
+      <rect x={-130} y={-40} width={26} height={40} fill={wood} stroke={ink} strokeWidth={4} />
+      <rect x={104} y={-40} width={26} height={40} fill={wood} stroke={ink} strokeWidth={4} />
+      <path d="M -150 -40 L -150 -420 Q -150 -470 -100 -470 L 100 -470 Q 150 -470 150 -420 L 150 -40 Z" fill={wood} stroke={ink} strokeWidth={5} />
+      <path d="M -150 -40 L -150 -420 Q -150 -470 -100 -470 L 100 -470 Q 150 -470 150 -420 L 150 -40 Z" fill="url(#hatchLight)" opacity={0.4} />
+      <rect x={-150} y={-200} width={300} height={16} fill={brass} stroke={ink} strokeWidth={3} />
+      {/* screen */}
+      <circle cx={0} cy={-340} r={92} fill={brass} stroke={ink} strokeWidth={5} />
+      <circle cx={0} cy={-340} r={74} fill={off ? "#2B2F2A" : "#163020"} stroke={ink} strokeWidth={4} />
+      {!off ? <circle cx={0} cy={-340} r={74} fill="#6FE38A" opacity={0.12 + 0.25 * glow} /> : null}
+      <text x={0} y={-326} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={screen.length > 6 ? 34 : 46} fill="#9CF5AE" opacity={blink}>
+        {off ? "" : screen}
+      </text>
+      {/* coin slot + button */}
+      <rect x={-30} y={-160} width={60} height={12} rx={6} fill="#2A2A2A" stroke={brass} strokeWidth={3} />
+      <circle cx={-80} cy={-120} r={20} fill="#D6455D" stroke={ink} strokeWidth={4} />
+      {/* output tray */}
+      <path d="M -70 -90 L 70 -90 L 56 -60 L -56 -60 Z" fill="#3A2A20" stroke={ink} strokeWidth={4} />
+      {/* label */}
+      {label ? (
+        <g transform="rotate(-4 70 -130)">
+          <rect x={40} y={-150} width={90} height={34} fill="#F3EEE3" stroke={ink} strokeWidth={2.5} />
+          <path d="M 48 -138 h 72 M 48 -128 h 60" stroke={ink} strokeWidth={2} opacity={0.6} />
+        </g>
+      ) : null}
+      {/* lever */}
+      <g transform={`rotate(${-35 + 110 * pull} 150 -300)`}>
+        <rect x={150} y={-306} width={130} height={14} rx={7} fill="#9A9A9A" stroke={ink} strokeWidth={4} />
+        <circle cx={290} cy={-299} r={24} fill="#D6455D" stroke={ink} strokeWidth={4} />
+      </g>
+      <circle cx={150} cy={-300} r={14} fill={brass} stroke={ink} strokeWidth={4} />
+      {/* sparks */}
+      {sparks > 0
+        ? Array.from({ length: 8 }, (_, i) => {
+            const a = (i / 8) * Math.PI * 2 + t * 0.3;
+            const r = 110 + ((t * 9 + i * 23) % 60);
+            return <path key={i} d={`M ${Math.cos(a) * r} ${-340 + Math.sin(a) * r} l ${Math.cos(a) * 22} ${Math.sin(a) * 22}`} stroke="#F2E86A" strokeWidth={5} strokeLinecap="round" opacity={sparks * (0.5 + 0.5 * Math.sin(t + i))} />;
+          })
+        : null}
+    </g>
+  );
+};
+
+// a small round pet dog, side-on, facing right. walk 0..1, wag 0..1, tag shows a little name tag on the collar
+export const Pup: React.FC<{ x: number; floor: number; t: number; s?: number; facing?: 1 | -1; walk?: number; wag?: number; tag?: boolean; fill?: string; lookUp?: number; jump?: number }> = ({ x, floor, t, s = 1, facing = 1, walk = 0, wag = 1, tag = true, fill = "#D9B27C", lookUp = 0, jump = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const g = Math.sin(t * 0.6) * 14 * walk;
+  const hop = -Math.abs(Math.sin(t * 0.3)) * 30 * jump;
+  const tail = Math.sin(t * 0.9) * 22 * wag;
+  return (
+    <g transform={`translate(${x} ${floor + hop}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      {[[-40, g], [-22, -g], [28, -g], [46, g]].map(([lx, sw], i) => (
+        <path key={i} d={`M ${lx} -46 L ${lx + sw} -4`} stroke={ink} strokeWidth={16} strokeLinecap="round" />
+      ))}
+      {[[-40, g], [-22, -g], [28, -g], [46, g]].map(([lx, sw], i) => (
+        <path key={`f${i}`} d={`M ${lx} -46 L ${lx + sw} -4`} stroke={i % 2 ? "#C49A63" : fill} strokeWidth={10} strokeLinecap="round" />
+      ))}
+      <g transform={`rotate(${tail} -62 -70)`}>
+        <path d="M -62 -70 Q -96 -96 -88 -124" stroke={ink} strokeWidth={14} fill="none" strokeLinecap="round" />
+        <path d="M -62 -70 Q -96 -96 -88 -124" stroke={fill} strokeWidth={8} fill="none" strokeLinecap="round" />
+      </g>
+      <ellipse cx={0} cy={-66} rx={74} ry={36} fill={fill} stroke={ink} strokeWidth={4} />
+      <ellipse cx={-10} cy={-60} rx={26} ry={16} fill="#F3EEE3" opacity={0.6} />
+      <g transform={`rotate(${-18 * lookUp} 60 -96)`}>
+        <circle cx={74} cy={-104} r={36} fill={fill} stroke={ink} strokeWidth={4} />
+        <ellipse cx={104} cy={-94} rx={20} ry={14} fill="#F3EEE3" stroke={ink} strokeWidth={3} />
+        <circle cx={120} cy={-98} r={7} fill={ink} />
+        <path d={`M 50 -132 Q 30 -110 ${44 + Math.sin(t * 0.4) * 3} -80`} stroke={ink} strokeWidth={4} fill="#8C6A44" />
+        <circle cx={86} cy={-114} r={5} fill={ink} />
+        <path d="M 104 -82 q 8 6 14 0" stroke={ink} strokeWidth={2.5} fill="none" />
+        {/* collar + tag */}
+        <path d="M 46 -78 Q 70 -66 96 -76" stroke="#D6455D" strokeWidth={9} fill="none" />
+        {tag ? <circle cx={74} cy={-62} r={10} fill="#F2C14E" stroke={ink} strokeWidth={3} /> : null}
+      </g>
+    </g>
+  );
+};

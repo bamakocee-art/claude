@@ -1,0 +1,40 @@
+{
+  "scenes": [
+    {
+      "id": "pizza-intro",
+      "chunks": [
+        "This kid found a machine that grants any wish. His first wish? A pizza. But physics says that's impossible."
+      ]
+    },
+    {
+      "id": "pizza-outro",
+      "chunks": [
+        "So where did the pizza really come from? Watch the full video."
+      ]
+    },
+    {
+      "id": "missing-intro",
+      "chunks": [
+        "This kid found a machine that grants any wish. Then things around town started to disappear."
+      ]
+    },
+    {
+      "id": "missing-outro",
+      "chunks": [
+        "And his next wish? A dog. You won't believe whose dog. Full video on the channel."
+      ]
+    },
+    {
+      "id": "pepper-intro",
+      "chunks": [
+        "Every wish this kid makes is stolen from someone. Then he got lonely, and wished for a dog."
+      ]
+    },
+    {
+      "id": "pepper-outro",
+      "chunks": [
+        "Does he pull the lever? Find out in the full video."
+      ]
+    }
+  ]
+}

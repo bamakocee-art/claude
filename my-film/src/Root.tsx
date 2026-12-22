@@ -35,6 +35,9 @@ import { ThumbLiesSingle } from "./films/lies/Thumbnails";
 import { ThumbPolarSingle } from "./films/polar/Thumbnails";
 import { ThumbDinosSingle } from "./films/dinos/Thumbnails";
 import { RaisedByOrcas, ORCAS_FRAMES } from "./films/orcas/Orcas";
+import { WishMachineFilm, WISH_FRAMES } from "./films/wish/Wish";
+import { ThumbWishA, ThumbWishB, ThumbWishC } from "./films/wish/Thumbnails";
+import { ShortWishMissing, ShortWishPepper, ShortWishPizza, wishShortFrames } from "./films/wish/Shorts";
 import { ThumbOrcasA, ThumbOrcasB, ThumbOrcasC } from "./films/orcas/Thumbnails";
 import { ShortOrcasCharge, ShortOrcasGone, ShortOrcasOffer, orcaShortFrames } from "./films/orcas/Shorts";
 import { ShortDinosTRex, ShortDinosAsteroid, ShortDinosBirds, dinoShortFrames } from "./films/dinos/Shorts";
@@ -65,6 +68,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Growing" component={Growing} durationInFrames={GROW_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="MoonCrash" component={MoonCrash} durationInFrames={MOON_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByOrcas" component={RaisedByOrcas} durationInFrames={ORCAS_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="WishMachine" component={WishMachineFilm} durationInFrames={WISH_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByDinosaurs" component={RaisedByDinosaurs} durationInFrames={DINOS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByPolarBears" component={RaisedByPolarBears} durationInFrames={POLAR_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="EveryLieTrue" component={EveryLieTrue} durationInFrames={LIES_FRAMES} fps={30} width={1920} height={1080} />
@@ -78,6 +82,16 @@ export const RemotionRoot: React.FC = () => {
           <Composition id="Short-Orcas-Charge" component={ShortOrcasCharge} durationInFrames={orcaShortFrames("charge")} fps={30} width={1080} height={1920} />
           <Composition id="Short-Orcas-Gone" component={ShortOrcasGone} durationInFrames={orcaShortFrames("gone")} fps={30} width={1080} height={1920} />
           <Composition id="Short-Orcas-Offer" component={ShortOrcasOffer} durationInFrames={orcaShortFrames("offer")} fps={30} width={1080} height={1920} />
+        </Folder>
+        <Folder name="WishMachine-Shorts">
+          <Composition id="Short-Wish-Pizza" component={ShortWishPizza} durationInFrames={wishShortFrames("pizza")} fps={30} width={1080} height={1920} />
+          <Composition id="Short-Wish-Missing" component={ShortWishMissing} durationInFrames={wishShortFrames("missing")} fps={30} width={1080} height={1920} />
+          <Composition id="Short-Wish-Pepper" component={ShortWishPepper} durationInFrames={wishShortFrames("pepper")} fps={30} width={1080} height={1920} />
+        </Folder>
+        <Folder name="WishMachine-Thumbnails">
+          <Composition id="Thumb-WishA" component={ThumbWishA} durationInFrames={1} fps={30} width={1280} height={720} />
+          <Composition id="Thumb-WishB" component={ThumbWishB} durationInFrames={1} fps={30} width={1280} height={720} />
+          <Composition id="Thumb-WishC" component={ThumbWishC} durationInFrames={1} fps={30} width={1280} height={720} />
         </Folder>
         <Folder name="RaisedByOrcas-Thumbnails">
           <Composition id="Thumb-OrcasA" component={ThumbOrcasA} durationInFrames={1} fps={30} width={1280} height={720} />

@@ -1918,6 +1918,55 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+// ======================= WISH FILM =======================
+// ---------- KNOCK: three firm knocks on a wooden door ----------
+{
+  const f = svf();
+  writeWav(
+    "knock",
+    make(1.1, (t) => {
+      let out = 0;
+      for (const k of [0.05, 0.33, 0.61]) {
+        const d = t - k;
+        if (d >= 0) out += Math.exp(-d * 45) * (Math.sin(2 * Math.PI * 110 * d) * 0.8 + f(noise(), 900, 0.6).band * 0.6);
+      }
+      return out;
+    }),
+    0.6,
+  );
+}
+// ---------- WISHFLASH: a rising magic sweep ending in a sparkle burst ----------
+{
+  let ph = 0;
+  const f = svf();
+  writeWav(
+    "wishflash",
+    make(1.3, (t) => {
+      const u = Math.min(1, t / 0.8);
+      ph += (300 + 1500 * u * u) / SR;
+      const sweep = (sine(ph) * 0.4 + sine(ph * 1.5) * 0.2) * u * (t < 0.8 ? 1 : Math.exp(-(t - 0.8) * 8));
+      const sparkle = t > 0.78 ? f(noise(), 6000, 0.3).high * Math.exp(-(t - 0.78) * 5) * (rand() < 0.3 ? 1 : 0.2) : 0;
+      return sweep + sparkle * 0.9;
+    }),
+    0.5,
+  );
+}
+// ---------- WHIR: a machine spinning up and printing ----------
+{
+  let ph = 0;
+  writeWav(
+    "whir",
+    make(2.0, (t) => {
+      const fr = 80 + 120 * Math.min(1, t / 0.6);
+      ph += fr / SR;
+      const env = Math.min(1, t * 6) * Math.min(1, (2 - t) * 4);
+      const chatter = Math.sign(Math.sin(2 * Math.PI * 22 * t)) * 0.15 * (t > 0.8 ? 1 : 0);
+      return (sine(ph) * 0.5 + sine(ph * 2.01) * 0.25 + chatter * noise()) * env;
+    }),
+    0.45,
+  );
+}
+
 }
 
 console.log("All sound effects generated in public/sfx/");

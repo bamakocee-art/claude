@@ -32,7 +32,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | "goggles" | "beanie" | "whistle" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | "goggles" | "beanie" | "whistle" | "crown" | null;
   tint?: string; // body colour override (other people: friends, passers-by)
   hair?: boolean; // a ponytail (his friend)
   capSmall?: number; // "cap": 0 = fits, 1 = far too small, perched on top of a big head
@@ -618,6 +618,17 @@ export const Character: React.FC<Props> = ({
                   );
                 })()
               : null}
+            {item === "crown" && !shadow ? (
+              <g>
+                {/* a home-made red cardboard crown, a little crooked */}
+                <g transform={`rotate(-6 0 ${headY - 70})`}>
+                  <path d={`M -62 ${headY - 52} L -62 ${headY - 118} L -34 ${headY - 86} L -12 ${headY - 132} L 12 ${headY - 86} L 36 ${headY - 124} L 62 ${headY - 82} L 62 ${headY - 52} Z`} fill={st.scarf} stroke={ink} strokeWidth={lineW} strokeLinejoin="round" />
+                  <circle cx={-12} cy={headY - 70} r={7} fill="#F2C14E" stroke={ink} strokeWidth={2} />
+                  <circle cx={22} cy={headY - 68} r={6} fill="#F3EEE3" stroke={ink} strokeWidth={2} />
+                  <path d={`M -56 ${headY - 58} L 56 ${headY - 58}`} stroke={ink} strokeWidth={2} opacity={0.4} />
+                </g>
+              </g>
+            ) : null}
             {item === "beanie" && !shadow ? (
               <g>
                 <path d={`M -74 ${headY - 10} Q -76 ${headY - 92} 0 ${headY - 94} Q 76 ${headY - 92} 74 ${headY - 10} Z`} fill={st.scarf} stroke={ink} strokeWidth={lineW} strokeLinejoin="round" />
