@@ -1,0 +1,100 @@
+{
+  "film": "abyss-shorts",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 1036,
+  "scenes": [
+    {
+      "id": "angler-intro",
+      "from": 0,
+      "durationInFrames": 238,
+      "voiceSeconds": 7.6587,
+      "chunks": [
+        {
+          "file": "voice/abyss-shorts/angler-intro-0.wav",
+          "text": "This kid is sinking to the bottom of the Mariana Trench, alone, in a tiny glass sub. Then a light appears in the dark.",
+          "tokens": 123,
+          "seconds": 7.6587,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "angler-outro",
+      "from": 238,
+      "durationInFrames": 146,
+      "voiceSeconds": 4.5867,
+      "chunks": [
+        {
+          "file": "voice/abyss-shorts/angler-outro-0.wav",
+          "text": "And then, at the very bottom, every light went out. Full video on the channel.",
+          "tokens": 80,
+          "seconds": 4.5867,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "power-intro",
+      "from": 384,
+      "durationInFrames": 212,
+      "voiceSeconds": 6.8053,
+      "chunks": [
+        {
+          "file": "voice/abyss-shorts/power-intro-0.wav",
+          "text": "This kid sank eleven kilometres down, to the deepest place on Earth. Then his sub lost all its power.",
+          "tokens": 110,
+          "seconds": 6.8053,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "power-outro",
+      "from": 596,
+      "durationInFrames": 140,
+      "voiceSeconds": 4.416,
+      "chunks": [
+        {
+          "file": "voice/abyss-shorts/power-outro-0.wav",
+          "text": "So what's on that sticker? And can it save him? Find out in the full video.",
+          "tokens": 79,
+          "seconds": 4.416,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "pressure-intro",
+      "from": 736,
+      "durationInFrames": 192,
+      "voiceSeconds": 6.1227,
+      "chunks": [
+        {
+          "file": "voice/abyss-shorts/pressure-intro-0.wav",
+          "text": "This kid is sinking into the deepest place on Earth. Here's what the water is doing to his tiny sub.",
+          "tokens": 105,
+          "seconds": 6.1227,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "pressure-outro",
+      "from": 928,
+      "durationInFrames": 108,
+      "voiceSeconds": 3.3493,
+      "chunks": [
+        {
+          "file": "voice/abyss-shorts/pressure-outro-0.wav",
+          "text": "And he's not even at the bottom yet. Watch the full video.",
+          "tokens": 65,
+          "seconds": 3.3493,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

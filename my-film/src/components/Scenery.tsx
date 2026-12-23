@@ -5638,3 +5638,159 @@ export const Pup: React.FC<{ x: number; floor: number; t: number; s?: number; fa
     </g>
   );
 };
+
+// ======================= TRENCH FILM PROPS =======================
+// a one-person deep-sea sub: a glass sphere in a steel ring, two lamps, iron ballast weights hung from
+// electromagnets underneath. Draw part="back" first, then the pilot, then part="front".
+// lamps 0..1, panel 0..1 (inside lights), drop 0..1 (weights fall away), squeeze 0..1 (pressure wobble)
+export const MiniSub: React.FC<{ x: number; y: number; t: number; s?: number; part: "back" | "front"; lamps?: number; panel?: number; drop?: number; squeeze?: number; cable?: number; crack?: number; facing?: 1 | -1 }> = ({ x, y, t, s = 1, part, lamps = 1, panel = 1, drop = 0, squeeze = 0, cable = 0, crack = 0, facing = 1 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const sq = 1 + squeeze * 0.025 * Math.sin(t * 1.7);
+  const R = 170;
+  if (part === "back") {
+    return (
+      <g transform={`translate(${x} ${y}) scale(${s * facing * sq} ${s / sq})`}>
+        <circle cx={0} cy={0} r={R} fill="#27313B" />
+        <circle cx={0} cy={0} r={R} fill="url(#hatch)" opacity={0.25} />
+        <path d={`M -90 110 Q 0 90 90 110 L 80 150 L -80 150 Z`} fill="#4A4F55" stroke={ink} strokeWidth={4} />
+      </g>
+    );
+  }
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * facing * sq} ${s / sq})`}>
+      {/* lamp beams */}
+      {lamps > 0 ? (
+        <g opacity={lamps}>
+          <path d={`M 190 40 L 900 -160 L 900 300 Z`} fill="#F7E9A8" opacity={0.22} />
+          <path d={`M 190 40 L 700 -60 L 700 180 Z`} fill="#F7E9A8" opacity={0.18} />
+        </g>
+      ) : null}
+      {/* cable */}
+      {cable > 0 ? <line x1={0} y1={-R - 40} x2={0} y2={-R - 40 - 1400 * cable} stroke={ink} strokeWidth={6} /> : null}
+      {/* inside panel */}
+      <g filter={st.propFilter}>
+        <rect x={-70} y={60} width={140} height={46} rx={8} fill="#3A3F45" stroke={ink} strokeWidth={3} />
+        {[-46, -18, 10, 38].map((px, i) => (
+          <circle key={i} cx={px} cy={83} r={8} fill={panel > 0.5 ? (i === 3 ? "#FF6B6B" : "#7BE38A") : "#2A2A2A"} />
+        ))}
+      </g>
+      {panel > 0.5 ? <Glow id={`panel-${Math.round(x)}`} cx={0} cy={83} r={110} color="#7BE38A" intensity={0.35 * panel} /> : null}
+      {/* glass */}
+      <circle cx={0} cy={0} r={R} fill="#BFE6F2" opacity={0.18} />
+      <path d={`M -110 -90 Q -60 -140 10 -150`} stroke="#FFFFFF" strokeWidth={10} fill="none" opacity={0.5} strokeLinecap="round" />
+      {crack > 0 ? <path d={`M 60 -40 l ${30 * crack} ${-20 * crack} l ${10 * crack} ${-30 * crack} M 60 -40 l ${34 * crack} ${16 * crack} l ${26 * crack} ${-4 * crack} M 60 -40 l ${-10 * crack} ${36 * crack}`} stroke="#FFFFFF" strokeWidth={3} fill="none" /> : null}
+      <g filter={st.propFilter}>
+        <circle cx={0} cy={0} r={R} fill="none" stroke="#E0A33A" strokeWidth={26} />
+        <circle cx={0} cy={0} r={R} fill="none" stroke={ink} strokeWidth={4} />
+        <circle cx={0} cy={0} r={R + 13} fill="none" stroke={ink} strokeWidth={4} />
+        {/* top hatch */}
+        <rect x={-50} y={-R - 44} width={100} height={36} rx={10} fill="#E0A33A" stroke={ink} strokeWidth={4} />
+        {/* lamps */}
+        {[-1, 1].map((k) => (
+          <g key={k}>
+            <rect x={150} y={20 + k * 40} width={50} height={34} rx={8} fill="#9AA3AB" stroke={ink} strokeWidth={4} />
+            <circle cx={200} cy={37 + k * 40} r={10} fill={lamps > 0.3 ? "#FFF3B0" : "#555"} stroke={ink} strokeWidth={3} />
+          </g>
+        ))}
+        {/* skids + magnets */}
+        <path d={`M -140 ${R} L -170 ${R + 60} M 140 ${R} L 170 ${R + 60} M -200 ${R + 60} L 200 ${R + 60}`} stroke={ink} strokeWidth={8} strokeLinecap="round" />
+        {[-90, 90].map((mx) => (
+          <rect key={mx} x={mx - 26} y={R + 4} width={52} height={30} fill="#B0B6BC" stroke={ink} strokeWidth={4} />
+        ))}
+      </g>
+      {/* iron ballast weights */}
+      {[-90, 90].map((mx, i) => {
+        const dy = drop * (500 + i * 80);
+        return (
+          <g key={mx} transform={`translate(${mx} ${R + 34 + dy}) rotate(${drop * (i ? 25 : -20)})`} opacity={1 - Math.max(0, drop - 0.8) * 5} filter={st.propFilter}>
+            <rect x={-40} y={0} width={80} height={70} fill="#4D5257" stroke={ink} strokeWidth={4} />
+            <rect x={-40} y={0} width={80} height={70} fill="url(#hatch)" opacity={0.5} />
+            <text x={0} y={46} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={28} fill="#DDD">
+              IRON
+            </text>
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+// a big deep-sea anglerfish, side-on facing left (facing=1). mouth 0..1, glow = lure brightness
+export const DeepAngler: React.FC<{ x: number; y: number; t: number; s?: number; facing?: 1 | -1; mouth?: number; glow?: number; eye?: number }> = ({ x, y, t, s = 1, facing = 1, mouth = 0.5, glow = 1, eye = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const sway = Math.sin(t * 0.12) * 14;
+  const open = 40 + mouth * 110;
+  const lure: P2 = [-300 + sway, -260 + Math.sin(t * 0.09) * 10];
+  const teeth = (y0: number, dir: 1 | -1, n: number) =>
+    Array.from({ length: n }, (_, i) => {
+      const tx = -250 + i * 34;
+      const h = 34 + (i % 3) * 16;
+      return <path key={i} d={`M ${tx} ${y0} L ${tx + 9} ${y0 + dir * h} L ${tx + 18} ${y0}`} fill="#F7F1E4" stroke={ink} strokeWidth={2.5} strokeLinejoin="round" />;
+    });
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * facing} ${s})`}>
+      {glow > 0 ? <Glow id={`angl-${Math.round(x)}-${Math.round(y)}`} cx={lure[0]} cy={lure[1]} r={260} color="#9FF3FF" intensity={0.9 * glow} /> : null}
+      <g filter={st.propFilter}>
+        {/* tail + fins */}
+        <path d={`M 230 0 L 380 ${-110 + sway * 0.5} L 360 0 L 380 ${110 + sway * 0.5} Z`} fill="#2E2A30" stroke={ink} strokeWidth={5} />
+        <path d="M 60 -150 Q 120 -230 170 -140" fill="#2E2A30" stroke={ink} strokeWidth={5} />
+        {/* body: huge head, open jaw at the left */}
+        <path d={`M 240 0 Q 230 -170 40 -190 Q -180 -200 -270 ${-open} L -90 -10 L -270 ${open} Q -200 190 20 180 Q 220 160 240 0 Z`} fill="#3A343C" stroke={ink} strokeWidth={6} />
+        <path d={`M 240 0 Q 230 -170 40 -190 Q -180 -200 -270 ${-open} L -90 -10 L -270 ${open} Q -200 190 20 180 Q 220 160 240 0 Z`} fill="url(#hatch)" opacity={0.5} />
+        {/* mouth inside */}
+        <path d={`M -270 ${-open} L -90 -10 L -270 ${open} Z`} fill="#120E14" />
+        {teeth(-open + 4, 1, 6)}
+        {teeth(open - 4, -1, 6)}
+        {/* eye */}
+        <circle cx={-80} cy={-110} r={30} fill="#F7F1E4" stroke={ink} strokeWidth={4} />
+        <circle cx={-88} cy={-108} r={13} fill={eye > 0 ? "#9FF3FF" : ink} />
+        {/* lure stalk */}
+        <path d={`M -40 -185 Q -160 -330 ${lure[0]} ${lure[1]}`} stroke={ink} strokeWidth={7} fill="none" />
+      </g>
+      <circle cx={lure[0]} cy={lure[1]} r={24} fill={glow > 0.2 ? "#DFFBFF" : "#555"} stroke={ink} strokeWidth={3} />
+    </g>
+  );
+};
+export const deepAnglerLure = (x: number, y: number, t: number, s = 1, facing: 1 | -1 = 1): P2 => [x + facing * s * (-300 + Math.sin(t * 0.12) * 14), y + s * (-260 + Math.sin(t * 0.09) * 10)];
+
+// vampire squid: a red-brown dome with a webbed cloak of arms. inside 0..1 = arms flipped over its head
+export const VampireSquid: React.FC<{ x: number; y: number; t: number; s?: number; inside?: number }> = ({ x, y, t, s = 1, inside = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const flap = Math.sin(t * 0.15) * 0.2;
+  const k = 1 - 2 * inside; // arms point down (1) .. up over the body (-1)
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <Glow id={`vs-${Math.round(x)}`} cx={0} cy={0} r={150} color="#9FF3FF" intensity={0.35} />
+      <g filter={st.propFilter}>
+        <path d={`M -80 0 Q ${-120} ${k * (90 + flap * 60)} 0 ${k * 150} Q 120 ${k * (90 - flap * 60)} 80 0 Z`} fill="#8E3B44" stroke={ink} strokeWidth={4} opacity={0.95} />
+        {[-60, -20, 20, 60].map((ax, i) => (
+          <path key={i} d={`M ${ax * 0.6} ${k * 20} L ${ax} ${k * 140}`} stroke={ink} strokeWidth={3} />
+        ))}
+        <path d="M -80 0 Q -70 -110 0 -120 Q 70 -110 80 0 Z" fill="#A4434E" stroke={ink} strokeWidth={4} opacity={1 - inside * 0.7} />
+        <path d="M -90 -60 q -30 -10 -36 14 M 90 -60 q 30 -10 36 14" stroke={ink} strokeWidth={4} fill="#A4434E" />
+        <circle cx={-26} cy={-40} r={14} fill="#9FF3FF" stroke={ink} strokeWidth={3} opacity={1 - inside * 0.8} />
+        <circle cx={26} cy={-40} r={14} fill="#9FF3FF" stroke={ink} strokeWidth={3} opacity={1 - inside * 0.8} />
+      </g>
+    </g>
+  );
+};
+
+// a small lanternfish with a row of glowing dots
+export const Lanternfish: React.FC<{ x: number; y: number; t: number; s?: number; facing?: 1 | -1 }> = ({ x, y, t, s = 1, facing = -1 }) => {
+  const st = useArtStyle();
+  const wag = Math.sin(t * 0.7 + x * 0.02) * 6;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * facing} ${s})`}>
+      <path d={`M -28 0 L -50 ${-14 + wag} L -50 ${14 + wag} Z`} fill="#3E4652" stroke={st.outline} strokeWidth={2.5} />
+      <ellipse cx={0} cy={0} rx={34} ry={14} fill="#4C5664" stroke={st.outline} strokeWidth={2.5} />
+      <circle cx={20} cy={-3} r={6} fill="#F7F1E4" />
+      <circle cx={21} cy={-3} r={3} fill={st.outline} />
+      {[-20, -10, 0, 10].map((dx) => (
+        <circle key={dx} cx={dx} cy={8} r={3.2} fill="#9FF3FF" />
+      ))}
+    </g>
+  );
+};

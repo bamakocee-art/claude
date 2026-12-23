@@ -1967,6 +1967,38 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
   );
 }
 
+// ======================= TRENCH FILM =======================
+// ---------- SONAR: a long underwater ping with two fading echoes ----------
+{
+  writeWav(
+    "sonar",
+    make(3.0, (t) => {
+      let out = 0;
+      for (const [k, g] of [[0, 1], [0.9, 0.35], [1.8, 0.12]]) {
+        const d = t - k;
+        if (d >= 0) out += g * Math.sin(2 * Math.PI * 1180 * d) * Math.exp(-d * 3.2) * Math.min(1, d * 200);
+      }
+      return out;
+    }),
+    0.45,
+  );
+}
+// ---------- HULLCREAK: deep metal groaning under pressure ----------
+{
+  let ph = 0;
+  const f = svf();
+  writeWav(
+    "hullcreak",
+    make(2.2, (t) => {
+      const fr = 55 + 25 * Math.sin(t * 3.1) + 10 * Math.sin(t * 17);
+      ph += fr / SR;
+      const env = Math.sin(Math.PI * Math.min(1, t / 2.2)) ** 0.7;
+      const grit = f(noise(), 300 + 200 * Math.sin(t * 5), 0.2).band;
+      return (Math.sign(Math.sin(2 * Math.PI * ph)) * 0.25 + Math.sin(2 * Math.PI * ph * 2.03) * 0.3 + grit * 0.6) * env;
+    }),
+    0.5,
+  );
+}
 }
 
 console.log("All sound effects generated in public/sfx/");

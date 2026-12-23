@@ -1,0 +1,10 @@
+{
+  "scenes": [
+    {"id": "angler-intro", "chunks": ["This kid is sinking to the bottom of the Mariana Trench, alone, in a tiny glass sub. Then a light appears in the dark."]},
+    {"id": "angler-outro", "chunks": ["And then, at the very bottom, every light went out. Full video on the channel."]},
+    {"id": "power-intro", "chunks": ["This kid sank eleven kilometres down, to the deepest place on Earth. Then his sub lost all its power."]},
+    {"id": "power-outro", "chunks": ["So what's on that sticker? And can it save him? Find out in the full video."]},
+    {"id": "pressure-intro", "chunks": ["This kid is sinking into the deepest place on Earth. Here's what the water is doing to his tiny sub."]},
+    {"id": "pressure-outro", "chunks": ["And he's not even at the bottom yet. Watch the full video."]}
+  ]
+}

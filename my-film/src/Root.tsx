@@ -36,6 +36,9 @@ import { ThumbPolarSingle } from "./films/polar/Thumbnails";
 import { ThumbDinosSingle } from "./films/dinos/Thumbnails";
 import { RaisedByOrcas, ORCAS_FRAMES } from "./films/orcas/Orcas";
 import { WishMachineFilm, WISH_FRAMES } from "./films/wish/Wish";
+import { AbyssFilm, ABYSS_FRAMES } from "./films/abyss/Abyss";
+import { ThumbAbyssA, ThumbAbyssB, ThumbAbyssC } from "./films/abyss/Thumbnails";
+import { ShortAbyssAngler, ShortAbyssPower, ShortAbyssPressure, abyssShortFrames } from "./films/abyss/Shorts";
 import { ThumbWishA, ThumbWishB, ThumbWishC } from "./films/wish/Thumbnails";
 import { ShortWishMissing, ShortWishPepper, ShortWishPizza, wishShortFrames } from "./films/wish/Shorts";
 import { ThumbOrcasA, ThumbOrcasB, ThumbOrcasC } from "./films/orcas/Thumbnails";
@@ -69,6 +72,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="MoonCrash" component={MoonCrash} durationInFrames={MOON_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByOrcas" component={RaisedByOrcas} durationInFrames={ORCAS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="WishMachine" component={WishMachineFilm} durationInFrames={WISH_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="Abyss" component={AbyssFilm} durationInFrames={ABYSS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByDinosaurs" component={RaisedByDinosaurs} durationInFrames={DINOS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByPolarBears" component={RaisedByPolarBears} durationInFrames={POLAR_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="EveryLieTrue" component={EveryLieTrue} durationInFrames={LIES_FRAMES} fps={30} width={1920} height={1080} />
@@ -92,6 +96,16 @@ export const RemotionRoot: React.FC = () => {
           <Composition id="Thumb-WishA" component={ThumbWishA} durationInFrames={1} fps={30} width={1280} height={720} />
           <Composition id="Thumb-WishB" component={ThumbWishB} durationInFrames={1} fps={30} width={1280} height={720} />
           <Composition id="Thumb-WishC" component={ThumbWishC} durationInFrames={1} fps={30} width={1280} height={720} />
+        </Folder>
+        <Folder name="Abyss-Shorts">
+          <Composition id="Short-Abyss-Angler" component={ShortAbyssAngler} durationInFrames={abyssShortFrames("angler")} fps={30} width={1080} height={1920} />
+          <Composition id="Short-Abyss-Power" component={ShortAbyssPower} durationInFrames={abyssShortFrames("power")} fps={30} width={1080} height={1920} />
+          <Composition id="Short-Abyss-Pressure" component={ShortAbyssPressure} durationInFrames={abyssShortFrames("pressure")} fps={30} width={1080} height={1920} />
+        </Folder>
+        <Folder name="Abyss-Thumbnails">
+          <Composition id="Thumb-AbyssA" component={ThumbAbyssA} durationInFrames={1} fps={30} width={1280} height={720} />
+          <Composition id="Thumb-AbyssB" component={ThumbAbyssB} durationInFrames={1} fps={30} width={1280} height={720} />
+          <Composition id="Thumb-AbyssC" component={ThumbAbyssC} durationInFrames={1} fps={30} width={1280} height={720} />
         </Folder>
         <Folder name="RaisedByOrcas-Thumbnails">
           <Composition id="Thumb-OrcasA" component={ThumbOrcasA} durationInFrames={1} fps={30} width={1280} height={720} />

@@ -1,0 +1,347 @@
+{
+  "film": "abyss",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 5888,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 164,
+      "voiceSeconds": 5.2053,
+      "chunks": [
+        {
+          "file": "voice/abyss/s01-hook-0.wav",
+          "text": "Eleven kilometres under the sea. Six hours of air. And the power just went out.",
+          "tokens": 86,
+          "seconds": 5.2053,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s02-promise",
+      "from": 164,
+      "durationInFrames": 167,
+      "voiceSeconds": 5.2907,
+      "chunks": [
+        {
+          "file": "voice/abyss/s02-promise-0.wav",
+          "text": "By the end of this video, you'll know how he gets home. And it's the opposite of what you'd think.",
+          "tokens": 99,
+          "seconds": 5.2907,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s03-ship",
+      "from": 331,
+      "durationInFrames": 202,
+      "voiceSeconds": 6.464,
+      "chunks": [
+        {
+          "file": "voice/abyss/s03-ship-0.wav",
+          "text": "That morning, he's on a research ship, floating right above the deepest place on Earth. The Mariana Trench.",
+          "tokens": 112,
+          "seconds": 6.464,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s04-sub",
+      "from": 533,
+      "durationInFrames": 323,
+      "voiceSeconds": 10.496,
+      "chunks": [
+        {
+          "file": "voice/abyss/s04-sub-0.wav",
+          "text": "The crew is testing a tiny one-person sub on a steel cable. He only wants a look inside. He grabs a red head torch, climbs in, and the hatch clicks shut.",
+          "tokens": 172,
+          "seconds": 10.496,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s05-snap",
+      "from": 856,
+      "durationInFrames": 148,
+      "voiceSeconds": 4.6507,
+      "chunks": [
+        {
+          "file": "voice/abyss/s05-snap-0.wav",
+          "text": "Then the crane jerks. The cable snaps. And the sub drops into the sea.",
+          "tokens": 77,
+          "seconds": 4.6507,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s06-zones",
+      "from": 1004,
+      "durationInFrames": 261,
+      "voiceSeconds": 8.4267,
+      "chunks": [
+        {
+          "file": "voice/abyss/s06-zones-0.wav",
+          "text": "By two hundred metres, sunlight is almost gone. By one thousand metres, it's darker than any night on land. And he's still falling.",
+          "tokens": 143,
+          "seconds": 8.4267,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s07-glow",
+      "from": 1265,
+      "durationInFrames": 345,
+      "voiceSeconds": 11.2213,
+      "chunks": [
+        {
+          "file": "voice/abyss/s07-glow-0.wav",
+          "text": "But the dark isn't empty. Down here, about three out of four animals make their own light. Lanternfish. Glowing jellies. A vampire squid that turns itself inside out.",
+          "tokens": 178,
+          "seconds": 11.2213,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s08-titanic",
+      "from": 1610,
+      "durationInFrames": 205,
+      "voiceSeconds": 6.5707,
+      "chunks": [
+        {
+          "file": "voice/abyss/s08-titanic-0.wav",
+          "text": "At three thousand eight hundred metres, he passes the depth of the Titanic. He's not even halfway down.",
+          "tokens": 109,
+          "seconds": 6.5707,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s09-pressure",
+      "from": 1815,
+      "durationInFrames": 386,
+      "voiceSeconds": 12.5867,
+      "chunks": [
+        {
+          "file": "voice/abyss/s09-pressure-0.wav",
+          "text": "And every metre, the water pushes harder. At the bottom, it's about a thousand times the pressure at the surface. Like a car parked on every one of your fingernails. The walls of the sub start to creak.",
+          "tokens": 210,
+          "seconds": 12.5867,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s10-air",
+      "from": 2201,
+      "durationInFrames": 357,
+      "voiceSeconds": 11.6267,
+      "chunks": [
+        {
+          "file": "voice/abyss/s10-air-0.wav",
+          "text": "Six hours of air left. Scientists know that panic makes you breathe faster and burn oxygen quicker. So he does the only thing he can. He breathes. Slowly. In, and out.",
+          "tokens": 183,
+          "seconds": 11.6267,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s11-angler",
+      "from": 2558,
+      "durationInFrames": 349,
+      "voiceSeconds": 11.3707,
+      "chunks": [
+        {
+          "file": "voice/abyss/s11-angler-0.wav",
+          "text": "At eight thousand metres, a light swings out of the dark. Then a mouth full of needle teeth. An anglerfish. Its glowing lure is a trick, to bring food right up to its jaws.",
+          "tokens": 178,
+          "seconds": 11.3707,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s12-snailfish",
+      "from": 2907,
+      "durationInFrames": 472,
+      "voiceSeconds": 15.4667,
+      "chunks": [
+        {
+          "file": "voice/abyss/s12-snailfish-0.wav",
+          "text": "Then something calm. A pale, ghostly fish, almost see-through. In twenty twenty-two, scientists filmed a snailfish like this at eight thousand three hundred metres, the deepest fish ever seen. Its soft body is what keeps it safe down here.",
+          "tokens": 251,
+          "seconds": 15.4667,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s13-bottom",
+      "from": 3379,
+      "durationInFrames": 323,
+      "voiceSeconds": 10.496,
+      "chunks": [
+        {
+          "file": "voice/abyss/s13-bottom-0.wav",
+          "text": "Thud. The sub lands in soft grey mud. Ten thousand nine hundred and thirty-five metres down. He's at the bottom of the world, deeper than Mount Everest is tall.",
+          "tokens": 170,
+          "seconds": 10.496,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s14-dark",
+      "from": 3702,
+      "durationInFrames": 120,
+      "voiceSeconds": 3.7333,
+      "chunks": [
+        {
+          "file": "voice/abyss/s14-dark-0.wav",
+          "text": "And then a crack. A spark. And every single light goes out.",
+          "tokens": 63,
+          "seconds": 3.7333,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s15-shadow",
+      "from": 3822,
+      "durationInFrames": 307,
+      "voiceSeconds": 9.976,
+      "chunks": [
+        {
+          "file": "voice/abyss/s15-shadow-0.wav",
+          "text": "Only a handful of people have ever been this deep. There's no rescue sub on the way. He's alone in the dark, with six hours of air.",
+          "tokens": 137,
+          "seconds": 8.2347,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/abyss/s15-shadow-1.wav",
+          "text": "Nobody can reach you here.",
+          "tokens": 30,
+          "seconds": 1.6213,
+          "fromFrame": 250
+        }
+      ]
+    },
+    {
+      "id": "s16-sticker",
+      "from": 4129,
+      "durationInFrames": 249,
+      "voiceSeconds": 8.0427,
+      "chunks": [
+        {
+          "file": "voice/abyss/s16-sticker-0.wav",
+          "text": "His hands are shaking. But he lifts the head torch, and the beam lands on a faded sticker by the hatch. A diagram of the sub.",
+          "tokens": 135,
+          "seconds": 8.0427,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s17-twist",
+      "from": 4378,
+      "durationInFrames": 291,
+      "voiceSeconds": 9.4293,
+      "chunks": [
+        {
+          "file": "voice/abyss/s17-twist-0.wav",
+          "text": "Under the sub hang heavy iron weights. They're what pulled him down. And they're held on by electromagnets. Magnets that only grip while there's power.",
+          "tokens": 151,
+          "seconds": 9.4293,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s18-drop",
+      "from": 4669,
+      "durationInFrames": 422,
+      "voiceSeconds": 13.8027,
+      "chunks": [
+        {
+          "file": "voice/abyss/s18-drop-0.wav",
+          "text": "No power means no grip. Clunk. The weights fall away into the mud. And the sub starts to float. Real deep-sea subs are built this way on purpose. The thing he was most afraid of is the thing that saves him.",
+          "tokens": 223,
+          "seconds": 13.8027,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s19-rise",
+      "from": 5091,
+      "durationInFrames": 292,
+      "voiceSeconds": 9.472,
+      "chunks": [
+        {
+          "file": "voice/abyss/s19-rise-0.wav",
+          "text": "Eleven kilometres, straight up. Past the snailfish. Past the anglerfish. Past the Titanic. He keeps breathing slowly, counting every metre.",
+          "tokens": 147,
+          "seconds": 9.472,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s20-light",
+      "from": 5383,
+      "durationInFrames": 124,
+      "voiceSeconds": 3.8613,
+      "chunks": [
+        {
+          "file": "voice/abyss/s20-light-0.wav",
+          "text": "Then, at last, the black turns blue. Then green. Then gold.",
+          "tokens": 64,
+          "seconds": 3.8613,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s21-surface",
+      "from": 5507,
+      "durationInFrames": 325,
+      "voiceSeconds": 10.5813,
+      "chunks": [
+        {
+          "file": "voice/abyss/s21-surface-0.wav",
+          "text": "The sub bursts out of the waves, and the whole crew cheers. He's been gone for nine hours. And on his head torch camera, there's something nobody had ever filmed this close.",
+          "tokens": 176,
+          "seconds": 10.5813,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 5832,
+      "durationInFrames": 56,
+      "voiceSeconds": 1.6,
+      "chunks": [
+        {
+          "file": "voice/abyss/title-0.wav",
+          "text": "The darkness took his power.",
+          "tokens": 28,
+          "seconds": 1.6,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "angler": {
+    "from": 2558,
+    "to": 3379,
+    "introFrames": 238,
+    "endFrames": 146,
+    "introWav": "public/voice/abyss-shorts/angler-intro-0.wav",
+    "outroWav": "public/voice/abyss-shorts/angler-outro-0.wav"
+  },
+  "power": {
+    "from": 3379,
+    "to": 4378,
+    "introFrames": 212,
+    "endFrames": 140,
+    "introWav": "public/voice/abyss-shorts/power-intro-0.wav",
+    "outroWav": "public/voice/abyss-shorts/power-outro-0.wav"
+  },
+  "pressure": {
+    "from": 1610,
+    "to": 2558,
+    "introFrames": 192,
+    "endFrames": 108,
+    "introWav": "public/voice/abyss-shorts/pressure-intro-0.wav",
+    "outroWav": "public/voice/abyss-shorts/pressure-outro-0.wav"
+  }
+}
