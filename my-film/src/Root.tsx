@@ -39,7 +39,7 @@ import { WishMachineFilm, WISH_FRAMES } from "./films/wish/Wish";
 import { AbyssFilm, ABYSS_FRAMES } from "./films/abyss/Abyss";
 import { ThumbAbyssA, ThumbAbyssB, ThumbAbyssC } from "./films/abyss/Thumbnails";
 import { ShortAbyssAngler, ShortAbyssPower, ShortAbyssPressure, abyssShortFrames } from "./films/abyss/Shorts";
-import { ThumbWishA, ThumbWishB, ThumbWishC } from "./films/wish/Thumbnails";
+import { ThumbWishA, ThumbWishB, ThumbWishC, ThumbWishD } from "./films/wish/Thumbnails";
 import { ShortWishMissing, ShortWishPepper, ShortWishPizza, wishShortFrames } from "./films/wish/Shorts";
 import { ThumbOrcasA, ThumbOrcasB, ThumbOrcasC } from "./films/orcas/Thumbnails";
 import { ShortOrcasCharge, ShortOrcasGone, ShortOrcasOffer, orcaShortFrames } from "./films/orcas/Shorts";
@@ -96,6 +96,7 @@ export const RemotionRoot: React.FC = () => {
           <Composition id="Thumb-WishA" component={ThumbWishA} durationInFrames={1} fps={30} width={1280} height={720} />
           <Composition id="Thumb-WishB" component={ThumbWishB} durationInFrames={1} fps={30} width={1280} height={720} />
           <Composition id="Thumb-WishC" component={ThumbWishC} durationInFrames={1} fps={30} width={1280} height={720} />
+          <Composition id="Thumb-WishD" component={ThumbWishD} durationInFrames={1} fps={30} width={1280} height={720} />
         </Folder>
         <Folder name="Abyss-Shorts">
           <Composition id="Short-Abyss-Angler" component={ShortAbyssAngler} durationInFrames={abyssShortFrames("angler")} fps={30} width={1080} height={1920} />

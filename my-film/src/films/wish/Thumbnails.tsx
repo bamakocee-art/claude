@@ -104,3 +104,68 @@ export const ThumbWishC: React.FC = () => {
     </Thumb>
   );
 };
+
+// D — high-CTR version: a giant glowing machine sucking the neighbours' things (a dog, a bike, a TV, a car)
+// out of the street in a green stream, while the boy grins straight at the camera. The dog's tag is circled.
+export const ThumbWishD: React.FC = () => {
+  const t = useT();
+  const mx = 420;
+  const ms = 1.5;
+  const mouth: [number, number] = [mx + 40, 1190 - 300 * ms];
+  // the stream: from the top-right edge, arcing into the machine
+  const pt = (q: number): [number, number] => [1960 - q * (1960 - mouth[0]), 300 - Math.sin(q * Math.PI) * 60 + q * (mouth[1] - 300)];
+  const cx = 1480;
+  const cy = 740;
+  const s = 2.05;
+  return (
+    <Thumb>
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 30% 60%, #2A6B2A 0%, #14301E 35%, #0A0F1C 75%)" }} />
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+        <Defs t={t} />
+        {/* the green suction stream */}
+        {[0, 1, 2].map((k) => (
+          <path key={k} d={`M ${pt(0)[0]} ${pt(0)[1] + (k - 1) * 40} Q ${pt(0.5)[0]} ${pt(0.5)[1] - 80 + (k - 1) * 50} ${mouth[0] + 40} ${mouth[1] + (k - 1) * 20}`} stroke="#A5F27A" strokeWidth={70 - k * 18} fill="none" opacity={0.18 + k * 0.1} strokeLinecap="round" />
+        ))}
+        <Glow id="twd1" cx={mx} cy={mouth[1]} r={620} color="#A5F27A" intensity={0.9} />
+        <g filter="url(#sticker)">
+          <WishMachine x={mx} floor={1190} t={t} s={ms} glow={1} sparks={1} screen="WISH?" pull={0.7} />
+        </g>
+        {/* stolen things flying in */}
+        <g filter="url(#sticker)">
+          <g transform={`translate(${pt(0.25)[0]} ${pt(0.25)[1] + 20}) rotate(-18) scale(1.5)`}>
+            {/* bike */}
+            <circle cx={-60} cy={0} r={38} fill="none" stroke="#1E1E1E" strokeWidth={8} />
+            <circle cx={60} cy={0} r={38} fill="none" stroke="#1E1E1E" strokeWidth={8} />
+            <path d="M -60 0 L -10 -50 L 40 -50 L 60 0 M -10 -50 L 0 0 L -60 0 M 40 -50 L 30 -72" stroke="#3E7BD6" strokeWidth={9} fill="none" strokeLinecap="round" />
+          </g>
+          <g transform={`translate(${pt(0.5)[0]} ${pt(0.5)[1] - 20}) rotate(20)`}>
+            <Pup x={0} floor={40} t={t} s={1.9} facing={-1} wag={0} tag lookUp={0.5} />
+          </g>
+          <g transform={`translate(${pt(0.7)[0]} ${pt(0.7)[1] + 20}) rotate(-30) scale(1.3)`}>
+            {/* TV */}
+            <rect x={-80} y={-60} width={160} height={110} rx={10} fill="#2A2A2A" stroke="#1E1E1E" strokeWidth={6} />
+            <rect x={-66} y={-48} width={132} height={84} fill="#7FD3F2" />
+          </g>
+          <g transform={`translate(${pt(0.04)[0] - 20} ${pt(0.04)[1] - 150}) rotate(16) scale(1.05)`}>
+            {/* red car */}
+            <path d="M -150 0 L -150 -50 L -90 -60 L -60 -110 L 60 -110 L 100 -60 L 150 -50 L 150 0 Z" fill="#E8283C" stroke="#1E1E1E" strokeWidth={6} />
+            <circle cx={-90} cy={0} r={26} fill="#1E1E1E" />
+            <circle cx={90} cy={0} r={26} fill="#1E1E1E" />
+          </g>
+        </g>
+        {/* speed streaks */}
+        {[0.15, 0.35, 0.6, 0.82].map((q, i) => (
+          <line key={i} x1={pt(q)[0] + 70} y1={pt(q)[1] - 60 + i * 20} x2={pt(q)[0] + 190} y2={pt(q)[1] - 80 + i * 20} stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" opacity={0.7} />
+        ))}
+        {/* circle the dog */}
+        <circle cx={pt(0.5)[0] + 10} cy={pt(0.5)[1] - 60} r={170} fill="none" stroke="#FFE14D" strokeWidth={10} strokeDasharray="26 16" />
+        {/* the boy, grinning at the camera */}
+        <g filter="url(#sticker)">
+          <Character x={cx} y={cy + 212 * s} t={t} scale={s} facing={-1} item="crown" hands={[[cx - 70, cy + 250], [cx + 40, cy + 240]]} />
+        </g>
+        <FrontFace cx={cx} cy={cy} s={s} mode="grin" sweat={false} coverTop={-40} />
+      </svg>
+      <HookText top="WHO" bottom="PAYS?" size={190} x={40} y={30} />
+    </Thumb>
+  );
+};
