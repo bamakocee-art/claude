@@ -17,6 +17,34 @@ The channel's look is **pencil sketch**: a hand-drawn cartoon on cream paper. Ne
 - Pick **one word** that sums up the film. It's used on the title card.
 - **Hook in the first 3 seconds**: frame 1 already has motion and sound, and the narrator's opening line lands straight away. No slow fade-ins.
 
+## Scripting: OPEN-LOOP CHAINING (every video, long-form AND Shorts)
+The user's retention method. It applies to every narration line, every film and every Short, and it overrides any older rule below that asks for calm, slow or summary narration.
+
+**1. Never close a loop without opening a new one.**
+- Every single line or beat does two jobs: it answers the viewer's last question AND immediately opens a weirder, bigger or more urgent question.
+- Shape of every script: `[LINE 1 -> QUESTION 1] -> [LINE 2 answers Q1 -> opens QUESTION 2] -> [LINE 3 answers Q2 -> opens QUESTION 3] -> ...`
+- No flat summary sentences, no slow transitions, no calm backstory. If a line doesn't make the viewer think "Wait, what?!", rewrite it.
+
+**2. Fast example style (match this energy).**
+- Beat 1: reveal a concrete, alarming fact (opens Q1).
+- Beat 2: answer Q1 with a twist that makes the situation worse (opens Q2).
+- Beat 3: escalate with a higher stake, a deadline or an unexpected detail (opens Q3).
+- Repeat every 5–10 seconds (about 15–35 words of narration per beat) until the final 5 seconds of the story, where the biggest loop finally closes. The story's last 5 seconds land just before the title card, which stays as it is.
+
+**3. Length and density.**
+- **Shorts (30–45 s):** stack 5–7 rapid open loops back to back with zero filler. The Short's narrated intro and outro count as loops too: the intro opens Q1, the outro leaves the biggest loop open and points to the full video.
+- **Long-form (4–5 min):** keep a chain of micro-loops inside every milestone/act (every stage of the counter), so retention never flattens in the middle. Real-science facts are delivered as loop answers that open the next question, never as a lecture.
+- Emotional beats can still slow the picture down (push-ins, held shots), but the narration over them must still open a question.
+
+**4. Show the beat table before animating.**
+Before animating any new script, show the user the whole script beat by beat in this table and wait for "go":
+
+| BEAT | SPOKEN LINE | QUESTION OPENED |
+|---|---|---|
+| 1 | "…" | "…?" |
+
+Check every row: does it answer the previous row's question? Does it open a new, bigger one? The last row closes the biggest loop.
+
 ## Narrator voice (permanent channel default)
 - The narrator is **Kokoro TTS**, voice **`am_michael`**, at **1.05x** speed, American English. Use it for every film unless the user explicitly asks otherwise. Kokoro is an open-source model (Apache-2.0 licence, fine for monetised YouTube) and runs locally in this project: no online voice service, no API key.
 - Workflow, always in this order:
@@ -153,4 +181,4 @@ These fix what the channel review found. Check each one before calling a film do
 - **Every finished film gets a new entry at the bottom of `VIDEOS.md`** (in the repo root): title, one word, length, composition id, output file, date, voice, and anything notable. Add it in the same commit as the final render.
 
 ## Working with the user
-- For a new film, first write the whole story as a list of scenes (with the narration for each scene) and show it to the user. Don't animate anything until they say go.
+- For a new film, first write the whole story as a list of scenes and show it to the user, with the narration as the **Open-Loop beat table** (`BEAT | SPOKEN LINE | QUESTION OPENED`, see "Scripting: OPEN-LOOP CHAINING"). Do the same for every Short's beats. Don't animate anything until they say go.
