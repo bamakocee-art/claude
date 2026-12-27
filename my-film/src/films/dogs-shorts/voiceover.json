@@ -1,0 +1,10 @@
+{
+  "scenes": [
+    {"id": "standoff-intro", "chunks": ["This boy has lived with a pack of street dogs for two years. Tonight, he's sick in the snow. And his dogs just went for help."]},
+    {"id": "standoff-outro", "chunks": ["Why would six dogs obey a six-year-old? The answer is in the full video."]},
+    {"id": "winter-intro", "chunks": ["For two years, this boy has survived the winter by sleeping with a pack of street dogs. Then the heat goes off."]},
+    {"id": "winter-outro", "chunks": ["Does anyone follow them? And what do they find? Watch the full video."]},
+    {"id": "metro-intro", "chunks": ["This boy lives with a pack of street dogs. And one morning, they take him somewhere dogs shouldn't be able to go."]},
+    {"id": "metro-outro", "chunks": ["So are the dogs just using him? The truth is in the full video."]}
+  ]
+}

@@ -32,7 +32,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | "goggles" | "beanie" | "whistle" | "crown" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | "goggles" | "beanie" | "whistle" | "crown" | "mitten" | null;
   tint?: string; // body colour override (other people: friends, passers-by)
   hair?: boolean; // a ponytail (his friend)
   capSmall?: number; // "cap": 0 = fits, 1 = far too small, perched on top of a big head
@@ -704,6 +704,20 @@ export const Character: React.FC<Props> = ({
               <path d={`M ${arms[1][2][0] - 9} ${arms[1][2][1] - 6} l 18 12 M ${arms[1][2][0] - 9} ${arms[1][2][1] + 4} l 18 -10`} stroke={ink} strokeWidth={1.5} opacity={0.6} />
             </g>
           ) : null}
+          {item === "mitten" && !shadow
+            ? (() => {
+                const [, c, h] = arms[0];
+                const ang = (Math.atan2(h[1] - c[1], h[0] - c[0]) * 180) / Math.PI;
+                const r = limbW * 0.95 + 5;
+                return (
+                  <g transform={`translate(${h[0]} ${h[1]}) rotate(${ang})`}>
+                    <ellipse cx={2} cy={0} rx={r * 1.15} ry={r} fill={st.scarf} stroke={ink} strokeWidth={2.5} />
+                    <ellipse cx={-2} cy={-r * 0.9} rx={r * 0.45} ry={r * 0.38} fill={st.scarf} stroke={ink} strokeWidth={2.5} />
+                    <rect x={-r * 1.3} y={-r * 0.9} width={r * 0.55} height={r * 1.8} rx={3} fill="#F3EEE3" stroke={ink} strokeWidth={2.5} />
+                  </g>
+                );
+              })()
+            : null}
           {item === "bracelet" && !shadow
             ? (() => {
                 const [, c, h] = arms[0];

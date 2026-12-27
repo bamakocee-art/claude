@@ -1,0 +1,100 @@
+{
+  "film": "dogs-shorts",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 1078,
+  "scenes": [
+    {
+      "id": "standoff-intro",
+      "from": 0,
+      "durationInFrames": 249,
+      "voiceSeconds": 8.0213,
+      "chunks": [
+        {
+          "file": "voice/dogs-shorts/standoff-intro-0.wav",
+          "text": "This boy has lived with a pack of street dogs for two years. Tonight, he's sick in the snow. And his dogs just went for help.",
+          "tokens": 134,
+          "seconds": 8.0213,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "standoff-outro",
+      "from": 249,
+      "durationInFrames": 149,
+      "voiceSeconds": 4.6933,
+      "chunks": [
+        {
+          "file": "voice/dogs-shorts/standoff-outro-0.wav",
+          "text": "Why would six dogs obey a six-year-old? The answer is in the full video.",
+          "tokens": 78,
+          "seconds": 4.6933,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "winter-intro",
+      "from": 398,
+      "durationInFrames": 213,
+      "voiceSeconds": 6.8267,
+      "chunks": [
+        {
+          "file": "voice/dogs-shorts/winter-intro-0.wav",
+          "text": "For two years, this boy has survived the winter by sleeping with a pack of street dogs. Then the heat goes off.",
+          "tokens": 115,
+          "seconds": 6.8267,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "winter-outro",
+      "from": 611,
+      "durationInFrames": 130,
+      "voiceSeconds": 4.0747,
+      "chunks": [
+        {
+          "file": "voice/dogs-shorts/winter-outro-0.wav",
+          "text": "Does anyone follow them? And what do they find? Watch the full video.",
+          "tokens": 76,
+          "seconds": 4.0747,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "metro-intro",
+      "from": 741,
+      "durationInFrames": 209,
+      "voiceSeconds": 6.6987,
+      "chunks": [
+        {
+          "file": "voice/dogs-shorts/metro-intro-0.wav",
+          "text": "This boy lives with a pack of street dogs. And one morning, they take him somewhere dogs shouldn't be able to go.",
+          "tokens": 122,
+          "seconds": 6.6987,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "metro-outro",
+      "from": 950,
+      "durationInFrames": 128,
+      "voiceSeconds": 4.0107,
+      "chunks": [
+        {
+          "file": "voice/dogs-shorts/metro-outro-0.wav",
+          "text": "So are the dogs just using him? The truth is in the full video.",
+          "tokens": 71,
+          "seconds": 4.0107,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

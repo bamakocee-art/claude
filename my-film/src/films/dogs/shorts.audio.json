@@ -1,0 +1,26 @@
+{
+  "standoff": {
+    "from": 5213,
+    "to": 6066,
+    "introFrames": 249,
+    "endFrames": 149,
+    "introWav": "public/voice/dogs-shorts/standoff-intro-0.wav",
+    "outroWav": "public/voice/dogs-shorts/standoff-outro-0.wav"
+  },
+  "winter": {
+    "from": 4843,
+    "to": 5457,
+    "introFrames": 213,
+    "endFrames": 130,
+    "introWav": "public/voice/dogs-shorts/winter-intro-0.wav",
+    "outroWav": "public/voice/dogs-shorts/winter-outro-0.wav"
+  },
+  "metro": {
+    "from": 3117,
+    "to": 3851,
+    "introFrames": 209,
+    "endFrames": 128,
+    "introWav": "public/voice/dogs-shorts/metro-intro-0.wav",
+    "outroWav": "public/voice/dogs-shorts/metro-outro-0.wav"
+  }
+}

@@ -134,6 +134,14 @@ These fix what the channel review found. Check each one before calling a film do
 - Keep the bottom-right corner clear for the duration badge. Check: no text over faces or text.
 - Make **3 variants** (different pose / text / colour): `Thumb-<X>A`, `Thumb-<X>B`, `Thumb-<X>C`, and tell the user to upload all 3 with **Test & Compare** in YouTube Studio.
 
+**Split-screen thumbnail style ("DAY 1 vs YEAR N"): the user's preferred thumbnail look.**
+- Built with `src/components/SplitThumb.tsx` (`SplitThumb`, `SplitRoom`, `SplitAlley`, `NervousKid`, `FeralKid`, colours in `SPLIT`). Make one of these for every film, alongside or as one of the 3 Test & Compare variants. First used: `Thumb-DogsD`.
+- Layout: 1280x720, split down the middle by a clean, slightly tilted thick black line (`#111111`). **No lightning bolt** (the user removed it). Labels at the top only; the bottom-right corner stays clear for the timestamp.
+- Left "DAY 1", warm safe daylight: cream walls `#E8D5B7`, tan wood floor `#C89D66`, golden window light `#FFF3C4`. Innocent, bright, everyday. Smooth orange stickman `#FF8C1A` with thick black outline, nervous and sweating, beside a small, cute version of the threat/animal.
+- Right "YEAR N", dark wild survival: navy night sky `#101B33`, brick/slate alley walls `#3A2E3B` and `#1F2937`, purple neon rim light `#B84DFF` and blue moonlight `#60A5FA` for edge separation. The feral stickman (messy hair, ragged clothes, scratches, glowing pale-yellow eyes `#FFF7A8`) beside a giant, fierce version of the animal with glowing red eyes `#FF2A2A`. Change the backgrounds to suit the story (jungle, ice, sea…) but keep the warm-vs-dark contrast.
+- Type: bold tilted comic font (Luckiest Guy, bundled in `public/fonts/`). "DAY 1" solid yellow `#FFE01A`; "YEAR N" a vertical gradient yellow `#FFE01A` → orange `#FF6600`; both with a thick `#111111` stroke and a hard drop shadow. Use the film's real time span in the label (the dogs film is 2 years, so "YEAR 2").
+- Thick, clean comic outlines on characters and props, cel shading, sweat/saliva/spark highlights. This thumbnail style is the one exception to the pencil-sketch look; the films themselves stay pencil sketch.
+
 **The first 30 seconds.**
 - Frame 1 is the most intense image of the film (mid-action, not a calm intro), with camera motion and sound.
 - The first narration line states the stake in under 3 seconds; by 0:10 promise the payoff ("By the end of this video…").

@@ -5794,3 +5794,179 @@ export const Lanternfish: React.FC<{ x: number; y: number; t: number; s?: number
     </g>
   );
 };
+
+// ======================= DOGS FILM PROPS =======================
+// A street dog, side view, facing right at facing=1, feet on `floor`. About 200px long, 125px at the shoulder.
+// pose: stand | walk | run | sit | lie. yawn 0..1 (jaw wide, eyes shut), snarl 0..1 (teeth, flat ears, glare),
+// puppy 0..1 (inner eyebrow raised), notch = a bite out of the ear (Grey), spot = a patch colour.
+export type StreetDogProps = {
+  x: number;
+  floor: number;
+  t: number;
+  s?: number;
+  facing?: 1 | -1;
+  pose?: "stand" | "walk" | "run" | "sit" | "lie";
+  fill?: string;
+  spot?: string;
+  ears?: "up" | "floppy";
+  tail?: "up" | "down" | "curl";
+  yawn?: number;
+  snarl?: number;
+  puppy?: number;
+  notch?: boolean;
+  phase?: number;
+  headTilt?: number; // degrees
+  bark?: number; // 0..1 mouth open + bark lines
+  sleep?: boolean;
+  long?: number; // body length multiplier (1 = normal)
+  eyeGlow?: string; // glowing eye colour (thumbnails)
+};
+export const StreetDog: React.FC<StreetDogProps> = ({ x, floor, t, s = 1, facing = 1, pose = "stand", fill = "#CFC6B5", spot, ears = "up", tail = "down", yawn = 0, snarl = 0, puppy = 0, notch = false, phase = 0, headTilt = 0, bark = 0, sleep = false, long = 1, eyeGlow }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const run = pose === "run" ? 1 : 0;
+  const walk = pose === "walk" ? 1 : 0;
+  const g = t * (0.6 * run + 0.25 * walk) + phase;
+  const bob = run ? -Math.abs(Math.sin(g)) * 8 : walk ? -Math.abs(Math.sin(g)) * 2 : 0;
+  const breathe = Math.sin(t * 0.13 + phase) * 1.5;
+  const L = 70 * long;
+  const sit = pose === "sit";
+  const lie = pose === "lie";
+  // body + head anchors
+  const bx = sit ? -14 : 0;
+  const by = (lie ? -28 : sit ? -62 : -84) + bob;
+  const bodyRot = sit ? -32 : 0;
+  const hx = sit ? 46 : lie ? L + 18 : L + 10;
+  const hy = (sit ? -138 : lie ? -46 : -122) + bob + (snarl > 0 ? 10 * snarl : 0);
+  const legW = 13;
+  const legPath = (x0: number, y0: number, x1: number, y1: number) => <path d={`M ${x0} ${y0} Q ${(x0 + x1) / 2 + 4} ${(y0 + y1) / 2} ${x1} ${y1}`} stroke={ink} strokeWidth={legW + 6} strokeLinecap="round" fill="none" />;
+  const legFill = (x0: number, y0: number, x1: number, y1: number) => <path d={`M ${x0} ${y0} Q ${(x0 + x1) / 2 + 4} ${(y0 + y1) / 2} ${x1} ${y1}`} stroke={fill} strokeWidth={legW} strokeLinecap="round" fill="none" />;
+  const legs: [number, number, number, number][] = [];
+  if (lie) {
+    legs.push([L - 10, -16, L + 30, -6], [L - 30, -14, L + 10, -4], [-L + 20, -16, -L + 40, -4]);
+  } else if (sit) {
+    legs.push([30, -86, 34, -2], [14, -86, 18, -2], [-46, -16, -10, -2]);
+  } else {
+    const sw = 26 * run + 12 * walk;
+    const yl = by + 18;
+    const ft = (a: number) => -Math.max(0, Math.sin(a)) * (10 * run + 6 * walk);
+    legs.push(
+      [L - 18, yl, L - 18 + Math.sin(g) * sw, ft(g)],
+      [L - 34, yl, L - 34 + Math.sin(g + Math.PI) * sw, ft(g + Math.PI)],
+      [-L + 22, yl, -L + 22 + Math.sin(g + Math.PI * 0.5) * sw, ft(g + Math.PI * 0.5)],
+      [-L + 6, yl, -L + 6 + Math.sin(g + Math.PI * 1.5) * sw, ft(g + Math.PI * 1.5)],
+    );
+  }
+  // tail
+  const tw = Math.sin(t * (snarl > 0 ? 0.4 : 0.25) + phase) * (tail === "down" ? 4 : 8);
+  const tb: [number, number] = sit ? [-62, -26] : lie ? [-L - 2, -30] : [-L + 2, by - 8];
+  const tailD =
+    tail === "up" || snarl > 0.5
+      ? `M ${tb[0]} ${tb[1]} q -30 -20 ${-26 + tw} -64`
+      : tail === "curl"
+        ? `M ${tb[0]} ${tb[1]} q -34 -10 -30 -44 q 4 -20 ${22 + tw} -10`
+        : sit || lie
+          ? `M ${tb[0]} ${tb[1]} q -30 10 ${-60 + tw} 18`
+          : `M ${tb[0]} ${tb[1]} q -26 14 ${-30 + tw} 52`;
+  // mouth
+  const jaw = Math.max(yawn * 34, bark * 18, snarl * 12);
+  const shut = sleep || yawn > 0.5;
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s * facing} ${s})`} filter={st.propFilter}>
+      <path d={tailD} stroke={ink} strokeWidth={17} strokeLinecap="round" fill="none" />
+      <path d={tailD} stroke={fill} strokeWidth={11} strokeLinecap="round" fill="none" />
+      {legs.slice(1).map(([a, b, c, d2], i) => (
+        <g key={`b${i}`}>
+          {legPath(a, b, c, d2)}
+          {legFill(a, b, c, d2)}
+        </g>
+      ))}
+      {sit ? <ellipse cx={-34} cy={-34} rx={36} ry={32} fill={fill} stroke={ink} strokeWidth={3.5} /> : null}
+      <g transform={`rotate(${bodyRot} ${bx} ${by})`}>
+        <ellipse cx={bx} cy={by} rx={L + breathe * 0.4} ry={(lie ? 24 : 30) + breathe * 0.5} fill={fill} stroke={ink} strokeWidth={3.5} />
+        {spot ? <ellipse cx={bx - L * 0.3} cy={by - 8} rx={L * 0.38} ry={16} fill={spot} opacity={0.9} /> : null}
+        <ellipse cx={bx} cy={by} rx={L} ry={lie ? 24 : 30} fill="url(#hatchLight)" opacity={0.35} />
+        {snarl > 0 ? (
+          <path d={`M ${bx + L * 0.7} ${by - 26} ${Array.from({ length: 7 }, (_, i) => `l ${-L * 0.14} ${i % 2 ? 8 : -14 * snarl}`).join(" ")}`} stroke={ink} strokeWidth={3} fill={fill} />
+        ) : null}
+      </g>
+      {legs.slice(0, 1).map(([a, b, c, d2], i) => (
+        <g key={`f${i}`}>
+          {legPath(a, b, c, d2)}
+          {legFill(a, b, c, d2)}
+        </g>
+      ))}
+      {/* neck */}
+      {!lie ? <path d={`M ${sit ? 16 : L - 30} ${sit ? -96 : by - 10} L ${hx - 8} ${hy + 10}`} stroke={ink} strokeWidth={36} strokeLinecap="round" /> : null}
+      {!lie ? <path d={`M ${sit ? 16 : L - 30} ${sit ? -96 : by - 10} L ${hx - 8} ${hy + 10}`} stroke={fill} strokeWidth={29} strokeLinecap="round" /> : null}
+      {/* head */}
+      <g transform={`rotate(${headTilt - yawn * 18} ${hx} ${hy})`}>
+        {/* back ear */}
+        {ears === "up" ? (
+          <path d={`M ${hx - 16} ${hy - 16} L ${hx - 22 - snarl * 18} ${hy - 50 + snarl * 30} L ${hx - 2} ${hy - 22} Z`} fill={fill} stroke={ink} strokeWidth={3} />
+        ) : null}
+        {/* lower jaw */}
+        <g transform={`rotate(${jaw} ${hx + 10} ${hy + 6})`}>
+          <path d={`M ${hx + 4} ${hy + 6} L ${hx + 44} ${hy + 8} Q ${hx + 48} ${hy + 18} ${hx + 38} ${hy + 20} L ${hx + 4} ${hy + 18} Z`} fill={fill} stroke={ink} strokeWidth={3} />
+          {jaw > 4 ? <path d={`M ${hx + 10} ${hy + 9} L ${hx + 42} ${hy + 10}`} stroke="#D9707E" strokeWidth={5} /> : null}
+          {snarl > 0.3 ? <path d={`M ${hx + 28} ${hy + 8} l 3 -9 l 3 9 M ${hx + 16} ${hy + 8} l 2 -6 l 2 6`} fill="#FFFFFF" stroke={ink} strokeWidth={1.5} /> : null}
+        </g>
+        {jaw > 4 ? <path d={`M ${hx + 4} ${hy + 6} L ${hx + 44} ${hy + 6} L ${hx + 30} ${hy + 6 + jaw * 0.6} Z`} fill="#5A1F2A" /> : null}
+        <circle cx={hx} cy={hy - 4} r={27} fill={fill} stroke={ink} strokeWidth={3.5} />
+        {/* snout */}
+        <path d={`M ${hx + 8} ${hy - 14} L ${hx + 46} ${hy - 6} Q ${hx + 54} ${hy + 2} ${hx + 46} ${hy + 8} L ${hx + 6} ${hy + 10} Z`} fill={fill} stroke={ink} strokeWidth={3.5} />
+        <ellipse cx={hx + 50} cy={hy - 3} rx={7} ry={6} fill={ink} />
+        {snarl > 0.3 ? (
+          <g>
+            <path d={`M ${hx + 14} ${hy + 6} l 3 9 l 3 -9 M ${hx + 26} ${hy + 6} l 3 11 l 3 -11 M ${hx + 38} ${hy + 6} l 2 7 l 2 -7`} fill="#FFFFFF" stroke={ink} strokeWidth={1.5} />
+            <path d={`M ${hx + 16} ${hy - 12} q 5 -4 10 0 M ${hx + 26} ${hy - 10} q 5 -4 10 0`} stroke={ink} strokeWidth={2} fill="none" />
+          </g>
+        ) : null}
+        {jaw > 4 && snarl < 0.3 ? <path d={`M ${hx + 40} ${hy + 6} l 2 7 l 2 -7`} fill="#FFFFFF" stroke={ink} strokeWidth={1.5} /> : null}
+        {/* eye + brow */}
+        {shut ? (
+          <path d={`M ${hx + 2} ${hy - 12} q 7 5 14 0`} stroke={ink} strokeWidth={3} fill="none" />
+        ) : (
+          <g>
+            {eyeGlow ? <circle cx={hx + 9} cy={hy - 12} r={13} fill={eyeGlow} opacity={0.45} /> : null}
+            <circle cx={hx + 9} cy={hy - 12} r={eyeGlow ? 6.5 : snarl > 0.3 ? 4 : 5.5} fill={eyeGlow ?? (snarl > 0.5 ? "#F2C14E" : ink)} stroke={snarl > 0.5 || eyeGlow ? ink : "none"} strokeWidth={1.5} />
+            <circle cx={hx + 10.5} cy={hy - 13.5} r={1.6} fill="#FFFFFF" />
+          </g>
+        )}
+        <path d={`M ${hx + 3} ${hy - 23 + snarl * 6 - puppy * 2} L ${hx + 16} ${hy - 23 + snarl * -2 - puppy * -6}`} stroke={ink} strokeWidth={3} strokeLinecap="round" transform={puppy > 0 ? `rotate(${puppy * 14} ${hx + 18} ${hy - 22})` : undefined} />
+        {/* front ear */}
+        {ears === "up" ? (
+          <g>
+            <path d={`M ${hx - 8} ${hy - 22} L ${hx - 10 - snarl * 22} ${hy - 58 + snarl * 32} L ${hx + 10} ${hy - 26} Z`} fill={fill} stroke={ink} strokeWidth={3.5} />
+            {notch ? <path d={`M ${hx - 13 - snarl * 18} ${hy - 50 + snarl * 26} l 8 4 l -2 -10 Z`} fill="#F3EEE3" stroke={ink} strokeWidth={2} /> : null}
+          </g>
+        ) : (
+          <path d={`M ${hx - 6} ${hy - 26} Q ${hx - 34} ${hy - 22} ${hx - 26} ${hy + 14} Q ${hx - 14} ${hy + 10} ${hx - 2} ${hy - 14} Z`} fill={fill} stroke={ink} strokeWidth={3.5} />
+        )}
+      </g>
+      {bark > 0 ? <path d={`M ${hx + 64} ${hy - 8} l 18 ${-8 - 6 * bark} M ${hx + 66} ${hy + 4} l 22 0 M ${hx + 64} ${hy + 14} l 18 ${8 + 6 * bark}`} stroke={ink} strokeWidth={4} strokeLinecap="round" /> : null}
+      {sleep ? <text x={hx + 20} y={hy - 50} fontFamily="Caveat" fontWeight={700} fontSize={30} fill={ink}>z</text> : null}
+    </g>
+  );
+};
+
+// a city air vent: a metal grate in the pavement with rising steam (steam 0..1)
+export const SteamVent: React.FC<{ x: number; floor: number; t: number; steam?: number; w?: number }> = ({ x, floor, t, steam = 1, w = 360 }) => {
+  const st = useArtStyle();
+  return (
+    <g>
+      {steam > 0
+        ? Array.from({ length: 7 }, (_, i) => {
+            const life = (t * 1.4 + i * 30) % 210;
+            return <circle key={i} cx={x - w / 2 + 40 + ((i * 53) % (w - 80)) + Math.sin(t * 0.05 + i) * 14} cy={floor - 10 - life * 1.4} r={26 + life * 0.25} fill="#FFFFFF" opacity={steam * 0.35 * (1 - life / 210)} />;
+          })
+        : null}
+      <g filter={st.propFilter}>
+        <rect x={x - w / 2} y={floor - 10} width={w} height={20} rx={4} fill="#8A8F96" stroke={st.outline} strokeWidth={3} />
+        {Array.from({ length: Math.floor(w / 26) }, (_, i) => (
+          <line key={i} x1={x - w / 2 + 14 + i * 26} y1={floor - 8} x2={x - w / 2 + 14 + i * 26} y2={floor + 8} stroke={st.outline} strokeWidth={3} />
+        ))}
+      </g>
+    </g>
+  );
+};

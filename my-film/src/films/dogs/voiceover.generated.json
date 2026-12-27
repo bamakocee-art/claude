@@ -1,0 +1,424 @@
+{
+  "film": "dogs",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 7345,
+  "scenes": [
+    {
+      "id": "s01-standoff",
+      "from": 0,
+      "durationInFrames": 199,
+      "voiceSeconds": 6.3787,
+      "chunks": [
+        {
+          "file": "voice/dogs/s01-standoff-0.wav",
+          "text": "Six dogs are snarling at a police officer. And the thing they're protecting is a six-year-old boy.",
+          "tokens": 101,
+          "seconds": 6.3787,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s02-promise",
+      "from": 199,
+      "durationInFrames": 218,
+      "voiceSeconds": 6.9973,
+      "chunks": [
+        {
+          "file": "voice/dogs/s02-promise-0.wav",
+          "text": "He hasn't slept in a bed for two years. And by the end of this video, you'll find out the dogs weren't raising him at all.",
+          "tokens": 133,
+          "seconds": 6.9973,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s03-night",
+      "from": 417,
+      "durationInFrames": 204,
+      "voiceSeconds": 6.5493,
+      "chunks": [
+        {
+          "file": "voice/dogs/s03-night-0.wav",
+          "text": "It starts on the coldest night of the year, when a four-year-old walks out of a home where nobody is looking for him.",
+          "tokens": 123,
+          "seconds": 6.5493,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s04-vent",
+      "from": 621,
+      "durationInFrames": 549,
+      "voiceSeconds": 18.04,
+      "chunks": [
+        {
+          "file": "voice/dogs/s04-vent-0.wav",
+          "text": "By midnight it's minus twenty, too cold for a small body to last till morning. There's one warm air vent in the whole street. And six dogs are already lying on it.",
+          "tokens": 180,
+          "seconds": 10.9867,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dogs/s04-vent-1.wav",
+          "text": "The biggest one, a scarred grey dog, walks straight at him. And instead of biting, she lies down against his back.",
+          "tokens": 121,
+          "seconds": 6.9333,
+          "fromFrame": 333
+        }
+      ]
+    },
+    {
+      "id": "s05-humans",
+      "from": 1170,
+      "durationInFrames": 457,
+      "voiceSeconds": 14.968,
+      "chunks": [
+        {
+          "file": "voice/dogs/s05-humans-0.wav",
+          "text": "Dogs have lived beside humans for at least fifteen thousand years. Even puppies follow a pointing human finger. To a dog, a human isn't prey.",
+          "tokens": 161,
+          "seconds": 9.7067,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dogs/s05-humans-1.wav",
+          "text": "A human is where food comes from. And he's about to find out just how right they are.",
+          "tokens": 94,
+          "seconds": 5.1413,
+          "fromFrame": 294
+        }
+      ]
+    },
+    {
+      "id": "s06-bakery",
+      "from": 1627,
+      "durationInFrames": 485,
+      "voiceSeconds": 15.9067,
+      "chunks": [
+        {
+          "file": "voice/dogs/s06-bakery-0.wav",
+          "text": "Behind the bakery, yesterday's bread goes in a bin with a heavy lid at five every morning. No dog can open it. He can.",
+          "tokens": 132,
+          "seconds": 8.0213,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dogs/s06-bakery-1.wav",
+          "text": "From that morning, the pack is waiting for him every dawn. He finds one red mitten in the bin, and the dogs get breakfast.",
+          "tokens": 128,
+          "seconds": 7.7653,
+          "fromFrame": 244
+        }
+      ]
+    },
+    {
+      "id": "s07-rules",
+      "from": 2112,
+      "durationInFrames": 253,
+      "voiceSeconds": 8.1707,
+      "chunks": [
+        {
+          "file": "voice/dogs/s07-rules-0.wav",
+          "text": "Not yet one of them, though. Dogs have rules. Eat in the wrong order and you get bitten. And nobody tells him what the rules are.",
+          "tokens": 134,
+          "seconds": 8.1707,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s08-language",
+      "from": 2365,
+      "durationInFrames": 552,
+      "voiceSeconds": 18.1467,
+      "chunks": [
+        {
+          "file": "voice/dogs/s08-language-0.wav",
+          "text": "So he watches. A wagging tail can still mean danger: what matters is how high it's held. A yawn often means calm down. A stare means a fight.",
+          "tokens": 153,
+          "seconds": 9.8987,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dogs/s08-language-1.wav",
+          "text": "Within weeks he's yawning at angry dogs, and they calm down. But at night he's still on the outside of the pile, on the cold side.",
+          "tokens": 135,
+          "seconds": 8.128,
+          "fromFrame": 300
+        }
+      ]
+    },
+    {
+      "id": "s09-shadow",
+      "from": 2917,
+      "durationInFrames": 200,
+      "voiceSeconds": 6.4133,
+      "chunks": [
+        {
+          "file": "voice/dogs/s09-shadow-0.wav",
+          "text": "You're not a dog.",
+          "tokens": 17,
+          "seconds": 1.3227,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dogs/s09-shadow-1.wav",
+          "text": "And on day ninety, the pack does something that proves it's not just him who's strange.",
+          "tokens": 93,
+          "seconds": 4.9707,
+          "fromFrame": 43
+        }
+      ]
+    },
+    {
+      "id": "s10-metro",
+      "from": 3117,
+      "durationInFrames": 433,
+      "voiceSeconds": 14.1787,
+      "chunks": [
+        {
+          "file": "voice/dogs/s10-metro-0.wav",
+          "text": "They walk into the metro, step onto a train, sit down, and get off three stops later.",
+          "tokens": 96,
+          "seconds": 4.992,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dogs/s10-metro-1.wav",
+          "text": "This part is real. Street dogs in Moscow have been seen riding the metro on their own. Researchers who studied them think some learn their stops.",
+          "tokens": 153,
+          "seconds": 9.0667,
+          "fromFrame": 153
+        }
+      ]
+    },
+    {
+      "id": "s11-market",
+      "from": 3550,
+      "durationInFrames": 301,
+      "voiceSeconds": 9.7707,
+      "chunks": [
+        {
+          "file": "voice/dogs/s11-market-0.wav",
+          "text": "Every day: the same station, the same exit, the same market, where people feel sorry for a small boy and drop food. Are the dogs just using him?",
+          "tokens": 162,
+          "seconds": 9.7707,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s12-rival",
+      "from": 3851,
+      "durationInFrames": 385,
+      "voiceSeconds": 12.5573,
+      "chunks": [
+        {
+          "file": "voice/dogs/s12-rival-0.wav",
+          "text": "It looks that way. Until day two hundred, when a bigger pack shows up, and its leader goes straight for the smallest one in the street. Him.",
+          "tokens": 142,
+          "seconds": 8.3413,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dogs/s12-rival-1.wav",
+          "text": "Grey gets between them. She wins. But she loses part of her ear.",
+          "tokens": 74,
+          "seconds": 4.096,
+          "fromFrame": 253
+        }
+      ]
+    },
+    {
+      "id": "s13-eyebrow",
+      "from": 4236,
+      "durationInFrames": 607,
+      "voiceSeconds": 19.9813,
+      "chunks": [
+        {
+          "file": "voice/dogs/s13-eyebrow-0.wav",
+          "text": "Here's a strange fact. Dogs evolved a face muscle that wolves don't have. It raises the inner eyebrow: the puppy-eyes look. It seems to exist for one reason. Humans.",
+          "tokens": 178,
+          "seconds": 11.6693,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dogs/s13-eyebrow-1.wav",
+          "text": "Dogs evolved to watch us, follow us, and win us over. So with a human in the pack, every dog is quietly watching him.",
+          "tokens": 134,
+          "seconds": 8.192,
+          "fromFrame": 353
+        }
+      ]
+    },
+    {
+      "id": "s14-winter",
+      "from": 4843,
+      "durationInFrames": 187,
+      "voiceSeconds": 5.9733,
+      "chunks": [
+        {
+          "file": "voice/dogs/s14-winter-0.wav",
+          "text": "Year two. Minus thirty. And one night the building switches off its heating, and the vent goes cold.",
+          "tokens": 104,
+          "seconds": 5.9733,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s15-collapse",
+      "from": 5030,
+      "durationInFrames": 183,
+      "voiceSeconds": 5.8373,
+      "chunks": [
+        {
+          "file": "voice/dogs/s15-collapse-0.wav",
+          "text": "He falls in the snow, burning with fever. And the dogs walk away.",
+          "tokens": 69,
+          "seconds": 4.0747,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dogs/s15-collapse-1.wav",
+          "text": "They only needed your hands.",
+          "tokens": 30,
+          "seconds": 1.6427,
+          "fromFrame": 125
+        }
+      ]
+    },
+    {
+      "id": "s16-alarm",
+      "from": 5213,
+      "durationInFrames": 244,
+      "voiceSeconds": 7.8507,
+      "chunks": [
+        {
+          "file": "voice/dogs/s16-alarm-0.wav",
+          "text": "They didn't walk away. They ran to the metro, the busiest platform in the city, and barked at every human until one followed.",
+          "tokens": 134,
+          "seconds": 7.8507,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s17-guard",
+      "from": 5457,
+      "durationInFrames": 265,
+      "voiceSeconds": 8.576,
+      "chunks": [
+        {
+          "file": "voice/dogs/s17-guard-0.wav",
+          "text": "A night guard follows them up the stairs and into the snow, and finds a boy, barely breathing. He calls for help. And the police arrive.",
+          "tokens": 145,
+          "seconds": 8.576,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s18-return",
+      "from": 5722,
+      "durationInFrames": 344,
+      "voiceSeconds": 11.192,
+      "chunks": [
+        {
+          "file": "voice/dogs/s18-return-0.wav",
+          "text": "Which brings us back to the start. Six dogs. One officer. And a boy who slowly stands up.",
+          "tokens": 101,
+          "seconds": 6.0373,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dogs/s18-return-1.wav",
+          "text": "He yawns. He holds up one hand, palm down. And six snarling dogs sit.",
+          "tokens": 85,
+          "seconds": 5.0347,
+          "fromFrame": 184
+        }
+      ]
+    },
+    {
+      "id": "s19-leader",
+      "from": 6066,
+      "durationInFrames": 320,
+      "voiceSeconds": 10.3893,
+      "chunks": [
+        {
+          "file": "voice/dogs/s19-leader-0.wav",
+          "text": "Because the dogs were never raising him. Every dawn, they waited for him. Every train, they followed him. In dog terms, he wasn't the smallest. He was the leader.",
+          "tokens": 169,
+          "seconds": 10.3893,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s20-real",
+      "from": 6386,
+      "durationInFrames": 405,
+      "voiceSeconds": 13.2267,
+      "chunks": [
+        {
+          "file": "voice/dogs/s20-real-0.wav",
+          "text": "And it really happened. In 1998, police near Moscow found a six-year-old boy who'd lived with a pack of dogs for two years. The dogs treated him as their leader, and fought to protect him.",
+          "tokens": 225,
+          "seconds": 13.2267,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s21-home",
+      "from": 6791,
+      "durationInFrames": 479,
+      "voiceSeconds": 15.6853,
+      "chunks": [
+        {
+          "file": "voice/dogs/s21-home-0.wav",
+          "text": "In our story, he makes the officer one deal. He'll go to the hospital, if Grey can come too.",
+          "tokens": 102,
+          "seconds": 5.5893,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/dogs/s21-home-1.wav",
+          "text": "Nine days later, he walks out with a nurse who said yes to one boy, and somehow, six dogs.",
+          "tokens": 103,
+          "seconds": 6.0587,
+          "fromFrame": 171
+        },
+        {
+          "file": "voice/dogs/s21-home-2.wav",
+          "text": "He never learned to be a dog. They learned to follow a human home.",
+          "tokens": 70,
+          "seconds": 3.7973,
+          "fromFrame": 356
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 7270,
+      "durationInFrames": 75,
+      "voiceSeconds": 2.2187,
+      "chunks": [
+        {
+          "file": "voice/dogs/title-0.wav",
+          "text": "Everyone thought the dogs raised him.",
+          "tokens": 38,
+          "seconds": 2.2187,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

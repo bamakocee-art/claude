@@ -1999,6 +1999,42 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
     0.5,
   );
 }
+// ======================= DOGS FILM =======================
+// ---------- WHIMPER: a dog's high, wavering whine ----------
+{
+  let ph = 0;
+  writeWav(
+    "whimper",
+    make(1.3, (t) => {
+      const fr = 900 + 260 * Math.sin(t * 9) - 200 * t;
+      ph += fr / SR;
+      const env = Math.sin(Math.PI * Math.min(1, t / 1.3)) ** 1.5 * (0.7 + 0.3 * Math.sin(t * 22));
+      return (Math.sin(2 * Math.PI * ph) + 0.25 * Math.sin(4 * Math.PI * ph)) * env;
+    }),
+    0.35,
+  );
+}
+// ---------- TRAIN: a metro train rumbling in, brakes squealing, then a two-note door chime ----------
+{
+  const f = svf();
+  const g = svf();
+  let ph = 0;
+  writeWav(
+    "train",
+    make(4.0, (t) => {
+      const arrive = Math.min(1, t / 1.6);
+      const rumble = f(noise(), 90 + 60 * arrive, 0.3).low * (0.4 + 0.6 * arrive) * (t < 3.0 ? 1 : Math.max(0, 1 - (t - 3.0) * 3));
+      const clack = Math.exp(-((t * 4.3) % 1) * 18) * g(noise(), 1800, 0.5).band * 0.6 * (t < 2.4 ? 1 : 0);
+      ph += (2400 + 200 * Math.sin(t * 5)) / SR;
+      const squeal = t > 1.8 && t < 2.9 ? Math.sin(2 * Math.PI * ph) * 0.12 * Math.sin(Math.PI * (t - 1.8) / 1.1) : 0;
+      const d1 = t - 3.1;
+      const d2 = t - 3.45;
+      const chime = (d1 > 0 ? Math.sin(2 * Math.PI * 784 * d1) * Math.exp(-d1 * 5) : 0) + (d2 > 0 ? Math.sin(2 * Math.PI * 622 * d2) * Math.exp(-d2 * 5) : 0);
+      return rumble * 1.4 + clack + squeal + chime * 0.35;
+    }),
+    0.5,
+  );
+}
 }
 
 console.log("All sound effects generated in public/sfx/");

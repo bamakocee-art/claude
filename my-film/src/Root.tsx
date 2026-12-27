@@ -37,6 +37,9 @@ import { ThumbDinosSingle } from "./films/dinos/Thumbnails";
 import { RaisedByOrcas, ORCAS_FRAMES } from "./films/orcas/Orcas";
 import { WishMachineFilm, WISH_FRAMES } from "./films/wish/Wish";
 import { AbyssFilm, ABYSS_FRAMES } from "./films/abyss/Abyss";
+import { DogsFilm, DOGS_FRAMES } from "./films/dogs/Dogs";
+import { ThumbDogsA, ThumbDogsB, ThumbDogsC, ThumbDogsD } from "./films/dogs/Thumbnails";
+import { ShortDogsStandoff, ShortDogsWinter, ShortDogsMetro, dogsShortFrames } from "./films/dogs/Shorts";
 import { ThumbAbyssA, ThumbAbyssB, ThumbAbyssC } from "./films/abyss/Thumbnails";
 import { ShortAbyssAngler, ShortAbyssPower, ShortAbyssPressure, abyssShortFrames } from "./films/abyss/Shorts";
 import { ThumbWishA, ThumbWishB, ThumbWishC, ThumbWishD } from "./films/wish/Thumbnails";
@@ -72,6 +75,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="MoonCrash" component={MoonCrash} durationInFrames={MOON_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByOrcas" component={RaisedByOrcas} durationInFrames={ORCAS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="WishMachine" component={WishMachineFilm} durationInFrames={WISH_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="RaisedByDogs" component={DogsFilm} durationInFrames={DOGS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Abyss" component={AbyssFilm} durationInFrames={ABYSS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByDinosaurs" component={RaisedByDinosaurs} durationInFrames={DINOS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByPolarBears" component={RaisedByPolarBears} durationInFrames={POLAR_FRAMES} fps={30} width={1920} height={1080} />
@@ -97,6 +101,17 @@ export const RemotionRoot: React.FC = () => {
           <Composition id="Thumb-WishB" component={ThumbWishB} durationInFrames={1} fps={30} width={1280} height={720} />
           <Composition id="Thumb-WishC" component={ThumbWishC} durationInFrames={1} fps={30} width={1280} height={720} />
           <Composition id="Thumb-WishD" component={ThumbWishD} durationInFrames={1} fps={30} width={1280} height={720} />
+        </Folder>
+        <Folder name="RaisedByDogs-Shorts">
+          <Composition id="Short-Dogs-Standoff" component={ShortDogsStandoff} durationInFrames={dogsShortFrames("standoff")} fps={30} width={1080} height={1920} />
+          <Composition id="Short-Dogs-Winter" component={ShortDogsWinter} durationInFrames={dogsShortFrames("winter")} fps={30} width={1080} height={1920} />
+          <Composition id="Short-Dogs-Metro" component={ShortDogsMetro} durationInFrames={dogsShortFrames("metro")} fps={30} width={1080} height={1920} />
+        </Folder>
+        <Folder name="RaisedByDogs-Thumbnails">
+          <Composition id="Thumb-DogsA" component={ThumbDogsA} durationInFrames={1} fps={30} width={1280} height={720} />
+          <Composition id="Thumb-DogsB" component={ThumbDogsB} durationInFrames={1} fps={30} width={1280} height={720} />
+          <Composition id="Thumb-DogsC" component={ThumbDogsC} durationInFrames={1} fps={30} width={1280} height={720} />
+          <Composition id="Thumb-DogsD" component={ThumbDogsD} durationInFrames={1} fps={30} width={1280} height={720} />
         </Folder>
         <Folder name="Abyss-Shorts">
           <Composition id="Short-Abyss-Angler" component={ShortAbyssAngler} durationInFrames={abyssShortFrames("angler")} fps={30} width={1080} height={1920} />
