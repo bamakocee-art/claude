@@ -1,0 +1,100 @@
+{
+  "film": "croc-shorts",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 916,
+  "scenes": [
+    {
+      "id": "jaws-intro",
+      "from": 0,
+      "durationInFrames": 169,
+      "voiceSeconds": 5.3547,
+      "chunks": [
+        {
+          "file": "voice/croc-shorts/jaws-intro-0.wav",
+          "text": "This boy has lived with crocodiles for ten years. Everyone in his town thinks he's dead.",
+          "tokens": 94,
+          "seconds": 5.3547,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "jaws-outro",
+      "from": 169,
+      "durationInFrames": 117,
+      "voiceSeconds": 3.6267,
+      "chunks": [
+        {
+          "file": "voice/croc-shorts/jaws-outro-0.wav",
+          "text": "So what really happened that night? The answer is in the full video.",
+          "tokens": 66,
+          "seconds": 3.6267,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "scar-intro",
+      "from": 286,
+      "durationInFrames": 160,
+      "voiceSeconds": 5.0773,
+      "chunks": [
+        {
+          "file": "voice/croc-shorts/scar-intro-0.wav",
+          "text": "A boy raised by crocodiles. Then the biggest crocodile in the river shows up.",
+          "tokens": 83,
+          "seconds": 5.0773,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "scar-outro",
+      "from": 446,
+      "durationInFrames": 115,
+      "voiceSeconds": 3.5627,
+      "chunks": [
+        {
+          "file": "voice/croc-shorts/scar-outro-0.wav",
+          "text": "Is she gone? And what does he do next? Watch the full video.",
+          "tokens": 66,
+          "seconds": 3.5627,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "mother-intro",
+      "from": 561,
+      "durationInFrames": 181,
+      "voiceSeconds": 5.7813,
+      "chunks": [
+        {
+          "file": "voice/croc-shorts/mother-intro-0.wav",
+          "text": "A crocodile mother carries her babies in her mouth. Then one day, she picks up a human baby.",
+          "tokens": 102,
+          "seconds": 5.7813,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "mother-outro",
+      "from": 742,
+      "durationInFrames": 174,
+      "voiceSeconds": 5.5253,
+      "chunks": [
+        {
+          "file": "voice/croc-shorts/mother-outro-0.wav",
+          "text": "How does a human baby survive in a crocodile nursery? The full video has the answer.",
+          "tokens": 93,
+          "seconds": 5.5253,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "scenes": [
+    {"id": "jaws-intro", "chunks": ["This boy has lived with crocodiles for ten years. Everyone in his town thinks he's dead."]},
+    {"id": "jaws-outro", "chunks": ["So what really happened that night? The answer is in the full video."]},
+    {"id": "scar-intro", "chunks": ["A boy raised by crocodiles. Then the biggest crocodile in the river shows up."]},
+    {"id": "scar-outro", "chunks": ["Is she gone? And what does he do next? Watch the full video."]},
+    {"id": "mother-intro", "chunks": ["A crocodile mother carries her babies in her mouth. Then one day, she picks up a human baby."]},
+    {"id": "mother-outro", "chunks": ["How does a human baby survive in a crocodile nursery? The full video has the answer."]}
+  ]
+}

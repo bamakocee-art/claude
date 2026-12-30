@@ -1,0 +1,482 @@
+{
+  "film": "croc",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 7166,
+  "scenes": [
+    {
+      "id": "s01-jaws",
+      "from": 0,
+      "durationInFrames": 210,
+      "voiceSeconds": 6.7413,
+      "chunks": [
+        {
+          "file": "voice/croc/s01-jaws-0.wav",
+          "text": "This crocodile has the strongest bite ever measured. A boy's head is between her teeth. And he's not scared.",
+          "tokens": 112,
+          "seconds": 6.7413,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s02-wrong",
+      "from": 210,
+      "durationInFrames": 185,
+      "voiceSeconds": 5.9093,
+      "chunks": [
+        {
+          "file": "voice/croc/s02-wrong-0.wav",
+          "text": "Because ten years ago, this whole town watched her eat him. And every single one of them was wrong.",
+          "tokens": 105,
+          "seconds": 5.9093,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s03-flood",
+      "from": 395,
+      "durationInFrames": 267,
+      "voiceSeconds": 8.64,
+      "chunks": [
+        {
+          "file": "voice/croc/s03-flood-0.wav",
+          "text": "Year zero. Wet season. The river jumps its banks in one night, and a car slides off the bridge with a baby still strapped in the back.",
+          "tokens": 142,
+          "seconds": 8.64,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s04-seat",
+      "from": 662,
+      "durationInFrames": 222,
+      "voiceSeconds": 7.1467,
+      "chunks": [
+        {
+          "file": "voice/croc/s04-seat-0.wav",
+          "text": "His parents are pulled out alive. The baby seat isn't. It's spinning downstream, toward the deepest part of the river\u2026",
+          "tokens": 124,
+          "seconds": 7.1467,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s05-camera",
+      "from": 884,
+      "durationInFrames": 240,
+      "voiceSeconds": 7.7227,
+      "chunks": [
+        {
+          "file": "voice/croc/s05-camera-0.wav",
+          "text": "\u2026where a five-metre crocodile is waiting. A news camera catches her jaws closing on the seat. Then the picture cuts out.",
+          "tokens": 127,
+          "seconds": 7.7227,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s06-memorial",
+      "from": 1124,
+      "durationInFrames": 268,
+      "voiceSeconds": 8.6613,
+      "chunks": [
+        {
+          "file": "voice/croc/s06-memorial-0.wav",
+          "text": "The headline goes around the world. The town builds a memorial by the bridge. And three kilometres downstream, the baby is still crying.",
+          "tokens": 143,
+          "seconds": 8.6613,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s07-sensors",
+      "from": 1392,
+      "durationInFrames": 325,
+      "voiceSeconds": 10.5813,
+      "chunks": [
+        {
+          "file": "voice/croc/s07-sensors-0.wav",
+          "text": "A crocodile's jaws are covered in tiny sensors, more sensitive than your fingertips. The same mouth that crushes a turtle shell can hold an egg without cracking it.",
+          "tokens": 170,
+          "seconds": 10.5813,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s08-carry",
+      "from": 1717,
+      "durationInFrames": 228,
+      "voiceSeconds": 7.3173,
+      "chunks": [
+        {
+          "file": "voice/croc/s08-carry-0.wav",
+          "text": "Because every year, she carries her own babies to the water in her mouth. And this one was crying exactly like a hatchling.",
+          "tokens": 128,
+          "seconds": 7.3173,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s09-feed",
+      "from": 1945,
+      "durationInFrames": 219,
+      "voiceSeconds": 7.0187,
+      "chunks": [
+        {
+          "file": "voice/croc/s09-feed-0.wav",
+          "text": "But crocodile mothers never feed their young. Hatchlings hunt from day one. And a human baby can't hunt anything.",
+          "tokens": 122,
+          "seconds": 7.0187,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s10-scraps",
+      "from": 2164,
+      "durationInFrames": 328,
+      "voiceSeconds": 10.6667,
+      "chunks": [
+        {
+          "file": "voice/croc/s10-scraps-0.wav",
+          "text": "Crocodiles can't chew. They tear, and they drop scraps everywhere. By year two, he's living on leftovers\u2026 and he finds a red strap from his old car seat, in her nest.",
+          "tokens": 185,
+          "seconds": 10.6667,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s11-nursery",
+      "from": 2492,
+      "durationInFrames": 287,
+      "voiceSeconds": 9.3013,
+      "chunks": [
+        {
+          "file": "voice/croc/s11-nursery-0.wav",
+          "text": "Every wet season, fifty new hatchlings. He grows up in a nursery of tiny crocodiles. And only about one in a hundred will ever grow up.",
+          "tokens": 153,
+          "seconds": 9.3013,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s12-hunters",
+      "from": 2779,
+      "durationInFrames": 234,
+      "voiceSeconds": 7.5307,
+      "chunks": [
+        {
+          "file": "voice/croc/s12-hunters-0.wav",
+          "text": "Eagles, lizards, big fish\u2026 and other crocodiles. The only thing standing between those babies and the river is her.",
+          "tokens": 120,
+          "seconds": 7.5307,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s13-swim",
+      "from": 3013,
+      "durationInFrames": 283,
+      "voiceSeconds": 9.1733,
+      "chunks": [
+        {
+          "file": "voice/croc/s13-swim-0.wav",
+          "text": "By five, he can swim before he can talk. Crocodiles stay under for over an hour by slowing their heart. And strangely, so can he\u2026 a little.",
+          "tokens": 159,
+          "seconds": 9.1733,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s14-reflex",
+      "from": 3296,
+      "durationInFrames": 297,
+      "voiceSeconds": 9.6213,
+      "chunks": [
+        {
+          "file": "voice/croc/s14-reflex-0.wav",
+          "text": "Every human has a diving reflex. Cold water on your face slows your heart down. Newborn babies even hold their breath underwater, by instinct.",
+          "tokens": 163,
+          "seconds": 9.6213,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s15-shadow",
+      "from": 3593,
+      "durationInFrames": 118,
+      "voiceSeconds": 3.6827,
+      "chunks": [
+        {
+          "file": "voice/croc/s15-shadow-0.wav",
+          "text": "You're not one of them. You're food.",
+          "tokens": 34,
+          "seconds": 1.8133,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/croc/s15-shadow-1.wav",
+          "text": "And the voice is getting louder.",
+          "tokens": 30,
+          "seconds": 1.7493,
+          "fromFrame": 57
+        }
+      ]
+    },
+    {
+      "id": "s16-scar",
+      "from": 3711,
+      "durationInFrames": 193,
+      "voiceSeconds": 6.1653,
+      "chunks": [
+        {
+          "file": "voice/croc/s16-scar-0.wav",
+          "text": "Year six. Scar arrives. Six metres long, a tonne of muscle, and he's taking over the whole river.",
+          "tokens": 104,
+          "seconds": 6.1653,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s17-lunge",
+      "from": 3904,
+      "durationInFrames": 191,
+      "voiceSeconds": 6.1013,
+      "chunks": [
+        {
+          "file": "voice/croc/s17-lunge-0.wav",
+          "text": "Big males eat smaller crocodiles. And Scar can't tell a hatchling from a boy. He lunges.",
+          "tokens": 99,
+          "seconds": 6.1013,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s18-fight",
+      "from": 4095,
+      "durationInFrames": 204,
+      "voiceSeconds": 6.5493,
+      "chunks": [
+        {
+          "file": "voice/croc/s18-fight-0.wav",
+          "text": "She gets there first. The fight turns the river white. She wins\u2026 barely. And the dry season is coming.",
+          "tokens": 104,
+          "seconds": 6.5493,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s19-drought",
+      "from": 4299,
+      "durationInFrames": 261,
+      "voiceSeconds": 8.448,
+      "chunks": [
+        {
+          "file": "voice/croc/s19-drought-0.wav",
+          "text": "Year seven. The river shrinks to one muddy pool. Forty crocodiles, one pool. And his mother sinks into the mud, and stops moving.",
+          "tokens": 142,
+          "seconds": 8.448,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s20-gone",
+      "from": 4560,
+      "durationInFrames": 92,
+      "voiceSeconds": 2.7947,
+      "chunks": [
+        {
+          "file": "voice/croc/s20-gone-0.wav",
+          "text": "She's gone. And you're the only warm meat left.",
+          "tokens": 48,
+          "seconds": 2.7947,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s21-dig",
+      "from": 4652,
+      "durationInFrames": 287,
+      "voiceSeconds": 9.3013,
+      "chunks": [
+        {
+          "file": "voice/croc/s21-dig-0.wav",
+          "text": "But big crocodiles can go up to a year without eating. She isn't dying. She's waiting. So he does something no crocodile can do. He digs.",
+          "tokens": 156,
+          "seconds": 9.3013,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s22-water",
+      "from": 4939,
+      "durationInFrames": 256,
+      "voiceSeconds": 8.2773,
+      "chunks": [
+        {
+          "file": "voice/croc/s22-water-0.wav",
+          "text": "Under the cracked riverbed, there's still water. He scoops it out with his bare hands, and the whole pool survives the drought. Even Scar.",
+          "tokens": 140,
+          "seconds": 8.2773,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s23-rising",
+      "from": 5195,
+      "durationInFrames": 283,
+      "voiceSeconds": 9.152,
+      "chunks": [
+        {
+          "file": "voice/croc/s23-rising-0.wav",
+          "text": "Year nine. Floods are one of the biggest killers of crocodile eggs. And the water is rising toward her nest, just like the night he was born.",
+          "tokens": 153,
+          "seconds": 9.152,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s24-mound",
+      "from": 5478,
+      "durationInFrames": 192,
+      "voiceSeconds": 6.144,
+      "chunks": [
+        {
+          "file": "voice/croc/s24-mound-0.wav",
+          "text": "All night, he packs mud higher around the nest. And at dawn, the eggs start chirping, from inside.",
+          "tokens": 105,
+          "seconds": 6.144,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s25-hands",
+      "from": 5670,
+      "durationInFrames": 200,
+      "voiceSeconds": 6.4,
+      "chunks": [
+        {
+          "file": "voice/croc/s25-hands-0.wav",
+          "text": "He digs them out, and carries them down to the water. In his hands. The way she once carried him, in her mouth.",
+          "tokens": 116,
+          "seconds": 6.4,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s26-drone",
+      "from": 5870,
+      "durationInFrames": 197,
+      "voiceSeconds": 6.3147,
+      "chunks": [
+        {
+          "file": "voice/croc/s26-drone-0.wav",
+          "text": "And a ranger's drone films the whole thing. A boy, a red strap, and fifty baby crocodiles.",
+          "tokens": 100,
+          "seconds": 6.3147,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s27-footage",
+      "from": 6067,
+      "durationInFrames": 268,
+      "voiceSeconds": 8.6613,
+      "chunks": [
+        {
+          "file": "voice/croc/s27-footage-0.wav",
+          "text": "The ranger knows that strap. She was on the rescue team ten years ago. So she goes back to the news footage. The part that never aired.",
+          "tokens": 142,
+          "seconds": 8.6613,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s28-truth",
+      "from": 6335,
+      "durationInFrames": 282,
+      "voiceSeconds": 9.1307,
+      "chunks": [
+        {
+          "file": "voice/croc/s28-truth-0.wav",
+          "text": "The jaws close on the seat. And then she lifts it out of the water, swims to the bank, and sets it down in her nest. She didn't take him. She saved him.",
+          "tokens": 162,
+          "seconds": 9.1307,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s29-bridge",
+      "from": 6617,
+      "durationInFrames": 318,
+      "voiceSeconds": 10.3253,
+      "chunks": [
+        {
+          "file": "voice/croc/s29-bridge-0.wav",
+          "text": "So at dawn, a boy the whole town buried walks up to his own memorial by the bridge\u2026 where a woman is laying flowers, like she has every year, for ten years.",
+          "tokens": 168,
+          "seconds": 10.3253,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s30-flowers",
+      "from": 6935,
+      "durationInFrames": 152,
+      "voiceSeconds": 4.8,
+      "chunks": [
+        {
+          "file": "voice/croc/s30-flowers-0.wav",
+          "text": "She looks up. And for the first time in ten years, the flowers aren't for a grave.",
+          "tokens": 82,
+          "seconds": 4.8,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 7087,
+      "durationInFrames": 79,
+      "voiceSeconds": 2.368,
+      "chunks": [
+        {
+          "file": "voice/croc/title-0.wav",
+          "text": "The whole town saw a crocodile take him.",
+          "tokens": 46,
+          "seconds": 2.368,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

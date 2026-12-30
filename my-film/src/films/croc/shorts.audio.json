@@ -1,0 +1,26 @@
+{
+  "jaws": {
+    "from": 395,
+    "to": 1392,
+    "introFrames": 169,
+    "endFrames": 117,
+    "introWav": "public/voice/croc-shorts/jaws-intro-0.wav",
+    "outroWav": "public/voice/croc-shorts/jaws-outro-0.wav"
+  },
+  "scar": {
+    "from": 3711,
+    "to": 4652,
+    "introFrames": 160,
+    "endFrames": 115,
+    "introWav": "public/voice/croc-shorts/scar-intro-0.wav",
+    "outroWav": "public/voice/croc-shorts/scar-outro-0.wav"
+  },
+  "mother": {
+    "from": 1392,
+    "to": 2164,
+    "introFrames": 181,
+    "endFrames": 174,
+    "introWav": "public/voice/croc-shorts/mother-intro-0.wav",
+    "outroWav": "public/voice/croc-shorts/mother-outro-0.wav"
+  }
+}

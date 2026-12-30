@@ -38,6 +38,9 @@ import { RaisedByOrcas, ORCAS_FRAMES } from "./films/orcas/Orcas";
 import { WishMachineFilm, WISH_FRAMES } from "./films/wish/Wish";
 import { AbyssFilm, ABYSS_FRAMES } from "./films/abyss/Abyss";
 import { DogsFilm, DOGS_FRAMES } from "./films/dogs/Dogs";
+import { CrocFilm, CROC_FRAMES } from "./films/croc/Croc";
+import { ShortCrocJaws, ShortCrocMother, ShortCrocScar, crocShortFrames } from "./films/croc/Shorts";
+import { ThumbCrocA, ThumbCrocB, ThumbCrocC, ThumbCrocD } from "./films/croc/Thumbnails";
 import { ThumbDogsA, ThumbDogsB, ThumbDogsC, ThumbDogsD } from "./films/dogs/Thumbnails";
 import { ShortDogsStandoff, ShortDogsWinter, ShortDogsMetro, dogsShortFrames } from "./films/dogs/Shorts";
 import { ThumbAbyssA, ThumbAbyssB, ThumbAbyssC } from "./films/abyss/Thumbnails";
@@ -75,6 +78,18 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="MoonCrash" component={MoonCrash} durationInFrames={MOON_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByOrcas" component={RaisedByOrcas} durationInFrames={ORCAS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="WishMachine" component={WishMachineFilm} durationInFrames={WISH_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="RaisedByCrocodiles" component={CrocFilm} durationInFrames={CROC_FRAMES} fps={30} width={1920} height={1080} />
+      <Folder name="RaisedByCrocodiles-Shorts">
+        <Composition id="Short-Croc-Jaws" component={ShortCrocJaws} durationInFrames={crocShortFrames("jaws")} fps={30} width={1080} height={1920} />
+        <Composition id="Short-Croc-Scar" component={ShortCrocScar} durationInFrames={crocShortFrames("scar")} fps={30} width={1080} height={1920} />
+        <Composition id="Short-Croc-Mother" component={ShortCrocMother} durationInFrames={crocShortFrames("mother")} fps={30} width={1080} height={1920} />
+      </Folder>
+      <Folder name="RaisedByCrocodiles-Thumbnails">
+        <Composition id="Thumb-CrocA" component={ThumbCrocA} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-CrocB" component={ThumbCrocB} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-CrocC" component={ThumbCrocC} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-CrocD" component={ThumbCrocD} durationInFrames={1} fps={30} width={1280} height={720} />
+      </Folder>
       <Composition id="RaisedByDogs" component={DogsFilm} durationInFrames={DOGS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Abyss" component={AbyssFilm} durationInFrames={ABYSS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByDinosaurs" component={RaisedByDinosaurs} durationInFrames={DINOS_FRAMES} fps={30} width={1920} height={1080} />

@@ -5970,3 +5970,134 @@ export const SteamVent: React.FC<{ x: number; floor: number; t: number; steam?: 
     </g>
   );
 };
+
+// ======================= CROCODILE PROPS =======================
+// A crocodile, side-on, facing right (facing -1 flips). Origin = belly centre on the floor/water line.
+// At s=1 it is about 750 px from snout to tail tip. jaw 0..1 opens the mouth; pose: crawl | swim | still.
+// roll = death-roll spin (deg); baby = hatchling proportions (big head, stripes); scar = Scar's marks;
+// eyeGlow = night eyeshine colour. Use crocMouth() to place something held in the jaws.
+export type CrocProps = {
+  x: number;
+  floor: number;
+  t: number;
+  s?: number;
+  facing?: 1 | -1;
+  jaw?: number;
+  pose?: "crawl" | "swim" | "still";
+  phase?: number;
+  fill?: string;
+  belly?: string;
+  roll?: number;
+  baby?: boolean;
+  scar?: boolean;
+  eyeGlow?: string;
+  eyeShut?: boolean;
+  lift?: number; // raises the head (deg)
+};
+export const crocMouth = (x: number, floor: number, s = 1, facing: 1 | -1 = 1): [number, number] => [x + 390 * s * facing, floor - 58 * s];
+export const Crocodile: React.FC<CrocProps> = ({ x, floor, t, s = 1, facing = 1, jaw = 0, pose = "still", phase = 0, fill = "#6E7D4C", belly = "#CFCB9C", roll = 0, baby = false, scar = false, eyeGlow, eyeShut = false, lift = 0 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const g = t * (pose === "crawl" ? 0.28 : pose === "swim" ? 0.18 : 0.04) + phase;
+  const tailW = pose === "swim" ? 26 : pose === "crawl" ? 10 : 4;
+  const tw = (k: number) => Math.sin(g + k) * tailW * k;
+  const hs = (baby ? 1.35 : 1) * 1.3; // head scale
+  const step = pose === "crawl" ? Math.sin(g * 2) : 0;
+  const tuck = pose === "swim" ? 1 : 0;
+  const leg = (lx: number, ph: number, front: boolean, back: boolean) => {
+    const a = (front ? 1 : -1) * step * (ph ? 1 : -1) * 18 + tuck * (front ? 55 : 60);
+    return (
+      <g transform={`rotate(${a} ${lx} -22)`} opacity={back ? 0.85 : 1}>
+        <path d={`M ${lx - 14} -28 Q ${lx - 18} -4 ${lx - 4} 2 L ${lx + 26} 2 Q ${lx + 20} -10 ${lx + 12} -28 Z`} fill={back ? shade(fill) : fill} stroke={ink} strokeWidth={3.5} strokeLinejoin="round" />
+        <path d={`M ${lx + 6} 2 l 4 -6 M ${lx + 14} 2 l 4 -6 M ${lx + 22} 2 l 3 -6`} stroke={ink} strokeWidth={2.5} />
+      </g>
+    );
+  };
+  // upper body outline (tail tip -> back -> head top), lower outline back
+  const tail = [-160, -230, -300, -370, -440].map((tx, i) => [tx, -34 + i * 5 + tw(i * 0.5)] as [number, number]);
+  const topPts = `M 120 -60 Q 20 -86 -90 -74 Q -150 -66 ${tail[0][0]} ${tail[0][1] - 18} L ${tail[1][0]} ${tail[1][1] - 12} L ${tail[2][0]} ${tail[2][1] - 8} L ${tail[3][0]} ${tail[3][1] - 5} L ${tail[4][0]} ${tail[4][1] - 1}`;
+  const botPts = `L ${tail[4][0]} ${tail[4][1] + 2} L ${tail[3][0]} ${tail[3][1] + 6} L ${tail[2][0]} ${tail[2][1] + 10} L ${tail[1][0]} ${tail[1][1] + 14} L ${tail[0][0]} ${tail[0][1] + 18} Q -100 -2 0 -4 Q 90 -6 130 -24`;
+  const jawA = jaw * 26;
+  const upA = -jaw * 10 - lift;
+  return (
+    <g transform={`translate(${x} ${floor}) scale(${s * facing} ${s * (baby ? 1.25 : 1)}) rotate(${roll} 0 -40)`} filter="url(#rough)">
+      <g transform="scale(1 1.6)">
+      {leg(-110, 1, false, true)}
+      {leg(80, 0, true, true)}
+      {/* body + tail */}
+      <path d={`${topPts} ${botPts} Z`} fill={fill} stroke={ink} strokeWidth={4} strokeLinejoin="round" />
+      <path d={`M -150 -8 Q -40 2 120 -14`} stroke={belly} strokeWidth={12} fill="none" opacity={0.85} />
+      {/* back scutes */}
+      {Array.from({ length: 13 }, (_, i) => {
+        const sx = 100 - i * 40;
+        const sy = sx > -140 ? -80 + Math.abs(sx + 20) * 0.03 : tail[Math.max(0, Math.min(4, Math.floor((-sx - 160) / 70)))][1] - 14 + i * 0.5;
+        return <path key={i} d={`M ${sx - 12} ${sy + 8} L ${sx - 2} ${sy - 6} L ${sx + 8} ${sy + 8}`} fill={shade(fill)} stroke={ink} strokeWidth={2.5} strokeLinejoin="round" />;
+      })}
+      {baby
+        ? [0, 1, 2, 3, 4].map((i) => <path key={i} d={`M ${40 - i * 70} -78 L ${30 - i * 70} -10`} stroke="#E6C85A" strokeWidth={9} opacity={0.8} />)
+        : null}
+      {scar ? <path d="M -40 -78 l 30 50 M -10 -80 l 30 50 M 20 -78 l 24 44" stroke="#E8D9C2" strokeWidth={6} strokeLinecap="round" /> : null}
+      {leg(-90, 0, false, false)}
+      {leg(100, 1, true, false)}
+      </g>
+      {/* head */}
+      <g transform={`translate(120 -62) scale(${hs}) translate(-120 40)`}>
+        {/* lower jaw */}
+        <g transform={`rotate(${jawA} 130 -36)`}>
+          <path d="M 126 -36 L 330 -34 Q 340 -28 330 -20 L 140 -14 Q 118 -18 126 -36 Z" fill={fill} stroke={ink} strokeWidth={4} strokeLinejoin="round" />
+          {jaw > 0.05 ? <path d="M 140 -32 L 322 -32 L 318 -26 L 144 -22 Z" fill="#E7A3A0" /> : null}
+          {Array.from({ length: 8 }, (_, i) => (
+            <path key={i} d={`M ${160 + i * 21} -34 l 5 -11 l 5 11`} fill="#FFFDF3" stroke={ink} strokeWidth={1.8} />
+          ))}
+        </g>
+        {/* upper jaw + skull */}
+        <g transform={`rotate(${upA} 130 -40)`}>
+          <path d="M 118 -64 Q 150 -78 190 -72 Q 270 -62 326 -50 Q 342 -46 338 -38 L 330 -34 L 128 -36 Q 108 -48 118 -64 Z" fill={fill} stroke={ink} strokeWidth={4} strokeLinejoin="round" />
+          {Array.from({ length: 9 }, (_, i) => (
+            <path key={i} d={`M ${150 + i * 21} -36 l 5 11 l 5 -11`} fill="#FFFDF3" stroke={ink} strokeWidth={1.8} />
+          ))}
+          <circle cx={322} cy={-52} r={6} fill={shade(fill)} stroke={ink} strokeWidth={2.5} />
+          {/* eye bump */}
+          <path d="M 150 -70 Q 168 -94 190 -72" fill={fill} stroke={ink} strokeWidth={3.5} />
+          {eyeGlow ? <circle cx={170} cy={-76} r={16} fill={eyeGlow} opacity={0.45} /> : null}
+          {eyeShut ? (
+            <path d="M 162 -76 q 8 4 16 0" stroke={ink} strokeWidth={3} fill="none" />
+          ) : (
+            <g>
+              <circle cx={170} cy={-77} r={7} fill={eyeGlow ?? "#E8C547"} stroke={ink} strokeWidth={2.5} />
+              <ellipse cx={171} cy={-77} rx={1.8} ry={5.5} fill={ink} />
+            </g>
+          )}
+        </g>
+      </g>
+    </g>
+  );
+};
+// just the eyes and nostrils above the water line (river shots). glow = night eyeshine.
+export const CrocEyes: React.FC<{ x: number; y: number; t: number; s?: number; glow?: string; facing?: 1 | -1 }> = ({ x, y, t, s = 1, glow, facing = 1 }) => {
+  const st = useArtStyle();
+  const ink = st.outline;
+  const bob = Math.sin(t * 0.07 + x) * 2;
+  return (
+    <g transform={`translate(${x} ${y + bob}) scale(${s * facing} ${s})`}>
+      {glow ? (
+        [-14, 14].map((ex) => <circle key={ex} cx={ex} cy={-10} r={16} fill={glow} opacity={0.5} />)
+      ) : (
+        <g filter="url(#rough)">
+          <path d="M -34 0 Q -26 -22 -6 -4 M 6 -4 Q 26 -22 34 0" fill="#6E7D4C" stroke={ink} strokeWidth={3.5} />
+          <path d="M 110 0 Q 118 -12 128 0" fill="#6E7D4C" stroke={ink} strokeWidth={3} />
+        </g>
+      )}
+      {[-14, 14].map((ex) => (
+        <circle key={ex} cx={ex} cy={-9} r={glow ? 6 : 4.5} fill={glow ?? "#E8C547"} stroke={ink} strokeWidth={2} />
+      ))}
+      {!glow ? <path d="M -60 4 Q 30 -2 150 4" stroke="#DDE7E0" strokeWidth={3} fill="none" opacity={0.7} /> : null}
+    </g>
+  );
+};
+// darken a #rrggbb colour (crocodile scutes and far legs)
+function shade(hex: string, k = 0.78) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}

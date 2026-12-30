@@ -1,11 +1,13 @@
 // Vertical YouTube Shorts (1080x1920) cut from a finished 1920x1080 film.
-// The film is played inside a cropped window with a slow push-in, a big hook
+// Text-free mode (spec.textless, the default for new films): see CleanShort.
+// Older mode: the film is played inside a cropped window with a slow push-in, a big hook
 // line on top, word-by-word captions underneath (from the voiceover manifest),
 // a progress bar, and an end card pointing to the full video.
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { VoiceManifest } from "./Voiceover";
 import { FONT } from "./theme";
+import { TextlessProvider } from "./Textless";
 
 export const SHORT_W = 1080;
 export const SHORT_H = 1920;
@@ -17,7 +19,7 @@ const YELLOW = "#FFE14D";
 export type ShortSpec = {
   from: number; // film frame where the Short starts
   to: number; // film frame where it ends (before the end card)
-  hook: [string, string]; // two lines, white then yellow
+  hook?: [string, string]; // two lines, white then yellow (not used when textless)
   focus?: number | [number, number][]; // film x to centre on, or [[shortFrame, x], ...] keyframes
   zoom?: [number, number]; // scale at start and end of the clip
   bg?: string;
@@ -29,6 +31,10 @@ export type ShortSpec = {
   outro?: { text: string; frames: number };
   // one line that stays on screen the whole time (the premise in a few words)
   context?: string;
+  // text-free Short (the user's choice from Croc on): no hook, captions, pills, progress bar or end-card
+  // words, and the film's own labels hide too. The narration carries the story; the film fills a square
+  // window over a blurred copy of itself; the outro plays over the last frame, slowly pushing in.
+  textless?: boolean;
 };
 
 const introFrames = (s: ShortSpec) => s.intro?.frames ?? 0;
@@ -134,7 +140,57 @@ const focusAt = (focus: ShortSpec["focus"], t: number) => {
   return interpolate(t, xs, vs, { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
 };
 
-export const ShortFromFilm: React.FC<{ spec: ShortSpec; manifest: VoiceManifest; Film: React.FC; filmTitle: string }> = ({ spec, manifest, Film, filmTitle }) => {
+export const ShortFromFilm: React.FC<{ spec: ShortSpec; manifest: VoiceManifest; Film: React.FC; filmTitle: string }> = (props) =>
+  props.spec.textless ? <CleanShort {...props} /> : <TextShort {...props} />;
+
+// text-free version: same timing (intro still, clip, outro), nothing written on screen
+const CleanShort: React.FC<{ spec: ShortSpec; manifest: VoiceManifest; Film: React.FC; filmTitle: string }> = ({ spec, Film }) => {
+  const f = useCurrentFrame();
+  const I = introFrames(spec);
+  const len = spec.to - spec.from;
+  const total = shortFrames(spec);
+  const c = f - I;
+  const [z0, z1] = spec.zoom ?? [1.0, 1.08];
+  const zoom = f < I ? interpolate(f, [0, I], [1.0, 1.1]) : c < len ? interpolate(c, [0, len], [z0, z1]) : interpolate(c, [len, total - I], [z1, z1 * 1.12], { extrapolateRight: "clamp" });
+  const sc = zoom; // film height 1080 -> a 1080x1080 window shows the middle 56% of the width
+  const cx = f < I ? 960 : focusAt(spec.focus, Math.min(c, len - 1));
+  const winTop = (SHORT_H - SHORT_W) / 2;
+  const left = Math.max(SHORT_W - 1920 * sc, Math.min(0, SHORT_W / 2 - cx * sc));
+  const top = SHORT_W / 2 - 540 * sc;
+  // which film frame is on screen: the frozen teaser, the clip, or the clip's last frame
+  const film = (
+    <TextlessProvider>
+      {spec.intro && f < I ? (
+        <Sequence from={f - spec.intro.still} layout="none">
+          <Film />
+        </Sequence>
+      ) : c < len ? (
+        <Sequence from={I - spec.from} durationInFrames={spec.to} layout="none">
+          <Film />
+        </Sequence>
+      ) : (
+        <Sequence from={f - (spec.to - 1)} layout="none">
+          <Film />
+        </Sequence>
+      )}
+    </TextlessProvider>
+  );
+  const bgSc = SHORT_H / 1080;
+  const fade = interpolate(f, [total - 12, total], [0, 1], { extrapolateLeft: "clamp" });
+  return (
+    <AbsoluteFill style={{ background: spec.bg ?? "#12101C", overflow: "hidden" }}>
+      {/* blurred copy fills the top and bottom */}
+      <div style={{ position: "absolute", left: SHORT_W / 2 - 960 * bgSc, top: 0, width: 1920, height: 1080, transform: `scale(${bgSc})`, transformOrigin: "0 0", filter: "blur(28px) brightness(0.45) saturate(1.2)" }}>{film}</div>
+      <div style={{ position: "absolute", left: 0, top: winTop, width: SHORT_W, height: SHORT_W, overflow: "hidden", boxShadow: "0 0 60px rgba(0,0,0,0.6)" }}>
+        <div style={{ position: "absolute", left, top, width: 1920, height: 1080, transform: `scale(${sc})`, transformOrigin: "0 0" }}>{film}</div>
+      </div>
+      <AbsoluteFill style={{ background: "#000", opacity: fade }} />
+    </AbsoluteFill>
+  );
+};
+
+const TextShort: React.FC<{ spec: ShortSpec; manifest: VoiceManifest; Film: React.FC; filmTitle: string }> = ({ spec: sp, manifest, Film, filmTitle }) => {
+  const spec = { ...sp, hook: sp.hook ?? (["", ""] as [string, string]) };
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const I = introFrames(spec);

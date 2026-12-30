@@ -2035,6 +2035,35 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
     0.5,
   );
 }
+// ======================= CROCODILE FILM =======================
+// ---------- JAWSNAP: a huge jaw slamming shut (wet slap + deep thud) ----------
+{
+  const f = svf();
+  writeWav(
+    "jawsnap",
+    make(0.7, (t) => {
+      const slap = f(noise(), 1400, 0.6).band * Math.exp(-t * 40);
+      const thud = Math.sin(2 * Math.PI * (70 - 30 * t) * t) * Math.exp(-t * 9);
+      return slap * 0.9 + thud;
+    }),
+    0.5,
+  );
+}
+// ---------- BELLOW: a crocodile's low rumbling growl that makes the water shiver ----------
+{
+  const f = svf();
+  writeWav(
+    "bellow",
+    make(2.4, (t) => {
+      const env = Math.sin(Math.PI * Math.min(1, t / 2.4)) ** 0.8;
+      const purr = 0.6 + 0.4 * Math.sin(2 * Math.PI * 23 * t);
+      const tone = Math.sin(2 * Math.PI * 48 * t) + 0.5 * Math.sin(2 * Math.PI * 96 * t);
+      const grit = f(noise(), 260, 0.4).low;
+      return (tone * 0.7 + grit * 1.2) * purr * env;
+    }),
+    0.5,
+  );
+}
 }
 
 console.log("All sound effects generated in public/sfx/");
