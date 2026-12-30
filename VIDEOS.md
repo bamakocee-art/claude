@@ -30,7 +30,7 @@ Render any of them from the `my-film` folder with `npx remotion render <composit
 | 23 | I Found a Wish Machine in My Room… Then the Neighbours Started Losing Things | GIVE | 3:34 | `WishMachine` | `out/wish-machine.mp4` | Kokoro `am_michael` 1.05x | 2026-12-22 |
 | 24 | I Sank to the Bottom of the Mariana Trench… Then the Power Went Out | FLOAT | 3:26 | `Abyss` | `out/abyss.mp4` | Kokoro am_michael 1.05x | 2026-12-23 |
 | 25 | I Was Raised by Street Dogs… But They Weren't Raising Me | FOLLOW | 4:14 | `RaisedByDogs` | `out/raised-by-dogs.mp4` | Kokoro am_michael 1.05x | 2026-12-27 |
-| 26 | I Was Raised by Crocodiles for 10 Years… Everyone Thought I Was Eaten | CARRIED | ~4:08 | `RaisedByCrocodiles` | `out/raised-by-crocodiles.mp4` | Kokoro am_michael 1.05x | 2026-12-30 |
+| 26 | I Was Raised by Crocodiles for 10 Years… Everyone Thought I Was Eaten | CARRIED | 4:08 | `RaisedByCrocodiles` | `out/raised-by-crocodiles.mp4` | Kokoro am_michael 1.05x | 2026-12-30 |
 
 ## Notes
 
