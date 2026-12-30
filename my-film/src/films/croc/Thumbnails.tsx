@@ -167,3 +167,50 @@ export const ThumbCrocD: React.FC = () => {
     />
   );
 };
+
+// E — daytime jungle river: the boy sits on a mudbank, crocodiles all around him (whole bodies visible)
+const Jungle: React.FC = () => (
+  <g>
+    {[[80, 1.1], [420, 0.9], [760, 1.2], [1180, 1.0], [1520, 1.15], [1860, 0.95]].map(([x, s], i) => (
+      <g key={i} transform={`translate(${x} 640) scale(${s})`}>
+        {[-70, -30, 10, 50].map((rx) => <path key={rx} d={`M ${rx} 60 Q ${rx * 0.5} 0 0 -60`} stroke="#1E1E1E" strokeWidth={7} fill="none" />)}
+        <rect x={-14} y={-330} width={28} height={280} fill="#6B5240" stroke="#1E1E1E" strokeWidth={6} />
+        <ellipse cx={0} cy={-390} rx={190} ry={120} fill={i % 2 ? "#3F7A3A" : "#4E8C44"} stroke="#1E1E1E" strokeWidth={7} />
+        <ellipse cx={-80} cy={-350} rx={100} ry={60} fill="#35682F" stroke="#1E1E1E" strokeWidth={5} />
+      </g>
+    ))}
+  </g>
+);
+export const ThumbCrocE: React.FC = () => {
+  const t = 0;
+  useT();
+  const cx = 960;
+  const cy = 520;
+  const s = 1.05;
+  return (
+    <Thumb>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#BFE3C8 0%, #8CC08A 45%, #4E7A44 100%)" }} />
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+        <Defs t={t} />
+        <Glow id="sunE" cx={1500} cy={120} r={500} color="#FFE7A0" intensity={0.6} />
+        <Jungle />
+        <rect x={0} y={700} width={1920} height={380} fill="#4F7A64" />
+        {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M ${(i * 173) % 1900} ${760 + (i * 61) % 280} q 40 -12 80 0`} stroke="#D8EDE0" strokeWidth={5} fill="none" opacity={0.6} />)}
+        <g filter="url(#sticker)">
+          <ellipse cx={cx} cy={790} rx={330} ry={70} fill="#9C7E58" stroke="#1E1E1E" strokeWidth={8} />
+          <Crocodile x={1650} floor={712} t={t} s={0.5} facing={-1} pose="swim" />
+          <Crocodile x={-40} floor={820} t={t} s={0.8} jaw={0.35} />
+          <Crocodile x={1960} floor={840} t={t} s={0.8} facing={-1} jaw={0.5} />
+          <Crocodile x={330} floor={1040} t={t} s={0.95} pose="swim" jaw={0.2} />
+          <Crocodile x={1290} floor={1060} t={t} s={0.85} facing={-1} pose="swim" />
+          <Crocodile x={660} floor={792} t={t} s={0.24} baby />
+          <Crocodile x={1260} floor={795} t={t} s={0.24} baby facing={-1} />
+          <Crocodile x={980} floor={830} t={t} s={0.2} baby jaw={0.6} />
+          <Character x={cx} y={cy + 212 * s} t={t} scale={s} pose="squat" item="bracelet" hands={[[cx - 170, cy + 150], [cx + 170, cy + 150]]} />
+        </g>
+        <FrontFace cx={cx} cy={cy} s={s} mode="grin" />
+      </svg>
+      <HookText top="MY" bottom="FAMILY" size={190} />
+    </Thumb>
+  );
+};

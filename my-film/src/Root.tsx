@@ -40,7 +40,7 @@ import { AbyssFilm, ABYSS_FRAMES } from "./films/abyss/Abyss";
 import { DogsFilm, DOGS_FRAMES } from "./films/dogs/Dogs";
 import { CrocFilm, CROC_FRAMES } from "./films/croc/Croc";
 import { ShortCrocJaws, ShortCrocMother, ShortCrocScar, crocShortFrames } from "./films/croc/Shorts";
-import { ThumbCrocA, ThumbCrocB, ThumbCrocC, ThumbCrocD } from "./films/croc/Thumbnails";
+import { ThumbCrocA, ThumbCrocB, ThumbCrocC, ThumbCrocD, ThumbCrocE } from "./films/croc/Thumbnails";
 import { ThumbDogsA, ThumbDogsB, ThumbDogsC, ThumbDogsD } from "./films/dogs/Thumbnails";
 import { ShortDogsStandoff, ShortDogsWinter, ShortDogsMetro, dogsShortFrames } from "./films/dogs/Shorts";
 import { ThumbAbyssA, ThumbAbyssB, ThumbAbyssC } from "./films/abyss/Thumbnails";
@@ -89,6 +89,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Thumb-CrocB" component={ThumbCrocB} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Thumb-CrocC" component={ThumbCrocC} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Thumb-CrocD" component={ThumbCrocD} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-CrocE" component={ThumbCrocE} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
       <Composition id="RaisedByDogs" component={DogsFilm} durationInFrames={DOGS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="Abyss" component={AbyssFilm} durationInFrames={ABYSS_FRAMES} fps={30} width={1920} height={1080} />
