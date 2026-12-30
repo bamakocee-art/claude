@@ -5,7 +5,7 @@ import { useT } from "../../styles/StyleContext";
 import { Character } from "../../components/Character";
 import { Crocodile, CrocEyes, crocMouth, Defs, Glow } from "../../components/Scenery";
 import { FrontFace, HookText, Thumb } from "../../components/Thumb";
-import { FeralKid, NervousKid, SPLIT, SplitRoom, SplitThumb } from "../../components/SplitThumb";
+import { FeralKid, NervousKid, SPLIT, SplitRoom, SplitThumb } from "../../components/SplitThumb"; // also loads the Luckiest Guy font
 
 const BG = "radial-gradient(circle at 60% 40%, #9DBF6A 0%, #4E7A44 30%, #1F3A2A 65%, #0C1A12 100%)";
 const NIGHT = "radial-gradient(circle at 50% 30%, #2E4E3E 0%, #142A20 45%, #060E0A 100%)";
@@ -211,6 +211,195 @@ export const ThumbCrocE: React.FC = () => {
         <FrontFace cx={cx} cy={cy} s={s} mode="grin" />
       </svg>
       <HookText top="MY" bottom="FAMILY" size={190} />
+    </Thumb>
+  );
+};
+
+// F — comic "cartoon" version (the split-style look): two giant crocodiles burst out of the swamp on both
+// sides, jaws wide, drool flying; the terrified boy stands on a tiny mudbank between them, red strap on.
+const KK = "#111111";
+const G1 = "#4F8F3A"; // croc green
+const G2 = "#3A6E2A"; // shade
+const G3 = "#B9CF73"; // belly
+const MOUTH = "#8E2A35";
+const comicLimb = (d: string, w = 26, fill = "#FF9A2E") => (
+  <g>
+    <path d={d} stroke={KK} strokeWidth={w + 16} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <path d={d} stroke={fill} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+  </g>
+);
+const Teeth: React.FC<{ from: [number, number]; to: [number, number]; n: number; dir: 1 | -1; size?: number }> = ({ from, to, n, dir, size = 34 }) => (
+  <g>
+    {Array.from({ length: n }, (_, i) => {
+      const k = (i + 0.5) / n;
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      const w = size * (0.75 + 0.35 * Math.sin(i * 2.1));
+      return <path key={i} d={`M ${x - w * 0.45} ${y} L ${x} ${y + dir * w * 1.25} L ${x + w * 0.45} ${y} Z`} fill="#FFF8E6" stroke={KK} strokeWidth={5} strokeLinejoin="round" />;
+    })}
+  </g>
+);
+const Drool: React.FC<{ x: number; y: number; len: number }> = ({ x, y, len }) => (
+  <g>
+    <path d={`M ${x - 7} ${y} Q ${x - 9} ${y + len * 0.6} ${x} ${y + len} Q ${x + 9} ${y + len * 0.6} ${x + 7} ${y} Z`} fill="#CFEFFF" stroke={KK} strokeWidth={4} />
+    <circle cx={x} cy={y + len + 22} r={9} fill="#CFEFFF" stroke={KK} strokeWidth={4} />
+  </g>
+);
+// one giant crocodile, mouth to the right, wide open
+const ComicCroc: React.FC = () => (
+  <g strokeLinejoin="round">
+    {/* body/neck rising out of the water */}
+    <path d="M -620 560 Q -520 120 -120 40 L 60 250 Q -160 360 -260 600 Z" fill={G1} stroke={KK} strokeWidth={12} />
+    <path d="M -560 520 Q -480 220 -200 120 L -160 200 Q -380 280 -440 560 Z" fill={G2} opacity={0.55} />
+    {/* back scutes */}
+    {[[-470, 230], [-400, 160], [-320, 110], [-240, 75]].map(([x, y], i) => (
+      <path key={i} d={`M ${x - 32} ${y + 18} L ${x} ${y - 40} L ${x + 32} ${y + 14} Z`} fill={G2} stroke={KK} strokeWidth={8} />
+    ))}
+    {/* mouth inside */}
+    <path d="M 0 10 Q 260 -150 520 -225 L 500 150 Q 230 120 0 70 Z" fill={MOUTH} stroke={KK} strokeWidth={10} />
+    <path d="M 60 80 Q 250 40 440 120 Q 300 150 80 105 Z" fill="#E8798A" stroke={KK} strokeWidth={6} />
+    <path d="M 40 30 Q 200 -20 330 -60" stroke="#5E1720" strokeWidth={14} fill="none" opacity={0.6} strokeLinecap="round" />
+    {/* lower jaw */}
+    <path d="M -80 40 Q 200 130 490 140 Q 545 150 520 190 Q 240 260 -60 220 Z" fill={G3} stroke={KK} strokeWidth={12} />
+    <path d="M -60 160 Q 200 210 480 175" stroke={G2} strokeWidth={8} fill="none" opacity={0.5} />
+    <Teeth from={[20, 72]} to={[480, 142]} n={9} dir={-1} />
+    {/* upper jaw */}
+    <path d="M -110 30 L -80 -110 Q 200 -280 510 -270 Q 575 -262 548 -212 Q 270 -150 10 14 Z" fill={G1} stroke={KK} strokeWidth={12} />
+    <path d="M -40 -110 Q 200 -240 480 -250" stroke="#7DBA5A" strokeWidth={16} fill="none" strokeLinecap="round" opacity={0.8} />
+    {[[170, -175], [290, -205], [400, -228]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx={16} ry={9} fill={G2} />)}
+    <Teeth from={[25, 6]} to={[520, -214]} n={10} dir={1} size={38} />
+    {/* nostrils */}
+    <ellipse cx={500} cy={-258} rx={26} ry={18} fill={G1} stroke={KK} strokeWidth={8} />
+    <circle cx={504} cy={-262} r={6} fill={KK} />
+    {/* eye bump + angry glowing eye */}
+    <path d="M -150 -40 Q -140 -200 -20 -190 Q 70 -170 40 -80 Z" fill={G1} stroke={KK} strokeWidth={12} />
+    <ellipse cx={-40} cy={-128} rx={42} ry={34} fill="#FFD23A" stroke={KK} strokeWidth={8} />
+    <ellipse cx={-36} cy={-128} rx={9} ry={28} fill={KK} />
+    <circle cx={-52} cy={-142} r={7} fill="#FFFFFF" />
+    <path d="M -110 -168 L 30 -140" stroke={KK} strokeWidth={16} strokeLinecap="round" />
+    {/* drool */}
+    <Drool x={230} y={-60} len={110} />
+    <Drool x={410} y={-150} len={150} />
+    <Drool x={120} y={100} len={60} />
+  </g>
+);
+const Splash: React.FC<{ x: number; y: number; s?: number; flip?: boolean }> = ({ x, y, s = 1, flip = false }) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+    {[[-180, -60, 50], [-120, -150, 34], [-40, -110, 44], [40, -170, 30], [120, -90, 46], [200, -140, 28], [260, -50, 40]].map(([dx, dy, r], i) => (
+      <g key={i}>
+        <path d={`M ${dx} 0 Q ${dx * 0.8} ${dy * 0.6} ${dx + 10} ${dy}`} stroke={KK} strokeWidth={30} fill="none" strokeLinecap="round" />
+        <path d={`M ${dx} 0 Q ${dx * 0.8} ${dy * 0.6} ${dx + 10} ${dy}`} stroke="#E8F7FF" strokeWidth={18} fill="none" strokeLinecap="round" />
+        <circle cx={dx + 20} cy={dy - r} r={r * 0.35} fill="#E8F7FF" stroke={KK} strokeWidth={5} />
+      </g>
+    ))}
+    {[-200, -110, -20, 70, 160, 250].map((dx, i) => <circle key={i} cx={dx} cy={8 + (i % 2) * 10} r={34 + (i % 3) * 8} fill="#E8F7FF" stroke={KK} strokeWidth={6} />)}
+  </g>
+);
+// the terrified boy: stumbling back, arms flailing, red strap on his wrist
+const ScaredBoy: React.FC<{ cx: number; cy: number; s?: number }> = ({ cx, cy, s = 1 }) => {
+  const SKIN = "#FF9A2E";
+  return (
+    <g transform={`translate(${cx} ${cy}) scale(${s})`}>
+      {/* motion wobble lines */}
+      {[-1, 1].map((d) => (
+        <g key={d}>
+          <path d={`M ${d * 250} 60 q ${d * 30} 20 ${d * 10} 60`} stroke={KK} strokeWidth={8} fill="none" strokeLinecap="round" />
+          <path d={`M ${d * 290} 30 q ${d * 30} 30 ${d * 10} 80`} stroke={KK} strokeWidth={8} fill="none" strokeLinecap="round" />
+        </g>
+      ))}
+      {/* legs */}
+      {comicLimb("M -20 250 Q -60 340 -110 430", 30, SKIN)}
+      {comicLimb("M 20 250 Q 90 320 70 380 Q 120 400 170 380", 30, SKIN)}
+      {/* body */}
+      <path d="M -70 120 Q -90 260 -10 280 Q 80 290 70 130 Z" fill={SKIN} stroke={KK} strokeWidth={10} />
+      {/* arms flailing */}
+      {comicLimb("M -60 150 Q -170 140 -230 70", 26, SKIN)}
+      {comicLimb("M 60 150 Q 180 110 230 20", 26, SKIN)}
+      <circle cx={-236} cy={64} r={24} fill={SKIN} stroke={KK} strokeWidth={8} />
+      <circle cx={236} cy={14} r={24} fill={SKIN} stroke={KK} strokeWidth={8} />
+      {/* the red strap */}
+      <path d="M 196 58 L 226 82" stroke={KK} strokeWidth={30} strokeLinecap="round" />
+      <path d="M 196 58 L 226 82" stroke="#E8283C" strokeWidth={18} strokeLinecap="round" />
+      {/* head */}
+      <circle cx={0} cy={0} r={125} fill={SKIN} stroke={KK} strokeWidth={11} />
+      <path d="M -85 -70 Q -40 -112 20 -108" stroke="#FFC27A" strokeWidth={15} strokeLinecap="round" fill="none" />
+      {/* huge terrified eyes, pupils darting toward the right croc */}
+      {[-46, 46].map((ex, i) => (
+        <g key={ex}>
+          <ellipse cx={ex} cy={-18} rx={40} ry={50} fill="#FFFFFF" stroke={KK} strokeWidth={8} />
+          <circle cx={ex + (i ? 10 : -10)} cy={-10} r={10} fill={KK} />
+        </g>
+      ))}
+      <path d="M -96 -70 Q -60 -82 -22 -112 M 96 -70 Q 60 -82 22 -112" stroke={KK} strokeWidth={11} strokeLinecap="round" fill="none" />
+      {/* screaming mouth */}
+      <path d="M -40 70 Q -36 40 0 38 Q 36 40 40 70 Q 44 118 0 118 Q -44 118 -40 70 Z" fill="#6E1622" stroke={KK} strokeWidth={8} />
+      <path d="M -22 104 Q 0 88 22 104 Q 12 114 0 114 Q -12 114 -22 104 Z" fill="#F07A8A" />
+      {/* sweat flying */}
+      {[[-150, -80, -20], [150, -110, 25], [-120, -150, -35], [175, -40, 35], [110, -40, 0]].map(([x, y, r], i) => (
+        <path key={i} d="M 0 -26 Q 13 -6 13 4 A 13 13 0 1 1 -13 4 Q -13 -6 0 -26 Z" transform={`translate(${x} ${y}) rotate(${r})`} fill="#7FD3FF" stroke={KK} strokeWidth={5} />
+      ))}
+    </g>
+  );
+};
+const BigLabel: React.FC<{ x: number; y: number; text: string; fill: string; size: number; rot?: number }> = ({ x, y, text, fill, size, rot = 0 }) => (
+  <g transform={`rotate(${rot} ${x} ${y})`} fontFamily="Luckiest Guy" fontSize={size}>
+    <text x={x + 12} y={y + 12} fill={KK} stroke={KK} strokeWidth={28} strokeLinejoin="round">{text}</text>
+    <text x={x} y={y} fill={fill} stroke={KK} strokeWidth={24} strokeLinejoin="round" paintOrder="stroke">{text}</text>
+  </g>
+);
+export const ThumbCrocF: React.FC = () => {
+  useT();
+  return (
+    <Thumb>
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 40%, #DDE8B0 0%, #9DB874 35%, #4F7046 70%, #2C4430 100%)" }} />
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+        {/* far misty trees */}
+        {[160, 480, 820, 1120, 1440, 1760].map((x, i) => (
+          <g key={i} opacity={0.45}>
+            <rect x={x - 18} y={260} width={36} height={420} fill="#5E7A52" />
+            <ellipse cx={x} cy={240} rx={170} ry={110} fill="#6F8F5E" />
+          </g>
+        ))}
+        {/* near trunks at the edges */}
+        <path d="M -40 0 L 120 0 Q 90 300 150 700 L -40 700 Z" fill="#5A4030" stroke={KK} strokeWidth={10} />
+        <path d="M 1960 0 L 1800 0 Q 1830 300 1770 700 L 1960 700 Z" fill="#5A4030" stroke={KK} strokeWidth={10} />
+        {/* canopy + hanging vines with moss */}
+        <path d="M 0 0 L 1920 0 L 1920 70 Q 1600 140 1300 60 Q 960 150 620 60 Q 300 140 0 70 Z" fill="#355C2C" stroke={KK} strokeWidth={10} />
+        <path d="M 150 60 Q 700 230 1250 50 Q 1500 160 1780 60" stroke="#5A4030" strokeWidth={22} fill="none" strokeLinecap="round" />
+        <path d="M 150 60 Q 700 230 1250 50 Q 1500 160 1780 60" stroke={KK} strokeWidth={6} fill="none" opacity={0.6} />
+        {[[420, 150, 170], [760, 190, 120], [1080, 120, 200], [1420, 110, 150], [1650, 90, 110]].map(([x, y, len], i) => (
+          <g key={i}>
+            <path d={`M ${x} ${y} Q ${x + 12} ${y + len * 0.5} ${x - 6} ${y + len}`} stroke={KK} strokeWidth={14} fill="none" strokeLinecap="round" />
+            <path d={`M ${x} ${y} Q ${x + 12} ${y + len * 0.5} ${x - 6} ${y + len}`} stroke="#6E9A4A" strokeWidth={7} fill="none" strokeLinecap="round" />
+            <path d={`M ${x - 16} ${y + len * 0.4} q 16 30 0 60 q 18 -10 30 -50 Z`} fill="#7FA552" stroke={KK} strokeWidth={4} />
+          </g>
+        ))}
+        {/* water */}
+        <rect x={0} y={660} width={1920} height={420} fill="#4E7A62" />
+        <path d="M 0 660 L 1920 660" stroke={KK} strokeWidth={8} />
+        {Array.from({ length: 14 }, (_, i) => (
+          <path key={i} d={`M ${(i * 211) % 1900} ${720 + ((i * 97) % 320)} q 40 -14 80 0 q 40 14 80 0`} stroke="#CFE8D8" strokeWidth={6} fill="none" opacity={0.7} />
+        ))}
+        {[[1500, 1020], [380, 1040]].map(([x, y], i) => (
+          <path key={i} d={`M ${x} ${y} a 60 22 0 1 1 1 0 Z`} fill="#6FA552" stroke={KK} strokeWidth={6} />
+        ))}
+        {/* mudbank */}
+        <path d="M 700 940 Q 760 860 960 855 Q 1170 860 1230 940 Q 1080 990 960 985 Q 820 990 700 940 Z" fill="#8A6A44" stroke={KK} strokeWidth={10} />
+        <path d="M 760 905 q 10 -30 20 0 M 1150 905 q 10 -34 20 0 M 900 870 q 8 -24 16 0" stroke="#3F6E2E" strokeWidth={8} fill="none" strokeLinecap="round" />
+        {/* the crocodiles */}
+        <g transform="translate(260 680) rotate(-8) scale(1.05)">
+          <ComicCroc />
+        </g>
+        <g transform="translate(1660 660) scale(-1.05 1.05) rotate(-8)">
+          <ComicCroc />
+        </g>
+        <Splash x={200} y={900} s={1.1} />
+        <Splash x={1720} y={890} s={1.1} flip />
+        {/* the boy */}
+        <ScaredBoy cx={960} cy={455} s={1.0} />
+        <BigLabel x={60} y={250} text="MY" fill="#FFF7E0" size={210} rot={-4} />
+        <BigLabel x={60} y={460} text="FAMILY" fill="#FFC21A" size={210} rot={-4} />
+      </svg>
     </Thumb>
   );
 };
