@@ -2064,6 +2064,52 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
     0.5,
   );
 }
+// ======================= WEALTH FILM =======================
+// ---------- COINS: a handful of coins clinking ----------
+{
+  const hits = Array.from({ length: 9 }, (_, k) => ({ at: 0.03 + k * 0.055 + rand() * 0.03, f: 2600 + rand() * 2400 }));
+  writeWav("coins", make(0.85, (t) => hits.reduce((s, h) => {
+    const u = t - h.at;
+    if (u < 0) return s;
+    const e = Math.exp(-u * 28);
+    return s + e * (Math.sin(2 * Math.PI * h.f * u) + 0.6 * Math.sin(2 * Math.PI * h.f * 1.52 * u) + 0.3 * Math.sin(2 * Math.PI * h.f * 2.71 * u));
+  }, 0)), 0.6);
+}
+// ---------- LEVELUP: rising neon arpeggio ----------
+{
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  writeWav("levelup", make(0.75, (t) => {
+    const k = Math.min(3, Math.floor(t / 0.09));
+    const u = t - k * 0.09;
+    const f = notes[k];
+    const e = Math.exp(-u * (k === 3 ? 4 : 14));
+    const sq = Math.sign(Math.sin(2 * Math.PI * f * t)) * 0.35 + Math.sin(2 * Math.PI * f * t);
+    return sq * e;
+  }), 0.55);
+}
+// ---------- REGISTER: cash register "cha-ching" ----------
+{
+  const f = svf();
+  writeWav("register", make(0.9, (t) => {
+    const clack = t < 0.06 ? f(noise(), 3000, 0.4).band * Math.exp(-t * 60) * 1.5 : 0;
+    const u = t - 0.08;
+    const bell = u > 0 ? Math.exp(-u * 5) * (Math.sin(2 * Math.PI * 1760 * u) + 0.7 * Math.sin(2 * Math.PI * 2637 * u) + 0.4 * Math.sin(2 * Math.PI * 3520 * u)) : 0;
+    return clack + bell * 0.8;
+  }), 0.6);
+}
+// ---------- CRASHDOWN: market crash, a falling tone into a low boom ----------
+{
+  const f = svf();
+  let ph = 0;
+  writeWav("crashdown", make(1.6, (t) => {
+    const fr = 900 * Math.exp(-t * 2.4) + 50;
+    ph += (2 * Math.PI * fr) / SR;
+    const tone = Math.sin(ph) * Math.exp(-t * 1.2) * 0.7;
+    const u = t - 0.9;
+    const boom = u > 0 ? (Math.sin(2 * Math.PI * 45 * u) + f(noise(), 200).low * 1.5) * Math.exp(-u * 4) : 0;
+    return tone + boom;
+  }), 0.7);
+}
 }
 
 console.log("All sound effects generated in public/sfx/");

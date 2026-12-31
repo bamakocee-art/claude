@@ -1,0 +1,26 @@
+{
+  "penny": {
+    "from": 2839,
+    "to": 3540,
+    "introFrames": 151,
+    "endFrames": 183,
+    "introWav": "public/voice/wealth-shorts/penny-intro-0.wav",
+    "outroWav": "public/voice/wealth-shorts/penny-outro-0.wav"
+  },
+  "crash": {
+    "from": 4503,
+    "to": 5435,
+    "introFrames": 117,
+    "endFrames": 99,
+    "introWav": "public/voice/wealth-shorts/crash-intro-0.wav",
+    "outroWav": "public/voice/wealth-shorts/crash-outro-0.wav"
+  },
+  "billion": {
+    "from": 6818,
+    "to": 7754,
+    "introFrames": 135,
+    "endFrames": 135,
+    "introWav": "public/voice/wealth-shorts/billion-intro-0.wav",
+    "outroWav": "public/voice/wealth-shorts/billion-outro-0.wav"
+  }
+}

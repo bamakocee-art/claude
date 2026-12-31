@@ -39,6 +39,9 @@ import { WishMachineFilm, WISH_FRAMES } from "./films/wish/Wish";
 import { AbyssFilm, ABYSS_FRAMES } from "./films/abyss/Abyss";
 import { DogsFilm, DOGS_FRAMES } from "./films/dogs/Dogs";
 import { CrocFilm, CROC_FRAMES } from "./films/croc/Croc";
+import { WealthFilm, WEALTH_FRAMES } from "./films/wealth/Wealth";
+import { ShortWealthPenny, ShortWealthCrash, ShortWealthBillion, wealthShortFrames } from "./films/wealth/Shorts";
+import { ThumbWealthA, ThumbWealthB, ThumbWealthC, ThumbWealthD } from "./films/wealth/Thumbnails";
 import { ShortCrocJaws, ShortCrocMother, ShortCrocScar, crocShortFrames } from "./films/croc/Shorts";
 import { ThumbCrocA, ThumbCrocB, ThumbCrocC, ThumbCrocD, ThumbCrocE, ThumbCrocF } from "./films/croc/Thumbnails";
 import { ThumbDogsA, ThumbDogsB, ThumbDogsC, ThumbDogsD } from "./films/dogs/Thumbnails";
@@ -79,6 +82,18 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="RaisedByOrcas" component={RaisedByOrcas} durationInFrames={ORCAS_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="WishMachine" component={WishMachineFilm} durationInFrames={WISH_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByCrocodiles" component={CrocFilm} durationInFrames={CROC_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="SevenLevelsOfWealth" component={WealthFilm} durationInFrames={WEALTH_FRAMES} fps={30} width={1920} height={1080} />
+      <Folder name="SevenLevelsOfWealth-Shorts">
+        <Composition id="Short-Wealth-Penny" component={ShortWealthPenny} durationInFrames={wealthShortFrames("penny")} fps={30} width={1080} height={1920} />
+        <Composition id="Short-Wealth-Crash" component={ShortWealthCrash} durationInFrames={wealthShortFrames("crash")} fps={30} width={1080} height={1920} />
+        <Composition id="Short-Wealth-Billion" component={ShortWealthBillion} durationInFrames={wealthShortFrames("billion")} fps={30} width={1080} height={1920} />
+      </Folder>
+      <Folder name="SevenLevelsOfWealth-Thumbnails">
+        <Composition id="Thumb-WealthA" component={ThumbWealthA} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-WealthB" component={ThumbWealthB} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-WealthC" component={ThumbWealthC} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-WealthD" component={ThumbWealthD} durationInFrames={1} fps={30} width={1280} height={720} />
+      </Folder>
       <Folder name="RaisedByCrocodiles-Shorts">
         <Composition id="Short-Croc-Jaws" component={ShortCrocJaws} durationInFrames={crocShortFrames("jaws")} fps={30} width={1080} height={1920} />
         <Composition id="Short-Croc-Scar" component={ShortCrocScar} durationInFrames={crocShortFrames("scar")} fps={30} width={1080} height={1920} />

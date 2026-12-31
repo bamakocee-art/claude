@@ -1,0 +1,100 @@
+{
+  "film": "wealth-shorts",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 820,
+  "scenes": [
+    {
+      "id": "penny-intro",
+      "from": 0,
+      "durationInFrames": 151,
+      "voiceSeconds": 4.7573,
+      "chunks": [
+        {
+          "file": "voice/wealth-shorts/penny-intro-0.wav",
+          "text": "Would you take one million dollars, or a penny that doubles every day for a month?",
+          "tokens": 82,
+          "seconds": 4.7573,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "penny-outro",
+      "from": 151,
+      "durationInFrames": 183,
+      "voiceSeconds": 5.8453,
+      "chunks": [
+        {
+          "file": "voice/wealth-shorts/penny-outro-0.wav",
+          "text": "Now watch what happens when he uses that trick on real money. The full video is on the channel.",
+          "tokens": 100,
+          "seconds": 5.8453,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "crash-intro",
+      "from": 334,
+      "durationInFrames": 117,
+      "voiceSeconds": 3.6267,
+      "chunks": [
+        {
+          "file": "voice/wealth-shorts/crash-intro-0.wav",
+          "text": "He had just become a millionaire. Then the stock market crashed.",
+          "tokens": 67,
+          "seconds": 3.6267,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "crash-outro",
+      "from": 451,
+      "durationInFrames": 99,
+      "voiceSeconds": 3.0293,
+      "chunks": [
+        {
+          "file": "voice/wealth-shorts/crash-outro-0.wav",
+          "text": "Does he sell everything? Find out in the full video.",
+          "tokens": 55,
+          "seconds": 3.0293,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "billion-intro",
+      "from": 550,
+      "durationInFrames": 135,
+      "voiceSeconds": 4.2453,
+      "chunks": [
+        {
+          "file": "voice/wealth-shorts/billion-intro-0.wav",
+          "text": "If one dollar was one second, how long would a billion dollars take?",
+          "tokens": 71,
+          "seconds": 4.2453,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "billion-outro",
+      "from": 685,
+      "durationInFrames": 135,
+      "voiceSeconds": 4.224,
+      "chunks": [
+        {
+          "file": "voice/wealth-shorts/billion-outro-0.wav",
+          "text": "And all of it started with one dollar. The full story is on the channel.",
+          "tokens": 74,
+          "seconds": 4.224,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

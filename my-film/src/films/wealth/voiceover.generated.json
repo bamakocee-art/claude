@@ -1,0 +1,422 @@
+{
+  "film": "wealth",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 8047,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 262,
+      "voiceSeconds": 8.4827,
+      "chunks": [
+        {
+          "file": "voice/wealth/s01-hook-0.wav",
+          "text": "This man's money earns more in five hours than his first job paid in a whole year.",
+          "tokens": 87,
+          "seconds": 5.1627,
+          "fromFrame": 0
+        },
+        {
+          "file": "voice/wealth/s01-hook-1.wav",
+          "text": "Ten years ago, he had minus twenty thousand dollars.",
+          "tokens": 59,
+          "seconds": 3.2,
+          "fromFrame": 158
+        }
+      ]
+    },
+    {
+      "id": "s02-levels",
+      "from": 262,
+      "durationInFrames": 366,
+      "voiceSeconds": 11.9467,
+      "chunks": [
+        {
+          "file": "voice/wealth/s02-levels-0.wav",
+          "text": "There are seven levels of wealth, and each one needs about ten times more money than the last. So why was the jump to the top, nine hundred million dollars, faster than the jump out of the bottom?",
+          "tokens": 207,
+          "seconds": 11.9467,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s03-debt",
+      "from": 628,
+      "durationInFrames": 302,
+      "voiceSeconds": 9.8133,
+      "chunks": [
+        {
+          "file": "voice/wealth/s03-debt-0.wav",
+          "text": "Level one: below zero. Twenty thousand dollars of debt. And at twenty percent interest, that debt grows by about eleven dollars every single day.",
+          "tokens": 158,
+          "seconds": 9.8133,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s04-minimum",
+      "from": 930,
+      "durationInFrames": 241,
+      "voiceSeconds": 7.7653,
+      "chunks": [
+        {
+          "file": "voice/wealth/s04-minimum-0.wav",
+          "text": "He pays the minimum, and the number barely moves. Because most of every payment isn't paying off the debt. It's paying the interest.",
+          "tokens": 134,
+          "seconds": 7.7653,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s05-snowball",
+      "from": 1171,
+      "durationInFrames": 391,
+      "voiceSeconds": 12.7573,
+      "chunks": [
+        {
+          "file": "voice/wealth/s05-snowball-0.wav",
+          "text": "So he flips it. He kills the smallest debt first, then rolls that payment into the next one. People call it the debt snowball. Fourteen months later, he sees a number he's never seen before. Zero.",
+          "tokens": 217,
+          "seconds": 12.7573,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s06-level2",
+      "from": 1562,
+      "durationInFrames": 305,
+      "voiceSeconds": 9.8987,
+      "chunks": [
+        {
+          "file": "voice/wealth/s06-level2-0.wav",
+          "text": "Level two: zero to ten thousand dollars. And here's the strange part. About half of all adults on Earth have less than that. He's just caught up with them.",
+          "tokens": 165,
+          "seconds": 9.8987,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s07-coin",
+      "from": 1867,
+      "durationInFrames": 326,
+      "voiceSeconds": 10.6027,
+      "chunks": [
+        {
+          "file": "voice/wealth/s07-coin-0.wav",
+          "text": "But one surprise bill could knock him straight back to level one. A broken phone. A car repair. So he saves his very first dollar, and promises never to spend it.",
+          "tokens": 177,
+          "seconds": 10.6027,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s08-rule",
+      "from": 2193,
+      "durationInFrames": 316,
+      "voiceSeconds": 10.2827,
+      "chunks": [
+        {
+          "file": "voice/wealth/s08-rule-0.wav",
+          "text": "Why keep one dollar? Because that coin is a rule. Money comes in, and a piece of it stays. That one rule is the whole difference between level two and level three.",
+          "tokens": 170,
+          "seconds": 10.2827,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s09-level3",
+      "from": 2509,
+      "durationInFrames": 330,
+      "voiceSeconds": 10.7307,
+      "chunks": [
+        {
+          "file": "voice/wealth/s09-level3-0.wav",
+          "text": "Level three: grocery freedom. Ten thousand to a hundred thousand. He stops checking prices at the supermarket. But something strange starts happening while he sleeps.",
+          "tokens": 182,
+          "seconds": 10.7307,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s10-doubling",
+      "from": 2839,
+      "durationInFrames": 395,
+      "voiceSeconds": 12.8853,
+      "chunks": [
+        {
+          "file": "voice/wealth/s10-doubling-0.wav",
+          "text": "His savings start earning money on their own. At about seven percent a year, money doubles roughly every ten years. It's called the rule of seventy-two. And doubling is a lot more dangerous than it sounds.",
+          "tokens": 213,
+          "seconds": 12.8853,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s11-penny",
+      "from": 3234,
+      "durationInFrames": 306,
+      "voiceSeconds": 9.92,
+      "chunks": [
+        {
+          "file": "voice/wealth/s11-penny-0.wav",
+          "text": "One penny, doubled every day for a month, becomes more than five million dollars. And the craziest part? Most of that money shows up in the last few days.",
+          "tokens": 163,
+          "seconds": 9.92,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s12-level4",
+      "from": 3540,
+      "durationInFrames": 403,
+      "voiceSeconds": 13.1627,
+      "chunks": [
+        {
+          "file": "voice/wealth/s12-level4-0.wav",
+          "text": "Level four: restaurant freedom. A hundred thousand to a million. He orders without looking at the prices. His money now earns more than some people's salaries. So what's stopping him from going higher?",
+          "tokens": 209,
+          "seconds": 13.1627,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s13-truck",
+      "from": 3943,
+      "durationInFrames": 245,
+      "voiceSeconds": 7.9147,
+      "chunks": [
+        {
+          "file": "voice/wealth/s13-truck-0.wav",
+          "text": "His job. A salary can only grow so fast. So he risks almost everything on one idea. A tiny noodle truck.",
+          "tokens": 127,
+          "seconds": 7.9147,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s14-growth",
+      "from": 4188,
+      "durationInFrames": 315,
+      "voiceSeconds": 10.2187,
+      "chunks": [
+        {
+          "file": "voice/wealth/s14-growth-0.wav",
+          "text": "Month one, almost no customers. Month six, a line around the block. Month eighteen, five trucks. And then the numbers start doing something he didn't expect.",
+          "tokens": 170,
+          "seconds": 10.2187,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s15-level5",
+      "from": 4503,
+      "durationInFrames": 331,
+      "voiceSeconds": 10.7733,
+      "chunks": [
+        {
+          "file": "voice/wealth/s15-level5-0.wav",
+          "text": "Level five: one million dollars. Travel freedom. Only about one adult in a hundred on Earth is a millionaire. And that's exactly when the stock market crashes.",
+          "tokens": 170,
+          "seconds": 10.7733,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s16-crash",
+      "from": 4834,
+      "durationInFrames": 357,
+      "voiceSeconds": 11.648,
+      "chunks": [
+        {
+          "file": "voice/wealth/s16-crash-0.wav",
+          "text": "How bad can it get? In two thousand eight, the American stock market fell by more than half from its peak. His investments are cut in half. His trucks lose a third of their customers.",
+          "tokens": 192,
+          "seconds": 11.648,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s17-shadow",
+      "from": 5191,
+      "durationInFrames": 94,
+      "voiceSeconds": 2.88,
+      "chunks": [
+        {
+          "file": "voice/wealth/s17-shadow-0.wav",
+          "text": "Sell everything. You were never meant to be up here.",
+          "tokens": 50,
+          "seconds": 2.88,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s18-hold",
+      "from": 5285,
+      "durationInFrames": 150,
+      "voiceSeconds": 4.736,
+      "chunks": [
+        {
+          "file": "voice/wealth/s18-hold-0.wav",
+          "text": "Everyone around him sells at the bottom. He makes one decision. He doesn't.",
+          "tokens": 82,
+          "seconds": 4.736,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s19-recover",
+      "from": 5435,
+      "durationInFrames": 391,
+      "voiceSeconds": 12.7787,
+      "chunks": [
+        {
+          "file": "voice/wealth/s19-recover-0.wav",
+          "text": "Was that right? The market took years to recover. Then it climbed far higher than before. The people who sold had locked in their losses. He's still holding. And now the snowball starts rolling downhill.",
+          "tokens": 209,
+          "seconds": 12.7787,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s20-level6",
+      "from": 5826,
+      "durationInFrames": 398,
+      "voiceSeconds": 13.0133,
+      "chunks": [
+        {
+          "file": "voice/wealth/s20-level6-0.wav",
+          "text": "Level six: house freedom. Ten million to a hundred million. Two hundred trucks in twelve cities. He can buy almost any house he likes. But he notices his money is growing faster than he can spend it.",
+          "tokens": 220,
+          "seconds": 13.0133,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s21-answer",
+      "from": 6224,
+      "durationInFrames": 238,
+      "voiceSeconds": 7.6587,
+      "chunks": [
+        {
+          "file": "voice/wealth/s21-answer-0.wav",
+          "text": "At this level, one good year earns more than his first ten years of work combined. And this is the answer to the jump.",
+          "tokens": 121,
+          "seconds": 7.6587,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s22-ownership",
+      "from": 6462,
+      "durationInFrames": 356,
+      "voiceSeconds": 11.6053,
+      "chunks": [
+        {
+          "file": "voice/wealth/s22-ownership-0.wav",
+          "text": "At level one, he was the one doing the work. At level seven, the money does it. And a company that makes big profits can sell for twenty or thirty times what it earns in a single year.",
+          "tokens": 196,
+          "seconds": 11.6053,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s23-level7",
+      "from": 6818,
+      "durationInFrames": 363,
+      "voiceSeconds": 11.8187,
+      "chunks": [
+        {
+          "file": "voice/wealth/s23-level7-0.wav",
+          "text": "So he sells the noodle company. Overnight, one billion dollars. Level seven. There are only about three thousand billionaires on the whole planet. But how much is a billion, really?",
+          "tokens": 191,
+          "seconds": 11.8187,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s24-seconds",
+      "from": 7181,
+      "durationInFrames": 213,
+      "voiceSeconds": 6.848,
+      "chunks": [
+        {
+          "file": "voice/wealth/s24-seconds-0.wav",
+          "text": "If one dollar was one second, a million dollars would be eleven days. A billion would be thirty-one years.",
+          "tokens": 109,
+          "seconds": 6.848,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s25-perminute",
+      "from": 7394,
+      "durationInFrames": 360,
+      "voiceSeconds": 11.7333,
+      "chunks": [
+        {
+          "file": "voice/wealth/s25-perminute-0.wav",
+          "text": "And at five percent a year, a billion dollars earns fifty million. That's about ninety-five dollars every minute, even while he sleeps. His first year's salary, every five hours.",
+          "tokens": 186,
+          "seconds": 11.7333,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s26-ending",
+      "from": 7754,
+      "durationInFrames": 126,
+      "voiceSeconds": 3.9253,
+      "chunks": [
+        {
+          "file": "voice/wealth/s26-ending-0.wav",
+          "text": "And every level of it started with one dollar he refused to spend.",
+          "tokens": 73,
+          "seconds": 3.9253,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 7880,
+      "durationInFrames": 167,
+      "voiceSeconds": 5.312,
+      "chunks": [
+        {
+          "file": "voice/wealth/title-0.wav",
+          "text": "Every level needed ten times more money. But by the end, the money climbed for him.",
+          "tokens": 91,
+          "seconds": 5.312,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

@@ -32,7 +32,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | "goggles" | "beanie" | "whistle" | "crown" | "mitten" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | "goggles" | "beanie" | "whistle" | "crown" | "mitten" | "coin" | null;
   tint?: string; // body colour override (other people: friends, passers-by)
   hair?: boolean; // a ponytail (his friend)
   capSmall?: number; // "cap": 0 = fits, 1 = far too small, perched on top of a big head
@@ -417,6 +417,17 @@ export const Character: React.FC<Props> = ({
               <path d={`M 28 ${headY + 66} Q ${40 + Math.sin(t * 0.08) * 4} ${headY + 110} ${30 + Math.sin(t * 0.08) * 6} ${bodyY + 24}`} stroke={ink} strokeWidth={17} fill="none" strokeLinecap="round" />
               <path d={`M 28 ${headY + 66} Q ${40 + Math.sin(t * 0.08) * 4} ${headY + 110} ${30 + Math.sin(t * 0.08) * 6} ${bodyY + 24}`} stroke={st.scarf} strokeWidth={12} fill="none" strokeLinecap="round" />
               <rect x={16 + Math.sin(t * 0.08) * 6} y={bodyY + 18} width={30} height={26} rx={6} fill="#E4DCCB" stroke={ink} strokeWidth={2.5} />
+            </g>
+          ) : null}
+          {item === "coin" && !shadow ? (
+            <g>
+              {/* his first saved dollar: a coin on a thin cord around the neck */}
+              <path d={`M -26 ${headY + 64} Q -4 ${bodyY + 8} 4 ${bodyY + 14} Q 14 ${bodyY + 8} 30 ${headY + 64}`} stroke={ink} strokeWidth={3} fill="none" />
+              <g transform={`translate(${4 + Math.sin(t * 0.08) * 2} ${bodyY + 30}) rotate(${Math.sin(t * 0.08) * 8})`}>
+                <circle r={16} fill={st.scarf} stroke={ink} strokeWidth={2.5} />
+                <circle r={10} fill="none" stroke={ink} strokeWidth={1.5} opacity={0.7} />
+                <path d="M 0 -6 L 0 6 M -4 -3 Q 0 -6 4 -3 Q 0 0 -4 3 Q 0 6 4 3" stroke={ink} strokeWidth={1.6} fill="none" />
+              </g>
             </g>
           ) : null}
           {item === "whistle" && !shadow ? (

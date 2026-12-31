@@ -1,0 +1,167 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chunks": [
+        "This man's money earns more in five hours than his first job paid in a whole year.",
+        "Ten years ago, he had minus twenty thousand dollars."
+      ]
+    },
+    {
+      "id": "s02-levels",
+      "chunks": [
+        "There are seven levels of wealth, and each one needs about ten times more money than the last. So why was the jump to the top, nine hundred million dollars, faster than the jump out of the bottom?"
+      ]
+    },
+    {
+      "id": "s03-debt",
+      "chunks": [
+        "Level one: below zero. Twenty thousand dollars of debt. And at twenty percent interest, that debt grows by about eleven dollars every single day."
+      ]
+    },
+    {
+      "id": "s04-minimum",
+      "chunks": [
+        "He pays the minimum, and the number barely moves. Because most of every payment isn't paying off the debt. It's paying the interest."
+      ]
+    },
+    {
+      "id": "s05-snowball",
+      "chunks": [
+        "So he flips it. He kills the smallest debt first, then rolls that payment into the next one. People call it the debt snowball. Fourteen months later, he sees a number he's never seen before. Zero."
+      ]
+    },
+    {
+      "id": "s06-level2",
+      "chunks": [
+        "Level two: zero to ten thousand dollars. And here's the strange part. About half of all adults on Earth have less than that. He's just caught up with them."
+      ]
+    },
+    {
+      "id": "s07-coin",
+      "chunks": [
+        "But one surprise bill could knock him straight back to level one. A broken phone. A car repair. So he saves his very first dollar, and promises never to spend it."
+      ]
+    },
+    {
+      "id": "s08-rule",
+      "chunks": [
+        "Why keep one dollar? Because that coin is a rule. Money comes in, and a piece of it stays. That one rule is the whole difference between level two and level three."
+      ]
+    },
+    {
+      "id": "s09-level3",
+      "chunks": [
+        "Level three: grocery freedom. Ten thousand to a hundred thousand. He stops checking prices at the supermarket. But something strange starts happening while he sleeps."
+      ]
+    },
+    {
+      "id": "s10-doubling",
+      "chunks": [
+        "His savings start earning money on their own. At about seven percent a year, money doubles roughly every ten years. It's called the rule of seventy-two. And doubling is a lot more dangerous than it sounds."
+      ]
+    },
+    {
+      "id": "s11-penny",
+      "chunks": [
+        "One penny, doubled every day for a month, becomes more than five million dollars. And the craziest part? Most of that money shows up in the last few days."
+      ]
+    },
+    {
+      "id": "s12-level4",
+      "chunks": [
+        "Level four: restaurant freedom. A hundred thousand to a million. He orders without looking at the prices. His money now earns more than some people's salaries. So what's stopping him from going higher?"
+      ]
+    },
+    {
+      "id": "s13-truck",
+      "chunks": [
+        "His job. A salary can only grow so fast. So he risks almost everything on one idea. A tiny noodle truck."
+      ]
+    },
+    {
+      "id": "s14-growth",
+      "chunks": [
+        "Month one, almost no customers. Month six, a line around the block. Month eighteen, five trucks. And then the numbers start doing something he didn't expect."
+      ]
+    },
+    {
+      "id": "s15-level5",
+      "chunks": [
+        "Level five: one million dollars. Travel freedom. Only about one adult in a hundred on Earth is a millionaire. And that's exactly when the stock market crashes."
+      ]
+    },
+    {
+      "id": "s16-crash",
+      "chunks": [
+        "How bad can it get? In two thousand eight, the American stock market fell by more than half from its peak. His investments are cut in half. His trucks lose a third of their customers."
+      ]
+    },
+    {
+      "id": "s17-shadow",
+      "chunks": [
+        "Sell everything. You were never meant to be up here."
+      ]
+    },
+    {
+      "id": "s18-hold",
+      "chunks": [
+        "Everyone around him sells at the bottom. He makes one decision. He doesn't."
+      ]
+    },
+    {
+      "id": "s19-recover",
+      "chunks": [
+        "Was that right? The market took years to recover. Then it climbed far higher than before. The people who sold had locked in their losses. He's still holding. And now the snowball starts rolling downhill."
+      ]
+    },
+    {
+      "id": "s20-level6",
+      "chunks": [
+        "Level six: house freedom. Ten million to a hundred million. Two hundred trucks in twelve cities. He can buy almost any house he likes. But he notices his money is growing faster than he can spend it."
+      ]
+    },
+    {
+      "id": "s21-answer",
+      "chunks": [
+        "At this level, one good year earns more than his first ten years of work combined. And this is the answer to the jump."
+      ]
+    },
+    {
+      "id": "s22-ownership",
+      "chunks": [
+        "At level one, he was the one doing the work. At level seven, the money does it. And a company that makes big profits can sell for twenty or thirty times what it earns in a single year."
+      ]
+    },
+    {
+      "id": "s23-level7",
+      "chunks": [
+        "So he sells the noodle company. Overnight, one billion dollars. Level seven. There are only about three thousand billionaires on the whole planet. But how much is a billion, really?"
+      ]
+    },
+    {
+      "id": "s24-seconds",
+      "chunks": [
+        "If one dollar was one second, a million dollars would be eleven days. A billion would be thirty-one years."
+      ]
+    },
+    {
+      "id": "s25-perminute",
+      "chunks": [
+        "And at five percent a year, a billion dollars earns fifty million. That's about ninety-five dollars every minute, even while he sleeps. His first year's salary, every five hours."
+      ]
+    },
+    {
+      "id": "s26-ending",
+      "chunks": [
+        "And every level of it started with one dollar he refused to spend."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "Every level needed ten times more money. But by the end, the money climbed for him."
+      ]
+    }
+  ]
+}

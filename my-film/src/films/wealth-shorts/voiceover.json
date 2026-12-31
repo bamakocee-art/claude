@@ -1,0 +1,40 @@
+{
+  "scenes": [
+    {
+      "id": "penny-intro",
+      "chunks": [
+        "Would you take one million dollars, or a penny that doubles every day for a month?"
+      ]
+    },
+    {
+      "id": "penny-outro",
+      "chunks": [
+        "Now watch what happens when he uses that trick on real money. The full video is on the channel."
+      ]
+    },
+    {
+      "id": "crash-intro",
+      "chunks": [
+        "He had just become a millionaire. Then the stock market crashed."
+      ]
+    },
+    {
+      "id": "crash-outro",
+      "chunks": [
+        "Does he sell everything? Find out in the full video."
+      ]
+    },
+    {
+      "id": "billion-intro",
+      "chunks": [
+        "If one dollar was one second, how long would a billion dollars take?"
+      ]
+    },
+    {
+      "id": "billion-outro",
+      "chunks": [
+        "And all of it started with one dollar. The full story is on the channel."
+      ]
+    }
+  ]
+}
