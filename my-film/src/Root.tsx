@@ -61,6 +61,7 @@ import { ThumbAnimalWarSingle } from "./films/animalwar/Thumbnails";
 import { ThumbLionsSingle } from "./films/lions/Thumbnails";
 import { ThumbApesSingle } from "./films/apes/Thumbnails";
 import { ChannelAvatar, ChannelBanner, ChannelBannerGuides } from "./channel/ChannelArt";
+import { NeonChannelAvatar, NeonChannelBanner, NeonChannelBannerGuides } from "./channel/NeonChannelArt";
 import { ThumbBeforeAfter, ThumbWhyGetUp, ThumbYearLater } from "./films/year-in-bed/Thumbnails";
 import { ARTSTYLES, HOUSE_STYLE } from "./styles/styles";
 
@@ -252,6 +253,9 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Channel-Avatar" component={ChannelAvatar} durationInFrames={1} fps={30} width={800} height={800} />
         <Composition id="Channel-Banner" component={ChannelBanner} durationInFrames={1} fps={30} width={2560} height={1440} />
         <Composition id="Channel-Banner-Guides" component={ChannelBannerGuides} durationInFrames={1} fps={30} width={2560} height={1440} />
+        <Composition id="Channel-Avatar-Neon" component={NeonChannelAvatar} durationInFrames={1} fps={30} width={800} height={800} />
+        <Composition id="Channel-Banner-Neon" component={NeonChannelBanner} durationInFrames={1} fps={30} width={2560} height={1440} />
+        <Composition id="Channel-Banner-Neon-Guides" component={NeonChannelBannerGuides} durationInFrames={1} fps={30} width={2560} height={1440} />
       </Folder>
       <Folder name="YearInBed-Thumbnails">
         <Composition id="Thumb-BeforeAfter" component={ThumbBeforeAfter} durationInFrames={1} fps={30} width={1280} height={720} />
