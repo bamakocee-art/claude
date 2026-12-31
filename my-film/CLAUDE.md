@@ -2,7 +2,7 @@
 
 You are the director and animator of this animated YouTube channel. Follow every rule below for every film, whatever the story is about. The user is not a developer: explain anything they need to do in simple steps.
 
-The channel's look is **pencil sketch**: a hand-drawn cartoon on cream paper. Never copy characters, art or stories from other channels. Our characters are our own, defined below.
+The channel's look is **NEON** (the user's choice from 2026-12-31 on): glowing synthwave line art on a dark night background. Films 1–26 were pencil sketch and stay that way (`SketchStyle`); every new film is neon. Never copy characters, art or stories from other channels. Our characters are our own, defined below.
 
 ## Format
 - 1920x1080, 30 fps. The length comes from the voiceover (see below); aim for whatever the user asks, usually 2–5 minutes.
@@ -56,37 +56,37 @@ Check every row: does it answer the previous row's question? Does it open a new,
 - Mix: `npm run voice` levels every clip to the same loudness with peaks under -3 dBFS. Play the voice at full volume; sound effects and the drone sit under it so every word is clear. Stacked impact sounds (crack + hit + sizzle) under a voice line are the usual cause of clipping, so keep those around 0.2–0.45.
 - Pace check: at 1.05x the narrator speaks about 3.3 words per second, so 1 minute of film is about 200 words of narration.
 
-## Look: pencil sketch on paper
-- **Paper**: cream background `#F3EEE3`, with a light paper-grain texture and a soft vignette over every frame.
-- **Ink**: every outline is dark pencil grey `#2A2A2A`, about 3px. Use no other outline colour.
-- **Hand-drawn lines**: every drawing goes through the `rough` filter, so its edges look hand-drawn. The roughness changes every 4 frames, so lines gently "boil" like hand-drawn animation even when nothing moves.
-- **Shading is hatching**, not gradients: diagonal pencil strokes. Use darker hatching (`hatch`) for near or important shapes, lighter hatching (`hatchLight`) for far or less important ones, and plain paper `#ECE5D6` for some shapes so not everything is hatched.
-- **Side-on view**, like a 2D game, with a pencil floor line across the frame.
-- **Colour is rare and meaningful.** Most of the frame is pencil grey on paper. Colour appears only on the hero, his item, light sources and the Shadow's violet.
-- **Light** comes only from objects in the scene (lamps, screens, windows, fire, the sun, the moon). Show it as a soft coloured-pencil wash (warm yellow `#F2B33D`/`#F2C14E`) plus a pale cone or pool on the floor. Nothing glows unless a source explains it.
-- Props and scenery are simple shapes: boxes, circles and lines. Don't add detailed texture to them; the hatching does the shading.
+## Look: neon line art (the house style, `NEON` in `src/styles/styles.tsx`)
+- **Background**: deep night, a vertical gradient `#07021A` → `#1A0533` → `#07021A`, with a starfield and thin horizontal **scanlines** over every frame (the style's Overlay does this).
+- **Lines glow**: every outline is bright **cyan `#22E4FF`**, about 3–4px, run through the `neon` filter (two blurs merged under the line) so it glows. Use the style's `outline`/`propFilter` values from `useArtStyle()` instead of hard-coding colours.
+- **Shapes are dark**: fills are near-black (`rgba(4,2,16,0.85)`, buildings `#05010F`, far buildings `#0B0322`), so the glowing lines carry the picture. No hatching, no paper.
+- **Floor**: a glowing **magenta `#FF3DF2` perspective grid** (synthwave floor), side-on view like a 2D game.
+- **Colour palette**: cyan `#22E4FF` (outlines, the hero), magenta `#FF3DF2` (accent, the floor, the Shadow), warm yellow `#FFE66D` (windows, lamps, the hero's item), sunset orange `#FF9A3C` (the moon/sun). Add one extra neon colour per film for its subject (e.g. lime `#7CFF4F`, red `#FF3B4E`) so films don't all look the same.
+- **Light** comes from glowing objects in the scene (screens, lamps, fire, the moon). Show it as a soft coloured glow (`Glow`) in that object's neon colour.
+- Props and scenery are simple shapes, boxes, circles and lines, drawn as glowing outlines over dark fills.
+- Counters, labels and captions use the style font **Orbitron** (bundled), bright text `#E9F8FF` with a glow.
 
 ## Main character
-- Coloured with a **marigold pencil wash `#F4B26A`** and pencil outlines.
+- Neon version of the same design: **dark body `#04030C` outlined in glowing cyan `#22E4FF`** (line 4px, limbs 12px wide), glowing cyan eyes and brows.
 - Big round head and no neck. The head sits directly on a small bean-shaped body.
 - Dot eyes, one line for each eyebrow, one line for the mouth. No nose, no ears, no fingers.
 - Long noodle limbs drawn as curved strokes with round ends that bend like rubber.
 - **The eyebrows carry most of the emotion**: angle, height and curve. The mouth line only supports them.
 - He is male ("him/his" in story text).
-- **His item**: after the first stage he gains **one visible item** that suits the story (a scarf, cap, backpack, headphones...) and keeps it for the rest of the film. Give it a coloured-pencil colour (the default is red `#D6455D`).
+- **His item**: after the first stage he gains **one visible item** that suits the story (a scarf, cap, backpack, headphones...) and keeps it for the rest of the film. In neon it glows **yellow `#FFE66D`** by default (the style's `scarf` colour).
+- `Character.tsx` reads these colours from the style automatically: don't pass a `tint` for the hero.
 
 ## The Shadow (his inner voice)
-- The same body shape, but filled in solid dark pencil `#2A2A2A`, and taller than him.
-- Outlined in the accent colour **violet pencil `#6A3FD1`**.
-- Two narrow slit eyes in paper colour. No mouth.
+- The same body shape, solid black, taller than him, outlined in glowing **magenta `#FF3DF2`**.
+- Two narrow glowing magenta slit eyes. No mouth.
 - **He gets bigger as the hero gets weaker** and shrinks when the hero fights back. Tie his scale to the story's low points.
 - He appears with a whoosh and only ever speaks in short, doubting lines.
 
 ## Text
-- Font: **Caveat** (handwriting) for all text. It's bundled in `public/fonts/` and set by the style.
-- **Narrator captions** (optional now that the narrator speaks): short key phrases only, pencil grey, **8 words maximum**, fade in and fade out. Put them where the background is light. If the top of the frame is busy or dark, put them at the bottom over a light area (for example the floor), never over dark objects.
-- **Counters** are bold and readable: dark text with a paper-coloured outline, so they work on light and dark backgrounds.
-- **Shadow lines**: violet `#6A3FD1`, placed beside the Shadow above his head, never covering him.
+- Font: **Orbitron** (bundled in `public/fonts/`, set by the style) for counters, labels and captions. Bright `#E9F8FF` text with a dark outline and a soft glow, so it reads on the dark background.
+- **Narrator captions** (optional now that the narrator speaks): short key phrases only, **8 words maximum**, fade in and fade out. Keep them off busy glowing shapes.
+- **Counters** are bold and readable: bright text, dark outline, glow.
+- **Shadow lines**: magenta `#FF3DF2`, placed beside the Shadow above his head, never covering him.
 - Keep all text inside the frame, even during push-ins.
 
 ## Game feel
@@ -96,7 +96,7 @@ Check every row: does it answer the previous row's question? Does it open a new,
 - When he travels (running, cycling, driving, walking), the background scrolls behind him with parallax: far things move slowly, near things move fast.
 
 ## Animation
-- Everything moves smoothly on every frame. Never a slideshow. Idle breathing, blinking and boiling pencil lines keep still shots alive.
+- Everything moves smoothly on every frame. Never a slideshow. Idle breathing, blinking and a gentle glow flicker keep still shots alive.
 - Squash and stretch on landings, jumps, pops and impacts.
 - Locked camera. Slow push-ins on emotional moments. Hard cuts to close-ups of important objects.
 - Calm shots hold **4–8 seconds**. Montage shots last about **1 second**.
@@ -112,9 +112,10 @@ Check every row: does it answer the previous row's question? Does it open a new,
 ## Title card (the last 12 seconds)
 The narrator may read the grey line over the title card; otherwise it stays silent apart from the typing ticks and chime.
 
-1. Cream paper background. The film's **one word** writes on letter by letter in big pencil-grey handwriting, with a wavy violet (`#6A3FD1`) underline drawn under it.
-2. Then **one pencil-grey line** appears.
-3. Then **one short violet line** appears.
+1. Dark neon background (`titleBg` `#07021A`). The film's **one word** writes on letter by letter in big glowing letters, with a wavy magenta (`#FF3DF2`) underline drawn under it.
+2. Then **one bright line** appears.
+3. Then **one short magenta line** appears.
+(`TitleCard` takes these colours from the style.)
 4. Fade out.
 
 ## Growth rules (apply to EVERY new film — the channel was stuck at 0–21 views)
@@ -140,7 +141,9 @@ These fix what the channel review found. Check each one before calling a film do
 - Left "DAY 1", warm safe daylight: cream walls `#E8D5B7`, tan wood floor `#C89D66`, golden window light `#FFF3C4`. Innocent, bright, everyday. Smooth orange stickman `#FF8C1A` with thick black outline, nervous and sweating, beside a small, cute version of the threat/animal.
 - Right "YEAR N", dark wild survival: navy night sky `#101B33`, brick/slate alley walls `#3A2E3B` and `#1F2937`, purple neon rim light `#B84DFF` and blue moonlight `#60A5FA` for edge separation. The feral stickman (messy hair, ragged clothes, scratches, glowing pale-yellow eyes `#FFF7A8`) beside a giant, fierce version of the animal with glowing red eyes `#FF2A2A`. Change the backgrounds to suit the story (jungle, ice, sea…) but keep the warm-vs-dark contrast.
 - Type: bold tilted comic font (Luckiest Guy, bundled in `public/fonts/`). "DAY 1" solid yellow `#FFE01A`; "YEAR N" a vertical gradient yellow `#FFE01A` → orange `#FF6600`; both with a thick `#111111` stroke and a hard drop shadow. Use the film's real time span in the label (the dogs film is 2 years, so "YEAR 2").
-- Thick, clean comic outlines on characters and props, cel shading, sweat/saliva/spark highlights. This thumbnail style is the one exception to the pencil-sketch look; the films themselves stay pencil sketch.
+- Thick, clean comic outlines on characters and props, cel shading, sweat/saliva/spark highlights.
+
+**Thumbnails in the neon era**: thumbnails should now look like the film: dark night background, glowing neon outlines (cyan hero, the film's subject in its own neon colour), big bright text with a dark outline and glow. The split-screen and bold-cartoon layouts can still be used, re-coloured in neon (DAY 1 side in cooler, calmer neon; YEAR N side in hot magenta/red glow).
 
 **The first 30 seconds.**
 - Frame 1 is the most intense image of the film (mid-action, not a calm intro), with camera motion and sound.
@@ -168,10 +171,10 @@ These fix what the channel review found. Check each one before calling a film do
 **Uploads:** 2–3 long films a week plus daily Shorts beats a long film every day. Hand-off for every film = video + 3 thumbnails + 3 titles + description with chapters + tags (under 500 characters) + 2–3 Shorts.
 
 ## How the code is organised
-- **The house style** is `SKETCH` in `src/styles/styles.tsx`, exported as `HOUSE_STYLE`. Wrap every film in `<HouseStyle>`. All shared components read their colours, font, textures and filters from it, so the look comes for free.
+- **The house style** is `NEON` in `src/styles/styles.tsx`, exported as `HOUSE_STYLE`. Wrap every new film in `<HouseStyle>`. The old pencil films use `<SketchStyle>`; leave them as they are. All shared components read their colours, font, textures and filters from it, so the look comes for free.
 - Shared building blocks are in `src/components/`. Reuse them:
   - `Character.tsx`: the hero and the Shadow (`shadow` prop). It has poses `idle`, `squat`, `run` and `jump`, plus `brow`, `mouth`, `squash`, `scale` and `item`. Add new poses here when a story needs them (sitting, lying down, climbing...).
-  - `Scenery.tsx`: `Defs` (put one in every scene's `<svg>`), `Glow`, `WobblyRect`, `Floor`, `Stars`, `Moon`, `StreetLamp` and `CityScroll`. Add new props here, built from the same pieces, so they get the pencil look.
+  - `Scenery.tsx`: `Defs` (put one in every scene's `<svg>`), `Glow`, `WobblyRect`, `Floor`, `Stars`, `Moon`, `StreetLamp` and `CityScroll`. Add new props here, built from the same pieces, so they pick up the house look (glowing neon outlines).
   - `Overlays.tsx`: `Letterbox`, `DayCounter` (pass any label), `NarratorText`, `ShadowText`, `RepCounter`, `Flash`, `SpeedLines` and `TitleCard`.
   - `Voiceover.tsx`: `voiceScenes()` (locked scene timings from the voiceover manifest) and `VoiceTrack` (plays the narration).
   - `Thumb.tsx`: thumbnail building blocks (`Thumb`, `FrontFace`, `HookText`, `ThumbBolt`, the `THUMB_*` colours and the `sticker`, `glowRed` and `glowWhite` filters; older split-screen pieces too).
@@ -179,7 +182,7 @@ These fix what the channel review found. Check each one before calling a film do
 - Each film gets its own folder, `src/films/<film-name>/`, and its own `<Composition>` in `src/Root.tsx`.
 - `src/films/test/TestFilm.tsx` is a 10-second example showing every piece working together. Copy its structure: scenes as `<Sequence>`s, then a `SoundTrack` component.
 - Use `useCurrentFrame()` (or `useT()`), `interpolate()` and `spring()` for all motion. Never use CSS transitions or animations.
-- Retired experiments (the original dark look, pixel art, neon, paper cut-out and 1930s film) are still in `src/styles/` and in the Studio "StyleTests" folder. Use them only if the user asks.
+- Other styles (pencil sketch, the original dark look, pixel art, paper cut-out and 1930s film) are still in `src/styles/` and in the Studio "StyleTests" folder. Use them only if the user asks.
 
 ## Checking and delivering
 - While working, render stills (`npx remotion still <id> out.png --frame=N`) at key moments and look at them before rendering the whole film.

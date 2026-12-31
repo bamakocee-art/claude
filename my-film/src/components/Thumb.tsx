@@ -2,7 +2,7 @@
 // Each thumbnail is drawn in the films' 1920x1080 space and scaled down.
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { HouseStyle } from "../styles/styles";
+import { SketchStyle } from "../styles/styles";
 import { useArtStyle } from "../styles/StyleContext";
 
 export const PAPER = "#F3EEE3";
@@ -12,7 +12,7 @@ export const VIOLET = "#6A3FD1";
 
 // 1920x1080 artboard scaled to fill the 1280x720 frame.
 export const Thumb: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <HouseStyle>
+  <SketchStyle>
     <AbsoluteFill style={{ background: PAPER, overflow: "hidden" }}>
       <div style={{ position: "absolute", width: 1920, height: 1080, scale: 2 / 3, transformOrigin: "0 0" }}>
         <svg width={0} height={0} style={{ position: "absolute" }}>
@@ -49,7 +49,7 @@ export const Thumb: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         <Grain />
       </div>
     </AbsoluteFill>
-  </HouseStyle>
+  </SketchStyle>
 );
 
 const Grain: React.FC = () => {

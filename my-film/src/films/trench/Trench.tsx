@@ -3,7 +3,7 @@
 import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { HouseStyle } from "../../styles/styles";
+import { SketchStyle } from "../../styles/styles";
 import { useArtStyle, useT } from "../../styles/StyleContext";
 import { Character, headlampPoint, Pose, Pt } from "../../components/Character";
 import { Flash, Letterbox, RepCounter, SpeedLines, TitleCard, titleCardLetterFrames, titleCardUnderlineFrame } from "../../components/Overlays";
@@ -1145,7 +1145,7 @@ const FilmBody: React.FC = () => {
 };
 
 export const Trench: React.FC = () => (
-  <HouseStyle>
+  <SketchStyle>
     <FilmBody />
-  </HouseStyle>
+  </SketchStyle>
 );

@@ -2,7 +2,7 @@
 // Same hero, Shadow and pencil-sketch look as the films.
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { HouseStyle } from "../styles/styles";
+import { SketchStyle } from "../styles/styles";
 import { useArtStyle } from "../styles/StyleContext";
 import { Character } from "../components/Character";
 import { Defs, Glow, Moon, StreetLamp } from "../components/Scenery";
@@ -50,9 +50,9 @@ const AvatarBody: React.FC = () => {
 };
 
 export const ChannelAvatar: React.FC = () => (
-  <HouseStyle>
+  <SketchStyle>
     <AvatarBody />
-  </HouseStyle>
+  </SketchStyle>
 );
 
 // ---------------- banner ----------------
@@ -108,14 +108,14 @@ const BannerBody: React.FC = () => {
 };
 
 export const ChannelBanner: React.FC = () => (
-  <HouseStyle>
+  <SketchStyle>
     <BannerBody />
-  </HouseStyle>
+  </SketchStyle>
 );
 
 // Same banner with YouTube's safe areas drawn on, for checking only.
 export const ChannelBannerGuides: React.FC = () => (
-  <HouseStyle>
+  <SketchStyle>
     <BannerBody />
     <AbsoluteFill>
       <svg width={2560} height={1440}>
@@ -123,5 +123,5 @@ export const ChannelBannerGuides: React.FC = () => (
         <rect x={0} y={508} width={2560} height={423} fill="none" stroke="blue" strokeWidth={3} strokeDasharray="12 12" />
       </svg>
     </AbsoluteFill>
-  </HouseStyle>
+  </SketchStyle>
 );

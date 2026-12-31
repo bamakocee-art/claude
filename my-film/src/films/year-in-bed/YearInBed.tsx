@@ -12,7 +12,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { HouseStyle } from "../../styles/styles";
+import { SketchStyle } from "../../styles/styles";
 import { useArtStyle, useT } from "../../styles/StyleContext";
 import { Character, Pose, Pt } from "../../components/Character";
 import {
@@ -1132,7 +1132,7 @@ const FilmBody: React.FC = () => {
 };
 
 export const YearInBed: React.FC = () => (
-  <HouseStyle>
+  <SketchStyle>
     <FilmBody />
-  </HouseStyle>
+  </SketchStyle>
 );

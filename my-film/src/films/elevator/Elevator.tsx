@@ -12,7 +12,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { HouseStyle } from "../../styles/styles";
+import { SketchStyle } from "../../styles/styles";
 import { useArtStyle, useT } from "../../styles/StyleContext";
 import { Character, Pt } from "../../components/Character";
 import {
@@ -958,7 +958,7 @@ const FilmBody: React.FC = () => {
 };
 
 export const Elevator: React.FC = () => (
-  <HouseStyle>
+  <SketchStyle>
     <FilmBody />
-  </HouseStyle>
+  </SketchStyle>
 );

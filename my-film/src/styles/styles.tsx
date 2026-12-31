@@ -298,10 +298,14 @@ export const VINTAGE: ArtStyle = {
   ),
 };
 
-// THE CHANNEL STYLE: pencil sketch. Every film is wrapped in <HouseStyle>.
-export const HOUSE_STYLE = SKETCH;
+// THE CHANNEL STYLE: neon (the user's choice from 2026-12-31 on). Every NEW film is wrapped in <HouseStyle>.
+export const HOUSE_STYLE = NEON;
 export const HouseStyle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <StyleProvider value={HOUSE_STYLE}>{children}</StyleProvider>
+);
+// The pencil-sketch films made before the switch (films 1–26) stay pinned to their own look.
+export const SketchStyle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <StyleProvider value={SKETCH}>{children}</StyleProvider>
 );
 
 // All styles, including retired experiments (only used if the user asks).
