@@ -151,7 +151,7 @@ export const ThumbWealthD: React.FC = () => (
 
 // E — the "7 LEVELS" column template (the user's reference): one big expressive face per column,
 // clothes and objects get richer from level 1 to 7; columns shade from red (broke) to blue (billionaire).
-const COLS = ["#FF2A3D", "#F0245E", "#D9258A", "#B52BB0", "#8634C9", "#5A4BE0", "#2F6BFF"];
+const COLS = ["#FF3B30", "#E0202A", "#C0161F", "#2450C8", "#2F6BE8", "#3F8CFA", "#5CB4FF"]; // reds (1–3) then blues (4–7), no pink/purple
 const AMOUNTS = ["-$20K", "$1K", "$10K", "$100K", "$1M", "$10M", "$1B"];
 const INK = "#04030C";
 const L = CY; // glowing line colour
