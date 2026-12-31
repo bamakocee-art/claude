@@ -160,7 +160,7 @@ const BannerBody: React.FC<{ guides?: boolean }> = ({ guides = false }) => {
           textShadow: `0 0 8px ${OR}, 0 0 24px ${MG}, 0 3px 0 #07021A`,
         }}
       >
-        WHAT IF…? · NEW STORY EVERY WEEK
+        NEW STORY EVERY WEEK
       </div>
       {Overlay ? <Overlay t={0} /> : null}
     </AbsoluteFill>
