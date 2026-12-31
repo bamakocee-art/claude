@@ -41,7 +41,7 @@ import { DogsFilm, DOGS_FRAMES } from "./films/dogs/Dogs";
 import { CrocFilm, CROC_FRAMES } from "./films/croc/Croc";
 import { WealthFilm, WEALTH_FRAMES } from "./films/wealth/Wealth";
 import { ShortWealthPenny, ShortWealthCrash, ShortWealthBillion, wealthShortFrames } from "./films/wealth/Shorts";
-import { ThumbWealthA, ThumbWealthB, ThumbWealthC, ThumbWealthD } from "./films/wealth/Thumbnails";
+import { ThumbWealthA, ThumbWealthB, ThumbWealthC, ThumbWealthD, ThumbWealthE } from "./films/wealth/Thumbnails";
 import { ShortCrocJaws, ShortCrocMother, ShortCrocScar, crocShortFrames } from "./films/croc/Shorts";
 import { ThumbCrocA, ThumbCrocB, ThumbCrocC, ThumbCrocD, ThumbCrocE, ThumbCrocF } from "./films/croc/Thumbnails";
 import { ThumbDogsA, ThumbDogsB, ThumbDogsC, ThumbDogsD } from "./films/dogs/Thumbnails";
@@ -93,6 +93,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Thumb-WealthB" component={ThumbWealthB} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Thumb-WealthC" component={ThumbWealthC} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Thumb-WealthD" component={ThumbWealthD} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-WealthE" component={ThumbWealthE} durationInFrames={1} fps={30} width={1280} height={720} />
       </Folder>
       <Folder name="RaisedByCrocodiles-Shorts">
         <Composition id="Short-Croc-Jaws" component={ShortCrocJaws} durationInFrames={crocShortFrames("jaws")} fps={30} width={1080} height={1920} />

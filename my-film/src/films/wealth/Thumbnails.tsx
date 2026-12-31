@@ -148,3 +148,52 @@ export const ThumbWealthD: React.FC = () => (
     <line x1={990} y1={0} x2={930} y2={H} stroke="#111111" strokeWidth={22} />
   </NeonThumb>
 );
+
+// E — the "7 LEVELS" column template (the user's reference), our own hero in every column,
+// columns shading from red (level 1, broke) through magenta/purple to blue (level 7, billionaire).
+const COLS = ["#FF2A3D", "#F0245E", "#D9258A", "#B52BB0", "#8634C9", "#5A4BE0", "#2F6BFF"];
+const AMOUNTS = ["-$20K", "$1K", "$10K", "$100K", "$1M", "$10M", "$1B"];
+export const ThumbWealthE: React.FC = () => {
+  const cw = W / 7;
+  return (
+    <NeonThumb bg="#000">
+      {COLS.map((c, i) => {
+        const x = i * cw;
+        const mid = x + cw / 2;
+        const happy = i / 6;
+        return (
+          <g key={i}>
+            <rect x={x} y={0} width={cw + 1} height={H} fill={c} />
+            <rect x={x} y={0} width={cw + 1} height={H} fill="url(#colShade)" />
+            {i === 6 ? <Glow id="lvl7" cx={mid} cy={620} r={190} color={GOLD} intensity={0.85} /> : null}
+            {i === 0 ? <><Bill x={mid - 70} y={520} s={0.55} rot={-14} /><Bill x={mid + 80} y={470} s={0.5} rot={12} /></> : null}
+            {i === 6 ? [0, 1, 2, 3, 4].map((k) => <Coin key={k} x={mid + (k % 2 ? 105 : -105)} y={600 + k * 55} r={20} spin={Math.cos(k * 1.4)} />) : null}
+            <text x={mid} y={210} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={200} fill="#0A0A0A">{i + 1}</text>
+            <text x={mid} y={290} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={62} fill="#0A0A0A">LEVEL</text>
+            <text x={mid} y={360} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={52} fill="#FFFFFF" stroke="#0A0A0A" strokeWidth={10} paintOrder="stroke">{AMOUNTS[i]}</text>
+            <Character
+              x={mid}
+              y={1000}
+              t={0}
+              scale={1.7}
+              brow={1 - 1.6 * happy}
+              mouth={i === 6 ? 1 : -0.6 + 1.4 * happy}
+              mouthOpen={i === 0 ? 0.3 : 0}
+              tired={0}
+              item={i === 6 ? "crown" : i >= 1 ? "coin" : null}
+              facing={1}
+            />
+          </g>
+        );
+      })}
+      <defs>
+        <linearGradient id="colShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity={0.12} />
+          <stop offset="0.6" stopColor="#000000" stopOpacity={0} />
+          <stop offset="1" stopColor="#000000" stopOpacity={0.35} />
+        </linearGradient>
+      </defs>
+      {COLS.slice(1).map((_, i) => <line key={i} x1={(i + 1) * cw} y1={0} x2={(i + 1) * cw} y2={H} stroke="#0A0A0A" strokeWidth={4} opacity={0.5} />)}
+    </NeonThumb>
+  );
+};
