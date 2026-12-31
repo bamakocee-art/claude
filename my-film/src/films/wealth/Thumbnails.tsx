@@ -149,50 +149,276 @@ export const ThumbWealthD: React.FC = () => (
   </NeonThumb>
 );
 
-// E — the "7 LEVELS" column template (the user's reference), our own hero in every column,
-// columns shading from red (level 1, broke) through magenta/purple to blue (level 7, billionaire).
+// E — the "7 LEVELS" column template (the user's reference): one big expressive face per column,
+// clothes and objects get richer from level 1 to 7; columns shade from red (broke) to blue (billionaire).
 const COLS = ["#FF2A3D", "#F0245E", "#D9258A", "#B52BB0", "#8634C9", "#5A4BE0", "#2F6BFF"];
 const AMOUNTS = ["-$20K", "$1K", "$10K", "$100K", "$1M", "$10M", "$1B"];
+const INK = "#04030C";
+const L = CY; // glowing line colour
+const sw = 6;
+
+// the bust: shoulders + clothes that get richer
+const Bust: React.FC<{ lv: number }> = ({ lv }) => {
+  const shirt = ["#3B2A2A", "#1E2A44", "#2A1446", "#0F2A3A", "#103A2A", "#0B0B14", "#0B0B14"][lv];
+  return (
+    <g>
+      <path d="M -134 520 L -132 230 Q -128 150 -60 128 L 60 128 Q 128 150 132 230 L 134 520 Z" fill={shirt} stroke={L} strokeWidth={sw} filter="url(#neon)" />
+      {lv === 0 ? (
+        <g stroke={L} strokeWidth={4} fill="none">
+          {/* ragged shirt: rips + a patch */}
+          <path d="M -70 200 l 14 -18 l 10 20 l 12 -16" />
+          <rect x={30} y={175} width={42} height={34} fill="#5A3A3A" />
+          <path d="M 34 180 l 34 0 M 34 204 l 34 0" strokeDasharray="5 5" />
+        </g>
+      ) : null}
+      {lv === 1 ? <path d="M -34 128 Q 0 160 34 128" stroke={L} strokeWidth={5} fill="none" /> : null}
+      {lv === 2 ? (
+        <g stroke={L} strokeWidth={5} fill="none">
+          {/* hoodie: hood edge + strings */}
+          <path d="M -70 132 Q 0 190 70 132" />
+          <path d="M -20 160 L -24 210 M 20 160 L 24 210" />
+        </g>
+      ) : null}
+      {lv === 3 ? (
+        <g stroke={L} strokeWidth={5} fill="none">
+          {/* collared shirt */}
+          <path d="M -40 128 L 0 172 L 40 128 M -40 128 L -20 160 M 40 128 L 20 160" />
+          {[190, 220, 250].map((y) => <circle key={y} cx={0} cy={y} r={4} fill={L} />)}
+        </g>
+      ) : null}
+      {lv === 4 ? (
+        <g stroke={L} strokeWidth={5} fill="none">
+          {/* blazer over a tee */}
+          <path d="M -60 132 L -18 260 M 60 132 L 18 260" />
+          <path d="M -60 132 L -36 190 L -50 200 M 60 132 L 36 190 L 50 200" />
+        </g>
+      ) : null}
+      {lv >= 5 ? (
+        <g>
+          {/* suit, white shirt, tie (gold at level 7) */}
+          <path d="M -46 128 L 0 200 L 46 128 Z" fill="#E9F8FF" />
+          <path d="M -9 140 L 9 140 L 14 240 L 0 258 L -14 240 Z" fill={lv === 6 ? GOLD : MAGENTA} stroke={INK} strokeWidth={3} />
+          <path d="M -60 132 L -10 230 M 60 132 L 10 230" stroke={L} strokeWidth={5} fill="none" />
+          {lv === 6 ? <path d="M -70 140 Q 0 230 70 140" stroke={GOLD} strokeWidth={7} fill="none" strokeDasharray="10 6" filter="url(#neon)" /> : null}
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+// a big expressive face, centred at 0,0, radius 125
+const Face: React.FC<{ lv: number }> = ({ lv }) => {
+  const R = 125;
+  const eyeY = -10;
+  const ex = 44;
+  const eye = (x: number) => {
+    if (lv === 0) return <path d={`M ${x - 22} ${eyeY} Q ${x} ${eyeY - 16} ${x + 22} ${eyeY}`} stroke={L} strokeWidth={8} fill="none" strokeLinecap="round" />; // squeezed shut (crying)
+    if (lv === 5) return null; // sunglasses
+    if (lv === 6)
+      return (
+        <text x={x} y={eyeY + 22} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={66} fill={GOLD} filter="url(#neon)">$</text>
+      ); // money eyes
+    const r = lv === 1 ? 24 : lv === 4 ? 22 : 18;
+    const pr = lv === 1 ? 7 : lv === 4 ? 13 : 10;
+    return (
+      <g>
+        <circle cx={x} cy={eyeY} r={r} fill="#E9F8FF" stroke={L} strokeWidth={4} />
+        <circle cx={x + (lv === 2 ? 6 : 0)} cy={eyeY + (lv === 2 ? -4 : 2)} r={pr} fill={INK} />
+        <circle cx={x + (lv === 2 ? 9 : 3)} cy={eyeY - 2} r={3} fill="#FFFFFF" />
+      </g>
+    );
+  };
+  // eyebrows: [left, right] as [inner y, outer y]
+  const brows: [number, number, number, number][] = [
+    [-62, -42, -62, -42], // L1: worried (inner up)
+    [-66, -50, -66, -50], // L2: worried
+    [-52, -52, -70, -48], // L3: one raised (unsure)
+    [-50, -54, -50, -54], // L4: relaxed
+    [-62, -66, -62, -66], // L5: excited, raised
+    [-44, -60, -44, -60], // L6: smug (above shades)
+    [-70, -74, -70, -74], // L7: thrilled
+  ];
+  const [li, lo, ri, ro] = brows[lv];
+  const mouth = [
+    "M -48 70 Q -24 40 0 52 Q 24 40 48 70 Q 0 58 -48 70 Z", // L1 wobbly open frown
+    "M -40 62 q 10 -10 20 0 q 10 10 20 0 q 10 -10 20 0 q 10 10 20 0", // L2 wavy nervous
+    "M -26 60 L 26 54", // L3 flat, unsure
+    "M -40 48 Q 0 78 40 48", // L4 content smile
+    "M -54 40 Q 0 112 54 40 Z", // L5 big open smile
+    "M -30 56 Q 14 72 46 42", // L6 smirk
+    "M -70 30 Q 0 140 70 30 Z", // L7 huge laughing grin
+  ][lv];
+  const filled = lv === 0 || lv === 4 || lv === 6;
+  return (
+    <g>
+      <circle r={R} fill={INK} stroke={L} strokeWidth={sw} filter="url(#neon)" />
+      {eye(-ex)}
+      {eye(ex)}
+      <path d={`M ${-ex - 26} ${lo} L ${-ex + 22} ${li}`} stroke={L} strokeWidth={10} strokeLinecap="round" />
+      <path d={`M ${ex + 26} ${ro} L ${ex - 22} ${ri}`} stroke={L} strokeWidth={10} strokeLinecap="round" />
+      <path d={mouth} stroke={L} strokeWidth={7} fill={filled ? "#3A0A1E" : "none"} strokeLinecap="round" strokeLinejoin="round" />
+      {lv === 6 ? <path d="M -60 38 L 60 38 L 56 56 L -56 56 Z" fill="#FFFFFF" /> : null}
+      {lv === 4 ? <path d="M -46 46 L 46 46 L 42 60 L -42 60 Z" fill="#FFFFFF" /> : null}
+      {lv === 0 ? (
+        <g fill="#7FD8FF" opacity={0.95}>
+          {/* tears streaming */}
+          <path d="M -60 6 Q -66 50 -58 110 Q -50 112 -50 104 Q -54 50 -50 8 Z" />
+          <path d="M 60 6 Q 66 50 58 110 Q 50 112 50 104 Q 54 50 50 8 Z" />
+          <circle cx={-62} cy={124} r={8} />
+          <circle cx={64} cy={130} r={7} />
+        </g>
+      ) : null}
+      {lv === 1 ? (
+        <g fill="#7FD8FF">
+          <path d="M 98 -70 q 14 22 0 34 q -14 -12 0 -34 Z" />
+          <path d="M -104 -40 q 10 16 0 26 q -10 -10 0 -26 Z" />
+        </g>
+      ) : null}
+      {lv === 5 ? (
+        <g>
+          {/* gold sunglasses */}
+          <path d="M -90 -30 L 90 -30 L 82 -20 L 72 18 Q 44 30 16 14 L 8 -14 L -8 -14 L -16 14 Q -44 30 -72 18 L -82 -20 Z" fill={INK} stroke={GOLD} strokeWidth={6} filter="url(#neon)" />
+          <path d="M -62 -18 L -40 -18" stroke="#FFFFFF" strokeWidth={4} opacity={0.7} />
+          <path d="M 26 -18 L 48 -18" stroke="#FFFFFF" strokeWidth={4} opacity={0.7} />
+        </g>
+      ) : null}
+      {lv === 6 ? (
+        <g filter="url(#neon)">
+          {/* crown */}
+          <path d="M -86 -104 L -96 -178 L -48 -136 L 0 -196 L 48 -136 L 96 -178 L 86 -104 Z" fill={GOLD} stroke="#7A4A00" strokeWidth={5} />
+          <circle cx={0} cy={-136} r={10} fill={MAGENTA} />
+          <circle cx={-52} cy={-120} r={7} fill={CY} />
+          <circle cx={52} cy={-120} r={7} fill={CY} />
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+// small neon props that show the climb
+const GroceryBag: React.FC = () => (
+  <g filter="url(#neon)">
+    <path d="M -46 -60 L 46 -60 L 38 40 L -38 40 Z" fill="#2A1A0A" stroke={YE} strokeWidth={5} />
+    <circle cx={-14} cy={-72} r={16} fill="none" stroke={LIME} strokeWidth={5} />
+    <path d="M 14 -60 L 26 -108 M 22 -60 L 40 -100" stroke={LIME} strokeWidth={6} />
+  </g>
+);
+const Burger: React.FC = () => (
+  <g filter="url(#neon)">
+    <ellipse cx={0} cy={30} rx={70} ry={14} fill={INK} stroke={CY} strokeWidth={4} />
+    <path d="M -46 0 Q 0 -60 46 0 Z" fill="#B8761E" stroke={YE} strokeWidth={4} />
+    <rect x={-50} y={0} width={100} height={10} fill={LIME} />
+    <rect x={-48} y={10} width={96} height={12} rx={5} fill="#6B2A12" />
+    <rect x={-46} y={22} width={92} height={8} rx={4} fill="#B8761E" />
+  </g>
+);
+const Plane: React.FC = () => (
+  <g filter="url(#neon)" transform="rotate(-14)">
+    <path d="M -80 0 Q -80 -12 -60 -12 L 70 -12 Q 90 -12 96 0 Q 90 12 70 12 L -60 12 Q -80 12 -80 0 Z" fill={INK} stroke={CY} strokeWidth={4} />
+    <path d="M -10 -10 L 20 -56 L 34 -56 L 24 -10 Z M -10 10 L 20 56 L 34 56 L 24 10 Z M -70 -10 L -86 -36 L -72 -36 L -56 -10 Z" fill={INK} stroke={CY} strokeWidth={4} />
+  </g>
+);
+const Mansion: React.FC = () => (
+  <g filter="url(#neon)">
+    <path d="M -90 60 L -90 -20 L 0 -80 L 90 -20 L 90 60 Z" fill={INK} stroke={CY} strokeWidth={4} />
+    {[-55, -15, 25, 55].map((x, i) => <rect key={i} x={x - 12} y={-6} width={24} height={26} fill={YE} fillOpacity={0.5} stroke={YE} strokeWidth={3} />)}
+    <rect x={-14} y={26} width={28} height={34} fill={YE} fillOpacity={0.3} stroke={YE} strokeWidth={3} />
+  </g>
+);
+const SportsCar: React.FC = () => (
+  <g filter="url(#neon)">
+    <path d="M -90 10 L -80 -14 L -30 -22 L 0 -40 L 50 -40 L 80 -14 L 96 -8 L 96 10 Z" fill={INK} stroke={RED} strokeWidth={5} />
+    <circle cx={-52} cy={12} r={16} fill={INK} stroke={RED} strokeWidth={5} />
+    <circle cx={60} cy={12} r={16} fill={INK} stroke={RED} strokeWidth={5} />
+  </g>
+);
+const GoldBars: React.FC = () => (
+  <g filter="url(#neon)">
+    {[[-46, 0], [0, 0], [46, 0], [-23, -30], [23, -30], [0, -60]].map(([x, y], i) => (
+      <path key={i} d={`M ${x - 22} ${y + 14} L ${x - 16} ${y - 14} L ${x + 16} ${y - 14} L ${x + 22} ${y + 14} Z`} fill={GOLD} stroke="#7A4A00" strokeWidth={3} />
+    ))}
+  </g>
+);
+const CashStack: React.FC<{ n?: number }> = ({ n = 3 }) => (
+  <g filter="url(#neon)">
+    {Array.from({ length: n }, (_, i) => (
+      <g key={i} transform={`translate(${(i % 2) * 8} ${-i * 14})`}>
+        <rect x={-46} y={-10} width={92} height={22} rx={3} fill="#0E3A1A" stroke={LIME} strokeWidth={4} />
+        <circle cx={0} cy={1} r={6} fill="none" stroke={LIME} strokeWidth={3} />
+      </g>
+    ))}
+  </g>
+);
+const Jar: React.FC = () => (
+  <g filter="url(#neon)">
+    <path d="M -36 -56 L 36 -56 L 36 40 Q 36 52 24 52 L -24 52 Q -36 52 -36 40 Z" fill={INK} stroke={GOLD} strokeWidth={5} />
+    <rect x={-32} y={20} width={64} height={28} fill={GOLD} opacity={0.45} />
+  </g>
+);
+const LIME = "#7CFF4F";
+const MAGENTA = "#FF3DF2";
+
 export const ThumbWealthE: React.FC = () => {
   const cw = W / 7;
+  const headY = 600;
   return (
     <NeonThumb bg="#000">
-      {COLS.map((c, i) => {
-        const x = i * cw;
-        const mid = x + cw / 2;
-        const happy = i / 6;
-        return (
-          <g key={i}>
-            <rect x={x} y={0} width={cw + 1} height={H} fill={c} />
-            <rect x={x} y={0} width={cw + 1} height={H} fill="url(#colShade)" />
-            {i === 6 ? <Glow id="lvl7" cx={mid} cy={620} r={190} color={GOLD} intensity={0.85} /> : null}
-            {i === 0 ? <><Bill x={mid - 70} y={520} s={0.55} rot={-14} /><Bill x={mid + 80} y={470} s={0.5} rot={12} /></> : null}
-            {i === 6 ? [0, 1, 2, 3, 4].map((k) => <Coin key={k} x={mid + (k % 2 ? 105 : -105)} y={600 + k * 55} r={20} spin={Math.cos(k * 1.4)} />) : null}
-            <text x={mid} y={210} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={200} fill="#0A0A0A">{i + 1}</text>
-            <text x={mid} y={290} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={62} fill="#0A0A0A">LEVEL</text>
-            <text x={mid} y={360} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={52} fill="#FFFFFF" stroke="#0A0A0A" strokeWidth={10} paintOrder="stroke">{AMOUNTS[i]}</text>
-            <Character
-              x={mid}
-              y={1000}
-              t={0}
-              scale={1.7}
-              brow={1 - 1.6 * happy}
-              mouth={i === 6 ? 1 : -0.6 + 1.4 * happy}
-              mouthOpen={i === 0 ? 0.3 : 0}
-              tired={0}
-              item={i === 6 ? "crown" : i >= 1 ? "coin" : null}
-              facing={1}
-            />
-          </g>
-        );
-      })}
       <defs>
         <linearGradient id="colShade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#FFFFFF" stopOpacity={0.12} />
           <stop offset="0.6" stopColor="#000000" stopOpacity={0} />
-          <stop offset="1" stopColor="#000000" stopOpacity={0.35} />
+          <stop offset="1" stopColor="#000000" stopOpacity={0.4} />
         </linearGradient>
+        {COLS.map((_, i) => (
+          <clipPath key={i} id={`col${i}`}>
+            <rect x={i * cw} y={0} width={cw + 1} height={H} />
+          </clipPath>
+        ))}
       </defs>
+      {COLS.map((c, i) => {
+        const x = i * cw;
+        const mid = x + cw / 2;
+        return (
+          <g key={i} clipPath={`url(#col${i})`}>
+            <rect x={x} y={0} width={cw + 1} height={H} fill={c} />
+            <rect x={x} y={0} width={cw + 1} height={H} fill="url(#colShade)" />
+            {/* background objects (behind the head) */}
+            {i === 4 ? <g transform={`translate(${mid + 60} ${420}) scale(0.9)`}><Plane /></g> : null}
+            {i === 5 ? <g transform={`translate(${mid} ${440}) scale(1.2)`}><Mansion /></g> : null}
+            {i === 6 ? (
+              <>
+                <Glow id="lvl7" cx={mid} cy={600} r={300} color={GOLD} intensity={0.9} />
+                {Array.from({ length: 9 }, (_, k) => (
+                  <g key={k} transform={`translate(${x + 20 + ((k * 61) % (cw - 40))} ${400 + ((k * 97) % 520)}) rotate(${(k * 37) % 60 - 30}) scale(0.5)`}>
+                    <CashStack n={1} />
+                  </g>
+                ))}
+              </>
+            ) : null}
+            {i === 0 ? (
+              <>
+                <Bill x={mid - 80} y={440} s={0.55} rot={-18} />
+                <Bill x={mid + 84} y={430} s={0.5} rot={14} />
+              </>
+            ) : null}
+            <text x={mid} y={210} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={200} fill="#0A0A0A">{i + 1}</text>
+            <text x={mid} y={290} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={62} fill="#0A0A0A">LEVEL</text>
+            <text x={mid} y={360} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={52} fill="#FFFFFF" stroke="#0A0A0A" strokeWidth={10} paintOrder="stroke">{AMOUNTS[i]}</text>
+            <g transform={`translate(${mid} ${headY})`}>
+              <Bust lv={i} />
+              <Face lv={i} />
+            </g>
+            {/* foreground objects (held / in front) */}
+            {i === 0 ? <><Bill x={mid + 60} y={980} s={0.55} rot={10} amount="" /><Bill x={mid - 50} y={1000} s={0.5} rot={-12} /></> : null}
+            {i === 1 ? <g transform={`translate(${mid + 78} ${960}) scale(0.9)`}><Jar /></g> : null}
+            {i === 2 ? <g transform={`translate(${mid + 74} ${980}) scale(0.9)`}><GroceryBag /></g> : null}
+            {i === 3 ? <g transform={`translate(${mid + 60} ${990}) scale(0.85)`}><Burger /></g> : null}
+            {i === 4 ? <g transform={`translate(${mid + 64} ${1000}) scale(0.9)`}><CashStack n={3} /></g> : null}
+            {i === 5 ? <g transform={`translate(${mid + 40} ${1010}) scale(0.95)`}><SportsCar /></g> : null}
+            {i === 6 ? <g transform={`translate(${mid - 40} ${1010}) scale(0.95)`}><GoldBars /></g> : null}
+          </g>
+        );
+      })}
       {COLS.slice(1).map((_, i) => <line key={i} x1={(i + 1) * cw} y1={0} x2={(i + 1) * cw} y2={H} stroke="#0A0A0A" strokeWidth={4} opacity={0.5} />)}
     </NeonThumb>
   );
