@@ -19,7 +19,7 @@ const line = (id: string) => {
 export const WEALTH_SHORTS: Record<string, ShortSpec> = {
   penny: { from: 2839, to: 3540, intro: { ...line("penny-intro"), still: 3420 }, outro: line("penny-outro"), textless: true, focus: 960 },
   crash: { from: 4503, to: 5435, intro: { ...line("crash-intro"), still: 5230 }, outro: line("crash-outro"), textless: true, focus: 960 },
-  billion: { from: 6818, to: 7754, intro: { ...line("billion-intro"), still: 7300 }, outro: line("billion-outro"), textless: true, focus: 960 },
+  billion: { from: 6818, to: 7754, intro: { ...line("billion-intro"), still: 7120 }, outro: line("billion-outro"), textless: true, focus: 720 },
 };
 
 const make = (key: string): React.FC => {
