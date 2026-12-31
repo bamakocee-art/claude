@@ -159,7 +159,7 @@ const sw = 6;
 
 // the bust: shoulders + clothes that get richer
 const Bust: React.FC<{ lv: number }> = ({ lv }) => {
-  const shirt = ["#3B2A2A", "#1E2A44", "#2A1446", "#0F2A3A", "#103A2A", "#0B0B14", "#0B0B14"][lv];
+  const shirt = ["#8A1E1E", "#6A1218", "#4A0A10", "#0E2A78", "#0C2262", "#0A1A4E", "#08143C"][lv]; // reds (1–3) then blues (4–7), darker than the column
   return (
     <g>
       <path d="M -134 520 L -132 230 Q -128 150 -60 128 L 60 128 Q 128 150 132 230 L 134 520 Z" fill={shirt} stroke={L} strokeWidth={sw} filter="url(#neon)" />
@@ -167,7 +167,7 @@ const Bust: React.FC<{ lv: number }> = ({ lv }) => {
         <g stroke={L} strokeWidth={4} fill="none">
           {/* ragged shirt: rips + a patch */}
           <path d="M -70 200 l 14 -18 l 10 20 l 12 -16" />
-          <rect x={30} y={175} width={42} height={34} fill="#5A3A3A" />
+          <rect x={30} y={175} width={42} height={34} fill="#C0392B" />
           <path d="M 34 180 l 34 0 M 34 204 l 34 0" strokeDasharray="5 5" />
         </g>
       ) : null}
@@ -197,7 +197,7 @@ const Bust: React.FC<{ lv: number }> = ({ lv }) => {
         <g>
           {/* suit, white shirt, tie (gold at level 7) */}
           <path d="M -46 128 L 0 200 L 46 128 Z" fill="#E9F8FF" />
-          <path d="M -9 140 L 9 140 L 14 240 L 0 258 L -14 240 Z" fill={lv === 6 ? GOLD : MAGENTA} stroke={INK} strokeWidth={3} />
+          <path d="M -9 140 L 9 140 L 14 240 L 0 258 L -14 240 Z" fill={lv === 6 ? GOLD : RED} stroke={INK} strokeWidth={3} />
           <path d="M -60 132 L -10 230 M 60 132 L 10 230" stroke={L} strokeWidth={5} fill="none" />
           {lv === 6 ? <path d="M -70 140 Q 0 230 70 140" stroke={GOLD} strokeWidth={7} fill="none" strokeDasharray="10 6" filter="url(#neon)" /> : null}
         </g>
