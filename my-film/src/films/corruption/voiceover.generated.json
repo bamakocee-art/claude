@@ -1,0 +1,415 @@
+{
+  "film": "corruption",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 7161,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "from": 0,
+      "durationInFrames": 239,
+      "voiceSeconds": 7.7013,
+      "chunks": [
+        {
+          "file": "voice/corruption/s01-hook-0.wav",
+          "text": "In one country, opening a tiny shop takes an afternoon. In another, it takes a bribe, a favour, and a year of your life.",
+          "tokens": 128,
+          "seconds": 7.7013,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s02-levels",
+      "from": 239,
+      "durationInFrames": 279,
+      "voiceSeconds": 9.024,
+      "chunks": [
+        {
+          "file": "voice/corruption/s02-levels-0.wav",
+          "text": "Experts rank every country from zero to a hundred on how corrupt its government looks. There are seven levels. And level one hides a secret.",
+          "tokens": 154,
+          "seconds": 9.024,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s03-denmark",
+      "from": 518,
+      "durationInFrames": 291,
+      "voiceSeconds": 9.4293,
+      "chunks": [
+        {
+          "file": "voice/corruption/s03-denmark-0.wav",
+          "text": "Level one: Denmark. Eighty-nine out of a hundred, number one in the world. He fills out one online form, and his permit arrives the same day.",
+          "tokens": 154,
+          "seconds": 9.4293,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s04-wallets",
+      "from": 809,
+      "durationInFrames": 303,
+      "voiceSeconds": 9.8347,
+      "chunks": [
+        {
+          "file": "voice/corruption/s04-wallets-0.wav",
+          "text": "In a famous experiment, researchers handed in lost wallets full of money all over the world. In Nordic countries like Denmark, most of them came back.",
+          "tokens": 163,
+          "seconds": 9.8347,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s05-open",
+      "from": 1112,
+      "durationInFrames": 329,
+      "voiceSeconds": 10.688,
+      "chunks": [
+        {
+          "file": "voice/corruption/s05-open-0.wav",
+          "text": "Why would strangers give money back? Because here, almost everything the government does happens in the open. And when everyone can see, cheating is almost impossible.",
+          "tokens": 173,
+          "seconds": 10.688,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s06-canada",
+      "from": 1441,
+      "durationInFrames": 361,
+      "voiceSeconds": 11.776,
+      "chunks": [
+        {
+          "file": "voice/corruption/s06-canada-0.wav",
+          "text": "Level two: Canada. Seventy-five. His permit takes a few weeks, and nobody asks for anything extra. Corruption here is rare. So rare, it's front-page news when it happens.",
+          "tokens": 188,
+          "seconds": 11.776,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s07-usa",
+      "from": 1802,
+      "durationInFrames": 296,
+      "voiceSeconds": 9.6,
+      "chunks": [
+        {
+          "file": "voice/corruption/s07-usa-0.wav",
+          "text": "Level three: the United States. Sixty-four, and the score has been slipping in recent years. Nobody hands him an envelope. So where's the problem?",
+          "tokens": 163,
+          "seconds": 9.6,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s08-influence",
+      "from": 2098,
+      "durationInFrames": 344,
+      "voiceSeconds": 11.2,
+      "chunks": [
+        {
+          "file": "voice/corruption/s08-influence-0.wav",
+          "text": "Here, experts worry less about cash in envelopes, and more about influence. Big money and big friends, close to power. Perfectly legal. And that's exactly what worries them.",
+          "tokens": 186,
+          "seconds": 11.2,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s09-brazil",
+      "from": 2442,
+      "durationInFrames": 359,
+      "voiceSeconds": 11.712,
+      "chunks": [
+        {
+          "file": "voice/corruption/s09-brazil-0.wav",
+          "text": "Level four: Brazil. Thirty-five. In twenty fourteen, a police investigation called Operation Car Wash started with a small money-laundering case at a petrol station.",
+          "tokens": 182,
+          "seconds": 11.712,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s10-carwash",
+      "from": 2801,
+      "durationInFrames": 388,
+      "voiceSeconds": 12.672,
+      "chunks": [
+        {
+          "file": "voice/corruption/s10-carwash-0.wav",
+          "text": "It grew into one of the biggest corruption cases in history. Billions of dollars in bribes around contracts at the country's giant state oil company. Politicians and business leaders were caught up in it.",
+          "tokens": 215,
+          "seconds": 12.672,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s11-stuck",
+      "from": 3189,
+      "durationInFrames": 246,
+      "voiceSeconds": 7.936,
+      "chunks": [
+        {
+          "file": "voice/corruption/s11-stuck-0.wav",
+          "text": "Did it fix the problem? Years later, much of the case fell apart in court. And his shop permit? Stuck. Unless he knows someone.",
+          "tokens": 138,
+          "seconds": 7.936,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s12-mexico",
+      "from": 3435,
+      "durationInFrames": 190,
+      "voiceSeconds": 6.0587,
+      "chunks": [
+        {
+          "file": "voice/corruption/s12-mexico-0.wav",
+          "text": "Level five: Mexico. Twenty-seven. Here, corruption isn't just at the top. It's on the street.",
+          "tokens": 101,
+          "seconds": 6.0587,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s13-street",
+      "from": 3625,
+      "durationInFrames": 327,
+      "voiceSeconds": 10.624,
+      "chunks": [
+        {
+          "file": "voice/corruption/s13-street-0.wav",
+          "text": "Transparency International points to extortion by officials, and cases that are never punished. A traffic stop can end with a fine that never reaches any bank.",
+          "tokens": 168,
+          "seconds": 10.624,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s14-inspector",
+      "from": 3952,
+      "durationInFrames": 165,
+      "voiceSeconds": 5.248,
+      "chunks": [
+        {
+          "file": "voice/corruption/s14-inspector-0.wav",
+          "text": "Then an inspector finds a problem with his shop. The problem can disappear, for a price.",
+          "tokens": 93,
+          "seconds": 5.248,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s15-shadow",
+      "from": 4117,
+      "durationInFrames": 60,
+      "voiceSeconds": 1.7493,
+      "chunks": [
+        {
+          "file": "voice/corruption/s15-shadow-0.wav",
+          "text": "Just pay. Everyone does.",
+          "tokens": 28,
+          "seconds": 1.7493,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s16-refuse",
+      "from": 4177,
+      "durationInFrames": 178,
+      "voiceSeconds": 5.6533,
+      "chunks": [
+        {
+          "file": "voice/corruption/s16-refuse-0.wav",
+          "text": "He refuses. His shop stays closed for three months. And it only gets harder from here.",
+          "tokens": 98,
+          "seconds": 5.6533,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s17-russia",
+      "from": 4355,
+      "durationInFrames": 346,
+      "voiceSeconds": 11.264,
+      "chunks": [
+        {
+          "file": "voice/corruption/s17-russia-0.wav",
+          "text": "Level six: Russia. Twenty-two. At this level, experts say power and money sit in the same few hands. The people who make the rules, the biggest companies, even the courts.",
+          "tokens": 183,
+          "seconds": 11.264,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s18-silence",
+      "from": 4701,
+      "durationInFrames": 284,
+      "voiceSeconds": 9.216,
+      "chunks": [
+        {
+          "file": "voice/corruption/s18-silence-0.wav",
+          "text": "What happens if you fight it? People who investigate corruption here can face prison, or worse. So most people simply stop asking questions.",
+          "tokens": 155,
+          "seconds": 9.216,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s19-ssudan",
+      "from": 4985,
+      "durationInFrames": 229,
+      "voiceSeconds": 7.36,
+      "chunks": [
+        {
+          "file": "voice/corruption/s19-ssudan-0.wav",
+          "text": "Level seven: South Sudan. Nine out of a hundred. Tied for last place on Earth. How does a country end up here?",
+          "tokens": 123,
+          "seconds": 7.36,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s20-oil",
+      "from": 5214,
+      "durationInFrames": 384,
+      "voiceSeconds": 12.544,
+      "chunks": [
+        {
+          "file": "voice/corruption/s20-oil-0.wav",
+          "text": "South Sudan became the world's youngest country in twenty eleven, with oil, and enormous hope. But United Nations investigators have reported that huge amounts of oil money went missing.",
+          "tokens": 204,
+          "seconds": 12.544,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s21-vanished",
+      "from": 5598,
+      "durationInFrames": 237,
+      "voiceSeconds": 7.6373,
+      "chunks": [
+        {
+          "file": "voice/corruption/s21-vanished-0.wav",
+          "text": "Not into roads, schools or hospitals. Millions of people depend on food aid, while money that could have helped them vanished.",
+          "tokens": 132,
+          "seconds": 7.6373,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s22-lowpoint",
+      "from": 5835,
+      "durationInFrames": 73,
+      "voiceSeconds": 2.176,
+      "chunks": [
+        {
+          "file": "voice/corruption/s22-lowpoint-0.wav",
+          "text": "Some places are just born corrupt.",
+          "tokens": 40,
+          "seconds": 2.176,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s23-twist",
+      "from": 5908,
+      "durationInFrames": 313,
+      "voiceSeconds": 10.1547,
+      "chunks": [
+        {
+          "file": "voice/corruption/s23-twist-0.wav",
+          "text": "That's what most people believe. But here's the secret from level one. About two hundred years ago, historians say Denmark had a serious corruption problem too.",
+          "tokens": 175,
+          "seconds": 10.1547,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s24-reform",
+      "from": 6221,
+      "durationInFrames": 304,
+      "voiceSeconds": 9.8773,
+      "chunks": [
+        {
+          "file": "voice/corruption/s24-reform-0.wav",
+          "text": "So what changed? It paid its officials fairly. It punished bribes. And most of all, it dragged the government's money into the open, where everyone could see it.",
+          "tokens": 165,
+          "seconds": 9.8773,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s25-world",
+      "from": 6525,
+      "durationInFrames": 282,
+      "voiceSeconds": 9.1307,
+      "chunks": [
+        {
+          "file": "voice/corruption/s25-world-0.wav",
+          "text": "And around the world, countries that climb the ranking tend to do the same things. Open budgets. A free press. And courts nobody can buy.",
+          "tokens": 147,
+          "seconds": 9.1307,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "s26-ending",
+      "from": 6807,
+      "durationInFrames": 224,
+      "voiceSeconds": 7.2107,
+      "chunks": [
+        {
+          "file": "voice/corruption/s26-ending-0.wav",
+          "text": "Corruption isn't about where you're born. It's about what stays hidden. And the best cure has always been the same. Sunlight.",
+          "tokens": 127,
+          "seconds": 7.2107,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "from": 7031,
+      "durationInFrames": 130,
+      "voiceSeconds": 4.0533,
+      "chunks": [
+        {
+          "file": "voice/corruption/title-0.wav",
+          "text": "Level one used to be level seven. The difference was who could see.",
+          "tokens": 69,
+          "seconds": 4.0533,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

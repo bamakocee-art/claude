@@ -1,0 +1,40 @@
+{
+  "scenes": [
+    {
+      "id": "seven-intro",
+      "chunks": [
+        "This country gets nine out of a hundred on the world corruption ranking. Last place on Earth."
+      ]
+    },
+    {
+      "id": "seven-outro",
+      "chunks": [
+        "So is level seven hopeless? The answer is in the full video."
+      ]
+    },
+    {
+      "id": "bribe-intro",
+      "chunks": [
+        "He tried to open a tiny shop. Then the inspector found a problem."
+      ]
+    },
+    {
+      "id": "bribe-outro",
+      "chunks": [
+        "Does he pay? Find out in the full video."
+      ]
+    },
+    {
+      "id": "wallet-intro",
+      "chunks": [
+        "Researchers dropped wallets full of money all over the world. In one country, most of them came back."
+      ]
+    },
+    {
+      "id": "wallet-outro",
+      "chunks": [
+        "And that country used to be corrupt. The full story is on the channel."
+      ]
+    }
+  ]
+}

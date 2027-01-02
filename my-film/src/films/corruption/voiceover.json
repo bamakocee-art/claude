@@ -1,0 +1,166 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chunks": [
+        "In one country, opening a tiny shop takes an afternoon. In another, it takes a bribe, a favour, and a year of your life."
+      ]
+    },
+    {
+      "id": "s02-levels",
+      "chunks": [
+        "Experts rank every country from zero to a hundred on how corrupt its government looks. There are seven levels. And level one hides a secret."
+      ]
+    },
+    {
+      "id": "s03-denmark",
+      "chunks": [
+        "Level one: Denmark. Eighty-nine out of a hundred, number one in the world. He fills out one online form, and his permit arrives the same day."
+      ]
+    },
+    {
+      "id": "s04-wallets",
+      "chunks": [
+        "In a famous experiment, researchers handed in lost wallets full of money all over the world. In Nordic countries like Denmark, most of them came back."
+      ]
+    },
+    {
+      "id": "s05-open",
+      "chunks": [
+        "Why would strangers give money back? Because here, almost everything the government does happens in the open. And when everyone can see, cheating is almost impossible."
+      ]
+    },
+    {
+      "id": "s06-canada",
+      "chunks": [
+        "Level two: Canada. Seventy-five. His permit takes a few weeks, and nobody asks for anything extra. Corruption here is rare. So rare, it's front-page news when it happens."
+      ]
+    },
+    {
+      "id": "s07-usa",
+      "chunks": [
+        "Level three: the United States. Sixty-four, and the score has been slipping in recent years. Nobody hands him an envelope. So where's the problem?"
+      ]
+    },
+    {
+      "id": "s08-influence",
+      "chunks": [
+        "Here, experts worry less about cash in envelopes, and more about influence. Big money and big friends, close to power. Perfectly legal. And that's exactly what worries them."
+      ]
+    },
+    {
+      "id": "s09-brazil",
+      "chunks": [
+        "Level four: Brazil. Thirty-five. In twenty fourteen, a police investigation called Operation Car Wash started with a small money-laundering case at a petrol station."
+      ]
+    },
+    {
+      "id": "s10-carwash",
+      "chunks": [
+        "It grew into one of the biggest corruption cases in history. Billions of dollars in bribes around contracts at the country's giant state oil company. Politicians and business leaders were caught up in it."
+      ]
+    },
+    {
+      "id": "s11-stuck",
+      "chunks": [
+        "Did it fix the problem? Years later, much of the case fell apart in court. And his shop permit? Stuck. Unless he knows someone."
+      ]
+    },
+    {
+      "id": "s12-mexico",
+      "chunks": [
+        "Level five: Mexico. Twenty-seven. Here, corruption isn't just at the top. It's on the street."
+      ]
+    },
+    {
+      "id": "s13-street",
+      "chunks": [
+        "Transparency International points to extortion by officials, and cases that are never punished. A traffic stop can end with a fine that never reaches any bank."
+      ]
+    },
+    {
+      "id": "s14-inspector",
+      "chunks": [
+        "Then an inspector finds a problem with his shop. The problem can disappear, for a price."
+      ]
+    },
+    {
+      "id": "s15-shadow",
+      "chunks": [
+        "Just pay. Everyone does."
+      ]
+    },
+    {
+      "id": "s16-refuse",
+      "chunks": [
+        "He refuses. His shop stays closed for three months. And it only gets harder from here."
+      ]
+    },
+    {
+      "id": "s17-russia",
+      "chunks": [
+        "Level six: Russia. Twenty-two. At this level, experts say power and money sit in the same few hands. The people who make the rules, the biggest companies, even the courts."
+      ]
+    },
+    {
+      "id": "s18-silence",
+      "chunks": [
+        "What happens if you fight it? People who investigate corruption here can face prison, or worse. So most people simply stop asking questions."
+      ]
+    },
+    {
+      "id": "s19-ssudan",
+      "chunks": [
+        "Level seven: South Sudan. Nine out of a hundred. Tied for last place on Earth. How does a country end up here?"
+      ]
+    },
+    {
+      "id": "s20-oil",
+      "chunks": [
+        "South Sudan became the world's youngest country in twenty eleven, with oil, and enormous hope. But United Nations investigators have reported that huge amounts of oil money went missing."
+      ]
+    },
+    {
+      "id": "s21-vanished",
+      "chunks": [
+        "Not into roads, schools or hospitals. Millions of people depend on food aid, while money that could have helped them vanished."
+      ]
+    },
+    {
+      "id": "s22-lowpoint",
+      "chunks": [
+        "Some places are just born corrupt."
+      ]
+    },
+    {
+      "id": "s23-twist",
+      "chunks": [
+        "That's what most people believe. But here's the secret from level one. About two hundred years ago, historians say Denmark had a serious corruption problem too."
+      ]
+    },
+    {
+      "id": "s24-reform",
+      "chunks": [
+        "So what changed? It paid its officials fairly. It punished bribes. And most of all, it dragged the government's money into the open, where everyone could see it."
+      ]
+    },
+    {
+      "id": "s25-world",
+      "chunks": [
+        "And around the world, countries that climb the ranking tend to do the same things. Open budgets. A free press. And courts nobody can buy."
+      ]
+    },
+    {
+      "id": "s26-ending",
+      "chunks": [
+        "Corruption isn't about where you're born. It's about what stays hidden. And the best cure has always been the same. Sunlight."
+      ]
+    },
+    {
+      "id": "title",
+      "chunks": [
+        "Level one used to be level seven. The difference was who could see."
+      ]
+    }
+  ]
+}

@@ -32,7 +32,7 @@ type Props = {
   squash?: number; // 1 = normal, <1 squashed, >1 stretched
   scale?: number;
   facing?: 1 | -1;
-  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | "goggles" | "beanie" | "whistle" | "crown" | "mitten" | "coin" | null;
+  item?: "scarf" | "nightcap" | "marker" | "headlamp" | "mug" | "apron" | "bracelet" | "tape" | "cap" | "glasses" | "headband" | "anklet" | "leash" | "goggles" | "beanie" | "whistle" | "crown" | "mitten" | "coin" | "badge" | null;
   tint?: string; // body colour override (other people: friends, passers-by)
   hair?: boolean; // a ponytail (his friend)
   capSmall?: number; // "cap": 0 = fits, 1 = far too small, perched on top of a big head
@@ -417,6 +417,17 @@ export const Character: React.FC<Props> = ({
               <path d={`M 28 ${headY + 66} Q ${40 + Math.sin(t * 0.08) * 4} ${headY + 110} ${30 + Math.sin(t * 0.08) * 6} ${bodyY + 24}`} stroke={ink} strokeWidth={17} fill="none" strokeLinecap="round" />
               <path d={`M 28 ${headY + 66} Q ${40 + Math.sin(t * 0.08) * 4} ${headY + 110} ${30 + Math.sin(t * 0.08) * 6} ${bodyY + 24}`} stroke={st.scarf} strokeWidth={12} fill="none" strokeLinecap="round" />
               <rect x={16 + Math.sin(t * 0.08) * 6} y={bodyY + 18} width={30} height={26} rx={6} fill="#E4DCCB" stroke={ink} strokeWidth={2.5} />
+            </g>
+          ) : null}
+          {item === "badge" && !shadow ? (
+            <g>
+              {/* a press badge on a lanyard */}
+              <path d={`M -26 ${headY + 64} Q -6 ${bodyY + 6} 0 ${bodyY + 12} Q 12 ${bodyY + 6} 30 ${headY + 64}`} stroke={ink} strokeWidth={3} fill="none" />
+              <g transform={`translate(${Math.sin(t * 0.08) * 2} ${bodyY + 30}) rotate(${Math.sin(t * 0.08) * 5})`}>
+                <rect x={-20} y={-14} width={40} height={30} rx={4} fill={st.scarf} stroke={ink} strokeWidth={2.5} />
+                <rect x={-14} y={-8} width={12} height={12} fill={ink} opacity={0.8} />
+                <path d="M 2 -6 L 14 -6 M 2 0 L 14 0 M 2 6 L 10 6" stroke={ink} strokeWidth={2} />
+              </g>
             </g>
           ) : null}
           {item === "coin" && !shadow ? (

@@ -1,0 +1,26 @@
+{
+  "seven": {
+    "from": 4985,
+    "to": 5835,
+    "introFrames": 169,
+    "endFrames": 121,
+    "introWav": "public/voice/corruption-shorts/seven-intro-0.wav",
+    "outroWav": "public/voice/corruption-shorts/seven-outro-0.wav"
+  },
+  "bribe": {
+    "from": 3435,
+    "to": 4177,
+    "introFrames": 137,
+    "endFrames": 79,
+    "introWav": "public/voice/corruption-shorts/bribe-intro-0.wav",
+    "outroWav": "public/voice/corruption-shorts/bribe-outro-0.wav"
+  },
+  "wallet": {
+    "from": 518,
+    "to": 1441,
+    "introFrames": 198,
+    "endFrames": 133,
+    "introWav": "public/voice/corruption-shorts/wallet-intro-0.wav",
+    "outroWav": "public/voice/corruption-shorts/wallet-outro-0.wav"
+  }
+}

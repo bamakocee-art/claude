@@ -1,0 +1,100 @@
+{
+  "film": "corruption-shorts",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "fps": 30,
+  "beatSeconds": 0.25,
+  "totalFrames": 837,
+  "scenes": [
+    {
+      "id": "seven-intro",
+      "from": 0,
+      "durationInFrames": 169,
+      "voiceSeconds": 5.376,
+      "chunks": [
+        {
+          "file": "voice/corruption-shorts/seven-intro-0.wav",
+          "text": "This country gets nine out of a hundred on the world corruption ranking. Last place on Earth.",
+          "tokens": 95,
+          "seconds": 5.376,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "seven-outro",
+      "from": 169,
+      "durationInFrames": 121,
+      "voiceSeconds": 3.776,
+      "chunks": [
+        {
+          "file": "voice/corruption-shorts/seven-outro-0.wav",
+          "text": "So is level seven hopeless? The answer is in the full video.",
+          "tokens": 63,
+          "seconds": 3.776,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "bribe-intro",
+      "from": 290,
+      "durationInFrames": 137,
+      "voiceSeconds": 4.288,
+      "chunks": [
+        {
+          "file": "voice/corruption-shorts/bribe-intro-0.wav",
+          "text": "He tried to open a tiny shop. Then the inspector found a problem.",
+          "tokens": 74,
+          "seconds": 4.288,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "bribe-outro",
+      "from": 427,
+      "durationInFrames": 79,
+      "voiceSeconds": 2.368,
+      "chunks": [
+        {
+          "file": "voice/corruption-shorts/bribe-outro-0.wav",
+          "text": "Does he pay? Find out in the full video.",
+          "tokens": 45,
+          "seconds": 2.368,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "wallet-intro",
+      "from": 506,
+      "durationInFrames": 198,
+      "voiceSeconds": 6.336,
+      "chunks": [
+        {
+          "file": "voice/corruption-shorts/wallet-intro-0.wav",
+          "text": "Researchers dropped wallets full of money all over the world. In one country, most of them came back.",
+          "tokens": 106,
+          "seconds": 6.336,
+          "fromFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "wallet-outro",
+      "from": 704,
+      "durationInFrames": 133,
+      "voiceSeconds": 4.16,
+      "chunks": [
+        {
+          "file": "voice/corruption-shorts/wallet-outro-0.wav",
+          "text": "And that country used to be corrupt. The full story is on the channel.",
+          "tokens": 69,
+          "seconds": 4.16,
+          "fromFrame": 0
+        }
+      ]
+    }
+  ]
+}

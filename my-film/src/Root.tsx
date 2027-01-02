@@ -40,6 +40,9 @@ import { AbyssFilm, ABYSS_FRAMES } from "./films/abyss/Abyss";
 import { DogsFilm, DOGS_FRAMES } from "./films/dogs/Dogs";
 import { CrocFilm, CROC_FRAMES } from "./films/croc/Croc";
 import { WealthFilm, WEALTH_FRAMES } from "./films/wealth/Wealth";
+import { CorruptionFilm, CORRUPTION_FRAMES } from "./films/corruption/Corruption";
+import { ShortCorruptionSeven, ShortCorruptionBribe, ShortCorruptionWallet, corruptionShortFrames } from "./films/corruption/Shorts";
+import { ThumbCorruptionA, ThumbCorruptionB, ThumbCorruptionC } from "./films/corruption/Thumbnails";
 import { ShortWealthPenny, ShortWealthCrash, ShortWealthBillion, wealthShortFrames } from "./films/wealth/Shorts";
 import { ThumbWealthA, ThumbWealthB, ThumbWealthC, ThumbWealthD, ThumbWealthE } from "./films/wealth/Thumbnails";
 import { ShortCrocJaws, ShortCrocMother, ShortCrocScar, crocShortFrames } from "./films/croc/Shorts";
@@ -84,6 +87,17 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="WishMachine" component={WishMachineFilm} durationInFrames={WISH_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="RaisedByCrocodiles" component={CrocFilm} durationInFrames={CROC_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="SevenLevelsOfWealth" component={WealthFilm} durationInFrames={WEALTH_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="SevenLevelsOfCorruption" component={CorruptionFilm} durationInFrames={CORRUPTION_FRAMES} fps={30} width={1920} height={1080} />
+      <Folder name="SevenLevelsOfCorruption-Shorts">
+        <Composition id="Short-Corruption-Seven" component={ShortCorruptionSeven} durationInFrames={corruptionShortFrames("seven")} fps={30} width={1080} height={1920} />
+        <Composition id="Short-Corruption-Bribe" component={ShortCorruptionBribe} durationInFrames={corruptionShortFrames("bribe")} fps={30} width={1080} height={1920} />
+        <Composition id="Short-Corruption-Wallet" component={ShortCorruptionWallet} durationInFrames={corruptionShortFrames("wallet")} fps={30} width={1080} height={1920} />
+      </Folder>
+      <Folder name="SevenLevelsOfCorruption-Thumbnails">
+        <Composition id="Thumb-CorruptionA" component={ThumbCorruptionA} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-CorruptionB" component={ThumbCorruptionB} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="Thumb-CorruptionC" component={ThumbCorruptionC} durationInFrames={1} fps={30} width={1280} height={720} />
+      </Folder>
       <Folder name="SevenLevelsOfWealth-Shorts">
         <Composition id="Short-Wealth-Penny" component={ShortWealthPenny} durationInFrames={wealthShortFrames("penny")} fps={30} width={1080} height={1920} />
         <Composition id="Short-Wealth-Crash" component={ShortWealthCrash} durationInFrames={wealthShortFrames("crash")} fps={30} width={1080} height={1920} />

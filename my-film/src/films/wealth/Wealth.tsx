@@ -76,22 +76,22 @@ const META: Record<string, Meta> = {
 
 // ---------------- characters ----------------
 type HP = { t: number; x: number; y?: number; scale?: number; pose?: Pose; facing?: 1 | -1; brow?: number; mouth?: number; mouthOpen?: number; hands?: [Pt | null, Pt | null]; eyesClosed?: boolean; walkPhase?: number; coin?: boolean; squash?: number; rot?: number; tired?: number };
-const Hero: React.FC<HP> = (p) => (
+export const Hero: React.FC<HP> = (p) => (
   <Character x={p.x} y={p.y ?? GROUND} t={p.t} pose={p.pose ?? "idle"} walkPhase={p.walkPhase} scale={p.scale ?? 0.6} facing={p.facing ?? 1} brow={p.brow ?? 0} mouth={p.mouth ?? 0.2} mouthOpen={p.mouthOpen} hands={p.hands} eyesClosed={p.eyesClosed} squash={p.squash} rot={p.rot ?? (p.pose === "lie" ? -90 : undefined)} tired={p.tired} item={p.coin ? "coin" : null} />
 );
-const Person: React.FC<{ t: number; x: number; y?: number; s?: number; facing?: 1 | -1; pose?: Pose; walkPhase?: number; brow?: number; mouth?: number; mouthOpen?: number; hands?: [Pt | null, Pt | null] }> = (p) => (
+export const Person: React.FC<{ t: number; x: number; y?: number; s?: number; facing?: 1 | -1; pose?: Pose; walkPhase?: number; brow?: number; mouth?: number; mouthOpen?: number; hands?: [Pt | null, Pt | null] }> = (p) => (
   <g opacity={0.75}>
     <Character x={p.x} y={p.y ?? GROUND} t={p.t} scale={p.s ?? 0.5} facing={p.facing ?? 1} pose={p.pose ?? "idle"} walkPhase={p.walkPhase} brow={p.brow ?? 0} mouth={p.mouth ?? 0.2} mouthOpen={p.mouthOpen} hands={p.hands} />
   </g>
 );
-const Shadow: React.FC<{ t: number; x: number; y: number; s: number; k?: number }> = ({ t, x, y, s, k = 1 }) => (
+export const Shadow: React.FC<{ t: number; x: number; y: number; s: number; k?: number }> = ({ t, x, y, s, k = 1 }) => (
   <g opacity={k}>
     <Character shadow x={x} y={y} t={t} scale={s} facing={-1} />
   </g>
 );
 
 // ---------------- helpers ----------------
-const Svg: React.FC<{ t: number; floor?: boolean; stars?: boolean; children: React.ReactNode }> = ({ t, floor = true, stars = true, children }) => {
+export const Svg: React.FC<{ t: number; floor?: boolean; stars?: boolean; children: React.ReactNode }> = ({ t, floor = true, stars = true, children }) => {
   const st = useArtStyle();
   return (
     <AbsoluteFill style={{ background: st.bg }}>
@@ -104,16 +104,16 @@ const Svg: React.FC<{ t: number; floor?: boolean; stars?: boolean; children: Rea
     </AbsoluteFill>
   );
 };
-const Cam: React.FC<{ k?: number; ox?: number; oy?: number; children: React.ReactNode }> = ({ k = 1, ox = 960, oy = 540, children }) => (
+export const Cam: React.FC<{ k?: number; ox?: number; oy?: number; children: React.ReactNode }> = ({ k = 1, ox = 960, oy = 540, children }) => (
   <g transform={`translate(${ox} ${oy}) scale(${k}) translate(${-ox} ${-oy})`}>{children}</g>
 );
 // glowing group
-const N: React.FC<{ children: React.ReactNode; o?: number }> = ({ children, o = 1 }) => (
+export const N: React.FC<{ children: React.ReactNode; o?: number }> = ({ children, o = 1 }) => (
   <g filter="url(#neon)" opacity={o}>
     {children}
   </g>
 );
-const Txt: React.FC<{ x: number; y: number; text: string; size?: number; c?: string; anchor?: "start" | "middle" | "end"; o?: number; rot?: number; weight?: number }> = ({ x, y, text, size = 48, c = WH, anchor = "middle", o = 1, rot = 0, weight = 700 }) => {
+export const Txt: React.FC<{ x: number; y: number; text: string; size?: number; c?: string; anchor?: "start" | "middle" | "end"; o?: number; rot?: number; weight?: number }> = ({ x, y, text, size = 48, c = WH, anchor = "middle", o = 1, rot = 0, weight = 700 }) => {
   if (useTextless()) return null;
   return (
     <g opacity={o} transform={`rotate(${rot} ${x} ${y})`}>
@@ -123,7 +123,7 @@ const Txt: React.FC<{ x: number; y: number; text: string; size?: number; c?: str
     </g>
   );
 };
-const Pop: React.FC<{ t: number; from: number; x: number; y: number; text: string; size?: number; c?: string; until?: number; anchor?: "start" | "middle" | "end" }> = ({ t, from, x, y, text, size = 56, c = WH, until = 1e9, anchor = "middle" }) => {
+export const Pop: React.FC<{ t: number; from: number; x: number; y: number; text: string; size?: number; c?: string; until?: number; anchor?: "start" | "middle" | "end" }> = ({ t, from, x, y, text, size = 56, c = WH, until = 1e9, anchor = "middle" }) => {
   if (t < from || t > until) return null;
   const k = ip(t - from, [0, 4, 9], [1.4, 0.9, 1]);
   const o = ip(t, [until - 8, until], [1, 0]);
@@ -133,9 +133,9 @@ const Pop: React.FC<{ t: number; from: number; x: number; y: number; text: strin
     </g>
   );
 };
-const ShadowLine: React.FC<{ text: string; x: number; y: number; t: number }> = ({ text, x, y, t }) => <Txt x={x} y={y} text={text} size={46} c={MG} o={ip(t, [0, 10], [0, 1])} />;
-const Flash: React.FC<{ k: number; c?: string }> = ({ k, c = "#FFFFFF" }) => (k > 0 ? <rect width={W} height={H} fill={c} opacity={k} /> : null);
-const Shots: React.FC<{ t: number; shots: [number, React.ReactNode][] }> = ({ t, shots }) => {
+export const ShadowLine: React.FC<{ text: string; x: number; y: number; t: number }> = ({ text, x, y, t }) => <Txt x={x} y={y} text={text} size={46} c={MG} o={ip(t, [0, 10], [0, 1])} />;
+export const Flash: React.FC<{ k: number; c?: string }> = ({ k, c = "#FFFFFF" }) => (k > 0 ? <rect width={W} height={H} fill={c} opacity={k} /> : null);
+export const Shots: React.FC<{ t: number; shots: [number, React.ReactNode][] }> = ({ t, shots }) => {
   let cur = shots[0][1];
   for (const [from, el] of shots) if (t >= from) cur = el;
   return <>{cur}</>;
@@ -234,7 +234,7 @@ export const Window: React.FC<{ x: number; y: number; w: number; h: number; t: n
   </g>
 );
 
-type SP = { t: number; d: number };
+export type SP = { t: number; d: number };
 
 // ================= SCENES =================
 // S01 — the penthouse at night, money ticking; glitch → a tiny room, -$20,000
@@ -372,7 +372,7 @@ const S05: React.FC<SP> = ({ t, d }) => {
 };
 
 // S06 — level 2: a glowing Earth, half of it lit: "about half of adults have < $10k"
-const Earth: React.FC<{ x: number; y: number; r: number; t: number; half?: number; dots?: number }> = ({ x, y, r, t, half = 0, dots = 0 }) => (
+export const Earth: React.FC<{ x: number; y: number; r: number; t: number; half?: number; dots?: number }> = ({ x, y, r, t, half = 0, dots = 0 }) => (
   <g>
     <defs>
       <clipPath id={`earth-${Math.round(x)}`}>

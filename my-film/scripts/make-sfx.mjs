@@ -2110,6 +2110,24 @@ const noteHz = (n) => 440 * 2 ** ((n - 69) / 12);
     return tone + boom;
   }), 0.7);
 }
+// ======================= CORRUPTION FILM =======================
+// ---------- GAVEL: two sharp wooden knocks ----------
+{
+  const f = svf();
+  writeWav("gavel", make(0.7, (t) => {
+    const k = (u) => (u > 0 ? Math.exp(-u * 45) * (Math.sin(2 * Math.PI * 520 * u) * 0.8 + f(noise(), 1800, 0.5).band * 1.2) : 0);
+    return k(t - 0.01) + k(t - 0.28) * 0.9;
+  }), 0.7);
+}
+// ---------- STAMP: a rubber stamp slamming on paper ----------
+{
+  const f = svf();
+  writeWav("stamp", make(0.4, (t) => {
+    const thump = Math.sin(2 * Math.PI * (110 - t * 120) * t) * Math.exp(-t * 22);
+    const slap = f(noise(), 1200, 0.6).band * Math.exp(-t * 60) * 1.4;
+    return thump + slap;
+  }), 0.7);
+}
 }
 
 console.log("All sound effects generated in public/sfx/");
