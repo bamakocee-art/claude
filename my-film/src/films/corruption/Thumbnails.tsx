@@ -142,6 +142,9 @@ export const ThumbCorruptionA: React.FC = () => {
           <stop offset="0.6" stopColor="#000000" stopOpacity={0} />
           <stop offset="1" stopColor="#000000" stopOpacity={0.4} />
         </linearGradient>
+        <filter id="hide7" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation={16} />
+        </filter>
         {COLS.map((_, i) => (
           <clipPath key={i} id={`ccol${i}`}>
             <rect x={i * cw} y={0} width={cw + 1} height={H} />
@@ -159,9 +162,10 @@ export const ThumbCorruptionA: React.FC = () => {
             {i === 6 ? <Glow id="c7" cx={mid} cy={620} r={200} color={GREEN} intensity={0.6} /> : null}
             <text x={mid} y={190} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={180} fill="#0A0A0A">{i + 1}</text>
             <text x={mid} y={262} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={56} fill="#0A0A0A">LEVEL</text>
-            <g transform={`translate(${mid} 340)`}>
+            <g transform={`translate(${mid} 340)`} filter={i === 6 ? "url(#hide7)" : undefined}>
               <F w={150} />
             </g>
+            {i === 6 ? <text x={mid} y={372} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={90} fill="#FFFFFF" stroke="#0A0A0A" strokeWidth={10} paintOrder="stroke">?</text> : null}
             <g transform={`translate(${mid} 620)`}>
               <Suit lv={i} />
               <OfficialFace lv={i} />
@@ -169,7 +173,7 @@ export const ThumbCorruptionA: React.FC = () => {
             {i >= 4 ? <Cash x={mid + 70} y={960 - (i - 4) * 10} s={0.75 + (i - 4) * 0.15} rot={-14} /> : null}
             {i === 6 ? <Cash x={mid - 60} y={920} s={0.9} rot={18} /> : null}
             {i === 4 ? null : null}
-            <text x={mid} y={1050} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={54} fill="#FFFFFF" stroke="#0A0A0A" strokeWidth={10} paintOrder="stroke">{SCORES[i]}</text>
+            <text x={mid} y={1050} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={54} fill="#FFFFFF" stroke="#0A0A0A" strokeWidth={10} paintOrder="stroke" filter={i === 6 ? "url(#hide7)" : undefined}>{SCORES[i]}</text>
           </g>
         );
       })}
